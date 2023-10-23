@@ -1,0 +1,3 @@
+﻿Hvis der er 2 felter i en blok (række, søjle, boks), som kun har de samme 2 kandidater, så kaldes de kandidater for et blottet par.
+For hver blok, med et blottet par, kan de to kandidater fjernes fra alle de andre felter, fordi de 2 kandidater skal være i de 2 felter.
+I eksemplet udgører kandidaterne 5 og 9 et blottet par i felterne 5A og 9A. Da 5, og 9 skal placeres i felt 5A og 9A kan de fjernes som kandidater fra alle andre felter i række A, altså feltet 1A.

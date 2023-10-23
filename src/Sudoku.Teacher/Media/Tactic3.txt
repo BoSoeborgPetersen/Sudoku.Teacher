@@ -1,0 +1,3 @@
+﻿Hvis en kandidat kun findes i et felt for en blok (række, søjle, boks), så kaldes den en skjult enkel.
+For hver felt på brættet med en skjult enkel kandidat, må kandidaten være løsningen til feltet, da alle tallene skal være i hver boks og kandidaten kan ikke være andre steder i blokken.
+I eksemplet indeholder feltet 5G kandidaten 3, som det eneste felt i rækken G, og derfor er kandidaten løsningen til feltet.

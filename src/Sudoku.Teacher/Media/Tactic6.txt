@@ -1,0 +1,3 @@
+﻿Hvis der er 3 felter i en blok (række, søjle, boks), der kun har nogle af de samme 3 kandidater, så kaldes de 3 kandidater som kun er tilstede i nogle af de 3 felter for en blottet tripling.
+For hvert felt i blokken, der ikke indholder den blottede tripling, kan de 3 kandidater fjernes, da de 3 kandidater skal være i de 3 felter, og derfor ikke kan være i andre felter.
+I eksemplet indholder felterne 1H, 2H og 3H den blottede tripling bestående af 3, 6, og 9. Da disse tre tal skal være i de 3 felter kan de fjernes som kandidater fra alle andre felter i række H, altså 7H og 8H.

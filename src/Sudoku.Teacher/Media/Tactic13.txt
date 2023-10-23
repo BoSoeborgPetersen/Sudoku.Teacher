@@ -1,0 +1,3 @@
+﻿Hvis der er 3 linjer af samme type (rækker eller søjler), som har alle kandidater med et bestemt tal i de samme 3 linjer af den modsatte type, så udgører de optil 9 kandidater en Sværdfisk.
+Når en Sværdfisk er fundet, så kan tallet fjernes fra felterne i de modsatte linjer, og ikke i de originale linjer.
+I eksemplet udgører kandidaterne med tallet 5 i søjlerne 2, 4 og 6 og i rækkerne B, C og G en Sværdfisk, fordi tallet i søjlerne kun er til stede i de felter der er del af rækkerne. Derfor kan tallet 5 fjernes fra felterne der er del af rækkerne men ikke søjlerne, altså 3B, 5B, 5C, 1G, og 5G.

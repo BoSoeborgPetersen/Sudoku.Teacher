@@ -1,0 +1,3 @@
+﻿Hvis der er 4 felter der kun har nogle af de samme 4 kandidater, så udgører de en blottet firling.
+For hvert felt i blokken, der ikke indeholder den blottede firling, kan de 4 kandidater fjernes, da de skal være i de 4 felter.
+I eksemplet gør den blottede firling i felterne 1A, 1D, 1E og 1F med kandidaterne 2, 6, 7, og 9 at de kan fjernes fra alle andre felter i søjle 1, altså felterne 1B, 1H, og 1I.

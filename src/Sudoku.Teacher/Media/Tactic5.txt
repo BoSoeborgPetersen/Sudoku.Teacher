@@ -1,0 +1,3 @@
+﻿Hvis 2 kandidater kun er tilstede i 2 felter i en blok (række, søjle, boks), kaldes de et skjult par.
+For de 2 felter med det skjulte par, kan alle andre kandidater fjernes, da de 2 kandidater skal være i de 2 felter.
+I eksemplet indeholder felterne 5A og 6A, det skjulte par 2, og 3. Da 2 og 3 må være løsningen til disse to felter, kan alle andre kandidater fjernes.

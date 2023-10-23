@@ -1,0 +1,73 @@
+﻿<Page
+    x:Class="Sudoku.Teacher.View.MainPage"
+    IsTabStop="false"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Sudoku.Teacher.View"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:v="using:Sudoku.Teacher.View"
+    xmlns:vm="using:Sudoku.Teacher.ViewModel"
+    mc:Ignorable="d" SizeChanged="Page_SizeChanged_1">
+    <Page.TopAppBar>
+        <AppBar Height="120" Padding="0,10">
+            <v:TacticsUC/>
+        </AppBar>
+    </Page.TopAppBar>
+    <Page.BottomAppBar>
+        <AppBar>
+            <v:ButtonAppBarUC/>
+        </AppBar>
+    </Page.BottomAppBar>
+    <Grid Background="{StaticResource ApplicationPageBackgroundThemeBrush}">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="ApplicationViewStates">
+                <VisualState x:Name="FullScreenLandscape">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Console" 
+                                       Storyboard.TargetProperty="Visibility">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Filled">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Console"
+                                       Storyboard.TargetProperty="Visibility">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+                <VisualState x:Name="FullScreenPortrait">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Console"
+                                       Storyboard.TargetProperty="Visibility">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Snapped">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Console"
+                                       Storyboard.TargetProperty="Visibility">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+            <v:GameBoardUC DataContext="{Binding GameBoard}"/>
+            <v:ConsoleUC Name="Console" Grid.Column="1" Width="400"/>
+            <v:NewGameBoardUC/>
+            <Popup IsOpen="{Binding ShowCurrentField}" HorizontalOffset="{Binding CurrentFieldX}" VerticalOffset="{Binding CurrentFieldY}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <v:ZoomFieldUC Width="{Binding CurrentFieldWidth}" Height="{Binding CurrentFieldHeight}"/>
+            </Popup>
+        </Grid>
+        <v:TacticDescriptionUC/>
+    </Grid>
+</Page>

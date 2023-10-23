@@ -1,0 +1,3 @@
+﻿Hvis der er 2 linjer af samme type (rækker eller søjler), som højst har 2 felter med en bestemt kandidat and felterne ligger i samme 2 linjer af den modsatte type, så kaldes de fire kandidaten en X-vinge.
+Når en X-vinge er fundet kan tallet fjernes fra felterne i de modsatte linjer og ikke i de originale linjer.
+I eksemplet indholder rækkerne A og I sammen med søjlerne 6 og 9 kandidaten 6, som de eneste steder i rækkerne, og derfor udgører de en X-vinge. Derfor kan kandidaten 6 fjernes fra felterne i søjlerne 6 og 9 bortset fra de 4 der er del af taktikken, altså kandidaten 6 i felterne 9D, 9G og 6G.

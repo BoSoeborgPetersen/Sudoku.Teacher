@@ -1,0 +1,7 @@
+﻿Hvis der er et felt med 3 kandidater X, Y og Z, der deler blok med et felt F2 med kandidaterne X og Y, og deler blok med et felt F3 med kandidaterne X og Z, så udgører de 3 kandidater en XYZ-vinge.
+Når en XYZ-vinge er fundet, kan kandidaten X fjernes fra felter der deler blok med felterne F1, F2 og F3, fordi kandidaten X findes i et af felterne F1, F2 eller F3.
+Mulighederne er som følgende:
+• F1 indeholder X.
+• F1 indeholder Y, og F2 må indeholde X.
+• F1 indeholder Z, og F3 må indeholde X.
+I eksemplet har feltet F1(9I) kandidaterne X(6), Y(5) og Z(9), feltet F2(8H) har kandidaterne X(6) og Y(5) og feltet F3(9D) har kandidaterne X(6) og Z(9). Feltet 9G deler søjle 9 med F1, deler nederste højre boks med F2 og søjle 9 med F3, derfor kan kandidaten 9 fjernes fra feltet 9G.

@@ -1,0 +1,3 @@
+﻿Hvis en kandidat for en linje befinder sig i 1 sektion (3 felter fra en linje i samme boks) og ikke er en løsning i linjen, så tager linjen boksen.
+For hver linje, der tager en boks, kan kandidaten fjernes fra de felter der er del af boksen, men ikke del af linjen.
+I eksemplet tager række A boksen i øverste venstre hjørne med kandidaten 8, da kandidaten kun er tilstede for rækken i sektionen 1A - 3A. Kandidaten kan fjerns fra felterne i boksen, men ikke i linjen, altså 1B og 2B.

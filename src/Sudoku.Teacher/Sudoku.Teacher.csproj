@@ -1,0 +1,347 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProjectGuid>{4037DEAF-24F5-437A-BAFC-EF36020170F3}</ProjectGuid>
+    <OutputType>AppContainerExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Sudoku.Teacher</RootNamespace>
+    <AssemblyName>Sudoku.Teacher</AssemblyName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
+    <TargetPlatformVersion Condition=" '$(TargetPlatformVersion)' == '' ">10.0.22621.0</TargetPlatformVersion>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <MinimumVisualStudioVersion>14</MinimumVisualStudioVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{A5A43C5B-DE2A-4C0C-9213-0A381AF9435A};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WindowsXamlEnableOverview>true</WindowsXamlEnableOverview>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|ARM'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\ARM\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>full</DebugType>
+    <PlatformTarget>ARM</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|ARM'">
+    <OutputPath>bin\ARM\Release\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>ARM</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|ARM64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\ARM64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>full</DebugType>
+    <PlatformTarget>ARM64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|ARM64'">
+    <OutputPath>bin\ARM64\Release\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>ARM64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Engine\ConstraintGraphSearchEngine.cs" />
+    <Compile Include="Engine\Custom\MyLinq.cs" />
+    <Compile Include="Engine\Custom\MyMath.cs" />
+    <Compile Include="Engine\RateDifficultyEngine.cs" />
+    <Compile Include="Engine\TacticEngine.cs" />
+    <Compile Include="Engine\ValidateEngine.cs" />
+    <Compile Include="Model\BaseClass.cs" />
+    <Compile Include="Model\Block.cs" />
+    <Compile Include="Model\Box.cs" />
+    <Compile Include="Model\Column.cs" />
+    <Compile Include="Model\Enums\BlockEnum.cs" />
+    <Compile Include="Model\Field.cs" />
+    <Compile Include="Model\GameBoard.cs" />
+    <Compile Include="Model\Line.cs" />
+    <Compile Include="Model\Row.cs" />
+    <Compile Include="Model\Section.cs" />
+    <Compile Include="Model\SectionH.cs" />
+    <Compile Include="Model\SectionV.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ViewModel\BaseVM.cs" />
+    <Compile Include="ViewModel\Custom\BooleanToVisibilityConverter.cs" />
+    <Compile Include="ViewModel\Custom\CandidateColorConverter.cs" />
+    <Compile Include="ViewModel\Custom\CurrentTacticConverter.cs" />
+    <Compile Include="ViewModel\Custom\FieldColorConverter.cs" />
+    <Compile Include="ViewModel\Custom\ObservableStack.cs" />
+    <Compile Include="ViewModel\Custom\ZeroIntConverter.cs" />
+    <Compile Include="ViewModel\MainVM.cs" />
+    <Compile Include="View\AppBarUC.xaml.cs" />
+    <Compile Include="View\BoxUC.xaml.cs" />
+    <Compile Include="View\ButtonAppBarUC.xaml.cs" />
+    <Compile Include="View\ConsoleUC.xaml.cs" />
+    <Compile Include="View\FieldUC.xaml.cs" />
+    <Compile Include="View\GameBoardUC.xaml.cs" />
+    <Compile Include="View\MainPage.xaml.cs" />
+    <Compile Include="View\NewBoxUC.xaml.cs" />
+    <Compile Include="View\NewFieldUC.xaml.cs" />
+    <Compile Include="View\NewGameBoardUC.xaml.cs" />
+    <Compile Include="View\RotatedTextUC.xaml.cs" />
+    <Compile Include="View\TacticCountUC.xaml.cs" />
+    <Compile Include="View\TacticDescriptionUC.xaml.cs" />
+    <Compile Include="View\TacticsAppBar.xaml.cs" />
+    <Compile Include="View\TacticsUC.xaml.cs" />
+    <Compile Include="View\ZoomFieldUC.xaml.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppxManifest Include="Package.appxmanifest">
+      <SubType>Designer</SubType>
+    </AppxManifest>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Logo.png" />
+    <Content Include="Assets\SmallLogo.png" />
+    <Content Include="Assets\SplashScreen.png" />
+    <Content Include="Assets\StoreLogo.png" />
+    <Content Include="Assets\WideLogo.png" />
+    <Content Include="Media\Tactic1.png" />
+    <Content Include="Media\Tactic1.txt" />
+    <Content Include="Media\Tactic10.png" />
+    <Content Include="Media\Tactic10.txt" />
+    <Content Include="Media\Tactic11.png" />
+    <Content Include="Media\Tactic11.txt" />
+    <Content Include="Media\Tactic12.png" />
+    <Content Include="Media\Tactic12.txt" />
+    <Content Include="Media\Tactic13.png" />
+    <Content Include="Media\Tactic13.txt" />
+    <Content Include="Media\Tactic14.png" />
+    <Content Include="Media\Tactic14.txt" />
+    <Content Include="Media\Tactic15-2.png" />
+    <Content Include="Media\Tactic15.png" />
+    <Content Include="Media\Tactic15.txt" />
+    <Content Include="Media\Tactic16-2.png" />
+    <Content Include="Media\Tactic16.png" />
+    <Content Include="Media\Tactic16.txt" />
+    <Content Include="Media\Tactic17.png" />
+    <Content Include="Media\Tactic17.txt" />
+    <Content Include="Media\Tactic18.png" />
+    <Content Include="Media\Tactic18.txt" />
+    <Content Include="Media\Tactic19.png" />
+    <Content Include="Media\Tactic19.txt" />
+    <Content Include="Media\Tactic2.png" />
+    <Content Include="Media\Tactic2.txt" />
+    <Content Include="Media\Tactic3.png" />
+    <Content Include="Media\Tactic3.txt" />
+    <Content Include="Media\Tactic4.png" />
+    <Content Include="Media\Tactic4.txt" />
+    <Content Include="Media\Tactic5.png" />
+    <Content Include="Media\Tactic5.txt" />
+    <Content Include="Media\Tactic6.png" />
+    <Content Include="Media\Tactic6.txt" />
+    <Content Include="Media\Tactic7.png" />
+    <Content Include="Media\Tactic7.txt" />
+    <Content Include="Media\Tactic8.png" />
+    <Content Include="Media\Tactic8.txt" />
+    <Content Include="Media\Tactic9.png" />
+    <Content Include="Media\Tactic9.txt" />
+    <Content Include="Properties\Default.rd.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="Common\StandardStyles.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AppBarUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BoxUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ButtonAppBarUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ConsoleUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\FieldUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\GameBoardUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MainPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\NewBoxUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\NewFieldUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\NewGameBoardUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RotatedTextUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TacticCountUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TacticDescriptionUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TacticsAppBar.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TacticsUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ZoomFieldUC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm">
+      <Version>8.2.1</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform">
+      <Version>6.2.14</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\Hidden-Quad.sud" />
+    <None Include="Data\Jelly-Fish.sud" />
+    <None Include="Data\Newspaper1.sud" />
+    <None Include="Data\Newspaper10.sud" />
+    <None Include="Data\Newspaper11.sud" />
+    <None Include="Data\Newspaper12.sud" />
+    <None Include="Data\Newspaper13.sud" />
+    <None Include="Data\Newspaper14.sud" />
+    <None Include="Data\Newspaper15.sud" />
+    <None Include="Data\Newspaper16.sud" />
+    <None Include="Data\Newspaper17.sud" />
+    <None Include="Data\Newspaper18.sud" />
+    <None Include="Data\Newspaper19.sud" />
+    <None Include="Data\Newspaper2.sud" />
+    <None Include="Data\Newspaper20.sud" />
+    <None Include="Data\Newspaper3.sud" />
+    <None Include="Data\Newspaper4.sud" />
+    <None Include="Data\Newspaper5.sud" />
+    <None Include="Data\Newspaper6.sud" />
+    <None Include="Data\Newspaper7.sud" />
+    <None Include="Data\Newspaper8.sud" />
+    <None Include="Data\Newspaper9.sud" />
+    <None Include="Data\Sudoku0.1.sud" />
+    <None Include="Data\Sudoku0.2.sud" />
+    <None Include="Data\Sudoku0.3.sud" />
+    <None Include="Data\Sudoku0.4.sud" />
+    <None Include="Data\Sudoku1.0.sud" />
+    <None Include="Data\Sudoku1.sud" />
+    <None Include="Data\Sudoku2.0.sud" />
+    <None Include="Data\Sudoku3.0.sud" />
+    <None Include="Data\Sudoku4.0.sud" />
+    <None Include="Data\Wxyz-Wing.sud" />
+    <None Include="Data\X-Wing.sud" />
+  </ItemGroup>
+  <PropertyGroup Condition=" '$(VisualStudioVersion)' == '' or '$(VisualStudioVersion)' &lt; '14.0' ">
+    <VisualStudioVersion>14.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

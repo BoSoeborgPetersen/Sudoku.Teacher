@@ -1,0 +1,3 @@
+﻿Denne taktik ryder op i kandidaterne, så de andre taktikker kan bruges.
+For hvert felt på brættet, der er løst, fjernes tallet der er løsningen som kandidat fra de andre felter i rækken, søjlen og boksen.
+I eksemplet er feltet 5B løst med værdien 2. Derfor fjernes kandidaten 2 fra alle felter i række B, søjle 5 og den midterste boks.
