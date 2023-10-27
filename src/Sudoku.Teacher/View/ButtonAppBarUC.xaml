@@ -1,10 +1,11 @@
 ﻿<UserControl
     x:Class="Sudoku.Teacher.View.ButtonAppBarUC"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:Sudoku.Teacher.View"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodel="using:Sudoku.Teacher.ViewModel"
+    d:DataContext="{d:DesignInstance Type=viewmodel:MainViewModel}"
     mc:Ignorable="d"
     d:DesignHeight="100"
     d:DesignWidth="1000">
@@ -15,7 +16,7 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>-->
-    <StackPanel Grid.Row="4" Orientation="Horizontal">
+    <StackPanel Orientation="Horizontal">
         <Button Command="{Binding ApplyTacticCommand}" Content="Anvend taktik" Margin="20, 10"/>
         <!--<Button Style="{StaticResource GlassButton}" Width="30" Height="30" Background="Black"  Margin="2"/>-->
         <Button Command="{Binding RevertTacticCommand}" Content="Fortryd taktik" Margin="20, 10"/>
@@ -24,5 +25,6 @@
         <Button Command="{Binding NewCommand}" Content="Indtast ny" Margin="20, 10"/>
         <Button Command="{Binding LoadCommand}" Content="Åben" Margin="20, 10"/>
         <Button Command="{Binding SaveCommand}" Content="Gem" Margin="20, 10"/>
+        <TextBlock Text="{Binding CurrentTacticName}" FontSize="20" HorizontalAlignment="Center" Margin="4,2"/>
     </StackPanel>
 </UserControl>

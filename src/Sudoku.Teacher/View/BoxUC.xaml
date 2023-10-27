@@ -1,14 +1,14 @@
-﻿<UserControl
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
     x:Class="Sudoku.Teacher.View.BoxUC"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:model="using:Sudoku.Teacher.Model"
     xmlns:v="using:Sudoku.Teacher.View"
-    xmlns:m="using:Sudoku.Teacher.Model"
-    mc:Ignorable="d"
-    d:DesignHeight="200"
-    d:DesignWidth="200">
+    d:DataContext="{d:DesignInstance Type=model:Box}"
+    mc:Ignorable="d">
     <Grid Background="LightGray" Margin="4">
         <Grid.RowDefinitions>
             <RowDefinition/>

@@ -1,20 +1,10 @@
-ï»¿using Sudoku.Teacher.Model;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
+using Sudoku.Teacher.Model;
 using Sudoku.Teacher.ViewModel;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Windows.Foundation;
-using Windows.Foundation.Collections;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Controls.Primitives;
-using Windows.UI.Xaml.Data;
-using Windows.UI.Xaml.Input;
-using Windows.UI.Xaml.Media;
-using Windows.UI.Xaml.Navigation;
-
-// The User Control item template is documented at http://go.microsoft.com/fwlink/?LinkId=234236
 
 namespace Sudoku.Teacher.View
 {
@@ -22,26 +12,26 @@ namespace Sudoku.Teacher.View
     {
         public FieldUC()
         {
-            this.InitializeComponent();
+            InitializeComponent();
         }
 
         private void Grid_PointerReleased(object sender, PointerRoutedEventArgs e)
         {
-            Grid grid = (Grid)sender;
-            Field field = (Field)grid.DataContext;
-            Page mainPage = FindParentOfType<Page>((DependencyObject)sender);
-            MainViewModel vm = (MainViewModel)mainPage.DataContext;
+            //Grid grid = (Grid)sender;
+            //Field field = (Field)grid.DataContext;
+            //MainWindow mainWindow = FindParentOfType<MainWindow>((DependencyObject)sender);
+            //MainViewModel vm = mainWindow.ViewModel;
 
-            GeneralTransform objGeneralTransform = grid.TransformToVisual(mainPage);
-            Point point = objGeneralTransform.TransformPoint(new Point(0, 0));
-            double myObjTop = point.Y;
-            double myObjLeft = point.X;
+            //GeneralTransform objGeneralTransform = grid.TransformToVisual(mainWindow.Content);
+            //Point point = objGeneralTransform.TransformPoint(new Point(0, 0));
+            //double myObjTop = point.Y;
+            //double myObjLeft = point.X;
 
-            vm.FieldSelected(field, (int)myObjLeft, (int)myObjTop, (int)grid.ActualWidth, (int)grid.ActualHeight);
+            //vm.FieldSelected(field, (int)myObjLeft, (int)myObjTop, (int)grid.ActualWidth, (int)grid.ActualHeight);
         }
 
-        // Rekursiv metode der benyttes til at finde et af et grafisk elements forfÃ¦dre ved hjÃ¦lp af typen, der ledes hÃ¸jere og hÃ¸jere op indtil en af typen findes.
-        // Syntaksen "() ? () : ()" betyder hvis den fÃ¸rste del bliver sand sÃ¥ skal vÃ¦rdien vÃ¦re den anden del, ellers skal den vÃ¦re den tredje del.
+        // Rekursiv metode der benyttes til at finde et af et grafisk elements forfædre ved hjælp af typen, der ledes højere og højere op indtil en af typen findes.
+        // Syntaksen "() ? () : ()" betyder hvis den første del bliver sand så skal værdien være den anden del, ellers skal den være den tredje del.
         private static T FindParentOfType<T>(DependencyObject o) where T : class
         {
             DependencyObject parent = VisualTreeHelper.GetParent(o);

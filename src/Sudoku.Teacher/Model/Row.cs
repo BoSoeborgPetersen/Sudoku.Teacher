@@ -1,27 +1,14 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Xml.Serialization;
+namespace Sudoku.Teacher.Model;
 
-/// <summary>
-/// This class extends the line class with the methods specific for the rows.
-/// <author>Bo Søborg Petersen</author>
-/// </summary>
-namespace Sudoku.Teacher.Model
+public record Row(GameBoard GameBoard, int Position, List<Field> Fields, List<Section> Sections) : Line(GameBoard, Position, Fields, Sections)
 {
-    public class Row : Line
-    {
-        #region Constructor
+    //public Row() { }
 
-        public Row() { }
-
-	    public Row(GameBoard gameBoard, int y, List<Field> fields, List<SectionH> sectionsH){
-		    GameBoard = gameBoard;
-		    Position = y;
-		    Fields = fields;
-            Sections = sectionsH.Cast<Section>().ToList();
-        }
-
-        #endregion
-    }
+    //public Row(GameBoard gameBoard, int position, List<Field> fields, List<Section> sections)
+    //{
+    //    GameBoard = gameBoard;
+    //    Position = position;
+    //    Fields = fields;
+    //    Sections = sections;
+    //}
 }

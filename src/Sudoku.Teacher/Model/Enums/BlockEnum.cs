@@ -1,16 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿//namespace Sudoku.Teacher.Model.Enums;
 
-/// <summary>
-/// <author>Bo Søborg Petersen</author>
-/// </summary>
-namespace Sudoku.Teacher.Enums.Model
-{
-    public enum BlockEnum
-    {
-        Row, 
-        Column, 
-        Box
-    }
-}
+//public enum BlockEnum
+//{
+//    Row,
+//    Column,
+//    Box
+//}
