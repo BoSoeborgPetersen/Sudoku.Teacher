@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Sudoku.Teacher.Test (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Sudoku.Teacher.Test (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
