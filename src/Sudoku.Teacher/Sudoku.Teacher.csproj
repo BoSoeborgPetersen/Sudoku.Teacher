@@ -14,11 +14,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<Using Include="Sudoku.Teacher.Model"/>
-		<Using Include="Sudoku.Teacher.Engine"/>
-		<Using Include="Sudoku.Teacher.ViewModel"/>
-		<Using Include="Sudoku.Teacher.View"/>
-		<Using Include="System.Xml.Serialization"/>
+		<Using Include="Sudoku.Teacher.Model" />
+		<Using Include="Sudoku.Teacher.Engine" />
+		<Using Include="Sudoku.Teacher.ViewModel" />
+		<Using Include="Sudoku.Teacher.View" />
+		<Using Include="System.Xml.Serialization" />
 	</ItemGroup>
 	
 	<ItemGroup>

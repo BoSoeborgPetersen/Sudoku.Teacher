@@ -1,5 +1,3 @@
-using Sudoku.Teacher.Model;
-
 namespace Sudoku.Teacher.Engine;
 
 public class TacticEngine
@@ -14,35 +12,25 @@ public class TacticEngine
     public string LastTacticDescription { get; private set; }
     public bool DidLastTacticColor { get; private set; }
     private int TacticCounter;
-    public List<int> TacticsCount { get; private set; }
-    public List<string> TacticsName { get; private set; }
-    public int NumberOfTactics { get; private set; }
+    public List<int> TacticsCount { get; private set; } = Enumerable.Repeat(0, 19).ToList();
+    public List<string> TacticsName { get; } = new List<string>() { "Oprydning", "Blottet enkel", "Skjult enkel", "Blottet par", "Skjult par", "Blottet tripling", "Skjult tripling", "Blottet firling", "Skjult firling", "Linje tager boks", "Boks tager linje", "X-vinge", "Sværdfisk", "Vandmand", "Simpel farvning", "Multi farvning", "XY-vinge", "XYZ-vinge", "WXYZ-vinge" };
+    public int NumberOfTactics { get; } = 19;
 
-    public bool HasApplicableTactic { get { return (TacticCounter < (NumberOfTactics + 1)); } }
-    public string CurrentTacticName { get { return TacticName(LastTacticNumber); } }
+    public bool HasApplicableTactic => TacticCounter < (NumberOfTactics + 1);
+    public string CurrentTacticName => TacticName(LastTacticNumber);
 
-    public void ResetTacticsCount() { TacticsCount = new List<int> { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }; }
-    private void ColorBlock(Block block, int color) { foreach (Field f in block.Fields) f.Color = color; }
-    private List<int> UnionCandidates(List<int> list1, List<int> list2) { return list1.Union(list2).Distinct().ToList(); }
-    private List<int> UnionCandidates(List<int> list1, List<int> list2, List<int> list3) { return list1.Union(list2).Union(list3).Distinct().ToList(); }
-    private List<int> UnionCandidates(List<int> list1, List<int> list2, List<int> list3, List<int> list4) { return list1.Union(list2).Union(list3).Union(list4).Distinct().ToList(); }
-    private List<int> IntersectCandidates(List<int> list1, List<int> list2) { return list1.Intersect(list2).ToList(); }
-    private int Mux(bool isTrue, int value) { if (isTrue) return value; else return 0; }
-    public String TacticName(int number)
-    {
-        if (1 <= number && number <= 19) return TacticsName[number - 1];
-
-        if (number == (NumberOfTactics + 1)) { return "STUCK!!!"; }
-        throw new ArgumentException();
-    }
+    //public void ResetTacticsCount() => TacticsCount = new List<int> { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+    //public void ResetTacticsCount() => TacticsCount = new(19);
+    //private void ColorBlock(Block block, int color) => block.Fields.ForEach(f => f.Color = color);
+    public string TacticName(int number) => number == (NumberOfTactics + 1) ? "STUCK!!!" : TacticsName[number - 1];
 
     public TacticEngine(ValidateEngine _validateEngine)
     {
-        ResetTacticsCount();
-        NumberOfTactics = 19;
+        //ResetTacticsCount();
+        //NumberOfTactics = 19;
         validateEngine = _validateEngine;
 
-        TacticsName = new List<string>() { "Oprydning", "Blottet enkel", "Skjult enkel", "Blottet par", "Skjult par", "Blottet tripling", "Skjult tripling", "Blottet firling", "Skjult firling", "Linje tager boks", "Boks tager linje", "X-vinge", "Sværdfisk", "Vandmand", "Simpel farvning", "Multi farvning", "XY-vinge", "XYZ-vinge", "WXYZ-vinge" };
+        //TacticsName = new List<string>() { "Oprydning", "Blottet enkel", "Skjult enkel", "Blottet par", "Skjult par", "Blottet tripling", "Skjult tripling", "Blottet firling", "Skjult firling", "Linje tager boks", "Boks tager linje", "X-vinge", "Sværdfisk", "Vandmand", "Simpel farvning", "Multi farvning", "XY-vinge", "XYZ-vinge", "WXYZ-vinge" };
     }
 
     public bool HasLastGameBoard()
@@ -258,7 +246,7 @@ public class TacticEngine
                         {
                             if (f3.Color == f1.Color)
                             {
-                                f3.SetCandidateColor(number, Mux(color, 2));
+                                f3.SetCandidateColor(number, color ? 2 : 0);
 
                                 if (!color) f3.RemoveCandidate(number);
                                 changeDone = true;
@@ -268,7 +256,7 @@ public class TacticEngine
                         {
                             foreach (Field threeField in chain1)
                             {
-                                if (threeField.Color == ((f1.Color % 2) + 1)) threeField.SetCandidateColor(number, Mux(color, 3));
+                                if (threeField.Color == ((f1.Color % 2) + 1)) threeField.SetCandidateColor(number, color ? 3 : 0);
                                 if (!color) threeField.Color = 0;
                             }
 
@@ -290,8 +278,10 @@ public class TacticEngine
                             {
                                 if (!f3.Solved && f3.HasCandidate(number) && f1.HasWeakLink(f3) && f2.HasWeakLink(f3) && !chain1.Contains(f3))
                                 {
-                                    f3.SetCandidateColor(number, Mux(color, 2));
-                                    f3.Color = Mux(color, 3);
+                                    //f3.SetCandidateColor(number, Mux(color, 2));
+                                    f3.SetCandidateColor(number, color ? 2 : 0);
+                                    //f3.Color = Mux(color, 3);
+                                    f3.Color = color ? 3 : 0;
 
                                     if (!color) { f3.RemoveCandidate(number); }
                                     changeDone = true;
@@ -307,7 +297,7 @@ public class TacticEngine
                 foreach (Field f3 in gameBoard.Fields.Where(x => !x.Solved && chain1.Contains(x)))
                 {
                     if (!color) f3.Color = 0;
-                    f3.SetCandidateColor(number, Mux(color, 3));
+                    f3.SetCandidateColor(number, color ? 3 : 0);
                 }
 
                 return true;
@@ -366,7 +356,8 @@ public class TacticEngine
     {
         foreach (Field f in gameBoard.Fields.Where(x => !x.Solved && x.CandidateCount == 1))
         {
-            f.SetCandidateColor(f.CandidatesList.First(), Mux(color, 1));
+            //f.SetCandidateColor(f.CandidatesList.First(), Mux(color, 1));
+            f.SetCandidateColor(f.CandidatesList.First(), color ? 1 : 0);
             if (!color) f.SetSolved(f.CandidatesList.First());
             LastTacticDescription = justColor ? "Kandidaten " + f.CandidatesList.First() + " er den eneste kandidat i feltet " + f.NumberX + f.LetterY : ", og derfor løsningen.";
             return true;
@@ -388,8 +379,8 @@ public class TacticEngine
             {
                 foreach (Field f in b.Fields.Where(x => !x.Solved && x.HasCandidate(n)))
                 {
-                    f.SetCandidateColor(n, Mux(color, 1));
-                    ColorBlock(b, Mux(color, 1));
+                    f.SetCandidateColor(n, color ? 1 : 0);
+                    b.SetColor(color ? 1 : 0);
 
                     if (!color) f.SetSolved(n);
 
@@ -417,17 +408,17 @@ public class TacticEngine
                 {
                     foreach (Field f3 in b.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x.HasAtLeastCandidateCount(f1.CandidatesList, 1)))
                     {
-                        f3.SetCandidatesColor(f1.CandidatesList, Mux(color, 2));
+                        f3.SetCandidatesColor(f1.CandidatesList, color ? 2 : 0);
 
                         if (!color) f3.RemoveCandidates(f1.CandidatesList);
                         changeDone = true;
                     }
                     if (changeDone)
                     {
-                        ColorBlock(b, Mux(color, 1));
+                        b.SetColor(color ? 1 : 0);
 
-                        f1.SetCandidatesColor(f1.CandidatesList, Mux(color, 3));
-                        f2.SetCandidatesColor(f2.CandidatesList, Mux(color, 3));
+                        f1.SetCandidatesColor(f1.CandidatesList, color ? 3 : 0);
+                        f2.SetCandidatesColor(f2.CandidatesList, color ? 3 : 0);
 
                         return true;
                     }
@@ -457,11 +448,11 @@ public class TacticEngine
                     {
                         foreach (Field f2 in b.Fields.Where(x => f1 != x && !x.Solved && oneNumberList.All(y => x.CandidatesList.Contains(y)) && (x.HasAtLeastReversedCandidateCount(oneNumberList, 1) || f1.HasAtLeastReversedCandidateCount(oneNumberList, 1))))
                         {
-                            f1.SetReversedCandidatesColor(oneNumberList, Mux(color, 2));
-                            f2.SetReversedCandidatesColor(oneNumberList, Mux(color, 2));
-                            f1.SetCandidatesColor(oneNumberList, Mux(color, 3));
-                            f2.SetCandidatesColor(oneNumberList, Mux(color, 3));
-                            ColorBlock(b, Mux(color, 1));
+                            f1.SetReversedCandidatesColor(oneNumberList, color ? 2 : 0);
+                            f2.SetReversedCandidatesColor(oneNumberList, color ? 2 : 0);
+                            f1.SetCandidatesColor(oneNumberList, color ? 3 : 0);
+                            f2.SetCandidatesColor(oneNumberList, color ? 3 : 0);
+                            b.SetColor(color ? 1 : 0);
 
                             if (!color) f1.RemoveReversedCandidates(oneNumberList);
                             if (!color) f2.RemoveReversedCandidates(oneNumberList);
@@ -486,23 +477,23 @@ public class TacticEngine
         {
             foreach (Field f1 in b.Fields.Where(x => !x.Solved && x.CandidateCount <= 3))
             {
-                foreach (Field f2 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f1.ArrayPosition && x.CandidateCount <= 3 && UnionCandidates(f1.CandidatesList, x.CandidatesList).Count <= 3))
+                foreach (Field f2 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f1.ArrayPosition && x.CandidateCount <= 3 && f1.CandidatesList.Union(x.CandidatesList).Count() <= 3))
                 {
-                    foreach (Field f3 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f2.ArrayPosition && x.CandidateCount <= 3 && UnionCandidates(f1.CandidatesList, f2.CandidatesList, x.CandidatesList).Count == 3))
+                    foreach (Field f3 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f2.ArrayPosition && x.CandidateCount <= 3 && f1.CandidatesList.Union(f2.CandidatesList).Union(x.CandidatesList).Count() == 3))
                     {
-                        foreach (Field f4 in b.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x.HasAtLeastCandidateCount(UnionCandidates(f1.CandidatesList, f2.CandidatesList, f3.CandidatesList), 1)))
+                        foreach (Field f4 in b.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x.HasAtLeastCandidateCount(f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).ToList(), 1)))
                         {
-                            f4.SetCandidatesColor(UnionCandidates(f1.CandidatesList, f2.CandidatesList, f3.CandidatesList), Mux(color, 2));
+                            f4.SetCandidatesColor(f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).ToList(), color ? 2 : 0);
 
-                            if (color == false) f4.RemoveCandidates(UnionCandidates(f1.CandidatesList, f2.CandidatesList, f3.CandidatesList));
+                            if (color == false) f4.RemoveCandidates(f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).ToList());
                             changeDone = true;
                         }
                         if (changeDone)
                         {
-                            f1.SetCandidatesColor(f1.CandidatesList, Mux(color, 3));
-                            f2.SetCandidatesColor(f2.CandidatesList, Mux(color, 3));
-                            f3.SetCandidatesColor(f3.CandidatesList, Mux(color, 3));
-                            ColorBlock(b, Mux(color, 1));
+                            f1.SetCandidatesColor(f1.CandidatesList, color ? 3 : 0);
+                            f2.SetCandidatesColor(f2.CandidatesList, color ? 3 : 0);
+                            f3.SetCandidatesColor(f3.CandidatesList, color ? 3 : 0);
+                            b.SetColor(color ? 1 : 0);
 
                             return true;
                         }
@@ -547,15 +538,15 @@ public class TacticEngine
                         {
                             foreach (Field f1 in b.Fields.Where(x => !x.Solved && x.HasAtLeastCandidateCount(oneNumberList, 1)))
                             {
-                                f1.SetCandidatesColor(oneNumberList, Mux(color, 3));
-                                f1.SetReversedCandidatesColor(oneNumberList, Mux(color, 2));
+                                f1.SetCandidatesColor(oneNumberList, color ? 3 : 0);
+                                f1.SetReversedCandidatesColor(oneNumberList, color ? 2 : 0);
 
                                 if (!color) f1.RemoveReversedCandidates(oneNumberList);
                                 changeDone = true;
                             }
                             if (changeDone)
                             {
-                                ColorBlock(b, Mux(color, 1));
+                                b.SetColor(color ? 1 : 0);
                                 return true;
                             }
                         }
@@ -578,27 +569,27 @@ public class TacticEngine
         {
             foreach (Field f1 in b.Fields.Where(x => !x.Solved && x.CandidateCount <= 4))
             {
-                foreach (Field f2 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f1.ArrayPosition && x.CandidateCount <= 4 && UnionCandidates(f1.CandidatesList, x.CandidatesList).Count <= 4))
+                foreach (Field f2 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f1.ArrayPosition && x.CandidateCount <= 4 && f1.CandidatesList.Union(x.CandidatesList).Count() <= 4))
                 {
-                    foreach (Field f3 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f2.ArrayPosition && x.CandidateCount <= 4 && UnionCandidates(f1.CandidatesList, f2.CandidatesList, x.CandidatesList).Count <= 4))
+                    foreach (Field f3 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f2.ArrayPosition && x.CandidateCount <= 4 && f1.CandidatesList.Union(f2.CandidatesList).Union(x.CandidatesList).Count() <= 4))
                     {
-                        foreach (Field f4 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f3.ArrayPosition && x.CandidateCount <= 4 && UnionCandidates(f1.CandidatesList, f2.CandidatesList, f3.CandidatesList, x.CandidatesList).Count == 4))
+                        foreach (Field f4 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f3.ArrayPosition && x.CandidateCount <= 4 && f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).Union(x.CandidatesList).Count() == 4))
                         {
-                            foreach (Field fiveField in b.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x != f4 && x.HasAtLeastCandidateCount(UnionCandidates(f1.CandidatesList, f2.CandidatesList, f3.CandidatesList, f4.CandidatesList), 1)))
+                            foreach (Field fiveField in b.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x != f4 && x.HasAtLeastCandidateCount(f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).Union(f4.CandidatesList).ToList(), 1)))
                             {
-                                fiveField.SetCandidatesColor(UnionCandidates(f1.CandidatesList, f2.CandidatesList, f3.CandidatesList, f4.CandidatesList), Mux(color, 2));
+                                fiveField.SetCandidatesColor(f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).Union(f4.CandidatesList).ToList(), color ? 2 : 0);
 
-                                if (color == false) fiveField.RemoveCandidates(UnionCandidates(f1.CandidatesList, f2.CandidatesList, f3.CandidatesList, f4.CandidatesList));
+                                if (!color ) fiveField.RemoveCandidates(f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).Union(f4.CandidatesList).ToList());
                                 changeDone = true;
                             }
                             if (changeDone)
                             {
-                                f1.SetCandidatesColor(f1.CandidatesList, Mux(color, 3));
-                                f2.SetCandidatesColor(f2.CandidatesList, Mux(color, 3));
-                                f3.SetCandidatesColor(f3.CandidatesList, Mux(color, 3));
-                                f4.SetCandidatesColor(f4.CandidatesList, Mux(color, 3));
+                                f1.SetCandidatesColor(f1.CandidatesList, color ? 3 : 0);
+                                f2.SetCandidatesColor(f2.CandidatesList, color ? 3 : 0);
+                                f3.SetCandidatesColor(f3.CandidatesList, color ? 3 : 0);
+                                f4.SetCandidatesColor(f4.CandidatesList, color ? 3 : 0);
 
-                                ColorBlock(b, Mux(color, 1));
+                                b.SetColor(color ? 1 : 0);
                                 return true;
                             }
                         }
@@ -645,15 +636,15 @@ public class TacticEngine
                             {
                                 foreach (Field f1 in oneBlock.Fields.Where(x => !x.Solved && x.HasAtLeastCandidateCount(oneNumberList, 1)))
                                 {
-                                    f1.SetCandidatesColor(oneNumberList, Mux(color, 3));
-                                    f1.SetReversedCandidatesColor(oneNumberList, Mux(color, 2));
+                                    f1.SetCandidatesColor(oneNumberList, color ? 3 : 0);
+                                    f1.SetReversedCandidatesColor(oneNumberList, color ? 2 : 0);
 
                                     if (!color) f1.RemoveReversedCandidates(oneNumberList);
                                     changeDone = true;
                                 }
                                 if (changeDone)
                                 {
-                                    ColorBlock(oneBlock, Mux(color, 1));
+                                    oneBlock.SetColor(color ? 1 : 0);
                                     return true;
                                 }
                             }
@@ -684,28 +675,28 @@ public class TacticEngine
                     {
                         if (!l1.Sections[j].HasCandidate(i) && !l1.Sections[k].HasCandidate(i) && l1.Sections[3 - (j + k)].HasCandidate(i))
                         {
-                            if (((Line)l1.BlockBefore).Sections[3 - (j + k)].HasCandidate(i))
+                            if (((Line)l1.Before).Sections[3 - (j + k)].HasCandidate(i))
                             {
-                                ((Line)l1.BlockBefore).Sections[3 - (j + k)].SetCandidateColor(i, Mux(color, 2));
+                                ((Line)l1.Before).Sections[3 - (j + k)].SetCandidateColor(i, color ? 2 : 0);
 
-                                if (!color) ((Line)l1.BlockBefore).Sections[3 - (j + k)].RemoveCandidate(i);
+                                if (!color) ((Line)l1.Before).Sections[3 - (j + k)].RemoveCandidate(i);
 
                                 changeDone = true;
                             }
-                            if (((Line)l1.BlockAfter).Sections[3 - (j + k)].HasCandidate(i))
+                            if (((Line)l1.After).Sections[3 - (j + k)].HasCandidate(i))
                             {
-                                ((Line)l1.BlockAfter).Sections[3 - (j + k)].SetCandidateColor(i, Mux(color, 2));
+                                ((Line)l1.After).Sections[3 - (j + k)].SetCandidateColor(i, color ? 2 : 0);
 
-                                if (!color) ((Line)l1.BlockAfter).Sections[3 - (j + k)].RemoveCandidate(i);
+                                if (!color) ((Line)l1.After).Sections[3 - (j + k)].RemoveCandidate(i);
 
                                 changeDone = true;
                             }
                             if (changeDone)
                             {
-                                l1.Sections[3 - (j + k)].SetCandidateColor(i, Mux(color, 3));
-                                ((Line)l1.BlockBefore).Sections[3 - (j + k)].SetColor(Mux(color, 1));
-                                ((Line)l1.BlockAfter).Sections[3 - (j + k)].SetColor(Mux(color, 1));
-                                ColorBlock(l1, Mux(color, 2));
+                                l1.Sections[3 - (j + k)].SetCandidateColor(i, color ? 3 : 0);
+                                ((Line)l1.Before).Sections[3 - (j + k)].SetColor(color ? 1 : 0);
+                                ((Line)l1.After).Sections[3 - (j + k)].SetColor(color ? 1 : 0);
+                                l1.SetColor(color ? 2 : 0);
 
                                 return true;
                             }
@@ -743,7 +734,7 @@ public class TacticEngine
                                 {
                                     if ((SectionH)oneSection != b1.SectionsH[3 - (j + k)] && oneSection.HasCandidate(i))
                                     {
-                                        oneSection.SetCandidateColor(i, Mux(color, 2));
+                                        oneSection.SetCandidateColor(i, color ? 2 : 0);
 
                                         if (!color) oneSection.RemoveCandidate(i);
                                         changeDone = true;
@@ -751,13 +742,13 @@ public class TacticEngine
                                 }
                                 if (changeDone)
                                 {
-                                    b1.SectionsH[3 - (j + k)].SetCandidateColor(i, Mux(color, 3));
+                                    b1.SectionsH[3 - (j + k)].SetCandidateColor(i, color ? 3 : 0);
 
                                     foreach (Section oneSection in b1.SectionsH[3 - (j + k)].Line.Sections)
                                         if ((SectionH)oneSection != b1.SectionsH[3 - (j + k)])
-                                            oneSection.SetColor(Mux(color, 1));
+                                            oneSection.SetColor(color ? 1 : 0);
 
-                                    ColorBlock(b1, Mux(color, 2));
+                                    b1.SetColor(color ? 2 : 0);
 
                                     return true;
                                 }
@@ -768,7 +759,7 @@ public class TacticEngine
                                 {
                                     if ((SectionV)oneSection != b1.SectionsV[3 - (j + k)] && oneSection.HasCandidate(i))
                                     {
-                                        oneSection.SetCandidateColor(i, Mux(color, 2));
+                                        oneSection.SetCandidateColor(i, color ? 2 : 0);
 
                                         if (!color) oneSection.RemoveCandidate(i);
                                         changeDone = true;
@@ -776,13 +767,13 @@ public class TacticEngine
                                 }
                                 if (changeDone)
                                 {
-                                    b1.SectionsV[3 - (j + k)].SetCandidateColor(i, Mux(color, 3));
+                                    b1.SectionsV[3 - (j + k)].SetCandidateColor(i, color ? 3 : 0);
 
                                     foreach (Section oneSection in b1.SectionsV[3 - (j + k)].Line.Sections)
                                         if ((SectionV)oneSection != b1.SectionsV[3 - (j + k)])
-                                            oneSection.SetColor(Mux(color, 1));
+                                            oneSection.SetColor(color ? 1 : 0);
 
-                                    ColorBlock(b1, Mux(color, 2));
+                                    b1.SetColor(color ? 2 : 0);
 
                                     return true;
                                 }
@@ -823,7 +814,7 @@ public class TacticEngine
                             {
                                 if (!oneField.Solved && oneField.Position(l1.GetType() == typeof(Column)) != l1.Position && oneField.Position(l1.GetType() == typeof(Column)) != l2.Position && oneField.HasCandidate(i))
                                 {
-                                    oneField.SetCandidateColor(i, Mux(color, 2));
+                                    oneField.SetCandidateColor(i, color ? 2 : 0);
 
                                     if (!color) oneField.RemoveCandidate(i);
                                     changeDone = true;
@@ -834,13 +825,13 @@ public class TacticEngine
 
                     if (changeDone)
                     {
-                        foreach (Line aLine in oppositeLines) ColorBlock(aLine, Mux(color, 2));
+                        foreach (Line aLine in oppositeLines) aLine.SetColor(color ? 2 : 0);
 
                         foreach (Line aLine in lines)
                         {
-                            ColorBlock(aLine, Mux(color, 1));
+                            aLine.SetColor(color ? 1 : 0);
 
-                            foreach (Field oneField in aLine.Fields.Where(x => !x.Solved && x.HasCandidate(i))) oneField.SetCandidateColor(i, Mux(color, 3));
+                            foreach (Field oneField in aLine.Fields.Where(x => !x.Solved && x.HasCandidate(i))) oneField.SetCandidateColor(i, color ? 3 : 0);
                         }
 
                         return true;
@@ -880,7 +871,7 @@ public class TacticEngine
                             {
                                 foreach (Field f in l.Fields.Where(x => !x.Solved && x.Position(l1.GetType() == typeof(Column)) != l1.Position && x.Position(l1.GetType() == typeof(Column)) != l2.Position && x.Position(l1.GetType() == typeof(Column)) != l3.Position && x.HasCandidate(i)))
                                 {
-                                    f.SetCandidateColor(i, Mux(color, 2));
+                                    f.SetCandidateColor(i, color ? 2 : 0);
 
                                     if (!color) f.RemoveCandidate(i);
                                     changeDone = true;
@@ -889,13 +880,13 @@ public class TacticEngine
                         }
                         if (changeDone)
                         {
-                            foreach (Line l in oppositeLines) ColorBlock(l, Mux(color, 2));
+                            foreach (Line l in oppositeLines) l.SetColor(color ? 2 : 0);
 
                             foreach (Line l in theLines)
                             {
-                                ColorBlock(l, Mux(color, 1));
+                                l.SetColor(color ? 1 : 0);
 
-                                foreach (Field f in l.Fields.Where(x => !x.Solved && x.HasCandidate(i))) f.SetCandidateColor(i, Mux(color, 3));
+                                foreach (Field f in l.Fields.Where(x => !x.Solved && x.HasCandidate(i))) f.SetCandidateColor(i, color ? 3 : 0);
                             }
 
                             return true;
@@ -941,7 +932,7 @@ public class TacticEngine
                                     {
                                         foreach (Field f in l.Fields.Where(x => !x.Solved && x.Position(l1.GetType() == typeof(Column)) != l1.Position && x.Position(l1.GetType() == typeof(Column)) != l2.Position && x.Position(l1.GetType() == typeof(Column)) != l3.Position && x.Position(l1.GetType() == typeof(Column)) != l4.Position && x.HasCandidate(i)))
                                         {
-                                            f.SetCandidateColor(i, Mux(color, 2));
+                                            f.SetCandidateColor(i, color ? 2 : 0);
 
                                             if (!color) f.RemoveCandidate(i);
                                             changeDone = true;
@@ -950,13 +941,13 @@ public class TacticEngine
                                 }
                                 if (changeDone)
                                 {
-                                    foreach (Line l in oppositeLines) ColorBlock(l, Mux(color, 2));
+                                    foreach (Line l in oppositeLines) l.SetColor(color ? 2 : 0);
 
                                     foreach (Line l in theLines)
                                     {
-                                        ColorBlock(l, Mux(color, 1));
+                                        l.SetColor(color ? 1 : 0);
 
-                                        foreach (Field oneField in l.Fields.Where(x => !x.Solved && x.HasCandidate(i))) oneField.SetCandidateColor(i, Mux(color, 3));
+                                        foreach (Field oneField in l.Fields.Where(x => !x.Solved && x.HasCandidate(i))) oneField.SetCandidateColor(i, color ? 3 : 0);
                                     }
 
                                     return true;
@@ -1059,7 +1050,7 @@ public class TacticEngine
                                     foreach (Field f3 in gameBoard.Fields.Where(x => x != f1 && x != f2 && !x.Solved && x.HasCandidate(i) && x.HasWeakLink(f1) && x.HasWeakLink(f2)))
                                     {
                                         //if(f3 != f1 && f3 != f2 && !f3.Solved && f3.HasCandidate(i) && f3.HasWeakLink(f1) && f3.HasWeakLink(f2)){
-                                        f3.SetCandidateColor(i, Mux(color, 2));
+                                        f3.SetCandidateColor(i, color ? 2 : 0);
 
                                         if (!color) f3.RemoveCandidate(i);
                                         changeDone = true;
@@ -1080,12 +1071,12 @@ public class TacticEngine
                                     twoField.Color = twoField.Color + 2;
                                 foreach (Field oneField in c1)
                                 {
-                                    oneField.SetCandidateColor(i, Mux(color, 3));
+                                    oneField.SetCandidateColor(i, color ? 3 : 0);
                                     if (!color) oneField.Color = 0;
                                 }
                                 foreach (Field twoField in c2)
                                 {
-                                    twoField.SetCandidateColor(i, Mux(color, 3));
+                                    twoField.SetCandidateColor(i, color ? 3 : 0);
                                     if (!color) twoField.Color = 0;
                                 }
                             }
@@ -1095,20 +1086,20 @@ public class TacticEngine
                                 {
                                     if (oneField.Color == removeColor)
                                     {
-                                        oneField.Color = Mux(color, 3);
-                                        oneField.SetCandidateColor(i, Mux(color, 2));
+                                        oneField.Color = color ? 3 : 0;
+                                        oneField.SetCandidateColor(i, color ? 2 : 0);
 
                                         if (!color) oneField.RemoveCandidate(i);
                                     }
                                     else
                                     {
-                                        oneField.Color = Mux(color, 4);
-                                        oneField.SetCandidateColor(i, Mux(color, 3));
+                                        oneField.Color = color ? 4 : 0;
+                                        oneField.SetCandidateColor(i, color ? 3 : 0);
                                     }
                                 }
                                 foreach (Field twoField in c2)
                                 {
-                                    twoField.SetCandidateColor(i, Mux(color, 3));
+                                    twoField.SetCandidateColor(i, color ? 3 : 0);
                                     if (!color) twoField.Color = 0;
                                 }
                             }
@@ -1118,15 +1109,15 @@ public class TacticEngine
                                 {
                                     if (f2.Color == removeColor)
                                     {
-                                        f2.Color = Mux(color, 3);
-                                        f2.SetCandidateColor(i, Mux(color, 2));
+                                        f2.Color = color ? 3 : 0;
+                                        f2.SetCandidateColor(i, color ? 2 : 0);
 
                                         if (!color) f2.RemoveCandidate(i);
                                     }
                                     else
                                     {
-                                        f2.Color = Mux(color, 4);
-                                        f2.SetCandidateColor(i, Mux(color, 3));
+                                        f2.Color = color ? 4 : 0;
+                                        f2.SetCandidateColor(i, color ? 3 : 0);
                                     }
                                     //f2.Color = Mux(color, f2.Color == removeColor ? 3 : 4);
                                     //f2.SetCandidateColor(i, Mux(color, f2.Color == removeColor ? 2 : 3));
@@ -1135,7 +1126,7 @@ public class TacticEngine
                                 }
                                 foreach (Field f1 in c1)
                                 {
-                                    f1.SetCandidateColor(i, Mux(color, 3));
+                                    f1.SetCandidateColor(i, color ? 3 : 0);
                                     if (!color) f1.Color = 0;
                                 }
                             }
@@ -1167,20 +1158,20 @@ public class TacticEngine
         {
             foreach (Field f2 in gameBoard.Fields.Where(x => !x.Solved && f1 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 1) && f1.HasWeakLink(x)))
             {
-                foreach (Field f3 in gameBoard.Fields.Where(x => !x.Solved && f1 != x && f2 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 1) && x.HasCandidateCount(f2.CandidatesList, 1) && f1.HasWeakLink(x) && !f2.HasWeakLink(x) && UnionCandidates(f1.CandidatesList, f2.CandidatesList, x.CandidatesList).Count == 3))
+                foreach (Field f3 in gameBoard.Fields.Where(x => !x.Solved && f1 != x && f2 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 1) && x.HasCandidateCount(f2.CandidatesList, 1) && f1.HasWeakLink(x) && !f2.HasWeakLink(x) && f1.CandidatesList.Union(f2.CandidatesList).Union(x.CandidatesList).Count() == 3))
                 {
-                    foreach (Field f4 in gameBoard.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x.HasWeakLink(f2) && x.HasWeakLink(f3) && x.HasCandidateCount(IntersectCandidates(f2.CandidatesList, f3.CandidatesList), 1)))
+                    foreach (Field f4 in gameBoard.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x.HasWeakLink(f2) && x.HasWeakLink(f3) && x.HasCandidateCount(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), 1)))
                     {
-                        f1.SetCandidatesColor(f1.CandidatesList, Mux(color, 3));
-                        f2.SetCandidatesColor(f2.CandidatesList, Mux(color, 3));
-                        f3.SetCandidatesColor(f3.CandidatesList, Mux(color, 3));
-                        f4.SetCandidatesColor(IntersectCandidates(f2.CandidatesList, f3.CandidatesList), Mux(color, 2));
-                        f1.Color = Mux(color, 1);
-                        f2.Color = Mux(color, 3);
-                        f3.Color = Mux(color, 3);
-                        f4.Color = Mux(color, 2);
+                        f1.SetCandidatesColor(f1.CandidatesList, color ? 3 : 0);
+                        f2.SetCandidatesColor(f2.CandidatesList, color ? 3 : 0);
+                        f3.SetCandidatesColor(f3.CandidatesList, color ? 3 : 0);
+                        f4.SetCandidatesColor(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), color ? 2 : 0);
+                        f1.Color = color ? 1 : 0;
+                        f2.Color = color ? 3 : 0;
+                        f3.Color = color ? 3 : 0;
+                        f4.Color = color ? 2 : 0;
 
-                        if (!color) f4.RemoveCandidates(IntersectCandidates(f2.CandidatesList, f3.CandidatesList));
+                        if (!color) f4.RemoveCandidates(f2.CandidatesList.Intersect(f3.CandidatesList).ToList());
                         changeDone = true;
                     }
                     if (changeDone) return true;
@@ -1206,18 +1197,18 @@ public class TacticEngine
             {
                 foreach (Field f3 in gameBoard.Fields.Where(x => !x.Solved && f1 != x && f2 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 2) && f1.HasWeakLink(x) && !f2.HasWeakLink(x) && x.HasCandidateCount(f2.CandidatesList, 1)))
                 {
-                    foreach (Field f4 in gameBoard.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x.HasWeakLink(f1) && x.HasWeakLink(f2) && x.HasWeakLink(f3) && x.HasCandidateCount(IntersectCandidates(f2.CandidatesList, f3.CandidatesList), 1)))
+                    foreach (Field f4 in gameBoard.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x.HasWeakLink(f1) && x.HasWeakLink(f2) && x.HasWeakLink(f3) && x.HasCandidateCount(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), 1)))
                     {
-                        f1.SetCandidatesColor(f1.CandidatesList, Mux(color, 3));
-                        f2.SetCandidatesColor(f2.CandidatesList, Mux(color, 3));
-                        f3.SetCandidatesColor(f3.CandidatesList, Mux(color, 3));
-                        f4.SetCandidatesColor(IntersectCandidates(f2.CandidatesList, f3.CandidatesList), Mux(color, 2));
-                        f1.Color = Mux(color, 1);
-                        f2.Color = Mux(color, 2);
-                        f3.Color = Mux(color, 2);
-                        f4.Color = Mux(color, 3);
+                        f1.SetCandidatesColor(f1.CandidatesList, color ? 3 : 0);
+                        f2.SetCandidatesColor(f2.CandidatesList, color ? 3 : 0);
+                        f3.SetCandidatesColor(f3.CandidatesList, color ? 3 : 0);
+                        f4.SetCandidatesColor(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), color ? 2 : 0);
+                        f1.Color = color ? 1 : 0;
+                        f2.Color = color ? 2 : 0;
+                        f3.Color = color ? 2 : 0;
+                        f4.Color = color ? 3 : 0;
 
-                        if (!color) f4.RemoveCandidates(IntersectCandidates(f2.CandidatesList, f3.CandidatesList));
+                        if (!color) f4.RemoveCandidates(f2.CandidatesList.Intersect(f3.CandidatesList).ToList());
                         changeDone = true;
                     }
                     if (changeDone) return true;
@@ -1243,22 +1234,22 @@ public class TacticEngine
             {
                 foreach (Field f3 in gameBoard.Fields.Where(x => !x.Solved && f1 != x && f2 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 2) && f1.HasWeakLink(x) && f2.HasWeakLink(x) && x.HasCandidateCount(f2.CandidatesList, 1)))
                 {
-                    foreach (Field f4 in gameBoard.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x.HasWeakLink(f1) && !x.HasWeakLink(f2) && !x.HasWeakLink(f3) && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 2) && x.HasCandidateCount(IntersectCandidates(f2.CandidatesList, f3.CandidatesList), 1)))
+                    foreach (Field f4 in gameBoard.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x.HasWeakLink(f1) && !x.HasWeakLink(f2) && !x.HasWeakLink(f3) && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 2) && x.HasCandidateCount(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), 1)))
                     {
-                        foreach (Field f5 in gameBoard.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x != f4 && x.HasWeakLink(f1) && x.HasWeakLink(f2) && x.HasWeakLink(f3) && x.HasWeakLink(f4) && x.HasCandidateCount(IntersectCandidates(f2.CandidatesList, f3.CandidatesList), 1)))
+                        foreach (Field f5 in gameBoard.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x != f4 && x.HasWeakLink(f1) && x.HasWeakLink(f2) && x.HasWeakLink(f3) && x.HasWeakLink(f4) && x.HasCandidateCount(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), 1)))
                         {
-                            f1.SetCandidatesColor(f1.CandidatesList, Mux(color, 3));
-                            f2.SetCandidatesColor(f2.CandidatesList, Mux(color, 3));
-                            f3.SetCandidatesColor(f3.CandidatesList, Mux(color, 3));
-                            f4.SetCandidatesColor(f4.CandidatesList, Mux(color, 3));
-                            f5.SetCandidatesColor(IntersectCandidates(f2.CandidatesList, f3.CandidatesList), Mux(color, 2));
-                            f1.Color = Mux(color, 1);
-                            f2.Color = Mux(color, 2);
-                            f3.Color = Mux(color, 2);
-                            f4.Color = Mux(color, 2);
-                            f5.Color = Mux(color, 3);
+                            f1.SetCandidatesColor(f1.CandidatesList, color ? 3 : 0);
+                            f2.SetCandidatesColor(f2.CandidatesList, color ? 3 : 0);
+                            f3.SetCandidatesColor(f3.CandidatesList, color ? 3 : 0);
+                            f4.SetCandidatesColor(f4.CandidatesList, color ? 3 : 0);
+                            f5.SetCandidatesColor(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), color ? 2 : 0);
+                            f1.Color = color ? 1 : 0;
+                            f2.Color = color ? 2 : 0;
+                            f3.Color = color ? 2 : 0;
+                            f4.Color = color ? 2 : 0;
+                            f5.Color = color ? 3 : 0;
 
-                            if (!color) { f5.RemoveCandidates(IntersectCandidates(f2.CandidatesList, f3.CandidatesList)); }
+                            if (!color) { f5.RemoveCandidates(f2.CandidatesList.Intersect(f3.CandidatesList).ToList()); }
                             changeDone = true;
                         }
                     }

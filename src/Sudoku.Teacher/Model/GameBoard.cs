@@ -28,7 +28,8 @@ public class GameBoard
     public bool Solved => Fields.All(x => x.Solved);
     public GameBoard Copy => new GameBoard().Overwrite(this);
 
-    public Block Block(Type t, int x) { if (t == typeof(Row)) return Row(x); else if (t == typeof(Column)) return Column(x); else if (t == typeof(Box)) return Box(x); else throw new ArgumentException(); }
+    //public Block Block(Type t, int x) { if (t == typeof(Row)) return Row(x); else if (t == typeof(Column)) return Column(x); else if (t == typeof(Box)) return Box(x); else throw new ArgumentException(); }
+    public Block Block(Type t, int x) => t == typeof(Row) ? Row(x) : t == typeof(Column) ? Column(x) : t == typeof(Box) ? Box(x) : null;
     public Line Line(bool isRow, int x) => isRow ? Row(x) : Column(x);
     public Row Row(int x) => Rows[x];
     public Column Column(int x) => Columns[x];
@@ -68,9 +69,9 @@ public class GameBoard
         for (int i = 0; i < (3 * 9); i++)
         {
             //SectionsH[i].SectionBefore = SectionsH[(int)((1 * (i % 3)) + (3 * (((i / 9) * 3) + ((((i / 9) % 3) + 2) % 3))))];
-            SectionsH[i].SectionBefore = SectionsH[1 * (i % 3) + 9 * (i / 9) + (3 * ((2 + ((i % 9) / 3)) % 3))];
+            SectionsH[i].Before = SectionsH[1 * (i % 3) + 9 * (i / 9) + (3 * ((2 + ((i % 9) / 3)) % 3))];
             //SectionsH[i].SectionAfter = SectionsH[(int)((1 * (i % 3)) + (3 * (((i / 9) * 3) + ((((i / 9) % 3) + 1) % 3))))];
-            SectionsH[i].SectionAfter = SectionsH[1 * (i % 3) + 9 * (i / 9) + (3 * ((1 + ((i % 9) / 3)) % 3))];
+            SectionsH[i].After = SectionsH[1 * (i % 3) + 9 * (i / 9) + (3 * ((1 + ((i % 9) / 3)) % 3))];
         }
 
         //Create vertical sections, fill vertical section list with them.
@@ -84,8 +85,8 @@ public class GameBoard
         //Set the neighbor references of the vertical sections, to the two other sections in the same box.
         for (int i = 0; i < (3 * 9); i++)
         {
-            SectionsV[i].SectionBefore = SectionsV[(((i % 3) + 2) % 3) + ((i / 3) * 3)];
-            SectionsV[i].SectionAfter = SectionsV[(((i % 3) + 1) % 3) + ((i / 3) * 3)];
+            SectionsV[i].Before = SectionsV[(((i % 3) + 2) % 3) + ((i / 3) * 3)];
+            SectionsV[i].After = SectionsV[(((i % 3) + 1) % 3) + ((i / 3) * 3)];
         }
 
         ////Fill section list, with horizontal and vertical sections.
@@ -105,8 +106,8 @@ public class GameBoard
         //Set the neighbor references of the rows, to the two other rows spanning over the same three boxes.
         for (int i = 0; i < 9; i++)
         {
-            Rows[i].BlockBefore = Rows[(i / 3) * 3 + (i + 2) % 3];
-            Rows[i].BlockAfter = Rows[(i / 3) * 3 + (i + 1) % 3];
+            Rows[i].Before = Rows[(i / 3) * 3 + (i + 2) % 3];
+            Rows[i].After = Rows[(i / 3) * 3 + (i + 1) % 3];
         }
 
         //Create columns, fill column list with them.
@@ -122,8 +123,8 @@ public class GameBoard
         //Set the neighbor references of the columns, to the two other columns spanning over the same three boxes.
         for (int i = 0; i < 9; i++)
         {
-            Columns[i].BlockBefore = Columns[(i / 3) * 3 + (i + 2) % 3];
-            Columns[i].BlockAfter = Columns[(i / 3) * 3 + (i + 1) % 3];
+            Columns[i].Before = Columns[(i / 3) * 3 + (i + 2) % 3];
+            Columns[i].After = Columns[(i / 3) * 3 + (i + 1) % 3];
         }
 
         ////Fill line list, with rows and columns.
@@ -146,8 +147,8 @@ public class GameBoard
         //from left to right, from top to bottom in a circle, so one of the neighbors of the upper left box is the lower right box.
         for (int i = 0; i < 9; i++)
         {
-            Boxes[i].BlockBefore = Boxes[(i + 8) % 9];
-            Boxes[i].BlockAfter = Boxes[(i + 1) % 9];
+            Boxes[i].Before = Boxes[(i + 8) % 9];
+            Boxes[i].After = Boxes[(i + 1) % 9];
         }
 
         ////Fill block list, with rows, columns and boxes.
