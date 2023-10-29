@@ -10,7 +10,7 @@
 //import sudoku.view.*;
 
 ///**
-// * This class contains the functional tests.
+// * This class Contains the functional tests.
 // * When appropriate, methods through the GUI has been used,
 // * as close to the user-input, as considered releveant. 
 // * (ie. instead of invoking methods directly in the controller,
@@ -47,7 +47,7 @@
 //	 * Tests, that the program can receive a sudoku through the GUI, 
 //	 * and save it properly internal. 
 //	 */
-//    @Test
+//    [TestMethod]
 //    public void testMilestone1_ab1() 
 //    {
 //    	Controller c=new Controller();
@@ -72,20 +72,20 @@
 		
 //		g.updateAll();
 //		//read, what is saved internal in the program, through the controller:
-//		assertEquals(GUI.controller.getField(0,0).getFinalValue(),7);
-//		assertEquals(GUI.controller.getField(2,0).getFinalValue(),8);
-//		assertEquals(GUI.controller.getField(0,1).getFinalValue(),6);
-//		assertEquals(GUI.controller.getField(1,1).getFinalValue(),5);
-//		assertEquals(GUI.controller.getField(1,2).getFinalValue(),4);
-//		assertEquals(GUI.controller.getField(5,1).getFinalValue(),4);
-//		assertEquals(GUI.controller.getField(3,2).getFinalValue(),8);
-//		assertEquals(GUI.controller.getField(4,2).getFinalValue(),9);
-//		assertEquals(GUI.controller.getField(5,2).getFinalValue(),6);
-//		assertEquals(GUI.controller.getField(6,6).getFinalValue(),6);
-//		assertEquals(GUI.controller.getField(6,7).getFinalValue(),3);
-//		assertEquals(GUI.controller.getField(6,8).getFinalValue(),4);
-//		assertEquals(GUI.controller.getField(5,8).getFinalValue(),5);
-//		assertEquals(GUI.controller.getField(8,8).getFinalValue(),2);
+//		Assert.AreEqual(GUI.controller.Field(0,0).Final,7);
+//		Assert.AreEqual(GUI.controller.Field(2,0).Final,8);
+//		Assert.AreEqual(GUI.controller.Field(0,1).Final,6);
+//		Assert.AreEqual(GUI.controller.Field(1,1).Final,5);
+//		Assert.AreEqual(GUI.controller.Field(1,2).Final,4);
+//		Assert.AreEqual(GUI.controller.Field(5,1).Final,4);
+//		Assert.AreEqual(GUI.controller.Field(3,2).Final,8);
+//		Assert.AreEqual(GUI.controller.Field(4,2).Final,9);
+//		Assert.AreEqual(GUI.controller.Field(5,2).Final,6);
+//		Assert.AreEqual(GUI.controller.Field(6,6).Final,6);
+//		Assert.AreEqual(GUI.controller.Field(6,7).Final,3);
+//		Assert.AreEqual(GUI.controller.Field(6,8).Final,4);
+//		Assert.AreEqual(GUI.controller.Field(5,8).Final,5);
+//		Assert.AreEqual(GUI.controller.Field(8,8).Final,2);
 		
 //		g.closeProgram();
 
@@ -94,7 +94,7 @@
 //	 * Tests, that the program can receive a sudoku through the GUI.
 //	 * Then, examines that the right sudoku is present in the visible gui.
 //	 */
-//    @Test
+//    [TestMethod]
 //    public void testMilestone1_ab2() 
 //    {
 //    	Controller c=new Controller();
@@ -135,21 +135,21 @@
 //		FeltComponent t13=g.getSudokuBoard().fields[5][8];
 //		FeltComponent t14=g.getSudokuBoard().fields[8][8];
 	
-//		assertEquals(((JTextField)t1.getComponent(0)).getText().trim(),"7");
-//		assertEquals(((JTextField)t2.getComponent(0)).getText().trim(),"8");
-//		assertEquals(((JTextField)t3.getComponent(0)).getText().trim(),"6");
-//		assertEquals(((JTextField)t4.getComponent(0)).getText().trim(),"5");
-//		assertEquals(((JTextField)t5.getComponent(0)).getText().trim(),"4");
-//		assertEquals(((JTextField)t6.getComponent(0)).getText().trim(),"4");
-//		assertEquals(((JTextField)t7.getComponent(0)).getText().trim(),"8");
-//		assertEquals(((JTextField)t8.getComponent(0)).getText().trim(),"9");
-//		assertEquals(((JTextField)t9.getComponent(0)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)t1.getComponent(0)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)t2.getComponent(0)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)t3.getComponent(0)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)t4.getComponent(0)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)t5.getComponent(0)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)t6.getComponent(0)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)t7.getComponent(0)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)t8.getComponent(0)).getText().trim(),"9");
+//		Assert.AreEqual(((JTextField)t9.getComponent(0)).getText().trim(),"6");
 		
-//		assertEquals(((JTextField)t10.getComponent(0)).getText().trim(),"6");
-//		assertEquals(((JTextField)t11.getComponent(0)).getText().trim(),"3");
-//		assertEquals(((JTextField)t12.getComponent(0)).getText().trim(),"4");
-//		assertEquals(((JTextField)t13.getComponent(0)).getText().trim(),"5");
-//		assertEquals(((JTextField)t14.getComponent(0)).getText().trim(),"2");	
+//		Assert.AreEqual(((JTextField)t10.getComponent(0)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)t11.getComponent(0)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)t12.getComponent(0)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)t13.getComponent(0)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)t14.getComponent(0)).getText().trim(),"2");	
 		
 //		g.closeProgram();
 
@@ -160,7 +160,7 @@
 //     * which are not allowed (breaking the sudoku-rules),
 //     * then the program rejects the changes to the field.
 //     */
-//    @Test
+//    [TestMethod]
 //    public void testMilestone1_c1() 
 //    {
 //    	//The user may not remove all candidates from a field
@@ -169,43 +169,43 @@
 //		FeltComponent.removedCandidates("", 0, 0);		
 //		FeltComponent t=g.getSudokuBoard().fields[0][0];
 //		g.updateAll();
-//		assertEquals(((JTextField)t.getComponent(0)).getText().trim(),"1");
-//		assertEquals(((JTextField)t.getComponent(1)).getText().trim(),"2");
-//		assertEquals(((JTextField)t.getComponent(2)).getText().trim(),"3");
-//		assertEquals(((JTextField)t.getComponent(3)).getText().trim(),"4");
-//		assertEquals(((JTextField)t.getComponent(4)).getText().trim(),"5");
-//		assertEquals(((JTextField)t.getComponent(5)).getText().trim(),"6");
-//		assertEquals(((JTextField)t.getComponent(6)).getText().trim(),"7");
-//		assertEquals(((JTextField)t.getComponent(7)).getText().trim(),"8");
-//		assertEquals(((JTextField)t.getComponent(8)).getText().trim(),"9");
+//		Assert.AreEqual(((JTextField)t.getComponent(0)).getText().trim(),"1");
+//		Assert.AreEqual(((JTextField)t.getComponent(1)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)t.getComponent(2)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)t.getComponent(3)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)t.getComponent(4)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)t.getComponent(5)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)t.getComponent(6)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)t.getComponent(7)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)t.getComponent(8)).getText().trim(),"9");
 		
 //		//the user may though remove a single candidate
 //		FeltComponent.removedCandidates("12345678", 0, 0);		
 //		t=g.getSudokuBoard().fields[0][0];
 //		g.updateAll();
-//		assertEquals(((JTextField)t.getComponent(0)).getText().trim(),"1");
-//		assertEquals(((JTextField)t.getComponent(1)).getText().trim(),"2");
-//		assertEquals(((JTextField)t.getComponent(2)).getText().trim(),"3");
-//		assertEquals(((JTextField)t.getComponent(3)).getText().trim(),"4");
-//		assertEquals(((JTextField)t.getComponent(4)).getText().trim(),"5");
-//		assertEquals(((JTextField)t.getComponent(5)).getText().trim(),"6");
-//		assertEquals(((JTextField)t.getComponent(6)).getText().trim(),"7");
-//		assertEquals(((JTextField)t.getComponent(7)).getText().trim(),"8");
-//		assertEquals(((JTextField)t.getComponent(8)).getText().trim(),"");
+//		Assert.AreEqual(((JTextField)t.getComponent(0)).getText().trim(),"1");
+//		Assert.AreEqual(((JTextField)t.getComponent(1)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)t.getComponent(2)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)t.getComponent(3)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)t.getComponent(4)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)t.getComponent(5)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)t.getComponent(6)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)t.getComponent(7)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)t.getComponent(8)).getText().trim(),"");
 		
 //		//the user may insert a candidate again
 //		FeltComponent.removedCandidates("123456789", 0, 0);		
 //		t=g.getSudokuBoard().fields[0][0];
 //		g.updateAll();
-//		assertEquals(((JTextField)t.getComponent(0)).getText().trim(),"1");
-//		assertEquals(((JTextField)t.getComponent(1)).getText().trim(),"2");
-//		assertEquals(((JTextField)t.getComponent(2)).getText().trim(),"3");
-//		assertEquals(((JTextField)t.getComponent(3)).getText().trim(),"4");
-//		assertEquals(((JTextField)t.getComponent(4)).getText().trim(),"5");
-//		assertEquals(((JTextField)t.getComponent(5)).getText().trim(),"6");
-//		assertEquals(((JTextField)t.getComponent(6)).getText().trim(),"7");
-//		assertEquals(((JTextField)t.getComponent(7)).getText().trim(),"8");
-//		assertEquals(((JTextField)t.getComponent(8)).getText().trim(),"9");
+//		Assert.AreEqual(((JTextField)t.getComponent(0)).getText().trim(),"1");
+//		Assert.AreEqual(((JTextField)t.getComponent(1)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)t.getComponent(2)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)t.getComponent(3)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)t.getComponent(4)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)t.getComponent(5)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)t.getComponent(6)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)t.getComponent(7)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)t.getComponent(8)).getText().trim(),"9");
 		
 //		g.closeProgram();
 
@@ -214,7 +214,7 @@
 //    /**
 //     * The user mey not remove a candate if there then is no solution.
 //     */
-//    @Test
+//    [TestMethod]
 //    public void testMilestone1_c2()
 //    {
 //		Controller c=new Controller();
@@ -268,31 +268,31 @@
 //		FeltComponent t=g.getSudokuBoard().fields[0][2];
 //		FeltComponent.removedCandidates("3", 0, 2);
 //		g.updateAll();
-//		assertEquals(((JTextField)t.getComponent(0)).getText().trim(),"1");
-//		assertEquals(((JTextField)t.getComponent(1)).getText().trim(),"2");
-//		assertEquals(((JTextField)t.getComponent(2)).getText().trim(),"3");
-//		assertEquals(((JTextField)t.getComponent(3)).getText().trim(),"4");
-//		assertEquals(((JTextField)t.getComponent(4)).getText().trim(),"5");
-//		assertEquals(((JTextField)t.getComponent(5)).getText().trim(),"6");
-//		assertEquals(((JTextField)t.getComponent(6)).getText().trim(),"7");
-//		assertEquals(((JTextField)t.getComponent(7)).getText().trim(),"8");
-//		assertEquals(((JTextField)t.getComponent(8)).getText().trim(),"9");		
+//		Assert.AreEqual(((JTextField)t.getComponent(0)).getText().trim(),"1");
+//		Assert.AreEqual(((JTextField)t.getComponent(1)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)t.getComponent(2)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)t.getComponent(3)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)t.getComponent(4)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)t.getComponent(5)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)t.getComponent(6)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)t.getComponent(7)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)t.getComponent(8)).getText().trim(),"9");		
 //		//removing "2" as a candidate will be rejected
 //		FeltComponent.removedCandidates("1345", 0, 2);
 //		g.updateAll();
-//		assertEquals(((JTextField)t.getComponent(0)).getText().trim(),"1");
-//		assertEquals(((JTextField)t.getComponent(1)).getText().trim(),"2");
-//		assertEquals(((JTextField)t.getComponent(2)).getText().trim(),"3");
-//		assertEquals(((JTextField)t.getComponent(3)).getText().trim(),"4");
-//		assertEquals(((JTextField)t.getComponent(4)).getText().trim(),"5");
-//		assertEquals(((JTextField)t.getComponent(5)).getText().trim(),"6");
-//		assertEquals(((JTextField)t.getComponent(6)).getText().trim(),"7");
-//		assertEquals(((JTextField)t.getComponent(7)).getText().trim(),"8");
-//		assertEquals(((JTextField)t.getComponent(8)).getText().trim(),"9");		
+//		Assert.AreEqual(((JTextField)t.getComponent(0)).getText().trim(),"1");
+//		Assert.AreEqual(((JTextField)t.getComponent(1)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)t.getComponent(2)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)t.getComponent(3)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)t.getComponent(4)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)t.getComponent(5)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)t.getComponent(6)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)t.getComponent(7)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)t.getComponent(8)).getText().trim(),"9");		
 //		//placing 2 will be accepted
 //		FeltComponent.removedCandidates("2", 0, 2);
 //		g.updateAll();
-//		assertEquals(((JTextField)t.getComponent(0)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)t.getComponent(0)).getText().trim(),"2");
 		
 //		g.closeProgram();
 
@@ -302,7 +302,7 @@
 //     * Tests, that after the program have used a tactic on a
 //     * valid sudoku, the sudoku is still valid.
 //     */
-//    @Test
+//    [TestMethod]
 //    public void testMilestone1_d1()
 //    {
 //		Controller c=new Controller();
@@ -346,24 +346,24 @@
 //		FeltComponent.removedCandidates("2", 8, 8);
 //		g.updateAll();
 //		g.applyOneTacticAction();
-//		assertEquals(c.validateSudoku(),true);
+//		Assert.AreEqual(c.validateSudoku(),true);
 //		g.closeProgram();
 //    }
     
 //    /**
 //     * This test examin, that the program can correctly color 
-//     * the fields and candidates, after the "applyTactic" 
+//     * the fields and candidates, after the "ApplyTactic" 
 //     * functionality is used.
 //     */
-//    @Test
+//    [TestMethod]
 //    public void testMilestone1e_correctColoring() 
 //    {
 
 //    	GUI g;
 //	    Controller c=new Controller();
 //		g=new GUI(c);
-//	    String file="src/test/resources/Test8.3.before.sud";
-//	    c.loadSudoku(file);
+//	    String file="Data/Test8.3.before.sud";
+//	    c.LoadSudoku(file);
 //	    g.updateAll();
 //	    g.applyOneTacticAction();
 //	    //check that all color are as assumed:
@@ -371,33 +371,33 @@
 //	    Color purple=new Color(200,100,200);
 //	    Color red=new Color(200,100,100);
 //	    //the fields color (by looking at a field-colored candidate):
-//	    assertEquals(((JTextField)g.getSudokuBoard().fields[5][0].
+//	    Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][0].
 //	    		getComponent(0)).getBackground().toString(),yellow.toString());
-//	    assertEquals(((JTextField)g.getSudokuBoard().fields[5][1].
+//	    Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][1].
 //	    		getComponent(0)).getBackground().toString(),yellow.toString());
-//	    assertEquals(((JTextField)g.getSudokuBoard().fields[5][2].
+//	    Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][2].
 //	    		getComponent(0)).getBackground().toString(),yellow.toString());
-//	    assertEquals(((JTextField)g.getSudokuBoard().fields[5][3].
+//	    Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][3].
 //	    		getComponent(0)).getBackground().toString(),yellow.toString());
-//	    assertEquals(((JTextField)g.getSudokuBoard().fields[5][4].
+//	    Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][4].
 //	    		getComponent(0)).getBackground().toString(),yellow.toString());
-//	    assertEquals(((JTextField)g.getSudokuBoard().fields[5][5].
+//	    Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][5].
 //	    		getComponent(0)).getBackground().toString(),yellow.toString());
-//	    assertEquals(((JTextField)g.getSudokuBoard().fields[5][6].
+//	    Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][6].
 //	    		getComponent(0)).getBackground().toString(),yellow.toString());
-//	    assertEquals(((JTextField)g.getSudokuBoard().fields[5][7].
+//	    Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][7].
 //	    		getComponent(0)).getBackground().toString(),yellow.toString());
 //	    //the candidate color (helper-colored)
-//	    assertEquals(((JTextField)g.getSudokuBoard().fields[5][0].
+//	    Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][0].
 //	    		getComponent(5)).getBackground().toString(),purple.toString());
-//	    assertEquals(((JTextField)g.getSudokuBoard().fields[5][0].
+//	    Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][0].
 //	    		getComponent(5)).getBackground().toString(),purple.toString());
-//	    assertEquals(((JTextField)g.getSudokuBoard().fields[5][2].
+//	    Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][2].
 //	    		getComponent(5)).getBackground().toString(),purple.toString());
-//	    assertEquals(((JTextField)g.getSudokuBoard().fields[5][2].
+//	    Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][2].
 //	    		getComponent(5)).getBackground().toString(),purple.toString());
 		
-//	    assertEquals(((JTextField)g.getSudokuBoard().fields[5][5].
+//	    Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][5].
 //	    		getComponent(5)).getBackground().toString(),red.toString());
 	    
 //	    //close the GUI g.
@@ -410,7 +410,7 @@
 //     * The program returns a solution to the sudoku, when the command "complete solve"
 //     * is wanted, and the input-sudoku is valid, and only has one solution
 //     */
-//    @Test
+//    [TestMethod]
 //    public void testMilestone2a() 
 //    {
 //    	Controller c=new Controller();
@@ -457,95 +457,95 @@
 //		g.solveGameBoardAction();
 		
 //		//controll, that the valid solution is shown in the GUI
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[0][0].getComponent(0)).getText().trim(),"7");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[1][0].getComponent(0)).getText().trim(),"9");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[2][0].getComponent(0)).getText().trim(),"8");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[3][0].getComponent(0)).getText().trim(),"2");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[4][0].getComponent(0)).getText().trim(),"3");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[5][0].getComponent(0)).getText().trim(),"5");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[6][0].getComponent(0)).getText().trim(),"4");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[7][0].getComponent(0)).getText().trim(),"1");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[8][0].getComponent(0)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[0][0].getComponent(0)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[1][0].getComponent(0)).getText().trim(),"9");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[2][0].getComponent(0)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[3][0].getComponent(0)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[4][0].getComponent(0)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][0].getComponent(0)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[6][0].getComponent(0)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[7][0].getComponent(0)).getText().trim(),"1");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[8][0].getComponent(0)).getText().trim(),"6");
 		
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[0][1].getComponent(0)).getText().trim(),"6");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[1][1].getComponent(0)).getText().trim(),"5");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[2][1].getComponent(0)).getText().trim(),"3");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[3][1].getComponent(0)).getText().trim(),"7");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[4][1].getComponent(0)).getText().trim(),"1");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[5][1].getComponent(0)).getText().trim(),"4");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[6][1].getComponent(0)).getText().trim(),"8");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[7][1].getComponent(0)).getText().trim(),"2");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[8][1].getComponent(0)).getText().trim(),"9");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[0][1].getComponent(0)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[1][1].getComponent(0)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[2][1].getComponent(0)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[3][1].getComponent(0)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[4][1].getComponent(0)).getText().trim(),"1");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][1].getComponent(0)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[6][1].getComponent(0)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[7][1].getComponent(0)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[8][1].getComponent(0)).getText().trim(),"9");
 		
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[0][2].getComponent(0)).getText().trim(),"2");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[1][2].getComponent(0)).getText().trim(),"4");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[2][2].getComponent(0)).getText().trim(),"1");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[3][2].getComponent(0)).getText().trim(),"8");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[4][2].getComponent(0)).getText().trim(),"9");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[5][2].getComponent(0)).getText().trim(),"6");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[6][2].getComponent(0)).getText().trim(),"3");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[7][2].getComponent(0)).getText().trim(),"5");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[8][2].getComponent(0)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[0][2].getComponent(0)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[1][2].getComponent(0)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[2][2].getComponent(0)).getText().trim(),"1");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[3][2].getComponent(0)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[4][2].getComponent(0)).getText().trim(),"9");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][2].getComponent(0)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[6][2].getComponent(0)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[7][2].getComponent(0)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[8][2].getComponent(0)).getText().trim(),"7");
 		
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[0][3].getComponent(0)).getText().trim(),"5");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[1][3].getComponent(0)).getText().trim(),"3");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[2][3].getComponent(0)).getText().trim(),"6");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[3][3].getComponent(0)).getText().trim(),"4");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[4][3].getComponent(0)).getText().trim(),"2");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[5][3].getComponent(0)).getText().trim(),"7");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[6][3].getComponent(0)).getText().trim(),"9");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[7][3].getComponent(0)).getText().trim(),"8");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[8][3].getComponent(0)).getText().trim(),"1");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[0][3].getComponent(0)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[1][3].getComponent(0)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[2][3].getComponent(0)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[3][3].getComponent(0)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[4][3].getComponent(0)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][3].getComponent(0)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[6][3].getComponent(0)).getText().trim(),"9");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[7][3].getComponent(0)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[8][3].getComponent(0)).getText().trim(),"1");
 
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[0][4].getComponent(0)).getText().trim(),"1");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[1][4].getComponent(0)).getText().trim(),"7");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[2][4].getComponent(0)).getText().trim(),"2");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[3][4].getComponent(0)).getText().trim(),"9");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[4][4].getComponent(0)).getText().trim(),"8");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[5][4].getComponent(0)).getText().trim(),"3");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[6][4].getComponent(0)).getText().trim(),"6");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[7][4].getComponent(0)).getText().trim(),"4");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[8][4].getComponent(0)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[0][4].getComponent(0)).getText().trim(),"1");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[1][4].getComponent(0)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[2][4].getComponent(0)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[3][4].getComponent(0)).getText().trim(),"9");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[4][4].getComponent(0)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][4].getComponent(0)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[6][4].getComponent(0)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[7][4].getComponent(0)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[8][4].getComponent(0)).getText().trim(),"5");
 		
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[0][5].getComponent(0)).getText().trim(),"9");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[1][5].getComponent(0)).getText().trim(),"8");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[2][5].getComponent(0)).getText().trim(),"4");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[3][5].getComponent(0)).getText().trim(),"5");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[4][5].getComponent(0)).getText().trim(),"6");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[5][5].getComponent(0)).getText().trim(),"1");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[6][5].getComponent(0)).getText().trim(),"2");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[7][5].getComponent(0)).getText().trim(),"7");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[8][5].getComponent(0)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[0][5].getComponent(0)).getText().trim(),"9");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[1][5].getComponent(0)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[2][5].getComponent(0)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[3][5].getComponent(0)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[4][5].getComponent(0)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][5].getComponent(0)).getText().trim(),"1");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[6][5].getComponent(0)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[7][5].getComponent(0)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[8][5].getComponent(0)).getText().trim(),"3");
 		
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[0][6].getComponent(0)).getText().trim(),"4");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[1][6].getComponent(0)).getText().trim(),"2");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[2][6].getComponent(0)).getText().trim(),"5");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[3][6].getComponent(0)).getText().trim(),"3");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[4][6].getComponent(0)).getText().trim(),"7");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[5][6].getComponent(0)).getText().trim(),"9");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[6][6].getComponent(0)).getText().trim(),"1");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[7][6].getComponent(0)).getText().trim(),"6");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[8][6].getComponent(0)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[0][6].getComponent(0)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[1][6].getComponent(0)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[2][6].getComponent(0)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[3][6].getComponent(0)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[4][6].getComponent(0)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][6].getComponent(0)).getText().trim(),"9");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[6][6].getComponent(0)).getText().trim(),"1");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[7][6].getComponent(0)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[8][6].getComponent(0)).getText().trim(),"8");
 		
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[0][7].getComponent(0)).getText().trim(),"8");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[1][7].getComponent(0)).getText().trim(),"6");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[2][7].getComponent(0)).getText().trim(),"9");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[3][7].getComponent(0)).getText().trim(),"1");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[4][7].getComponent(0)).getText().trim(),"5");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[5][7].getComponent(0)).getText().trim(),"2");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[6][7].getComponent(0)).getText().trim(),"7");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[7][7].getComponent(0)).getText().trim(),"3");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[8][7].getComponent(0)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[0][7].getComponent(0)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[1][7].getComponent(0)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[2][7].getComponent(0)).getText().trim(),"9");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[3][7].getComponent(0)).getText().trim(),"1");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[4][7].getComponent(0)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][7].getComponent(0)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[6][7].getComponent(0)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[7][7].getComponent(0)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[8][7].getComponent(0)).getText().trim(),"4");
 		
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[0][8].getComponent(0)).getText().trim(),"3");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[1][8].getComponent(0)).getText().trim(),"1");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[2][8].getComponent(0)).getText().trim(),"7");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[3][8].getComponent(0)).getText().trim(),"6");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[4][8].getComponent(0)).getText().trim(),"4");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[5][8].getComponent(0)).getText().trim(),"8");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[6][8].getComponent(0)).getText().trim(),"5");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[7][8].getComponent(0)).getText().trim(),"9");
-//		assertEquals(((JTextField)g.getSudokuBoard().fields[8][8].getComponent(0)).getText().trim(),"2");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[0][8].getComponent(0)).getText().trim(),"3");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[1][8].getComponent(0)).getText().trim(),"1");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[2][8].getComponent(0)).getText().trim(),"7");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[3][8].getComponent(0)).getText().trim(),"6");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[4][8].getComponent(0)).getText().trim(),"4");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[5][8].getComponent(0)).getText().trim(),"8");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[6][8].getComponent(0)).getText().trim(),"5");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[7][8].getComponent(0)).getText().trim(),"9");
+//		Assert.AreEqual(((JTextField)g.getSudokuBoard().fields[8][8].getComponent(0)).getText().trim(),"2");
 
 //		g.closeProgram();
 
@@ -555,24 +555,24 @@
 //     * Milestone 3: test the dificulty-rating
 //     * The test works, if it can rate 15 of 20 sudoku's different
 //     */
-//    @Test
+//    [TestMethod]
 //    public void testMilestone3_rating() 
 //    {
     	
 //    	//keep track of different sudoku
 //    	int solvedpieces=0;
-//    	int[] ratings=new int[20];
+//    	var ratings=new int[20];
 //    	GUI g;
 //    	//iterate through the 20 sudoku
 //    	for(int it=0;it<20;it++){
 //	    	Controller c=new Controller();
 //			g=new GUI(c);
-//	    	String file="src/test/resources/newspaper"+(it+1)+".sud";
+//	    	String file="Data/newspaper"+(it+1)+".sud";
 //	    	//load a sudoku
-//	    	c.loadSudoku(file);
+//	    	c.LoadSudoku(file);
 //	    	//rate the sudoku:
 //	    		ratings[it]=c.getDifficultyRating();
-//    			boolean unik=true;
+//    			bool unik=true;
 //	    		for(int l=0;l<it;l++){
 //	    			if(ratings[l]==ratings[it]){
 //		    			unik=false;
@@ -584,14 +584,14 @@
 //	    		g.closeProgram();
 //	    	}
 //	    	//assert equal, that the program has rated at least 15 different.
-//	    	assertEquals(true, (solvedpieces>=15));
+//	    	Assert.AreEqual(true, (solvedpieces>=15));
 //    }
     
 //    /**
 //     * Milestone 4: solve a lot of sudoku's
 //     * The test works, if it can solve 19 of 20 sudoku's
 //     */
-//    @Test
+//    [TestMethod]
 //    public void testMilestone4() 
 //    {   	
 //    	//keep track of solved sudoku
@@ -601,9 +601,9 @@
 //    	for(int it=0;it<20;it++){
 //	    	Controller c=new Controller();
 //			g=new GUI(c);
-//	    	String file="src/test/resources/newspaper"+(it+1)+".sud";
+//	    	String file="Data/newspaper"+(it+1)+".sud";
 //	    	//load a sudoku
-//	    	c.loadSudoku(file);
+//	    	c.LoadSudoku(file);
 //	    	//solve the sudoku:
 //	    		g.solveGameBoardAction();
 //	    		if(c.validateSudoku()){
@@ -612,7 +612,7 @@
 //	    		g.closeProgram();
 //	    	}
 //	    	//assert equal, that the program has solved at least 19 sudoku.
-//	    	assertEquals(true, (solvedpieces>=19));
+//	    	Assert.AreEqual(true, (solvedpieces>=19));
 //    }
     
 

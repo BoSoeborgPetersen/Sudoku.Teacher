@@ -1,5 +1,3 @@
-using Sudoku.Teacher.Model;
-
 namespace Sudoku.Teacher.Engine;
 
 public class ConstraintGraphSearchEngine

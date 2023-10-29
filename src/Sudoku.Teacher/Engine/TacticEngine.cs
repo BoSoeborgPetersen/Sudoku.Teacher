@@ -12,21 +12,21 @@ public class TacticEngine
     public string LastTacticDescription { get; private set; }
     public bool DidLastTacticColor { get; private set; }
     private int TacticCounter;
-    public List<int> TacticsCount { get; private set; } = Enumerable.Repeat(0, 19).ToList();
+    public int TacticCount => TacticCounter;
+    public List<int> TacticsCount { get; private set; }
     public List<string> TacticsName { get; } = new List<string>() { "Oprydning", "Blottet enkel", "Skjult enkel", "Blottet par", "Skjult par", "Blottet tripling", "Skjult tripling", "Blottet firling", "Skjult firling", "Linje tager boks", "Boks tager linje", "X-vinge", "Sværdfisk", "Vandmand", "Simpel farvning", "Multi farvning", "XY-vinge", "XYZ-vinge", "WXYZ-vinge" };
     public int NumberOfTactics { get; } = 19;
 
     public bool HasApplicableTactic => TacticCounter < (NumberOfTactics + 1);
     public string CurrentTacticName => TacticName(LastTacticNumber);
 
-    //public void ResetTacticsCount() => TacticsCount = new List<int> { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-    //public void ResetTacticsCount() => TacticsCount = new(19);
+    public void ResetTacticsCount() => TacticsCount = Enumerable.Repeat(0, 19).ToList();
     //private void ColorBlock(Block block, int color) => block.Fields.ForEach(f => f.Color = color);
     public string TacticName(int number) => number == (NumberOfTactics + 1) ? "STUCK!!!" : TacticsName[number - 1];
 
     public TacticEngine(ValidateEngine _validateEngine)
     {
-        //ResetTacticsCount();
+        ResetTacticsCount();
         //NumberOfTactics = 19;
         validateEngine = _validateEngine;
 
@@ -44,7 +44,7 @@ public class TacticEngine
         if (gameBoardLog.Any())
         {
             int tacticCounter = tacticCounterLog.Pop();
-            LastTacticNumber = tacticCounter;
+            //LastTacticNumber = tacticCounter;
             TacticCounter = tacticCounter;
             TacticsCount = tacticsCountLog.Pop();
             gameBoard = gameBoardLog.Pop();
@@ -112,7 +112,7 @@ public class TacticEngine
 
                 if (justColor == false)
                 {
-                    TacticCounter = 1;
+                    TacticCounter = 0;
                 }
 
                 justColor = !justColor;

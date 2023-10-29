@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using System.Text.Json.Serialization;
 
 namespace Sudoku.Teacher.Model;
 
@@ -7,6 +8,7 @@ public class Field : ObservableObject // Change X, Y to derived with Position.
     //private bool[] candidates = { true, true, true, true, true, true, true, true, true };
 
     [XmlIgnore]
+    [JsonIgnore]
     public GameBoard GameBoard { get; private set; }
 
     public int X { get; set; }
@@ -20,17 +22,21 @@ public class Field : ObservableObject // Change X, Y to derived with Position.
     public int Color { get; set; }
 
     // Unsolved.
-    public List<int> Candidates { get; set; } = new List<int>() { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
-    public List<int> CandidateColors { get; set; } = new List<int>() { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+    public List<int> Candidates { get; set; }
+    public List<int> CandidateColors { get; set; }
 
     [XmlIgnore]
+    [JsonIgnore]
     public List<Block> Blocks => GameBoard.Rows.Where(x => x.Position == Y).Cast<Block>().Concat(GameBoard.Columns.Where(x => x.Position == X).Cast<Block>().Concat(GameBoard.Boxes.Where(x => x.Position == (X + Y * 3))).Cast<Block>()).ToList();
     [XmlIgnore]
+    [JsonIgnore]
     public int ArrayPosition => X + Y * 9;
     //public int CandidateCount { get { return candidates.Where(x => x).Count(); } }
     [XmlIgnore]
+    [JsonIgnore]
     public int CandidateCount => Candidates.Where(x => x != 0).Count();
     [XmlIgnore]
+    [JsonIgnore]
     public List<int> CandidatesList
     {
         get
@@ -39,8 +45,10 @@ public class Field : ObservableObject // Change X, Y to derived with Position.
         }
     }
     [XmlIgnore]
+    [JsonIgnore]
     public string NumberX => (X + 1).ToString();
     [XmlIgnore]
+    [JsonIgnore]
     public char LetterY => Y == 0 ? 'A' : Y == 1 ? 'B' : Y == 2 ? 'C' : Y == 3 ? 'D' : Y == 4 ? 'E' : Y == 5 ? 'F' : Y == 6 ? 'G' : Y == 7 ? 'H' : Y == 8 ? 'I' : 'X';
 
     public int Position(bool isX) => isX ? X : Y;
@@ -95,6 +103,8 @@ public class Field : ObservableObject // Change X, Y to derived with Position.
 
     public Field(GameBoard gameBoard, int x, int y)
     {
+        Candidates = new List<int>() { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+        CandidateColors = new List<int>() { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
         GameBoard = gameBoard;
         X = x;
         Y = y;
