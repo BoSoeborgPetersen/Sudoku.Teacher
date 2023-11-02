@@ -10,9 +10,9 @@ namespace Sudoku.Teacher.Test;
 public class TacticEngineTest : TestMethods
 {
 	//Variable for holding the TacticEngine to be tested.
-	TacticEngine theTacticEngine = new TacticEngine(new ValidateEngine());
+	TacticEngine tacticEngine = new(new ValidateEngine());
 	//Variable for holding the GameBoard to be used in the tests.
-	GameBoard oneGameBoard;
+	GameBoard gameBoard;
 
 	/**
 	 * Creates a new instance of the GameBoard class and sets the variable to it, 
@@ -21,7 +21,7 @@ public class TacticEngineTest : TestMethods
 	[TestInitialize]
 	public void SetUp()
 	{
-		oneGameBoard = new GameBoard();
+		gameBoard = new GameBoard();
 	}
 
 	/**
@@ -31,16 +31,16 @@ public class TacticEngineTest : TestMethods
 	[TestCleanup]
 	public void TearDown()
 	{
-		oneGameBoard = null;
+		gameBoard = null;
 	}
 
 	/**
 	 * Tests that the number of tactics returned by the TacticEngine is positive.
 	 */
 	[TestMethod]
-	public void getNumberOfTactics()
+	public void GetNumberOfTactics()
 	{
-		Assert.IsTrue(theTacticEngine.NumberOfTactics > 0);
+		Assert.IsTrue(tacticEngine.NumberOfTactics > 0);
 	}
 
 
@@ -49,15 +49,14 @@ public class TacticEngineTest : TestMethods
 	 * each tactic is used to solve a Sudoku, is correct by comparing it to a manual count.
 	 */
 	[TestMethod]
-	public void getTacticsCount()
+	public void GetTacticsCount()
 	{
 		var compareCount = new int[] { 36, 46, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 };
 
-		//Fill oneGameBoard.
-		GameBoard oneGameBoard = LoadSudoku("Data/Test18.2.before.sud");
-		while (theTacticEngine.ApplyTactic(oneGameBoard)) { };
+		GameBoard gameBoard = LoadSudoku("Data/Test18.2.before.sud");
+		while (tacticEngine.ApplyTactic(gameBoard)) { };
 
-		var testCount = theTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
 		CollectionAssert.AreEqual(compareCount, testCount);
 	}
@@ -69,17 +68,17 @@ public class TacticEngineTest : TestMethods
 	[TestMethod]
 	public void HasApplicableTactic()
 	{
-		ValidateEngine oneValidateEngine = new ValidateEngine();
-		GameBoard oneGameBoard = LoadSudoku("Data/Test6.2.before.sud");
+		ValidateEngine validateEngine = new();
+		GameBoard gameBoard = LoadSudoku("Data/Test6.2.before.sud");
 
-		while (!oneValidateEngine.ValidateFinishedGameBoard(oneGameBoard))
+		while (!validateEngine.ValidateFinishedGameBoard(gameBoard))
 		{
-			theTacticEngine.ApplyTactic(oneGameBoard);
-			Assert.IsTrue(theTacticEngine.HasApplicableTactic);
+			tacticEngine.ApplyTactic(gameBoard);
+			Assert.IsTrue(tacticEngine.HasApplicableTactic);
 		}
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		Assert.IsFalse(theTacticEngine.HasApplicableTactic);
+		tacticEngine.ApplyTactic(gameBoard);
+		Assert.IsFalse(tacticEngine.HasApplicableTactic);
 	}
 
 	/**
@@ -88,17 +87,16 @@ public class TacticEngineTest : TestMethods
 	 * and the method is then executed.
 	 */
 	[TestMethod]
-	public void resetTacticsCount()
+	public void ResetTacticsCount()
 	{
 		var compareCount = new List<int>() { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
-		//Fill oneGameBoard.
-		GameBoard oneGameBoard = LoadSudoku("Data/Test18.2.before.sud");
-		while (theTacticEngine.ApplyTactic(oneGameBoard)) { };
+		GameBoard gameBoard = LoadSudoku("Data/Test18.2.before.sud");
+		while (tacticEngine.ApplyTactic(gameBoard)) { };
 
-		theTacticEngine.ResetTacticsCount();
+		tacticEngine.ResetTacticsCount();
 
-		var testCount = theTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
 		CollectionAssert.AreEqual(compareCount, testCount);
 	}
@@ -109,127 +107,127 @@ public class TacticEngineTest : TestMethods
 	 * to a manually written list.
 	 */
 	[TestMethod]
-	public void getTacticCount_getCurrentTacticName()
+	public void GetTacticCount_getCurrentTacticName()
 	{
-		List<int> compareTrace = new List<int>();
+        List<int> compareTrace = new()
+        {
+            1,
+            2,
+            1,
+            3,
+            3,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            3,
+            1,
+            2,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            20
+        };
 
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(3);
-		compareTrace.Add(3);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(3);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(3);
-		compareTrace.Add(1);
-		compareTrace.Add(3);
-		compareTrace.Add(1);
-		compareTrace.Add(3);
-		compareTrace.Add(1);
-		compareTrace.Add(3);
-		compareTrace.Add(1);
-		compareTrace.Add(3);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(1);
-		compareTrace.Add(2);
-		compareTrace.Add(2);
-		compareTrace.Add(2);
-		compareTrace.Add(2);
-		compareTrace.Add(2);
-		compareTrace.Add(2);
-		compareTrace.Add(2);
-		compareTrace.Add(20);
-
-		//Fill oneGameBoard.
-		GameBoard oneGameBoard = LoadSudoku("Data/Test1.1.before.sud");
+        GameBoard gameBoard = LoadSudoku("Data/Test1.1.before.sud");
 		int i = 0;
-		while (theTacticEngine.ApplyTactic(oneGameBoard))
+		while (tacticEngine.ApplyTactic(gameBoard))
 		{
-			if (theTacticEngine.TacticCount != 0)
+			if (tacticEngine.TacticCount != 0)
 			{
-				Assert.IsTrue(compareTrace[i] == theTacticEngine.TacticCount);
-				Assert.IsTrue(theTacticEngine.TacticName(compareTrace[i]) == theTacticEngine.CurrentTacticName);
+				Assert.AreEqual(tacticEngine.TacticCount, compareTrace[i]);
+				Assert.AreEqual(tacticEngine.CurrentTacticName, tacticEngine.TacticName(compareTrace[i]));
 				i++;
 			}
 		}
@@ -245,47 +243,45 @@ public class TacticEngineTest : TestMethods
 	 * and comparing them to the beginning states of the GameBoard, current tactic and count.
 	 */
 	[TestMethod]
-	public void getLastGameBoard()
+	public void GetLastGameBoard()
 	{
-
-		MainViewModel oneController = new MainViewModel();
-		oneController.Load(File.OpenRead("Data/Test13.2.before.sud"));
+		MainViewModel mainVM = new();
+		mainVM.Load(File.OpenRead("Data/Test13.2.before.sud"));
 		int tacticsUsed = 0;
-		foreach (int i in oneController.SolvedTacticsCount())
+		foreach (int i in mainVM.SolvedTacticsCount())
 		{
 			tacticsUsed += i;
 		}
 
-		GameBoard oneGameBoard = LoadSudoku("Data/Test13.2.before.sud");
+		GameBoard gameBoard = LoadSudoku("Data/Test13.2.before.sud");
 		GameBoard lastGameBoard = null;
 		int lastTacticCount = 0;
 		List<int> lastTacticsCount = null;
-		for (int i = 0; i <= Math.Floor(tacticsUsed / 2d); i++)
+		for (int i = 0; i <= (tacticsUsed / 2); i++)
 		{
-			if (i == Math.Floor(tacticsUsed / 2d)) { lastGameBoard = oneGameBoard.Copy; }
-			if (i == Math.Floor(tacticsUsed / 2d)) { lastTacticCount = theTacticEngine.TacticCount; }
-			if (i == Math.Floor(tacticsUsed / 2d)) { lastTacticsCount = theTacticEngine.TacticsCount; }
-			theTacticEngine.ApplyTactic(oneGameBoard);
+			if (i == (tacticsUsed / 2)) { lastGameBoard = gameBoard.Copy; }
+			if (i == (tacticsUsed / 2)) { lastTacticCount = tacticEngine.TacticCount; }
+			if (i == (tacticsUsed / 2)) { lastTacticsCount = tacticEngine.TacticsCount.ToList(); }
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		Assert.IsTrue(CompareGameBoards(theTacticEngine.LastGameBoard(), lastGameBoard));
-		Assert.IsTrue(theTacticEngine.TacticCount == lastTacticCount);
-		CollectionAssert.AreEqual(theTacticEngine.TacticsCount, lastTacticsCount);
+		Assert.IsTrue(CompareGameBoards(lastGameBoard, tacticEngine.LastGameBoard()));
+		Assert.AreEqual(lastTacticCount, tacticEngine.TacticCount);
+		CollectionAssert.AreEqual(tacticEngine.TacticsCount, lastTacticsCount);
 
-		GameBoard tempGameBoard = theTacticEngine.LastGameBoard();
+		GameBoard tempGameBoard = tacticEngine.LastGameBoard();
 		while (tempGameBoard != null)
 		{
-			tempGameBoard = theTacticEngine.LastGameBoard();
+			tempGameBoard = tacticEngine.LastGameBoard();
 			if (tempGameBoard != null)
 			{
-				oneGameBoard = tempGameBoard;
+				gameBoard = tempGameBoard;
 			}
 		}
 
-		GameBoard twoGameBoard = LoadSudoku("Data/Test13.2.before.sud");
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, twoGameBoard));
-		Assert.IsTrue(theTacticEngine.TacticCount == 0);
-		CollectionAssert.AreEqual(theTacticEngine.TacticsCount, new List<int>() { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 });
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test13.2.before.sud")));
+		Assert.AreEqual(0, tacticEngine.TacticCount);
+		CollectionAssert.AreEqual(tacticEngine.TacticsCount, new List<int>() { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 });
 	}
 
 	/**
@@ -294,9 +290,9 @@ public class TacticEngineTest : TestMethods
 	[TestMethod]
 	public void TacticName()
 	{
-		for (int i = 1; i <= theTacticEngine.NumberOfTactics; i++)
+		for (int i = 1; i <= tacticEngine.NumberOfTactics; i++)
 		{
-			Assert.IsTrue(theTacticEngine.TacticName(i) != "");
+			Assert.IsTrue(tacticEngine.TacticName(i) != "");
 		}
 	}
 
@@ -307,367 +303,367 @@ public class TacticEngineTest : TestMethods
 	[TestMethod]
 	public void ApplyTactic()
 	{
-		GameBoard oneGameBoard = LoadSudoku("Data/Test18.2.before.sud");
+		GameBoard gameBoard = LoadSudoku("Data/Test18.2.before.sud");
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 4, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 4, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 5, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 5, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 6, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 6, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 6, 5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 6, 5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 6, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 6, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 7, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 7, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 7, 5, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 7, 5, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 7, 5, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 7, 5, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 7, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 7, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 7, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 7, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 7, 5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 7, 5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 8, 5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 8, 5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 8, 5, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 8, 5, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 1, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 1, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 0, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 0, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 9, 5, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 9, 6, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 9, 6, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 10, 6, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 10, 6, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 10, 7, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 10, 7, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 11, 7, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 11, 7, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 11, 8, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 11, 8, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 12, 8, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 12, 8, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 12, 9, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 12, 9, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 13, 9, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 13, 9, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 13, 10, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 13, 10, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 14, 10, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 14, 10, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 14, 11, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 14, 11, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 15, 11, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 15, 11, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 15, 12, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 15, 12, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 15, 13, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 15, 13, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 16, 13, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 16, 13, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 16, 14, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 16, 14, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 17, 14, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 17, 14, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 17, 15, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 17, 15, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 18, 15, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 18, 15, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 18, 16, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 18, 16, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 19, 16, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 19, 16, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 19, 17, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 19, 17, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 20, 17, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 20, 17, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 20, 18, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 20, 18, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 21, 18, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 21, 18, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 21, 19, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 21, 19, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 22, 19, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 22, 19, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 22, 20, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 22, 20, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 23, 20, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 23, 20, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 23, 21, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 23, 21, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 24, 21, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 24, 21, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 24, 22, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 24, 22, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 25, 22, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 25, 22, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 25, 23, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 25, 23, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 25, 24, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 25, 24, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 26, 24, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 26, 24, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 26, 25, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 26, 25, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 27, 25, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 27, 25, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 27, 26, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 27, 26, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 28, 26, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 28, 26, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 28, 27, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 28, 27, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 28, 28, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 28, 28, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 29, 28, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 29, 28, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 29, 29, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 29, 29, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 30, 29, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 30, 29, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 30, 30, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 30, 30, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 31, 30, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 31, 30, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 31, 31, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 31, 31, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 32, 31, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 32, 31, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 32, 32, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 32, 32, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 33, 32, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 33, 32, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 33, 33, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 33, 33, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 34, 33, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 34, 33, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 34, 34, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 34, 34, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 34, 35, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 34, 35, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 34, 36, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 34, 36, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 34, 37, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 34, 37, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 34, 38, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 34, 38, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 34, 39, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 34, 39, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 35, 39, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 35, 39, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 35, 40, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 35, 40, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 36, 40, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 36, 40, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 36, 41, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 36, 41, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 36, 42, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 36, 42, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 36, 43, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 36, 43, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 36, 44, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 36, 44, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 36, 45, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 36, 45, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		theTacticEngine.ApplyTactic(oneGameBoard);
-		CollectionAssert.AreEqual(new List<int>() { 36, 46, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, theTacticEngine.TacticsCount);
+		tacticEngine.ApplyTactic(gameBoard);
+		tacticEngine.ApplyTactic(gameBoard);
+		CollectionAssert.AreEqual(new List<int>() { 36, 46, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, tacticEngine.TacticsCount);
 	}
 
 	/**
@@ -675,15 +671,13 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic1()
+	public void Tactic1()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test1.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test1.1.before.sud");
 
-		Assert.IsTrue(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsTrue(tacticEngine.Tactic1(gameBoard));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test1.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test1.1.after.sud")));
 	}
 
 	/**
@@ -691,26 +685,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic1count()
+	public void Tactic1count()
 	{
+		gameBoard = LoadSudoku("Data/Test1.1.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test1.1.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test1.1.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test1.1.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -721,29 +709,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic1trace()
+	public void Tactic1trace()
 	{
+		gameBoard = LoadSudoku("Data/Test1.1.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test1.1.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test1.1.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test1.1.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -753,17 +735,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic2once()
+	public void Tactic2once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test2.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test2.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic2(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic2(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test2.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test2.1.after.sud")));
 	}
 
 	/**
@@ -772,18 +752,16 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic2all()
+	public void Tactic2all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test2.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test2.2.before.sud");
 
 		do
 		{
-			theTacticEngine.Tactic1(oneGameBoard);
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+			tacticEngine.Tactic1(gameBoard);
+		} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test2.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test2.2.after.sud")));
 	}
 
 	/**
@@ -791,17 +769,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic2color()
+	public void Tactic2color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test2.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test2.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic2(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic2(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test2.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test2.3.after.sud")));
 	}
 
 	/**
@@ -809,26 +785,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic2count()
+	public void Tactic2count()
 	{
+		gameBoard = LoadSudoku("Data/Test2.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test2.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(this.gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test2.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test2.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -839,29 +809,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic2trace()
+	public void Tactic2trace()
 	{
+		gameBoard = LoadSudoku("Data/Test2.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test2.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test2.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test2.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -871,17 +835,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic3once()
+	public void Tactic3once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test3.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test3.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic3(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic3(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test3.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test3.1.after.sud")));
 	}
 
 	/**
@@ -890,24 +852,22 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic3all()
+	public void Tactic3all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test3.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test3.2.before.sud");
 
 		do
 		{
 			do
 			{
-				theTacticEngine.Tactic1(oneGameBoard);
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+				tacticEngine.Tactic1(gameBoard);
+			} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic3(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic3(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test3.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test3.2.after.sud")));
 	}
 
 	/**
@@ -915,17 +875,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic3color()
+	public void Tactic3color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test3.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test3.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic3(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic3(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test3.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test3.3.after.sud")));
 	}
 
 	/**
@@ -933,26 +891,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic3count()
+	public void Tactic3count()
 	{
+		gameBoard = LoadSudoku("Data/Test3.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test3.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test3.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test3.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -963,29 +915,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic3trace()
+	public void Tactic3trace()
 	{
+		gameBoard = LoadSudoku("Data/Test3.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test3.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test3.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test3.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -995,17 +941,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic4once()
+	public void Tactic4once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test4.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test4.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic4(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic4(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test4.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test4.1.after.sud")));
 	}
 
 	/**
@@ -1014,24 +958,22 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic4all()
+	public void Tactic4all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test4.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test4.2.before.sud");
 
 		do
 		{
 			do
 			{
-				theTacticEngine.Tactic1(oneGameBoard);
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+				tacticEngine.Tactic1(gameBoard);
+			} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic4(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic4(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test4.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test4.2.after.sud")));
 	}
 
 	/**
@@ -1039,17 +981,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic4color()
+	public void Tactic4color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test4.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test4.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic4(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic4(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test4.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test4.3.after.sud")));
 	}
 
 	/**
@@ -1057,26 +997,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic4count()
+	public void Tactic4count()
 	{
+		gameBoard = LoadSudoku("Data/Test4.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test4.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test4.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test4.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -1087,29 +1021,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic4trace()
+	public void Tactic4trace()
 	{
+		gameBoard = LoadSudoku("Data/Test4.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test4.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test4.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test4.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -1119,17 +1047,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic5once()
+	public void Tactic5once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test5.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test5.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic5(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic5(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test5.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test5.1.after.sud")));
 	}
 
 	/**
@@ -1138,24 +1064,22 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic5all()
+	public void Tactic5all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test5.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test5.2.before.sud");
 
 		do
 		{
 			do
 			{
-				theTacticEngine.Tactic1(oneGameBoard);
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+				tacticEngine.Tactic1(gameBoard);
+			} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic5(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic5(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test5.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test5.2.after.sud")));
 	}
 
 	/**
@@ -1163,17 +1087,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic5color()
+	public void Tactic5color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test5.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test5.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic5(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic5(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test5.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test5.3.after.sud")));
 	}
 
 	/**
@@ -1181,26 +1103,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic5count()
+	public void Tactic5count()
 	{
+		gameBoard = LoadSudoku("Data/Test5.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test5.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test5.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test5.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -1211,29 +1127,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic5trace()
+	public void Tactic5trace()
 	{
+		gameBoard = LoadSudoku("Data/Test5.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test5.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test5.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test5.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -1243,17 +1153,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic6once()
+	public void Tactic6once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test6.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test6.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic6(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic6(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test6.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test6.1.after.sud")));
 	}
 
 	/**
@@ -1262,24 +1170,22 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic6all()
+	public void Tactic6all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test6.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test6.2.before.sud");
 
 		do
 		{
 			do
 			{
-				theTacticEngine.Tactic1(oneGameBoard);
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+				tacticEngine.Tactic1(gameBoard);
+			} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic6(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic6(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test6.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test6.2.after.sud")));
 	}
 
 	/**
@@ -1287,17 +1193,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic6color()
+	public void Tactic6color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test6.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test6.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic6(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic6(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test6.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test6.3.after.sud")));
 	}
 
 	/**
@@ -1305,26 +1209,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic6count()
+	public void Tactic6count()
 	{
+		gameBoard = LoadSudoku("Data/Test6.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test6.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test6.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test6.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -1335,29 +1233,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic6trace()
+	public void Tactic6trace()
 	{
+		gameBoard = LoadSudoku("Data/Test6.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test6.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test6.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test6.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -1367,17 +1259,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic7once()
+	public void Tactic7once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test7.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test7.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic7(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic7(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test7.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test7.1.after.sud")));
 	}
 
 	/**
@@ -1386,24 +1276,22 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic7all()
+	public void Tactic7all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test7.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test7.2.before.sud");
 
 		do
 		{
 			do
 			{
-				theTacticEngine.Tactic1(oneGameBoard);
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+				tacticEngine.Tactic1(gameBoard);
+			} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic7(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic7(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test7.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test7.2.after.sud")));
 	}
 
 	/**
@@ -1411,17 +1299,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic7color()
+	public void Tactic7color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test7.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test7.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic7(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic7(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test7.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test7.3.after.sud")));
 	}
 
 	/**
@@ -1429,26 +1315,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic7count()
+	public void Tactic7count()
 	{
+		gameBoard = LoadSudoku("Data/Test7.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test7.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test7.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test7.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -1459,29 +1339,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic7trace()
+	public void Tactic7trace()
 	{
+		gameBoard = LoadSudoku("Data/Test7.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test7.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test7.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test7.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -1491,17 +1365,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic8once()
+	public void Tactic8once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test8.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test8.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic8(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic8(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test8.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test8.1.after.sud")));
 	}
 
 	/**
@@ -1510,24 +1382,22 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic8all()
+	public void Tactic8all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test8.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test8.2.before.sud");
 
 		do
 		{
 			do
 			{
-				theTacticEngine.Tactic1(oneGameBoard);
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+				tacticEngine.Tactic1(gameBoard);
+			} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic8(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic8(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test8.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test8.2.after.sud")));
 	}
 
 	/**
@@ -1535,17 +1405,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic8color()
+	public void Tactic8color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test8.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test8.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic8(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic8(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test8.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test8.3.after.sud")));
 	}
 
 	/**
@@ -1553,26 +1421,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic8count()
+	public void Tactic8count()
 	{
+		gameBoard = LoadSudoku("Data/Test8.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test8.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test8.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test8.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -1583,29 +1445,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic8trace()
+	public void Tactic8trace()
 	{
+		gameBoard = LoadSudoku("Data/Test8.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test8.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test8.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test8.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -1615,17 +1471,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic9once()
+	public void Tactic9once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test9.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test9.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic9(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic9(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test9.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test9.1.after.sud")));
 	}
 
 	/**
@@ -1634,10 +1488,9 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic9all()
+	public void Tactic9all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test9.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test9.2.before.sud");
 
 		do
 		{
@@ -1647,23 +1500,22 @@ public class TacticEngineTest : TestMethods
 				{
 					do
 					{
-						theTacticEngine.Tactic1(oneGameBoard);
-					} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+						tacticEngine.Tactic1(gameBoard);
+					} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-					theTacticEngine.Tactic1(oneGameBoard);
+					tacticEngine.Tactic1(gameBoard);
 
-				} while (oneGameBoard.Solved == false && theTacticEngine.Tactic3(oneGameBoard, false));
+				} while (gameBoard.Solved == false && tacticEngine.Tactic3(gameBoard, false));
 
-				theTacticEngine.Tactic1(oneGameBoard);
+				tacticEngine.Tactic1(gameBoard);
 
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic4(oneGameBoard, false));
+			} while (gameBoard.Solved == false && tacticEngine.Tactic4(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic9(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic9(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test9.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test9.2.after.sud")));
 	}
 
 	/**
@@ -1671,17 +1523,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic9color()
+	public void Tactic9color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test9.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test9.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic9(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic9(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test9.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test9.3.after.sud")));
 	}
 
 	/**
@@ -1689,26 +1539,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic9count()
+	public void Tactic9count()
 	{
+		gameBoard = LoadSudoku("Data/Test9.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test9.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test9.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test9.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -1719,29 +1563,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic9trace()
+	public void Tactic9trace()
 	{
+		gameBoard = LoadSudoku("Data/Test9.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test9.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test9.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test9.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -1751,17 +1589,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic10once()
+	public void Tactic10once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test10.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test10.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic10(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic10(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test10.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test10.1.after.sud")));
 	}
 
 	/**
@@ -1770,26 +1606,24 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic10all()
+	public void Tactic10all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test10.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test10.2.before.sud");
 
 		do
 		{
 			do
 			{
 
-				theTacticEngine.Tactic1(oneGameBoard);
+				tacticEngine.Tactic1(gameBoard);
 
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+			} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic10(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic10(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test10.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test10.2.after.sud")));
 	}
 
 	/**
@@ -1797,17 +1631,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic10color()
+	public void Tactic10color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test10.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test10.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic10(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic10(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test10.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test10.3.after.sud")));
 	}
 
 	/**
@@ -1815,26 +1647,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic10count()
+	public void Tactic10count()
 	{
+		gameBoard = LoadSudoku("Data/Test10.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test10.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test10.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test10.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -1845,29 +1671,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic10trace()
+	public void Tactic10trace()
 	{
+		gameBoard = LoadSudoku("Data/Test10.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test10.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test10.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test10.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -1877,17 +1697,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic11once()
+	public void Tactic11once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test11.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test11.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic11(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic11(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test11.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test11.1.after.sud")));
 	}
 
 	/**
@@ -1896,24 +1714,22 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic11all()
+	public void Tactic11all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test11.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test11.2.before.sud");
 
 		do
 		{
 			do
 			{
-				theTacticEngine.Tactic1(oneGameBoard);
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+				tacticEngine.Tactic1(gameBoard);
+			} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic11(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic11(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test11.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test11.2.after.sud")));
 	}
 
 	/**
@@ -1921,17 +1737,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic11color()
+	public void Tactic11color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test11.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test11.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard));
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard));
 
-		Assert.IsTrue(theTacticEngine.Tactic11(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic11(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test11.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test11.3.after.sud")));
 	}
 
 	/**
@@ -1939,26 +1753,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic11count()
+	public void Tactic11count()
 	{
+		gameBoard = LoadSudoku("Data/Test11.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test11.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test11.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test11.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -1969,29 +1777,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic11trace()
+	public void Tactic11trace()
 	{
+		gameBoard = LoadSudoku("Data/Test11.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test11.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test11.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test11.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -2001,17 +1803,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic12once()
+	public void Tactic12once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test12.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test12.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic12(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic12(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test12.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test12.1.after.sud")));
 	}
 
 	/**
@@ -2020,10 +1820,9 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic12all()
+	public void Tactic12all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test12.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test12.2.before.sud");
 
 		do
 		{
@@ -2031,19 +1830,18 @@ public class TacticEngineTest : TestMethods
 			{
 				do
 				{
-					theTacticEngine.Tactic1(oneGameBoard);
-				} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+					tacticEngine.Tactic1(gameBoard);
+				} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-				theTacticEngine.Tactic1(oneGameBoard);
+				tacticEngine.Tactic1(gameBoard);
 
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic3(oneGameBoard, false));
+			} while (gameBoard.Solved == false && tacticEngine.Tactic3(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic12(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic12(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test12.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test12.2.after.sud")));
 	}
 
 	/**
@@ -2051,17 +1849,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic12color()
+	public void Tactic12color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test12.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test12.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic12(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic12(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test12.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test12.3.after.sud")));
 	}
 
 	/**
@@ -2069,26 +1865,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic12count()
+	public void Tactic12count()
 	{
+		gameBoard = LoadSudoku("Data/Test12.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test12.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test12.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test12.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -2099,29 +1889,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic12trace()
+	public void Tactic12trace()
 	{
+		gameBoard = LoadSudoku("Data/Test12.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test12.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test12.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test12.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -2131,17 +1915,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic13once()
+	public void Tactic13once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test13.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test13.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic13(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic13(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test13.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test13.1.after.sud")));
 	}
 
 	/**
@@ -2150,10 +1932,9 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic13all()
+	public void Tactic13all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test13.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test13.2.before.sud");
 
 		do
 		{
@@ -2167,31 +1948,30 @@ public class TacticEngineTest : TestMethods
 						{
 							do
 							{
-								theTacticEngine.Tactic1(oneGameBoard);
-							} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+								tacticEngine.Tactic1(gameBoard);
+							} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-							theTacticEngine.Tactic1(oneGameBoard);
+							tacticEngine.Tactic1(gameBoard);
 
-						} while (oneGameBoard.Solved == false && theTacticEngine.Tactic3(oneGameBoard, false));
+						} while (gameBoard.Solved == false && tacticEngine.Tactic3(gameBoard, false));
 
-						theTacticEngine.Tactic1(oneGameBoard);
+						tacticEngine.Tactic1(gameBoard);
 
-					} while (oneGameBoard.Solved == false && theTacticEngine.Tactic4(oneGameBoard, false));
+					} while (gameBoard.Solved == false && tacticEngine.Tactic4(gameBoard, false));
 
-					theTacticEngine.Tactic1(oneGameBoard);
+					tacticEngine.Tactic1(gameBoard);
 
-				} while (oneGameBoard.Solved == false && theTacticEngine.Tactic5(oneGameBoard, false));
+				} while (gameBoard.Solved == false && tacticEngine.Tactic5(gameBoard, false));
 
-				theTacticEngine.Tactic1(oneGameBoard);
+				tacticEngine.Tactic1(gameBoard);
 
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic10(oneGameBoard, false));
+			} while (gameBoard.Solved == false && tacticEngine.Tactic10(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic13(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic13(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test13.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test13.2.after.sud")));
 	}
 
 	/**
@@ -2199,17 +1979,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic13color()
+	public void Tactic13color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test13.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test13.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic13(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic13(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test13.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test13.3.after.sud")));
 	}
 
 	/**
@@ -2217,26 +1995,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic13count()
+	public void Tactic13count()
 	{
+		gameBoard = LoadSudoku("Data/Test13.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test13.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test13.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test13.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -2247,29 +2019,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic13trace()
+	public void Tactic13trace()
 	{
+		gameBoard = LoadSudoku("Data/Test13.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test13.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test13.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test13.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -2279,17 +2045,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic14once()
+	public void Tactic14once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test14.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test14.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic14(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic14(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test14.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test14.1.after.sud")));
 	}
 
 	/**
@@ -2298,10 +2062,9 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic14all()
+	public void Tactic14all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test14.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test14.2.before.sud");
 
 		do
 		{
@@ -2313,27 +2076,26 @@ public class TacticEngineTest : TestMethods
 					{
 						do
 						{
-							theTacticEngine.Tactic1(oneGameBoard);
-						} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+							tacticEngine.Tactic1(gameBoard);
+						} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-						theTacticEngine.Tactic1(oneGameBoard);
+						tacticEngine.Tactic1(gameBoard);
 
-					} while (oneGameBoard.Solved == false && theTacticEngine.Tactic3(oneGameBoard, false));
+					} while (gameBoard.Solved == false && tacticEngine.Tactic3(gameBoard, false));
 
-					theTacticEngine.Tactic1(oneGameBoard);
+					tacticEngine.Tactic1(gameBoard);
 
-				} while (oneGameBoard.Solved == false && theTacticEngine.Tactic10(oneGameBoard, false));
+				} while (gameBoard.Solved == false && tacticEngine.Tactic10(gameBoard, false));
 
-				theTacticEngine.Tactic1(oneGameBoard);
+				tacticEngine.Tactic1(gameBoard);
 
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic11(oneGameBoard, false));
+			} while (gameBoard.Solved == false && tacticEngine.Tactic11(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic14(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic14(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test14.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test14.2.after.sud")));
 	}
 
 	/**
@@ -2341,17 +2103,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic14color()
+	public void Tactic14color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test14.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test14.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic14(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic14(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test14.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test14.3.after.sud")));
 	}
 
 	/**
@@ -2359,26 +2119,21 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic14count()
+	public void Tactic14count()
 	{
+		gameBoard = LoadSudoku("Data/Test14.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test14.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
 
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test14.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test14.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -2389,29 +2144,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic14trace()
+	public void Tactic14trace()
 	{
+		gameBoard = LoadSudoku("Data/Test14.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test14.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test14.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test14.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -2421,17 +2170,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic15_1once()
+	public void Tactic15_1once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test15.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test15.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic15(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic15(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test15.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test15.1.after.sud")));
 	}
 
 	/**
@@ -2440,10 +2187,9 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic15_1all()
+	public void Tactic15_1all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test15.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test15.2.before.sud");
 
 		do
 		{
@@ -2451,19 +2197,18 @@ public class TacticEngineTest : TestMethods
 			{
 				do
 				{
-					theTacticEngine.Tactic1(oneGameBoard);
-				} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+					tacticEngine.Tactic1(gameBoard);
+				} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-				theTacticEngine.Tactic1(oneGameBoard);
+				tacticEngine.Tactic1(gameBoard);
 
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic10(oneGameBoard, false));
+			} while (gameBoard.Solved == false && tacticEngine.Tactic10(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic15(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic15(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test15.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test15.2.after.sud")));
 	}
 
 	/**
@@ -2471,17 +2216,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic15_1color()
+	public void Tactic15_1color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test15.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test15.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic15(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic15(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test15.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test15.3.after.sud")));
 	}
 
 	/**
@@ -2489,26 +2232,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic15_1count()
+	public void Tactic15_1count()
 	{
+		gameBoard = LoadSudoku("Data/Test15.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test15.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test15.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test15.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -2519,29 +2256,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic15_1trace()
+	public void Tactic15_1trace()
 	{
+		gameBoard = LoadSudoku("Data/Test15.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test15.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test15.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test15.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -2551,17 +2282,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic15_2once()
+	public void Tactic15_2once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test15.4.before.sud");
+		gameBoard = LoadSudoku("Data/Test15.4.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic15(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic15(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test15.4.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test15.4.after.sud")));
 	}
 
 	/**
@@ -2570,10 +2299,9 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic15_2all()
+	public void Tactic15_2all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test15.5.before.sud");
+		gameBoard = LoadSudoku("Data/Test15.5.before.sud");
 
 		do
 		{
@@ -2581,19 +2309,18 @@ public class TacticEngineTest : TestMethods
 			{
 				do
 				{
-					theTacticEngine.Tactic1(oneGameBoard);
-				} while (oneGameBoard.Solved == false && theTacticEngine.Tactic4(oneGameBoard, false));
+					tacticEngine.Tactic1(gameBoard);
+				} while (gameBoard.Solved == false && tacticEngine.Tactic4(gameBoard, false));
 
-				theTacticEngine.Tactic1(oneGameBoard);
+				tacticEngine.Tactic1(gameBoard);
 
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic12(oneGameBoard, false));
+			} while (gameBoard.Solved == false && tacticEngine.Tactic12(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic15(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic15(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test15.5.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test15.5.after.sud")));
 	}
 
 	/**
@@ -2601,17 +2328,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic15_2color()
+	public void Tactic15_2color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test15.6.before.sud");
+		gameBoard = LoadSudoku("Data/Test15.6.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic15(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic15(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test15.6.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test15.6.after.sud")));
 	}
 
 	/**
@@ -2619,26 +2344,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic15_2count()
+	public void Tactic15_2count()
 	{
+		gameBoard = LoadSudoku("Data/Test15.5.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test15.5.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test15.5.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test15.5.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -2649,29 +2368,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic15_2trace()
+	public void Tactic15_2trace()
 	{
+		gameBoard = LoadSudoku("Data/Test15.5.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test15.5.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test15.5.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test15.5.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -2681,17 +2394,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic16_1once()
+	public void Tactic16_1once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test16.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test16.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic16(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic16(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test16.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test16.1.after.sud")));
 	}
 
 	/**
@@ -2700,10 +2411,9 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic16_1all()
+	public void Tactic16_1all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test16.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test16.2.before.sud");
 
 		do
 		{
@@ -2719,35 +2429,34 @@ public class TacticEngineTest : TestMethods
 							{
 								do
 								{
-									theTacticEngine.Tactic1(oneGameBoard);
-								} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+									tacticEngine.Tactic1(gameBoard);
+								} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-								theTacticEngine.Tactic1(oneGameBoard);
+								tacticEngine.Tactic1(gameBoard);
 
-							} while (oneGameBoard.Solved == false && theTacticEngine.Tactic3(oneGameBoard, false));
+							} while (gameBoard.Solved == false && tacticEngine.Tactic3(gameBoard, false));
 
-							theTacticEngine.Tactic1(oneGameBoard);
+							tacticEngine.Tactic1(gameBoard);
 
-						} while (oneGameBoard.Solved == false && theTacticEngine.Tactic5(oneGameBoard, false));
+						} while (gameBoard.Solved == false && tacticEngine.Tactic5(gameBoard, false));
 
-						theTacticEngine.Tactic1(oneGameBoard);
+						tacticEngine.Tactic1(gameBoard);
 
-					} while (oneGameBoard.Solved == false && theTacticEngine.Tactic10(oneGameBoard, false));
+					} while (gameBoard.Solved == false && tacticEngine.Tactic10(gameBoard, false));
 
-					theTacticEngine.Tactic1(oneGameBoard);
+					tacticEngine.Tactic1(gameBoard);
 
-				} while (oneGameBoard.Solved == false && theTacticEngine.Tactic11(oneGameBoard, false));
+				} while (gameBoard.Solved == false && tacticEngine.Tactic11(gameBoard, false));
 
-				theTacticEngine.Tactic1(oneGameBoard);
+				tacticEngine.Tactic1(gameBoard);
 
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic12(oneGameBoard, false));
+			} while (gameBoard.Solved == false && tacticEngine.Tactic12(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic16(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic16(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test16.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test16.2.after.sud")));
 	}
 
 	/**
@@ -2755,17 +2464,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic16_1color()
+	public void Tactic16_1color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test16.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test16.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic16(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic16(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test16.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test16.3.after.sud")));
 	}
 
 	/**
@@ -2773,26 +2480,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic16_1count()
+	public void Tactic16_1count()
 	{
+		gameBoard = LoadSudoku("Data/Test16.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test16.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test16.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test16.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -2803,29 +2504,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic16_1trace()
+	public void Tactic16_1trace()
 	{
+		gameBoard = LoadSudoku("Data/Test16.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test16.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test16.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test16.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -2835,17 +2530,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic16_2once()
+	public void Tactic16_2once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test16.4.before.sud");
+		gameBoard = LoadSudoku("Data/Test16.4.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic16(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic16(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test16.4.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test16.4.after.sud")));
 	}
 
 	/**
@@ -2854,10 +2547,9 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic16_2all()
+	public void Tactic16_2all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test16.5.before.sud");
+		gameBoard = LoadSudoku("Data/Test16.5.before.sud");
 
 		do
 		{
@@ -2868,24 +2560,23 @@ public class TacticEngineTest : TestMethods
 					do
 					{
 
-						theTacticEngine.Tactic1(oneGameBoard);
+						tacticEngine.Tactic1(gameBoard);
 
-					} while (oneGameBoard.Solved == false && theTacticEngine.Tactic4(oneGameBoard, false));
+					} while (gameBoard.Solved == false && tacticEngine.Tactic4(gameBoard, false));
 
-					theTacticEngine.Tactic1(oneGameBoard);
+					tacticEngine.Tactic1(gameBoard);
 
-				} while (oneGameBoard.Solved == false && theTacticEngine.Tactic5(oneGameBoard, false));
+				} while (gameBoard.Solved == false && tacticEngine.Tactic5(gameBoard, false));
 
-				theTacticEngine.Tactic1(oneGameBoard);
+				tacticEngine.Tactic1(gameBoard);
 
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic10(oneGameBoard, false));
+			} while (gameBoard.Solved == false && tacticEngine.Tactic10(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic16(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic16(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test16.5.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test16.5.after.sud")));
 	}
 
 	/**
@@ -2893,17 +2584,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic16_2color()
+	public void Tactic16_2color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test16.6.before.sud");
+		gameBoard = LoadSudoku("Data/Test16.6.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic16(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic16(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test16.6.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test16.6.after.sud")));
 	}
 
 	/**
@@ -2911,26 +2600,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic16_2count()
+	public void Tactic16_2count()
 	{
+		gameBoard = LoadSudoku("Data/Test16.5.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test16.5.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test16.5.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test16.5.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -2941,29 +2624,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic16_2trace()
+	public void Tactic16_2trace()
 	{
+		gameBoard = LoadSudoku("Data/Test16.5.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test16.5.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test16.5.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test16.5.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -2973,17 +2650,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic17once()
+	public void Tactic17once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test17.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test17.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic17(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic17(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test17.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test17.1.after.sud")));
 	}
 
 	/**
@@ -2992,10 +2667,9 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic17all()
+	public void Tactic17all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test17.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test17.2.before.sud");
 
 		do
 		{
@@ -3011,35 +2685,34 @@ public class TacticEngineTest : TestMethods
 							{
 								do
 								{
-									theTacticEngine.Tactic1(oneGameBoard);
-								} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+									tacticEngine.Tactic1(gameBoard);
+								} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-								theTacticEngine.Tactic1(oneGameBoard);
+								tacticEngine.Tactic1(gameBoard);
 
-							} while (oneGameBoard.Solved == false && theTacticEngine.Tactic3(oneGameBoard, false));
+							} while (gameBoard.Solved == false && tacticEngine.Tactic3(gameBoard, false));
 
-							theTacticEngine.Tactic1(oneGameBoard);
+							tacticEngine.Tactic1(gameBoard);
 
-						} while (oneGameBoard.Solved == false && theTacticEngine.Tactic5(oneGameBoard, false));
+						} while (gameBoard.Solved == false && tacticEngine.Tactic5(gameBoard, false));
 
-						theTacticEngine.Tactic1(oneGameBoard);
+						tacticEngine.Tactic1(gameBoard);
 
-					} while (oneGameBoard.Solved == false && theTacticEngine.Tactic10(oneGameBoard, false));
+					} while (gameBoard.Solved == false && tacticEngine.Tactic10(gameBoard, false));
 
-					theTacticEngine.Tactic1(oneGameBoard);
+					tacticEngine.Tactic1(gameBoard);
 
-				} while (oneGameBoard.Solved == false && theTacticEngine.Tactic11(oneGameBoard, false));
+				} while (gameBoard.Solved == false && tacticEngine.Tactic11(gameBoard, false));
 
-				theTacticEngine.Tactic1(oneGameBoard);
+				tacticEngine.Tactic1(gameBoard);
 
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic12(oneGameBoard, false));
+			} while (gameBoard.Solved == false && tacticEngine.Tactic12(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic17(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic17(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test17.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test17.2.after.sud")));
 	}
 
 	/**
@@ -3047,17 +2720,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic17color()
+	public void Tactic17color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test17.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test17.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic17(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic17(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test17.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test17.3.after.sud")));
 	}
 
 	/**
@@ -3065,26 +2736,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic17count()
+	public void Tactic17count()
 	{
+		gameBoard = LoadSudoku("Data/Test17.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test17.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test17.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test17.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -3095,29 +2760,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic17trace()
+	public void Tactic17trace()
 	{
+		gameBoard = LoadSudoku("Data/Test17.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test17.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test17.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test17.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -3127,17 +2786,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic18once()
+	public void Tactic18once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test18.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test18.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic18(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic18(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test18.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test18.1.after.sud")));
 	}
 
 	/**
@@ -3146,10 +2803,9 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic18all()
+	public void Tactic18all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test18.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test18.2.before.sud");
 
 		do
 		{
@@ -3163,31 +2819,30 @@ public class TacticEngineTest : TestMethods
 						{
 							do
 							{
-								theTacticEngine.Tactic1(oneGameBoard);
-							} while (oneGameBoard.Solved == false && theTacticEngine.Tactic2(oneGameBoard, false));
+								tacticEngine.Tactic1(gameBoard);
+							} while (gameBoard.Solved == false && tacticEngine.Tactic2(gameBoard, false));
 
-							theTacticEngine.Tactic1(oneGameBoard);
+							tacticEngine.Tactic1(gameBoard);
 
-						} while (oneGameBoard.Solved == false && theTacticEngine.Tactic3(oneGameBoard, false));
+						} while (gameBoard.Solved == false && tacticEngine.Tactic3(gameBoard, false));
 
-						theTacticEngine.Tactic1(oneGameBoard);
+						tacticEngine.Tactic1(gameBoard);
 
-					} while (oneGameBoard.Solved == false && theTacticEngine.Tactic7(oneGameBoard, false));
+					} while (gameBoard.Solved == false && tacticEngine.Tactic7(gameBoard, false));
 
-					theTacticEngine.Tactic1(oneGameBoard);
+					tacticEngine.Tactic1(gameBoard);
 
-				} while (oneGameBoard.Solved == false && theTacticEngine.Tactic10(oneGameBoard, false));
+				} while (gameBoard.Solved == false && tacticEngine.Tactic10(gameBoard, false));
 
-				theTacticEngine.Tactic1(oneGameBoard);
+				tacticEngine.Tactic1(gameBoard);
 
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic17(oneGameBoard, false));
+			} while (gameBoard.Solved == false && tacticEngine.Tactic17(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic18(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic18(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test18.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test18.2.after.sud")));
 	}
 
 	/**
@@ -3195,17 +2850,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic18color()
+	public void Tactic18color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test18.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test18.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic18(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic18(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test18.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test18.3.after.sud")));
 	}
 
 	/**
@@ -3213,26 +2866,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic18count()
+	public void Tactic18count()
 	{
+		gameBoard = LoadSudoku("Data/Test18.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test18.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test18.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test18.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -3243,29 +2890,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic18trace()
+	public void Tactic18trace()
 	{
+		gameBoard = LoadSudoku("Data/Test18.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test18.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test18.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test18.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}
@@ -3275,17 +2916,15 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
-	public void tactic19once()
+	public void Tactic19once()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test19.1.before.sud");
+		gameBoard = LoadSudoku("Data/Test19.1.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic19(oneGameBoard, false));
+		Assert.IsTrue(tacticEngine.Tactic19(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test19.1.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test19.1.after.sud")));
 	}
 
 	/**
@@ -3294,10 +2933,9 @@ public class TacticEngineTest : TestMethods
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
 	[TestMethod]
-	public void tactic19all()
+	public void Tactic19all()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test19.2.before.sud");
+		gameBoard = LoadSudoku("Data/Test19.2.before.sud");
 
 		do
 		{
@@ -3307,23 +2945,22 @@ public class TacticEngineTest : TestMethods
 				{
 					do
 					{
-						theTacticEngine.Tactic1(oneGameBoard);
-					} while (oneGameBoard.Solved == false && theTacticEngine.Tactic4(oneGameBoard, false));
+						tacticEngine.Tactic1(gameBoard);
+					} while (gameBoard.Solved == false && tacticEngine.Tactic4(gameBoard, false));
 
-					theTacticEngine.Tactic1(oneGameBoard);
+					tacticEngine.Tactic1(gameBoard);
 
-				} while (oneGameBoard.Solved == false && theTacticEngine.Tactic5(oneGameBoard, false));
+				} while (gameBoard.Solved == false && tacticEngine.Tactic5(gameBoard, false));
 
-				theTacticEngine.Tactic1(oneGameBoard);
+				tacticEngine.Tactic1(gameBoard);
 
-			} while (oneGameBoard.Solved == false && theTacticEngine.Tactic10(oneGameBoard, false));
+			} while (gameBoard.Solved == false && tacticEngine.Tactic10(gameBoard, false));
 
-			theTacticEngine.Tactic1(oneGameBoard);
+			tacticEngine.Tactic1(gameBoard);
 
-		} while (oneGameBoard.Solved == false && theTacticEngine.Tactic19(oneGameBoard, false));
+		} while (gameBoard.Solved == false && tacticEngine.Tactic19(gameBoard, false));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test19.2.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test19.2.after.sud")));
 	}
 
 	/**
@@ -3331,17 +2968,15 @@ public class TacticEngineTest : TestMethods
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
 	[TestMethod]
-	public void tactic19color()
+	public void Tactic19color()
 	{
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test19.3.before.sud");
+		gameBoard = LoadSudoku("Data/Test19.3.before.sud");
 
-		Assert.IsFalse(theTacticEngine.Tactic1(oneGameBoard)); //Notice Assert.IsFalse.
+		Assert.IsFalse(tacticEngine.Tactic1(gameBoard)); //Notice Assert.IsFalse.
 
-		Assert.IsTrue(theTacticEngine.Tactic19(oneGameBoard, true));
+		Assert.IsTrue(tacticEngine.Tactic19(gameBoard, true));
 
-		//Check oneGameBoard.
-		Assert.IsTrue(CompareGameBoards(oneGameBoard, LoadSudoku("Data/Test19.3.after.sud")));
+		Assert.IsTrue(CompareGameBoards(gameBoard, LoadSudoku("Data/Test19.3.after.sud")));
 	}
 
 	/**
@@ -3349,26 +2984,20 @@ public class TacticEngineTest : TestMethods
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
 	[TestMethod]
-	public void tactic19count()
+	public void Tactic19count()
 	{
+		gameBoard = LoadSudoku("Data/Test19.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test19.2.before.sud");
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
+			tacticEngine.ApplyTactic(gameBoard);
 		}
 
-		var testCount = oneTacticEngine.TacticsCount;
+		var testCount = tacticEngine.TacticsCount;
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test19.2.before.sud");
-
-		var compareCount = CountSolution(twoGameBoard);
+		var compareCount = CountSolution(LoadSudoku("Data/Test19.2.before.sud"));
 
 		CollectionAssert.AreEqual(testCount, compareCount);
 	}
@@ -3379,29 +3008,23 @@ public class TacticEngineTest : TestMethods
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
 	[TestMethod]
-	public void tactic19trace()
+	public void Tactic19trace()
 	{
+		gameBoard = LoadSudoku("Data/Test19.2.before.sud");
 
-		//Fill oneGameBoard.
-		oneGameBoard = LoadSudoku("Data/Test19.2.before.sud");
+		List<int> testTrace = new();
+		TacticEngine tacticEngine = new(new ValidateEngine());
 
-		List<int> testTrace = new List<int>();
-		TacticEngine oneTacticEngine = new TacticEngine(new ValidateEngine());
-
-		while (oneTacticEngine.HasApplicableTactic)
+		while (tacticEngine.HasApplicableTactic)
 		{
-			oneTacticEngine.ApplyTactic(oneGameBoard);
-			if (oneTacticEngine.TacticCount != 0)
+			tacticEngine.ApplyTactic(gameBoard);
+			if (tacticEngine.TacticCount != 0)
 			{
-				testTrace.Add(oneTacticEngine.TacticCount);
+				testTrace.Add(tacticEngine.TacticCount);
 			}
 		}
 
-
-		//Fill twoGameBoard.
-		GameBoard twoGameBoard = LoadSudoku("Data/Test19.2.before.sud");
-
-		List<int> compareTrace = TraceSolution(twoGameBoard);
+		List<int> compareTrace = TraceSolution(LoadSudoku("Data/Test19.2.before.sud"));
 
 		CollectionAssert.AreEqual(testTrace, compareTrace);
 	}

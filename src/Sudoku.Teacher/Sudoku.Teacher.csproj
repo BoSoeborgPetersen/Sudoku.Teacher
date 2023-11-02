@@ -14,11 +14,12 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<Using Include="CommunityToolkit.Mvvm.ComponentModel" />
 		<Using Include="Sudoku.Teacher.Model" />
 		<Using Include="Sudoku.Teacher.Engine" />
 		<Using Include="Sudoku.Teacher.ViewModel" />
 		<Using Include="Sudoku.Teacher.View" />
-		<Using Include="System.Xml.Serialization" />
+		<Using Include="System.Text.Json.Serialization" />
 		<Using Include="YamlDotNet.Serialization" />
 	</ItemGroup>
 	

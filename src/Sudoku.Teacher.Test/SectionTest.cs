@@ -7,52 +7,49 @@ namespace Sudoku.Teacher.Test;
 public class SectionTest
 {
     //Variable for holding the horizontal section to be tested.
-    private SectionH oneSectionH;
+    private SectionH sectionH;
 
     //Variable for holding the vertical section to be tested.
-    private SectionV oneSectionV;
+    private SectionV sectionV;
 
     //Constant for holding a GameBoard, which is given to the section initializers, which is required.
-    private static GameBoard oneGameBoard = new GameBoard();
+    private static GameBoard gameBoard = new();
 
     //Constant for holding the x position of the test horizontal section.
-    private static int hXPosition = 2;//0-2.
+    private static int sectionH_X = 2;//0-2.
 
     //Constant for holding the y position of the test horizontal section.
-    private static int hYPosition = 6;//0-8.
+    private static int sectionH_Y = 6;//0-8.
 
     //Constant for holding the x position of the test vertical section.
-    private static int vXPosition = 8;//0-8.
+    private static int sectionV_X = 8;//0-8.
 
     //Constant for holding the y position of the test vertical section.
-    private static int vYPosition = 0;//0-2.
+    private static int sectionV_Y = 0;//0-2.
 
     //Variable for holding the fields used to test the horizontal section.
-    private List<Field> oneList = new List<Field>();
+    private List<Field> sectionH_Fields = new();
 
     //Constant for holding the first field used to test the horizontal section.
-    private Field oneXField = new Field(oneGameBoard, hXPosition * 3 + 0, hYPosition);//hXPosition * 3 + 0, hYPosition.
+    private Field sectionH_Field1 = new(gameBoard, sectionH_X * 3 + 0, sectionH_Y);//hXPosition * 3 + 0, hYPosition.
 
     //Constant for holding the second field used to test the horizontal section.
-    private Field twoXField = new Field(oneGameBoard, hXPosition * 3 + 1, hYPosition);//hXPosition * 3 + 1, hYPosition.
+    private Field sectionH_Field2 = new(gameBoard, sectionH_X * 3 + 1, sectionH_Y);//hXPosition * 3 + 1, hYPosition.
 
     //Constant for holding the third field used to test the horizontal section.
-    private Field threeXField = new Field(oneGameBoard, hXPosition * 3 + 2, hYPosition);//hXPosition * 3 + 2, hYPosition.
+    private Field sectionH_Field3 = new(gameBoard, sectionH_X * 3 + 2, sectionH_Y);//hXPosition * 3 + 2, hYPosition.
 
     //Variable for holding the fields used to test the vertical section.
-    private List<Field> twoList = new List<Field>();
+    private List<Field> sectionV_Fields = new();
 
     //Constant for holding the first field used to test the vertical section.
-    private Field oneYField = new Field(oneGameBoard, vXPosition, vYPosition * 3 + 0);//vXPosition, vYPosition * 3 + 0.
+    private Field sectionV_Field1 = new(gameBoard, sectionV_X, sectionV_Y * 3 + 0);//vXPosition, vYPosition * 3 + 0.
 
     //Constant for holding the second field used to test the vertical section.
-    private Field twoYField = new Field(oneGameBoard, vXPosition, vYPosition * 3 + 1);//vXPosition, vYPosition * 3 + 1.
+    private Field sectionV_Field2 = new(gameBoard, sectionV_X, sectionV_Y * 3 + 1);//vXPosition, vYPosition * 3 + 1.
 
     //Constant for holding the third field used to test the vertical section.
-    private Field threeYField = new Field(oneGameBoard, vXPosition, vYPosition * 3 + 2);//vXPosition, vYPosition * 3 + 2.
-
-    //Variable for holding fields, used by the tests.
-    private List<Field> threeList = new List<Field>();
+    private Field sectionV_Field3 = new(gameBoard, sectionV_X, sectionV_Y * 3 + 2);//vXPosition, vYPosition * 3 + 2.
 
     /**
 	 * Creates the horizontal and vertical sections with the correct fields.
@@ -61,23 +58,14 @@ public class SectionTest
 
     public void SetUp()
     {
-        oneList.Add(oneXField);
-        oneList.Add(twoXField);
-        oneList.Add(threeXField);
-        oneSectionH = new SectionH(oneGameBoard, hXPosition, hYPosition, oneList);
-        twoList.Add(oneYField);
-        twoList.Add(twoYField);
-        twoList.Add(threeYField);
-        oneSectionV = new SectionV(oneGameBoard, vXPosition, vYPosition, twoList);
-    }
-
-    /**
-	 * Clears the list of fields used in the tests.
-	 */
-    [TestCleanup]
-    public void TearDown()
-    {
-        threeList.Clear();
+        sectionH_Fields.Add(sectionH_Field1);
+        sectionH_Fields.Add(sectionH_Field2);
+        sectionH_Fields.Add(sectionH_Field3);
+        sectionH = new SectionH(gameBoard, sectionH_X, sectionH_Y, sectionH_Fields);
+        sectionV_Fields.Add(sectionV_Field1);
+        sectionV_Fields.Add(sectionV_Field2);
+        sectionV_Fields.Add(sectionV_Field3);
+        sectionV = new SectionV(gameBoard, sectionV_X, sectionV_Y, sectionV_Fields);
     }
 
     /**
@@ -86,22 +74,22 @@ public class SectionTest
     [TestMethod]
     public void InitializationH()
     {
-        Assert.IsTrue(oneSectionH.GameBoard == oneGameBoard);
+        Assert.AreEqual(gameBoard, sectionH.GameBoard);
 
-        Assert.IsTrue(oneSectionH.X == hXPosition);
+        Assert.AreEqual(sectionH_X, sectionH.X);
 
-        Assert.IsTrue(oneSectionH.Y == hYPosition);
+        Assert.AreEqual(sectionH_Y, sectionH.Y);
 
-        Assert.IsTrue(oneSectionH.Fields[0] == oneXField);
-        Assert.IsTrue(oneSectionH.Fields[1] == twoXField);
-        Assert.IsTrue(oneSectionH.Fields[2] == threeXField);
+        Assert.AreEqual(sectionH_Field1, sectionH.Fields[0]);
+        Assert.AreEqual(sectionH_Field2, sectionH.Fields[1]);
+        Assert.AreEqual(sectionH_Field3, sectionH.Fields[2]);
 
-        threeList = oneSectionH.Fields;
-        Assert.IsTrue(threeList[0] == oneXField);
-        Assert.IsTrue(threeList[1] == twoXField);
-        Assert.IsTrue(threeList[2] == threeXField);
+        var fields = sectionH.Fields;
+        Assert.AreEqual(sectionH_Field1, fields[0]);
+        Assert.AreEqual(sectionH_Field2, fields[1]);
+        Assert.AreEqual(sectionH_Field3, fields[2]);
 
-        Assert.IsFalse(oneSectionH.Solved);
+        Assert.IsFalse(sectionH.Solved);
     }
 
     /**
@@ -110,22 +98,22 @@ public class SectionTest
     [TestMethod]
     public void InitializationV()
     {
-        Assert.IsTrue(oneSectionV.GameBoard == oneGameBoard);
+        Assert.AreEqual(gameBoard, sectionV.GameBoard);
 
-        Assert.IsTrue(oneSectionV.X == vXPosition);
+        Assert.AreEqual(sectionV_X, sectionV.X);
 
-        Assert.IsTrue(oneSectionV.Y == vYPosition);
+        Assert.AreEqual(sectionV_Y, sectionV.Y);
 
-        Assert.IsTrue(oneSectionV.Fields[0] == oneYField);
-        Assert.IsTrue(oneSectionV.Fields[1] == twoYField);
-        Assert.IsTrue(oneSectionV.Fields[2] == threeYField);
+        Assert.AreEqual(sectionV_Field1, sectionV.Fields[0]);
+        Assert.AreEqual(sectionV_Field2, sectionV.Fields[1]);
+        Assert.AreEqual(sectionV_Field3, sectionV.Fields[2]);
 
-        threeList = oneSectionV.Fields;
-        Assert.IsTrue(threeList[0] == oneYField);
-        Assert.IsTrue(threeList[1] == twoYField);
-        Assert.IsTrue(threeList[2] == threeYField);
+        var fields = sectionV.Fields;
+        Assert.AreEqual(sectionV_Field1, fields[0]);
+        Assert.AreEqual(sectionV_Field2, fields[1]);
+        Assert.AreEqual(sectionV_Field3, fields[2]);
 
-        Assert.IsFalse(oneSectionV.Solved);
+        Assert.IsFalse(sectionV.Solved);
     }
 
     /**
@@ -134,19 +122,16 @@ public class SectionTest
     [TestMethod]
     public void IsSolvedH()
     {
+        Assert.IsFalse(sectionH.Solved);
 
-        Assert.IsFalse(oneSectionH.Solved);
+        for (int i = 0; i < 3; i++)
+            sectionH.Fields[i].Final = new Random().Next();
 
-        for (int i = 0; i < (1 * 3); i++)
-        {
-            oneSectionH.Fields[i].Solved = true;
-        }
+        Assert.IsTrue(sectionH.Solved);
 
-        Assert.IsTrue(oneSectionH.Solved);
+        sectionH.Fields[0].Final = 0;
 
-        oneSectionH.Fields[0].Solved = false;
-
-        Assert.IsFalse(oneSectionH.Solved);
+        Assert.IsFalse(sectionH.Solved);
     }
 
     /**
@@ -155,19 +140,16 @@ public class SectionTest
     [TestMethod]
     public void IsSolvedV()
     {
-
-        Assert.IsFalse(oneSectionV.Solved);
+        Assert.IsFalse(sectionV.Solved);
 
         for (int i = 0; i < (3 * 1); i++)
-        {
-            oneSectionV.Fields[i].Solved = true;
-        }
+            sectionV.Fields[i].Final = new Random().Next();
 
-        Assert.IsTrue(oneSectionV.Solved);
+        Assert.IsTrue(sectionV.Solved);
 
-        oneSectionV.Fields[2].Solved = false;
+        sectionV.Fields[2].Final = 0;
 
-        Assert.IsFalse(oneSectionV.Solved);
+        Assert.IsFalse(sectionV.Solved);
     }
 
     /**
@@ -177,14 +159,14 @@ public class SectionTest
     [TestMethod]
     public void HasCandidateH()
     {
-        oneSectionH.Fields[1].RemoveCandidate(3);
-        oneSectionH.Fields[2].RemoveCandidate(3);
+        sectionH.Fields[1].RemoveCandidate(3);
+        sectionH.Fields[2].RemoveCandidate(3);
 
-        Assert.IsTrue(oneSectionH.HasCandidate(3));
+        Assert.IsTrue(sectionH.HasCandidate(3));
 
-        oneSectionH.Fields[0].RemoveCandidate(3);
+        sectionH.Fields[0].RemoveCandidate(3);
 
-        Assert.IsFalse(oneSectionH.HasCandidate(3));
+        Assert.IsFalse(sectionH.HasCandidate(3));
     }
 
     /**
@@ -194,14 +176,14 @@ public class SectionTest
     [TestMethod]
     public void HasCandidateV()
     {
-        oneSectionV.Fields[1].RemoveCandidate(3);
-        oneSectionV.Fields[2].RemoveCandidate(3);
+        sectionV.Fields[1].RemoveCandidate(3);
+        sectionV.Fields[2].RemoveCandidate(3);
 
-        Assert.IsTrue(oneSectionV.HasCandidate(3));
+        Assert.IsTrue(sectionV.HasCandidate(3));
 
-        oneSectionV.Fields[0].RemoveCandidate(3);
+        sectionV.Fields[0].RemoveCandidate(3);
 
-        Assert.IsFalse(oneSectionV.HasCandidate(3));
+        Assert.IsFalse(sectionV.HasCandidate(3));
     }
 
     /**
@@ -210,11 +192,11 @@ public class SectionTest
     [TestMethod]
     public void RemoveCandidateH()
     {
-        Assert.IsTrue(oneSectionH.HasCandidate(5));
+        Assert.IsTrue(sectionH.HasCandidate(5));
 
-        oneSectionH.RemoveCandidate(5);
+        sectionH.RemoveCandidate(5);
 
-        Assert.IsFalse(oneSectionH.HasCandidate(5));
+        Assert.IsFalse(sectionH.HasCandidate(5));
     }
 
     /**
@@ -223,11 +205,11 @@ public class SectionTest
     [TestMethod]
     public void RemoveCandidateV()
     {
-        Assert.IsTrue(oneSectionV.HasCandidate(5));
+        Assert.IsTrue(sectionV.HasCandidate(5));
 
-        oneSectionV.RemoveCandidate(5);
+        sectionV.RemoveCandidate(5);
 
-        Assert.IsFalse(oneSectionV.HasCandidate(5));
+        Assert.IsFalse(sectionV.HasCandidate(5));
     }
 
     /**
@@ -237,16 +219,12 @@ public class SectionTest
     public void SetColorH()
     {
         for (int i = 0; i < 3; i++)
-        {
-            Assert.IsFalse(oneSectionH.Fields[i].Color == 2);
-        }
+            Assert.AreNotEqual(2, sectionH.Fields[i].Color);
 
-        oneSectionH.SetColor(2);
+        sectionH.SetColor(2);
 
         for (int i = 0; i < 3; i++)
-        {
-            Assert.IsTrue(oneSectionH.Fields[i].Color == 2);
-        }
+            Assert.AreEqual(2, sectionH.Fields[i].Color);
     }
 
     /**
@@ -256,16 +234,12 @@ public class SectionTest
     public void SetColorV()
     {
         for (int i = 0; i < 3; i++)
-        {
-            Assert.IsFalse(oneSectionV.Fields[i].Color == 2);
-        }
+            Assert.AreNotEqual(2, sectionV.Fields[i].Color);
 
-        oneSectionV.SetColor(2);
+        sectionV.SetColor(2);
 
         for (int i = 0; i < 3; i++)
-        {
-            Assert.IsTrue(oneSectionV.Fields[i].Color == 2);
-        }
+            Assert.AreEqual(2, sectionV.Fields[i].Color);
     }
 
     /**
@@ -275,27 +249,23 @@ public class SectionTest
     public void SetCandidateColorH()
     {
         for (int i = 0; i < 3; i++)
-        {
-            Assert.IsFalse(oneSectionH.Fields[i].CandidateColor(3) == 1);
-        }
+            Assert.AreNotEqual(1, sectionH.Fields[i].CandidateColor(3));
 
-        oneSectionH.SetCandidateColor(3, 1);
+        sectionH.SetCandidateColor(3, 1);
+
+        for (int i = 0; i < 3; i++)
+            Assert.AreEqual(1, sectionH.Fields[i].CandidateColor(3));
+
+        sectionH.SetCandidateColor(3, 0);
+
+        sectionH.Fields[1].SetSolved(4);
+
+        sectionH.SetCandidateColor(3, 1);
 
         for (int i = 0; i < 3; i++)
         {
-            Assert.IsTrue(oneSectionH.Fields[i].CandidateColor(3) == 1);
-        }
-
-        oneSectionH.SetCandidateColor(3, 0);
-
-        oneSectionH.Fields[1].SetSolved(4);
-
-        oneSectionH.SetCandidateColor(3, 1);
-
-        for (int i = 0; i < 3; i++)
-        {
-            if (i == 1) { Assert.IsFalse(oneSectionH.Fields[i].CandidateColor(3) == 1); }
-            if (i != 1) { Assert.IsTrue(oneSectionH.Fields[i].CandidateColor(3) == 1); }
+            if (i == 1) Assert.AreNotEqual(1, sectionH.Fields[i].CandidateColor(3));
+            if (i != 1) Assert.AreEqual(1, sectionH.Fields[i].CandidateColor(3));
         }
     }
 
@@ -306,27 +276,23 @@ public class SectionTest
     public void SetCandidateColorV()
     {
         for (int i = 0; i < 3; i++)
-        {
-            Assert.IsFalse(oneSectionV.Fields[i].CandidateColor(3) == 1);
-        }
+            Assert.AreNotEqual(1, sectionV.Fields[i].CandidateColor(3));
 
-        oneSectionV.SetCandidateColor(3, 1);
+        sectionV.SetCandidateColor(3, 1);
+
+        for (int i = 0; i < 3; i++)
+            Assert.AreEqual(1, sectionV.Fields[i].CandidateColor(3));
+
+        sectionV.SetCandidateColor(3, 0);
+
+        sectionV.Fields[1].SetSolved(4);
+
+        sectionV.SetCandidateColor(3, 1);
 
         for (int i = 0; i < 3; i++)
         {
-            Assert.IsTrue(oneSectionV.Fields[i].CandidateColor(3) == 1);
-        }
-
-        oneSectionV.SetCandidateColor(3, 0);
-
-        oneSectionV.Fields[1].SetSolved(4);
-
-        oneSectionV.SetCandidateColor(3, 1);
-
-        for (int i = 0; i < 3; i++)
-        {
-            if (i == 1) { Assert.IsFalse(oneSectionV.Fields[i].CandidateColor(3) == 1); }
-            if (i != 1) { Assert.IsTrue(oneSectionV.Fields[i].CandidateColor(3) == 1); }
+            if (i == 1) Assert.AreNotEqual(1, sectionV.Fields[i].CandidateColor(3));
+            if (i != 1) Assert.AreEqual(1, sectionV.Fields[i].CandidateColor(3));
         }
     }
 
@@ -336,11 +302,11 @@ public class SectionTest
     [TestMethod]
     public void GetLineH()
     {
-        Line oneLine = oneSectionH.Line;
+        Line line = sectionH.Line;
 
-        Assert.IsTrue(oneLine is Row);
+        Assert.IsTrue(line is Row);
 
-        Assert.IsTrue(oneLine.Position == hYPosition);
+        Assert.AreEqual(sectionH_Y, line.Position);
     }
 
     /**
@@ -349,10 +315,10 @@ public class SectionTest
     [TestMethod]
     public void GetLineV()
     {
-        Line oneLine = oneSectionV.Line;
+        Line line = sectionV.Line;
 
-        Assert.IsTrue(oneLine is Column);
+        Assert.IsTrue(line is Column);
 
-        Assert.IsTrue(oneLine.Position == vXPosition);
+        Assert.AreEqual(sectionV_X, line.Position);
     }
 }

@@ -20,20 +20,20 @@ public class ConstraintGraphSearchEngine
     /// <summary>
     /// <returns>the number of solutions counted so far</returns>
     /// </summary>
-    public int SolutionsCount { get { return solutionCount; } }
+    public int SolutionsCount => solutionCount;
     /// <summary>
     /// <returns>an integer 2 d array containing a possible solution (if any)</returns>
     /// </summary>
-    public int[,] Solution { get { return solution; } }
+    public int[,] Solution => solution;
     /// <summary>
     /// <returns>the times, the algorithm backtracked to find find all found solutions</returns>
     /// </summary>
-    public int BackTraceSteps { get { return backTraceSteps; } }
-    public bool HasEndedCalculation { get { return hasEndedCalculation; } }
+    public int BackTraceSteps => backTraceSteps;
+    public bool HasEndedCalculation => hasEndedCalculation;
     /// <summary>
     /// <returns>the total amount of unique states visited in all search-graphs.</returns>
     /// </summary>
-    public long StatesExpanded { get { return statesExpanded; } }
+    public long StatesExpanded => statesExpanded;
 
     /// <summary>
     /// <param name="sudoku">a integer 2d array, containing the sudoku to be solved.</param>

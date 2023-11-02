@@ -22,7 +22,7 @@ public class TacticEngine
 
     public void ResetTacticsCount() => TacticsCount = Enumerable.Repeat(0, 19).ToList();
     //private void ColorBlock(Block block, int color) => block.Fields.ForEach(f => f.Color = color);
-    public string TacticName(int number) => number == (NumberOfTactics + 1) ? "STUCK!!!" : TacticsName[number - 1];
+    public string TacticName(int number) => number == 0 ? "" : number == (NumberOfTactics + 1) ? "STUCK!!!" : TacticsName[number - 1];
 
     public TacticEngine(ValidateEngine _validateEngine)
     {
@@ -44,7 +44,7 @@ public class TacticEngine
         if (gameBoardLog.Any())
         {
             int tacticCounter = tacticCounterLog.Pop();
-            //LastTacticNumber = tacticCounter;
+            LastTacticNumber = tacticCounter;
             TacticCounter = tacticCounter;
             TacticsCount = tacticsCountLog.Pop();
             gameBoard = gameBoardLog.Pop();
@@ -55,6 +55,10 @@ public class TacticEngine
     public bool ApplyTactic(GameBoard gameBoard)
     {
         bool result = false;
+
+        gameBoardLog.Push(gameBoard.Copy);
+        tacticsCountLog.Push(TacticsCount.ToList());
+        tacticCounterLog.Push(TacticCounter);
 
         while (!result && TacticCounter != NumberOfTactics + 1)
         {
@@ -82,12 +86,12 @@ public class TacticEngine
 
             if (result)
             {
-                if (justColor)
-                {
-                    gameBoardLog.Push(gameBoard.Copy);
-                    tacticsCountLog.Push(TacticsCount);
-                    tacticCounterLog.Push(TacticCounter);
-                }
+                //if (justColor)
+                //{
+                //    gameBoardLog.Push(gameBoard.Copy);
+                //    tacticsCountLog.Push(TacticsCount);
+                //    tacticCounterLog.Push(TacticCounter);
+                //}
 
                 if (justColor || validateEngine.ValidateGameBoard(copyGameBoard))
                 {
@@ -120,27 +124,17 @@ public class TacticEngine
 
             if (TacticCounter == 1) { justColor = true; }
 
-            if (!result) { TacticCounter++; LastTacticNumber = 20; }
+            //if (!result) { TacticCounter++; LastTacticNumber = 20; }
+            if (!result) { TacticCounter++; }
         }
 
         return result;
     }
 
-    private List<int> BlockCount(Block block)
-    {
-        List<int> list = new() { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-        foreach (Field f in block.Fields.Where(x => !x.Solved))
-            foreach (int i in f.CandidatesList)
-                list[i - 1] += 1;
-        return list;
-    }
-
-    private List<int> Numbers() { return Enumerable.Range(1, 9).ToList(); }
+    private IEnumerable<int> Numbers() => Enumerable.Range(1, 9);
 
     private bool HasStrongLink(GameBoard gameBoard, Field f1, Field f2, int v)
     {
-        //return !f1.Solved && !f2.Solved && f1.SameBlock(f2);
-
         Block b = null;
         if (!f1.Solved && !f2.Solved)
         {
@@ -150,8 +144,8 @@ public class TacticEngine
             if (b != null)
             {
                 bool otherPos = false;
-                foreach (Field f in b.Fields)
-                    if (!f.Solved && f != f1 && f != f2 && f.HasCandidate(v)) otherPos = true;
+                foreach (Field f in b.UnsolvedFields)
+                    if (f != f1 && f != f2 && f.HasCandidate(v)) otherPos = true;
                 if (!otherPos) return true;
             }
         }
@@ -161,7 +155,7 @@ public class TacticEngine
     private List<List<Field>> Chains(GameBoard gameBoard, int number)
     {
         List<List<Field>> chains = new();
-        foreach (Field f1 in gameBoard.Fields.Where(x => !x.Solved && x.HasCandidate(number)))
+        foreach (Field f1 in gameBoard.UnsolvedFields.Where(f => f.HasCandidate(number)))
         {
             bool added = false;
             bool addToChain = false;
@@ -240,7 +234,7 @@ public class TacticEngine
             {
                 foreach (Field f2 in chain1)
                 {
-                    if (f2.ArrayPosition > f1.ArrayPosition && f1.Color == f2.Color && f1.HasWeakLink(f2))
+                    if (f2.ArrayPosition > f1.ArrayPosition && f1.Color == f2.Color && f1.SameBlock(f2))
                     {
                         foreach (Field f3 in chain1)
                         {
@@ -274,9 +268,9 @@ public class TacticEngine
                     {
                         if (f2.ArrayPosition > f1.ArrayPosition && f1.Color == ((f2.Color % 2) + 1))
                         {
-                            foreach (Field f3 in gameBoard.Fields)
+                            foreach (Field f3 in gameBoard.UnsolvedFields)
                             {
-                                if (!f3.Solved && f3.HasCandidate(number) && f1.HasWeakLink(f3) && f2.HasWeakLink(f3) && !chain1.Contains(f3))
+                                if (f3.HasCandidate(number) && f1.SameBlock(f3) && f2.SameBlock(f3) && !chain1.Contains(f3))
                                 {
                                     //f3.SetCandidateColor(number, Mux(color, 2));
                                     f3.SetCandidateColor(number, color ? 2 : 0);
@@ -294,7 +288,7 @@ public class TacticEngine
 
             if (changeDone)
             {
-                foreach (Field f3 in gameBoard.Fields.Where(x => !x.Solved && chain1.Contains(x)))
+                foreach (Field f3 in gameBoard.UnsolvedFields.Where(f => chain1.Contains(f)))
                 {
                     if (!color) f3.Color = 0;
                     f3.SetCandidateColor(number, color ? 3 : 0);
@@ -304,7 +298,7 @@ public class TacticEngine
             }
             if (!keepColor)
             {
-                foreach (Field f1 in gameBoard.Fields.Where(x => !x.Solved)) f1.Color = 0;
+                foreach (Field f1 in gameBoard.UnsolvedFields) f1.Color = 0;
             }
         }
 
@@ -318,11 +312,11 @@ public class TacticEngine
 
         foreach (Line l in lines)
         {
-            foreach (Field f in l.Fields.Where(x => !x.Solved && x.HasCandidate(number)))
+            foreach (Field f in l.UnsolvedFields.Where(f => f.HasCandidate(number)))
             {
-                if (!oppositeLines.Contains(gameBoard.Line(l.GetType() == typeof(Column), f.Position(l.GetType() == typeof(Row)))))
+                if (!oppositeLines.Contains(gameBoard.Line(l is Column, f.Position(l is Row))))
                 {
-                    oppositeLines.Add(gameBoard.Line(l.GetType() == typeof(Column), f.Position(l.GetType() == typeof(Row))));
+                    oppositeLines.Add(gameBoard.Line(l is Column, f.Position(l is Row)));
                 }
             }
         }
@@ -338,12 +332,9 @@ public class TacticEngine
     {
         bool changeDone = false;
 
-        //foreach (Field f1 in gameBoard.Fields.Where(x => x.Solved))
-        //    foreach (Field f2 in f1.Blocks.Aggregate(new List<Field>(), (x, y) => x.Union(y.Fields.Where(z => !z.Solved && y.HasCandidate(f1.Final) && z != f1)).ToList())) { f2.RemoveCandidate(f1.Final); changeDone = true; }
-
-        foreach (Block b in gameBoard.Blocks.Where(x => !x.Solved))
-            foreach (Field f1 in b.Fields.Where(x => x.Solved))
-                foreach (Field f2 in b.Fields.Where(y => !y.Solved && y.HasCandidate(f1.Final) && y != f1)) { f2.RemoveCandidate(f1.Final); changeDone = true; }
+        foreach (Block b in gameBoard.UnsolvedBlocks)
+            foreach (Field f1 in b.SolvedFields)
+                foreach (Field f2 in b.UnsolvedFields.Where(y => y.HasCandidate(f1.Final) && y != f1)) { f2.RemoveCandidate(f1.Final); changeDone = true; }
 
         LastTacticDescription = "For hver søjle, række og boks, blev kandidaterne fjernet for de tal der var løsningen til nogen af felterne.";
         return changeDone;
@@ -354,7 +345,7 @@ public class TacticEngine
     /// </summary>
     public bool Tactic2(GameBoard gameBoard, bool color)
     {
-        foreach (Field f in gameBoard.Fields.Where(x => !x.Solved && x.CandidateCount == 1))
+        foreach (Field f in gameBoard.UnsolvedFields.Where(f => f.CandidateCount == 1))
         {
             //f.SetCandidateColor(f.CandidatesList.First(), Mux(color, 1));
             f.SetCandidateColor(f.CandidatesList.First(), color ? 1 : 0);
@@ -371,13 +362,13 @@ public class TacticEngine
     /// </summary>
     public bool Tactic3(GameBoard gameBoard, bool color)
     {
-        foreach (Block b in gameBoard.Blocks.Where(x => !x.Solved))
+        foreach (Block b in gameBoard.UnsolvedBlocks)
         {
-            List<int> oneList = BlockCount(b);
+            var candidatesCount = b.CandidatesCount();
 
-            foreach (int n in Numbers().Where(x => oneList[x - 1] == 1))
+            foreach (int n in Numbers().Where(x => candidatesCount[x - 1] == 1))
             {
-                foreach (Field f in b.Fields.Where(x => !x.Solved && x.HasCandidate(n)))
+                foreach (Field f in b.UnsolvedFields.Where(f => f.HasCandidate(n)))
                 {
                     f.SetCandidateColor(n, color ? 1 : 0);
                     b.SetColor(color ? 1 : 0);
@@ -400,13 +391,13 @@ public class TacticEngine
     {
         bool changeDone = false;
 
-        foreach (Block b in gameBoard.Blocks.Where(x => !x.Solved))
+        foreach (Block b in gameBoard.UnsolvedBlocks)
         {
-            foreach (Field f1 in b.Fields.Where(x => !x.Solved && x.CandidateCount == 2))
+            foreach (Field f1 in b.UnsolvedFields.Where(f => f.CandidateCount == 2))
             {
-                foreach (Field f2 in b.Fields.Where(x => x != f1 && !x.Solved && x.CandidateCount == 2 && x.CandidatesList.All(y => f1.CandidatesList.Contains(y))))
+                foreach (Field f2 in b.UnsolvedFields.Where(x => x != f1 && x.CandidateCount == 2 && x.CandidatesList.All(y => f1.CandidatesList.Contains(y))))
                 {
-                    foreach (Field f3 in b.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x.HasAtLeastCandidateCount(f1.CandidatesList, 1)))
+                    foreach (Field f3 in b.UnsolvedFields.Where(x => x != f1 && x != f2 && x.HasAtLeastCandidateCount(f1.CandidatesList, 1)))
                     {
                         f3.SetCandidatesColor(f1.CandidatesList, color ? 2 : 0);
 
@@ -435,18 +426,18 @@ public class TacticEngine
     /// </summary>
     public bool Tactic5(GameBoard gameBoard, bool color)
     {
-        foreach (Block b in gameBoard.Blocks.Where(x => !x.Solved))
+        foreach (Block b in gameBoard.UnsolvedBlocks)
         {
-            List<int> oneCountList = BlockCount(b);
+            List<int> oneCountList = b.CandidatesCount();
 
             foreach (int i in Numbers().Where(x => oneCountList[x - 1] == 2))
             {
                 foreach (int j in Numbers().Where(x => x != i && oneCountList[x - 1] == 2))
                 {
                     List<int> oneNumberList = new() { i, j };
-                    foreach (Field f1 in b.Fields.Where(x => !x.Solved && oneNumberList.All(y => x.CandidatesList.Contains(y))))
+                    foreach (Field f1 in b.UnsolvedFields.Where(x => oneNumberList.All(y => x.CandidatesList.Contains(y))))
                     {
-                        foreach (Field f2 in b.Fields.Where(x => f1 != x && !x.Solved && oneNumberList.All(y => x.CandidatesList.Contains(y)) && (x.HasAtLeastReversedCandidateCount(oneNumberList, 1) || f1.HasAtLeastReversedCandidateCount(oneNumberList, 1))))
+                        foreach (Field f2 in b.UnsolvedFields.Where(x => f1 != x && oneNumberList.All(y => x.CandidatesList.Contains(y)) && (x.HasAtLeastReversedCandidateCount(oneNumberList, 1) || f1.HasAtLeastReversedCandidateCount(oneNumberList, 1))))
                         {
                             f1.SetReversedCandidatesColor(oneNumberList, color ? 2 : 0);
                             f2.SetReversedCandidatesColor(oneNumberList, color ? 2 : 0);
@@ -454,8 +445,8 @@ public class TacticEngine
                             f2.SetCandidatesColor(oneNumberList, color ? 3 : 0);
                             b.SetColor(color ? 1 : 0);
 
-                            if (!color) f1.RemoveReversedCandidates(oneNumberList);
-                            if (!color) f2.RemoveReversedCandidates(oneNumberList);
+                            if (!color) f1.KeepCandidates(oneNumberList);
+                            if (!color) f2.KeepCandidates(oneNumberList);
                             return true;
                         }
                     }
@@ -473,15 +464,15 @@ public class TacticEngine
     {
         bool changeDone = false;
 
-        foreach (Block b in gameBoard.Blocks.Where(x => !x.Solved))
+        foreach (Block b in gameBoard.UnsolvedBlocks)
         {
-            foreach (Field f1 in b.Fields.Where(x => !x.Solved && x.CandidateCount <= 3))
+            foreach (Field f1 in b.UnsolvedFields.Where(x => x.CandidateCount <= 3))
             {
-                foreach (Field f2 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f1.ArrayPosition && x.CandidateCount <= 3 && f1.CandidatesList.Union(x.CandidatesList).Count() <= 3))
+                foreach (Field f2 in b.UnsolvedFields.Where(x => x.ArrayPosition > f1.ArrayPosition && x.CandidateCount <= 3 && f1.CandidatesList.Union(x.CandidatesList).Count() <= 3))
                 {
-                    foreach (Field f3 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f2.ArrayPosition && x.CandidateCount <= 3 && f1.CandidatesList.Union(f2.CandidatesList).Union(x.CandidatesList).Count() == 3))
+                    foreach (Field f3 in b.UnsolvedFields.Where(x => x.ArrayPosition > f2.ArrayPosition && x.CandidateCount <= 3 && f1.CandidatesList.Union(f2.CandidatesList).Union(x.CandidatesList).Count() == 3))
                     {
-                        foreach (Field f4 in b.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x.HasAtLeastCandidateCount(f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).ToList(), 1)))
+                        foreach (Field f4 in b.UnsolvedFields.Where(x => x != f1 && x != f2 && x != f3 && x.HasAtLeastCandidateCount(f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).ToList(), 1)))
                         {
                             f4.SetCandidatesColor(f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).ToList(), color ? 2 : 0);
 
@@ -513,9 +504,9 @@ public class TacticEngine
     {
         bool changeDone = false;
 
-        foreach (Block b in gameBoard.Blocks.Where(x => !x.Solved))
+        foreach (Block b in gameBoard.UnsolvedBlocks)
         {
-            List<int> oneCountList = BlockCount(b);
+            List<int> oneCountList = b.CandidatesCount();
 
             foreach (int i in Numbers().Where(x => oneCountList[x - 1] >= 2 && oneCountList[x - 1] <= 3))
             {
@@ -528,7 +519,7 @@ public class TacticEngine
                         int fieldCount = 0;
                         int otherFieldCount = 0;
 
-                        foreach (Field f1 in b.Fields.Where(x => !x.Solved && x.HasAtLeastCandidateCount(oneNumberList, 1)))
+                        foreach (Field f1 in b.UnsolvedFields.Where(x => x.HasAtLeastCandidateCount(oneNumberList, 1)))
                         {
                             fieldCount++;
                             if (f1.HasAtLeastReversedCandidateCount(oneNumberList, 1)) otherFieldCount++;
@@ -536,12 +527,12 @@ public class TacticEngine
 
                         if (fieldCount == 3 && otherFieldCount != 0)
                         {
-                            foreach (Field f1 in b.Fields.Where(x => !x.Solved && x.HasAtLeastCandidateCount(oneNumberList, 1)))
+                            foreach (Field f1 in b.UnsolvedFields.Where(x => x.HasAtLeastCandidateCount(oneNumberList, 1)))
                             {
                                 f1.SetCandidatesColor(oneNumberList, color ? 3 : 0);
                                 f1.SetReversedCandidatesColor(oneNumberList, color ? 2 : 0);
 
-                                if (!color) f1.RemoveReversedCandidates(oneNumberList);
+                                if (!color) f1.KeepCandidates(oneNumberList);
                                 changeDone = true;
                             }
                             if (changeDone)
@@ -565,17 +556,17 @@ public class TacticEngine
     {
         bool changeDone = false;
 
-        foreach (Block b in gameBoard.Blocks.Where(x => !x.Solved))
+        foreach (Block b in gameBoard.UnsolvedBlocks)
         {
-            foreach (Field f1 in b.Fields.Where(x => !x.Solved && x.CandidateCount <= 4))
+            foreach (Field f1 in b.UnsolvedFields.Where(x => x.CandidateCount <= 4))
             {
-                foreach (Field f2 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f1.ArrayPosition && x.CandidateCount <= 4 && f1.CandidatesList.Union(x.CandidatesList).Count() <= 4))
+                foreach (Field f2 in b.UnsolvedFields.Where(x => x.ArrayPosition > f1.ArrayPosition && x.CandidateCount <= 4 && f1.CandidatesList.Union(x.CandidatesList).Count() <= 4))
                 {
-                    foreach (Field f3 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f2.ArrayPosition && x.CandidateCount <= 4 && f1.CandidatesList.Union(f2.CandidatesList).Union(x.CandidatesList).Count() <= 4))
+                    foreach (Field f3 in b.UnsolvedFields.Where(x => x.ArrayPosition > f2.ArrayPosition && x.CandidateCount <= 4 && f1.CandidatesList.Union(f2.CandidatesList).Union(x.CandidatesList).Count() <= 4))
                     {
-                        foreach (Field f4 in b.Fields.Where(x => !x.Solved && x.ArrayPosition > f3.ArrayPosition && x.CandidateCount <= 4 && f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).Union(x.CandidatesList).Count() == 4))
+                        foreach (Field f4 in b.UnsolvedFields.Where(x => x.ArrayPosition > f3.ArrayPosition && x.CandidateCount <= 4 && f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).Union(x.CandidatesList).Count() == 4))
                         {
-                            foreach (Field fiveField in b.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x != f4 && x.HasAtLeastCandidateCount(f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).Union(f4.CandidatesList).ToList(), 1)))
+                            foreach (Field fiveField in b.UnsolvedFields.Where(x => x != f1 && x != f2 && x != f3 && x != f4 && x.HasAtLeastCandidateCount(f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).Union(f4.CandidatesList).ToList(), 1)))
                             {
                                 fiveField.SetCandidatesColor(f1.CandidatesList.Union(f2.CandidatesList).Union(f3.CandidatesList).Union(f4.CandidatesList).ToList(), color ? 2 : 0);
 
@@ -609,9 +600,9 @@ public class TacticEngine
     {
         bool changeDone = false;
 
-        foreach (Block oneBlock in gameBoard.Blocks.Where(x => !x.Solved))
+        foreach (Block oneBlock in gameBoard.UnsolvedBlocks)
         {
-            List<int> oneCountList = BlockCount(oneBlock);
+            List<int> oneCountList = oneBlock.CandidatesCount();
 
             foreach (int i in Numbers().Where(x => oneCountList[x - 1] >= 2 && oneCountList[x - 1] <= 4))
             {
@@ -626,7 +617,7 @@ public class TacticEngine
                             int fieldCount = 0;
                             int otherFieldCount = 0;
 
-                            foreach (Field f1 in oneBlock.Fields.Where(x => !x.Solved && x.HasAtLeastCandidateCount(oneNumberList, 1)))
+                            foreach (Field f1 in oneBlock.UnsolvedFields.Where(x => x.HasAtLeastCandidateCount(oneNumberList, 1)))
                             {
                                 fieldCount++;
                                 if (f1.HasAtLeastReversedCandidateCount(oneNumberList, 1)) otherFieldCount++;
@@ -634,12 +625,12 @@ public class TacticEngine
 
                             if (fieldCount == 4 && otherFieldCount != 0)
                             {
-                                foreach (Field f1 in oneBlock.Fields.Where(x => !x.Solved && x.HasAtLeastCandidateCount(oneNumberList, 1)))
+                                foreach (Field f1 in oneBlock.UnsolvedFields.Where(x => x.HasAtLeastCandidateCount(oneNumberList, 1)))
                                 {
                                     f1.SetCandidatesColor(oneNumberList, color ? 3 : 0);
                                     f1.SetReversedCandidatesColor(oneNumberList, color ? 2 : 0);
 
-                                    if (!color) f1.RemoveReversedCandidates(oneNumberList);
+                                    if (!color) f1.KeepCandidates(oneNumberList);
                                     changeDone = true;
                                 }
                                 if (changeDone)
@@ -665,7 +656,7 @@ public class TacticEngine
     {
         bool changeDone = false;
 
-        foreach (Line l1 in gameBoard.Lines.Where(x => !x.Solved))
+        foreach (Line l1 in gameBoard.UnsolvedLines)
         {
             foreach (int i in Numbers().Where(x => !l1.HasFinal(x)))
             {
@@ -718,7 +709,7 @@ public class TacticEngine
     {
         bool changeDone = false;
 
-        foreach (Box b1 in gameBoard.Boxes.Where(x => !x.Solved))
+        foreach (Box b1 in gameBoard.UnsolvedBoxes)
         {
             foreach (int i in Numbers().Where(x => !b1.HasFinal(x)))
             {
@@ -795,13 +786,13 @@ public class TacticEngine
     {
         bool changeDone = false;
 
-        foreach (Line l1 in gameBoard.Lines.Where(x => !x.Solved))
+        foreach (Line l1 in gameBoard.UnsolvedLines)
         {
-            foreach (Line l2 in gameBoard.Lines.Where(x => !x.Solved && x.Position > l1.Position && l1.GetType() == x.GetType()))
+            foreach (Line l2 in gameBoard.UnsolvedLines.Where(x => x.Position > l1.Position && l1.GetType() == x.GetType()))
             {
                 List<Line> lines = new() { l1, l2 };
-                List<int> countList1 = BlockCount(l1);
-                List<int> countList2 = BlockCount(l2);
+                List<int> countList1 = l1.CandidatesCount();
+                List<int> countList2 = l2.CandidatesCount();
                 foreach (int i in Numbers().Where(x => countList1[x - 1] == 2 && countList2[x - 1] == 2))
                 {
                     List<Line> oppositeLines = OppositeLines(gameBoard, lines, i);
@@ -810,9 +801,9 @@ public class TacticEngine
                     {
                         foreach (Line aLine in oppositeLines.Where(x => !x.Solved))
                         {
-                            foreach (Field oneField in aLine.Fields)
+                            foreach (Field oneField in aLine.UnsolvedFields)
                             {
-                                if (!oneField.Solved && oneField.Position(l1.GetType() == typeof(Column)) != l1.Position && oneField.Position(l1.GetType() == typeof(Column)) != l2.Position && oneField.HasCandidate(i))
+                                if (oneField.Position(l1 is Column) != l1.Position && oneField.Position(l1 is Column) != l2.Position && oneField.HasCandidate(i))
                                 {
                                     oneField.SetCandidateColor(i, color ? 2 : 0);
 
@@ -831,7 +822,7 @@ public class TacticEngine
                         {
                             aLine.SetColor(color ? 1 : 0);
 
-                            foreach (Field oneField in aLine.Fields.Where(x => !x.Solved && x.HasCandidate(i))) oneField.SetCandidateColor(i, color ? 3 : 0);
+                            foreach (Field oneField in aLine.UnsolvedFields.Where(x => x.HasCandidate(i))) oneField.SetCandidateColor(i, color ? 3 : 0);
                         }
 
                         return true;
@@ -858,9 +849,9 @@ public class TacticEngine
                 foreach (Line l3 in gameBoard.Lines.Where(x => x.Position > l2.Position && l2.GetType() == x.GetType()))
                 {
                     List<Line> theLines = new() { l1, l2, l3 };
-                    List<int> oneCountList = BlockCount(l1);
-                    List<int> twoCountList = BlockCount(l2);
-                    List<int> threeCountList = BlockCount(l3);
+                    List<int> oneCountList = l1.CandidatesCount();
+                    List<int> twoCountList = l2.CandidatesCount();
+                    List<int> threeCountList = l3.CandidatesCount();
                     foreach (int i in Numbers().Where(x => oneCountList[x - 1] >= 1 && twoCountList[x - 1] >= 1 && threeCountList[x - 1] >= 1 && oneCountList[x - 1] <= 3 && twoCountList[x - 1] <= 3 && threeCountList[x - 1] <= 3))
                     {
                         List<Line> oppositeLines = OppositeLines(gameBoard, theLines, i);
@@ -869,7 +860,7 @@ public class TacticEngine
                         {
                             foreach (Line l in oppositeLines.Where(x => !x.Solved))
                             {
-                                foreach (Field f in l.Fields.Where(x => !x.Solved && x.Position(l1.GetType() == typeof(Column)) != l1.Position && x.Position(l1.GetType() == typeof(Column)) != l2.Position && x.Position(l1.GetType() == typeof(Column)) != l3.Position && x.HasCandidate(i)))
+                                foreach (Field f in l.UnsolvedFields.Where(x => x.Position(l1 is Column) != l1.Position && x.Position(l1 is Column) != l2.Position && x.Position(l1.GetType() == typeof(Column)) != l3.Position && x.HasCandidate(i)))
                                 {
                                     f.SetCandidateColor(i, color ? 2 : 0);
 
@@ -886,7 +877,7 @@ public class TacticEngine
                             {
                                 l.SetColor(color ? 1 : 0);
 
-                                foreach (Field f in l.Fields.Where(x => !x.Solved && x.HasCandidate(i))) f.SetCandidateColor(i, color ? 3 : 0);
+                                foreach (Field f in l.UnsolvedFields.Where(x => x.HasCandidate(i))) f.SetCandidateColor(i, color ? 3 : 0);
                             }
 
                             return true;
@@ -916,10 +907,10 @@ public class TacticEngine
                     foreach (Line l4 in gameBoard.Lines.Where(x => x.Position > l3.Position && l3.GetType() == x.GetType()))
                     {
                         List<Line> theLines = new() { l1, l2, l3, l4 };
-                        List<int> oneCountList = BlockCount(l1);
-                        List<int> twoCountList = BlockCount(l2);
-                        List<int> threeCountList = BlockCount(l3);
-                        List<int> fourCountList = BlockCount(l4);
+                        List<int> oneCountList = l1.CandidatesCount();
+                        List<int> twoCountList = l2.CandidatesCount( );
+                        List<int> threeCountList = l3.CandidatesCount();
+                        List<int> fourCountList = l4.CandidatesCount();
                         for (int i = 1; i <= 9; i++)
                         {
                             if (oneCountList[i - 1] >= 1 && twoCountList[i - 1] >= 1 && threeCountList[i - 1] >= 1 && fourCountList[i - 1] >= 1 && oneCountList[i - 1] <= 4 && twoCountList[i - 1] <= 4 && threeCountList[i - 1] <= 4 && fourCountList[i - 1] <= 4)
@@ -930,7 +921,7 @@ public class TacticEngine
                                 {
                                     foreach (Line l in oppositeLines.Where(x => !x.Solved))
                                     {
-                                        foreach (Field f in l.Fields.Where(x => !x.Solved && x.Position(l1.GetType() == typeof(Column)) != l1.Position && x.Position(l1.GetType() == typeof(Column)) != l2.Position && x.Position(l1.GetType() == typeof(Column)) != l3.Position && x.Position(l1.GetType() == typeof(Column)) != l4.Position && x.HasCandidate(i)))
+                                        foreach (Field f in l.UnsolvedFields.Where(x => x.Position(l1 is Column) != l1.Position && x.Position(l1 is Column) != l2.Position && x.Position(l1.GetType() == typeof(Column)) != l3.Position && x.Position(l1.GetType() == typeof(Column)) != l4.Position && x.HasCandidate(i)))
                                         {
                                             f.SetCandidateColor(i, color ? 2 : 0);
 
@@ -947,7 +938,7 @@ public class TacticEngine
                                     {
                                         l.SetColor(color ? 1 : 0);
 
-                                        foreach (Field oneField in l.Fields.Where(x => !x.Solved && x.HasCandidate(i))) oneField.SetCandidateColor(i, color ? 3 : 0);
+                                        foreach (Field oneField in l.UnsolvedFields.Where(x => x.HasCandidate(i))) oneField.SetCandidateColor(i, color ? 3 : 0);
                                     }
 
                                     return true;
@@ -1010,7 +1001,7 @@ public class TacticEngine
                         int evenColor = 0;
                         foreach (Field f1 in c1)
                         {
-                            foreach (Field f2 in c2.Where(x => f1.HasWeakLink(x)))
+                            foreach (Field f2 in c2.Where(x => f1.SameBlock(x)))
                             {
                                 if (!changeDone && ((f1.Color != f2.Color && even) || (f1.Color == f2.Color && odd)))
                                 {
@@ -1047,7 +1038,7 @@ public class TacticEngine
                             {
                                 if (!changeDone && f1.Color == f2.Color && even && f1.Color != evenColor)
                                 {
-                                    foreach (Field f3 in gameBoard.Fields.Where(x => x != f1 && x != f2 && !x.Solved && x.HasCandidate(i) && x.HasWeakLink(f1) && x.HasWeakLink(f2)))
+                                    foreach (Field f3 in gameBoard.UnsolvedFields.Where(x => x != f1 && x != f2 && x.HasCandidate(i) && x.SameBlock(f1) && x.SameBlock(f2)))
                                     {
                                         //if(f3 != f1 && f3 != f2 && !f3.Solved && f3.HasCandidate(i) && f3.HasWeakLink(f1) && f3.HasWeakLink(f2)){
                                         f3.SetCandidateColor(i, color ? 2 : 0);
@@ -1057,7 +1048,7 @@ public class TacticEngine
                                         //}
                                     }
                                 }
-                                if (f1.HasWeakLink(f2) && f1.Color == f2.Color) evenColor = f1.Color;
+                                if (f1.SameBlock(f2) && f1.Color == f2.Color) evenColor = f1.Color;
                             }
                         }
                         if (changeDone)
@@ -1154,13 +1145,13 @@ public class TacticEngine
     {
         bool changeDone = false;
 
-        foreach (Field f1 in gameBoard.Fields.Where(x => !x.Solved && x.CandidateCount == 2))
+        foreach (Field f1 in gameBoard.UnsolvedFields.Where(x => x.CandidateCount == 2))
         {
-            foreach (Field f2 in gameBoard.Fields.Where(x => !x.Solved && f1 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 1) && f1.HasWeakLink(x)))
+            foreach (Field f2 in gameBoard.UnsolvedFields.Where(x => f1 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 1) && f1.SameBlock(x)))
             {
-                foreach (Field f3 in gameBoard.Fields.Where(x => !x.Solved && f1 != x && f2 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 1) && x.HasCandidateCount(f2.CandidatesList, 1) && f1.HasWeakLink(x) && !f2.HasWeakLink(x) && f1.CandidatesList.Union(f2.CandidatesList).Union(x.CandidatesList).Count() == 3))
+                foreach (Field f3 in gameBoard.UnsolvedFields.Where(x => f1 != x && f2 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 1) && x.HasCandidateCount(f2.CandidatesList, 1) && f1.SameBlock(x) && !f2.SameBlock(x) && f1.CandidatesList.Union(f2.CandidatesList).Union(x.CandidatesList).Count() == 3))
                 {
-                    foreach (Field f4 in gameBoard.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x.HasWeakLink(f2) && x.HasWeakLink(f3) && x.HasCandidateCount(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), 1)))
+                    foreach (Field f4 in gameBoard.UnsolvedFields.Where(x => x != f1 && x != f2 && x != f3 && x.SameBlock(f2) && x.SameBlock(f3) && x.HasCandidateCount(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), 1)))
                     {
                         f1.SetCandidatesColor(f1.CandidatesList, color ? 3 : 0);
                         f2.SetCandidatesColor(f2.CandidatesList, color ? 3 : 0);
@@ -1191,13 +1182,13 @@ public class TacticEngine
     {
         bool changeDone = false;
 
-        foreach (Field f1 in gameBoard.Fields.Where(x => !x.Solved && x.CandidateCount == 3))
+        foreach (Field f1 in gameBoard.UnsolvedFields.Where(x => x.CandidateCount == 3))
         {
-            foreach (Field f2 in gameBoard.Fields.Where(x => !x.Solved && f1 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 2) && f1.HasWeakLink(x)))
+            foreach (Field f2 in gameBoard.UnsolvedFields.Where(x => f1 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 2) && f1.SameBlock(x)))
             {
-                foreach (Field f3 in gameBoard.Fields.Where(x => !x.Solved && f1 != x && f2 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 2) && f1.HasWeakLink(x) && !f2.HasWeakLink(x) && x.HasCandidateCount(f2.CandidatesList, 1)))
+                foreach (Field f3 in gameBoard.UnsolvedFields.Where(x => f1 != x && f2 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 2) && f1.SameBlock(x) && !f2.SameBlock(x) && x.HasCandidateCount(f2.CandidatesList, 1)))
                 {
-                    foreach (Field f4 in gameBoard.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x.HasWeakLink(f1) && x.HasWeakLink(f2) && x.HasWeakLink(f3) && x.HasCandidateCount(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), 1)))
+                    foreach (Field f4 in gameBoard.UnsolvedFields.Where(x => x != f1 && x != f2 && x != f3 && x.SameBlock(f1) && x.SameBlock(f2) && x.SameBlock(f3) && x.HasCandidateCount(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), 1)))
                     {
                         f1.SetCandidatesColor(f1.CandidatesList, color ? 3 : 0);
                         f2.SetCandidatesColor(f2.CandidatesList, color ? 3 : 0);
@@ -1228,15 +1219,15 @@ public class TacticEngine
     {
         bool changeDone = false;
 
-        foreach (Field f1 in gameBoard.Fields.Where(x => !x.Solved && x.CandidateCount == 4))
+        foreach (Field f1 in gameBoard.UnsolvedFields.Where(x => x.CandidateCount == 4))
         {
-            foreach (Field f2 in gameBoard.Fields.Where(x => !x.Solved && f1 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 2) && f1.HasWeakLink(x)))
+            foreach (Field f2 in gameBoard.UnsolvedFields.Where(x => f1 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 2) && f1.SameBlock(x)))
             {
-                foreach (Field f3 in gameBoard.Fields.Where(x => !x.Solved && f1 != x && f2 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 2) && f1.HasWeakLink(x) && f2.HasWeakLink(x) && x.HasCandidateCount(f2.CandidatesList, 1)))
+                foreach (Field f3 in gameBoard.UnsolvedFields.Where(x => f1 != x && f2 != x && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 2) && f1.SameBlock(x) && f2.SameBlock(x) && x.HasCandidateCount(f2.CandidatesList, 1)))
                 {
-                    foreach (Field f4 in gameBoard.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x.HasWeakLink(f1) && !x.HasWeakLink(f2) && !x.HasWeakLink(f3) && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 2) && x.HasCandidateCount(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), 1)))
+                    foreach (Field f4 in gameBoard.UnsolvedFields.Where(x => x != f1 && x != f2 && x != f3 && x.SameBlock(f1) && !x.SameBlock(f2) && !x.SameBlock(f3) && x.CandidateCount == 2 && x.HasCandidateCount(f1.CandidatesList, 2) && x.HasCandidateCount(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), 1)))
                     {
-                        foreach (Field f5 in gameBoard.Fields.Where(x => !x.Solved && x != f1 && x != f2 && x != f3 && x != f4 && x.HasWeakLink(f1) && x.HasWeakLink(f2) && x.HasWeakLink(f3) && x.HasWeakLink(f4) && x.HasCandidateCount(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), 1)))
+                        foreach (Field f5 in gameBoard.UnsolvedFields.Where(x => x != f1 && x != f2 && x != f3 && x != f4 && x.SameBlock(f1) && x.SameBlock(f2) && x.SameBlock(f3) && x.SameBlock(f4) && x.HasCandidateCount(f2.CandidatesList.Intersect(f3.CandidatesList).ToList(), 1)))
                         {
                             f1.SetCandidatesColor(f1.CandidatesList, color ? 3 : 0);
                             f2.SetCandidatesColor(f2.CandidatesList, color ? 3 : 0);

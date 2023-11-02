@@ -21,76 +21,48 @@ public class ConstraintGraphSearchEngineTest
         for (int x = 0; x < 9; x++)
             for (int y = 0; y < 9; y++)
             {
-                Field f = new Field(null, x, y);
+                Field f = new(null, x, y);
                 sudoku[x, y] = f;
             }
 
         sudoku[0, 0].Final = 3;
-        sudoku[0, 0].Solved = true;
         sudoku[1, 0].Final = 4;
-        sudoku[1, 0].Solved = true;
 
 
         sudoku[1, 2].Final = 6;
-        sudoku[1, 2].Solved = true;
         sudoku[2, 2].Final = 8;
-        sudoku[2, 2].Solved = true;
 
         sudoku[3, 0].Final = 6;
-        sudoku[3, 0].Solved = true;
         sudoku[3, 1].Final = 3;
-        sudoku[3, 1].Solved = true;
         sudoku[5, 2].Final = 2;
-        sudoku[5, 2].Solved = true;
 
         sudoku[7, 1].Final = 9;
-        sudoku[7, 1].Solved = true;
         sudoku[6, 2].Final = 3;
-        sudoku[6, 2].Solved = true;
 
 
         sudoku[0, 3].Final = 9;
-        sudoku[0, 3].Solved = true;
         sudoku[2, 3].Final = 1;
-        sudoku[2, 3].Solved = true;
         sudoku[1, 4].Final = 5;
-        sudoku[1, 4].Solved = true;
         sudoku[1, 5].Final = 7;
-        sudoku[1, 5].Solved = true;
         sudoku[3, 4].Final = 1;
-        sudoku[3, 4].Solved = true;
         sudoku[5, 4].Final = 6;
-        sudoku[5, 4].Solved = true;
 
         sudoku[7, 3].Final = 6;
-        sudoku[7, 3].Solved = true;
         sudoku[7, 4].Final = 3;
-        sudoku[7, 4].Solved = true;
         sudoku[6, 5].Final = 8;
-        sudoku[6, 5].Solved = true;
         sudoku[8, 5].Final = 1;
-        sudoku[8, 5].Solved = true;
 
         sudoku[2, 6].Final = 2;
-        sudoku[2, 6].Solved = true;
         sudoku[1, 7].Final = 8;
-        sudoku[1, 7].Solved = true;
 
         sudoku[3, 6].Final = 5;
-        sudoku[3, 6].Solved = true;
         sudoku[5, 7].Final = 9;
-        sudoku[5, 7].Solved = true;
         sudoku[5, 8].Final = 3;
-        sudoku[5, 8].Solved = true;
 
         sudoku[6, 6].Final = 9;
-        sudoku[6, 6].Solved = true;
         sudoku[7, 6].Final = 4;
-        sudoku[7, 6].Solved = true;
         sudoku[7, 8].Final = 5;
-        sudoku[7, 8].Solved = true;
         sudoku[8, 8].Final = 8;
-        sudoku[8, 8].Solved = true;
 
     }
 
@@ -129,8 +101,8 @@ public class ConstraintGraphSearchEngineTest
     {
         ConstraintGraphSearchEngine t;
         //positive search for one, find one solution
-        sudoku[0, 0].Solved = false;
-        sudoku[3, 6].Solved = false;//sudokuen har nu 19 l�sninger!
+        sudoku[0, 0].Final = 0;
+        sudoku[3, 6].Final = 0;//sudokuen har nu 19 l�sninger!
         t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
         //find 10 l�sninger.
         Assert.AreEqual(10, t.SolutionsCount);
@@ -147,7 +119,7 @@ public class ConstraintGraphSearchEngineTest
         for (int x = 0; x < 9; x++)
             for (int y = 0; y < 9; y++)
             {
-                Field f = new Field(null, x, y);
+                Field f = new(null, x, y);
                 sudoku[x, y] = f;
             }
 

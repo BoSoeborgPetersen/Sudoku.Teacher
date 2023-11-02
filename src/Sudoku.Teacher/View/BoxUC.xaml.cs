@@ -1,12 +1,11 @@
 using Microsoft.UI.Xaml.Controls;
 
-namespace Sudoku.Teacher.View
+namespace Sudoku.Teacher.View;
+
+public sealed partial class BoxUC : UserControl
 {
-    public sealed partial class BoxUC : UserControl
+    public BoxUC()
     {
-        public BoxUC()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
 }

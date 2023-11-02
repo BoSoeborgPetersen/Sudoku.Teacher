@@ -1,4 +1,7 @@
-﻿namespace Sudoku.Teacher.Model;
+﻿using static Sudoku.Teacher.Model.Helpers.LinqHelpers;
+using static Sudoku.Teacher.Model.Helpers.MathHelpers;
+
+namespace Sudoku.Teacher.Model;
 
 public class GameBoard
 {
@@ -23,137 +26,58 @@ public class GameBoard
     public List<Field> Fields { get; init; }
 
     public List<Block> Blocks => Rows.Concat<Block>(Columns).Concat(Boxes).ToList();
+    public IEnumerable<Block> UnsolvedBlocks => Blocks.Where(f => !f.Solved);
+    public IEnumerable<Box> UnsolvedBoxes => Boxes.Where(f => !f.Solved);
     public List<Line> Lines => Rows.Concat<Line>(Columns).ToList();
+    public IEnumerable<Line> UnsolvedLines => Lines.Where(f => !f.Solved);
     public List<Section> Sections => SectionsH.Concat<Section>(SectionsV).ToList();
     public bool Solved => Fields.All(x => x.Solved);
-    public GameBoard Copy => new GameBoard().Overwrite(this);
+    public IEnumerable<Field> UnsolvedFields => Fields.Where(f => !f.Solved);
 
-    //public Block Block(Type t, int x) { if (t == typeof(Row)) return Row(x); else if (t == typeof(Column)) return Column(x); else if (t == typeof(Box)) return Box(x); else throw new ArgumentException(); }
-    public Block Block(Type t, int x) => t == typeof(Row) ? Row(x) : t == typeof(Column) ? Column(x) : t == typeof(Box) ? Box(x) : null;
+    //public Block Block(Type t, int x) => t == typeof(Row) ? Row(x) : t == typeof(Column) ? Column(x) : t == typeof(Box) ? Box(x) : null;
     public Line Line(bool isRow, int x) => isRow ? Row(x) : Column(x);
     public Row Row(int x) => Rows[x];
     public Column Column(int x) => Columns[x];
-    public Box Box(int x) => Boxes[x];
+    public Box Box(int i) => Boxes[i];
     public Box Box(int x, int y) => Boxes[x + y * 3];
-    public Section Section(bool isHorizontal, int x, int y) => isHorizontal ? SectionH(x, y) : SectionV(x, y);
+    //public Section Section(bool isHorizontal, int x, int y) => isHorizontal ? SectionH(x, y) : SectionV(x, y);
     public SectionH SectionH(int x, int y) => SectionsH[x + y * 3];
     public SectionV SectionV(int x, int y) => SectionsV[x + y * 9];
     public Field Field(int x, int y) => Fields[x + y * 9];
 
+    public GameBoard Copy => new GameBoard().Overwrite(this);
     public GameBoard Overwrite(GameBoard gameBoard) { gameBoard.Fields.ForEach(f => Field(f.X, f.Y).Overwrite(f)); return this; }
 
     public GameBoard()
     {
-        //Blocks = new();
-        //Lines = new();
-        Rows = new();
-        Columns = new();
-        Boxes = new();
-        //Sections = new();
-        SectionsH = new();
-        SectionsV = new();
-        Fields = new();
+        Fields = SelectProduct(9, 9, (x, y) => new Field(this, x, y));
 
-        //Create fields, fill field list with them.
-        for (int i = 0; i < (9 * 9); i++) Fields.Add(new Field(this, i % 9, i / 9));
+        // Set neightbors ('Before' and 'After') to the two other sections in the same box.
+        SectionsH = SelectProduct(3, 9, (x, y) => new SectionH(this, x, y, SelectRange(3, x2 => Field(3 * x + x2, y))));
+        SectionsH.ForEach(h => h.Before = SectionH(h.X, Step3(h.Y) + Mod3(h.Y - 1)));
+        SectionsH.ForEach(h => h.After = SectionH(h.X, Step3(h.Y) + Mod3(h.Y + 1)));
 
-        //Create horizontal sections, fill horizontal section list with them.
-        for (int i = 0; i < (3 * 9); i++)
-        {
-            List<Field> fields = new();
-            for (int j = 0; j < 3; j++) fields.Add(Fields[(i % 3) * 3 + (i / 3) * 9 + (j % 3) * 1]);
-            SectionsH.Add(new SectionH(this, i % 3, i / 3, fields));
-        }
+        // Set neightbors ('Before' and 'After') to the two other sections in the same box.
+        SectionsV = SelectProduct(9, 3, (x, y) => new SectionV(this, x, y, SelectRange(3, y2 => Field(x, 3 * y + y2))));
+        //SectionsV.ForEach(v => v.Before = GetSectionV(Step3(v.X) + Mod3(v.X - 1), v.Y));
+        SectionsV.ForEach(v => v.Before = SectionsV[Step3(v.Position) + Mod3(v.Position - 1)]);
+        SectionsV.ForEach(v => v.After = SectionsV[Step3(v.Position) + Mod3(v.Position + 1)]);
 
-        //Set the neighbor references of the horizontal sections, to the two other sections in the same box.
-        for (int i = 0; i < (3 * 9); i++)
-        {
-            //SectionsH[i].SectionBefore = SectionsH[(int)((1 * (i % 3)) + (3 * (((i / 9) * 3) + ((((i / 9) % 3) + 2) % 3))))];
-            SectionsH[i].Before = SectionsH[1 * (i % 3) + 9 * (i / 9) + (3 * ((2 + ((i % 9) / 3)) % 3))];
-            //SectionsH[i].SectionAfter = SectionsH[(int)((1 * (i % 3)) + (3 * (((i / 9) * 3) + ((((i / 9) % 3) + 1) % 3))))];
-            SectionsH[i].After = SectionsH[1 * (i % 3) + 9 * (i / 9) + (3 * ((1 + ((i % 9) / 3)) % 3))];
-        }
+        // Set neightbors ('Before' and 'After') to the two other rows spanning the same three boxes.
+        Rows = SelectRange(9, y => new Row(this, y, SelectRange(9, x => Field(x, y)), SelectRange(3, x => (Section)SectionH(x, y))));
+        Rows.ForEach(r => r.Before = Rows[Step3(r.Position) + Mod3(r.Position - 1)]);
+        Rows.ForEach(r => r.After = Rows[Step3(r.Position) + Mod3(r.Position + 1)]);
 
-        //Create vertical sections, fill vertical section list with them.
-        for (int i = 0; i < (3 * 9); i++)
-        {
-            List<Field> oneList = new();
-            for (int j = 0; j < 3; j++) oneList.Add(Fields[(i % 9) * 1 + (i / 9) * 27 + (j % 3) * 9]);
-            SectionsV.Add(new SectionV(this, i % 9, (i / 9), oneList));
-        }
+        // Set neightbors ('Before' and 'After') to the two other columns spanning the same three boxes.
+        Columns = SelectRange(9, x => new Column(this, x, SelectRange(9, y => Field(x, y)), SelectRange(3, y => (Section)SectionV(x, y))));
+        Columns.ForEach(c => c.Before = Columns[Step3(c.Position) + Mod3(c.Position - 1)]);
+        Columns.ForEach(c => c.After = Columns[Step3(c.Position) + Mod3(c.Position + 1)]);
 
-        //Set the neighbor references of the vertical sections, to the two other sections in the same box.
-        for (int i = 0; i < (3 * 9); i++)
-        {
-            SectionsV[i].Before = SectionsV[(((i % 3) + 2) % 3) + ((i / 3) * 3)];
-            SectionsV[i].After = SectionsV[(((i % 3) + 1) % 3) + ((i / 3) * 3)];
-        }
-
-        ////Fill section list, with horizontal and vertical sections.
-        //Sections.addAll(SectionsH);
-        //Sections.addAll(SectionsV);
-
-        //Create rows, fill row list with them.
-        for (int i = 0; i < 9; i++)
-        {
-            List<Field> oneList = new();
-            for (int j = 0; j < 9; j++) oneList.Add(Fields[j + (i * 9)]);
-            List<Section> twoList = new();
-            for (int j = 0; j < 3; j++) twoList.Add(SectionsH[j + (i * 3)]);
-            Rows.Add(new Row(this, i, oneList, twoList));
-        }
-
-        //Set the neighbor references of the rows, to the two other rows spanning over the same three boxes.
-        for (int i = 0; i < 9; i++)
-        {
-            Rows[i].Before = Rows[(i / 3) * 3 + (i + 2) % 3];
-            Rows[i].After = Rows[(i / 3) * 3 + (i + 1) % 3];
-        }
-
-        //Create columns, fill column list with them.
-        for (int i = 0; i < 9; i++)
-        {
-            List<Field> oneList = new();
-            for (int j = 0; j < 9; j++) oneList.Add(Fields[i + (j * 9)]);
-            List<Section> threeList = new();
-            for (int j = 0; j < 3; j++) threeList.Add(SectionsV[i + (j * 9)]);
-            Columns.Add(new Column(this, i, oneList, threeList));
-        }
-
-        //Set the neighbor references of the columns, to the two other columns spanning over the same three boxes.
-        for (int i = 0; i < 9; i++)
-        {
-            Columns[i].Before = Columns[(i / 3) * 3 + (i + 2) % 3];
-            Columns[i].After = Columns[(i / 3) * 3 + (i + 1) % 3];
-        }
-
-        ////Fill line list, with rows and columns.
-        //Lines.addAll(Rows);
-        //Lines.addAll(Columns);
-
-        //Create boxes, fill box list with them.
-        for (int i = 0; i < 9; i++)
-        {
-            List<Field> oneList = new();
-            for (int j = 0; j < 9; j++) oneList.Add(Fields[(i % 3) * 3 + (i / 3) * 27 + (j % 3) * 1 + (j / 3) * 9]);
-            List<SectionH> twoList = new();
-            for (int j = 0; j < 3; j++) twoList.Add(SectionsH[(i % 3) + (i / 3) * 9 + j * 3]);
-            List<SectionV> threeList = new();
-            for (int j = 0; j < 3; j++) threeList.Add(SectionsV[(i % 3) * 3 + (i / 3) * 9 + j]);
-            Boxes.Add(new Box(this, i % 3, (i / 3), oneList, twoList, threeList));
-        }
-
+        // Set neightbors ('Before' and 'After') to the boxes with index -1 and +1 modulo.
+        Boxes = SelectProduct(3, 3, (x, y) => new Box(this, x, y, SelectProduct(3, 3, (x2, y2) => Field(3 * x + x2, 3 * y + y2)), SelectRange(3, y2 => SectionH(x, 3 * y + y2)), SelectRange(3, x2 => SectionV(3 * x + x2, y))));
         //Set the neighbor references of the boxes, to the box before and after, where the order runs from the upper left corner, 
         //from left to right, from top to bottom in a circle, so one of the neighbors of the upper left box is the lower right box.
-        for (int i = 0; i < 9; i++)
-        {
-            Boxes[i].Before = Boxes[(i + 8) % 9];
-            Boxes[i].After = Boxes[(i + 1) % 9];
-        }
-
-        ////Fill block list, with rows, columns and boxes.
-        //Blocks.addAll(Rows);
-        //Blocks.addAll(Columns);
-        //Blocks.addAll(Boxes);
+        Boxes.ForEach(b => b.Before = Boxes[Mod9(b.Position - 1)]);
+        Boxes.ForEach(b => b.After = Boxes[Mod9(b.Position + 1)]);
     }
 }

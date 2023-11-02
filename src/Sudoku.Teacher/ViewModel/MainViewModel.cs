@@ -1,7 +1,6 @@
 using CommunityToolkit.Mvvm.Input;
 using System.Text.Json;
 using System.Windows.Input;
-using System.Xml.Serialization;
 using Windows.Storage;
 using Windows.Storage.Pickers;
 using WinRT.Interop;
@@ -28,7 +27,7 @@ public class MainViewModel : BaseViewModel
     public bool ShowEnterNewGameBoard { get; private set; }
 
     public bool ShowTacticDescription { get; private set; }
-    public string CurrentTacticName { get; private set; }
+    public string CurrentTacticName => TacticEngine.CurrentTacticName;
     public string CurrentTacticDescription { get; private set; }
     public string CurrentTacticImagePath { get; private set; }
 
@@ -64,10 +63,10 @@ public class MainViewModel : BaseViewModel
         int[] data = { 4, 0, 6, 0, 2, 0, 1, 0, 5, 0, 0, 7, 3, 0, 6, 9, 0, 0, 0, 0, 0, 1, 0, 8, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 8, 0, 9, 0, 5, 3, 1, 0, 4, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 2, 0, 0, 0, 0, 0, 4, 6, 0, 3, 8, 0, 0, 8, 0, 3, 0, 7, 0, 6, 0, 4 };
         for (int i = 0; i < 9; i++) for (int j = 0; j < 9; j++) if (data[i * 9 + j] != 0) GameBoard.Field(j, i).SetSolved(data[i * 9 + j]);
 
-        ApplyTacticCommand = new RelayCommand(ApplyTactic, CanApplyTactic);
-        RevertTacticCommand = new RelayCommand(RevertTactic, CanRevertTactic);
+        ApplyTacticCommand = new RelayCommand(() => ApplyTactic(), CanApplyTactic);
+        RevertTacticCommand = new RelayCommand(() => RevertTactic(), CanRevertTactic);
         RebootCommand = new RelayCommand(Reboot);
-        SolveCommand = new RelayCommand(Solve);
+        SolveCommand = new RelayCommand(() => Solve());
         NewCommand = new RelayCommand(New);
         LoadCommand = new RelayCommand(LoadUI);
         SaveCommand = new RelayCommand(SaveUI);
@@ -102,11 +101,11 @@ public class MainViewModel : BaseViewModel
         return TacticEngine.HasApplicableTactic;
     }
 
-    public void ApplyTactic()
+    public bool ApplyTactic()
     {
         if (TacticEngine.HasApplicableTactic)
         {
-            TacticEngine.ApplyTactic(GameBoard);
+            var success = TacticEngine.ApplyTactic(GameBoard);
             NPC_GameBoard();
 
             ConsoleTexts.AddLast("----------------------------------");
@@ -115,6 +114,8 @@ public class MainViewModel : BaseViewModel
             ConsoleTexts.AddLast(s);
             ConsoleIndex = 0;
             NPC("ConsoleIndex");
+
+            return success;
 
             //string description = "";
 
@@ -138,6 +139,8 @@ public class MainViewModel : BaseViewModel
             //            + "," + ((char)(ypos + 65)) + ") helps in tactic.");
             //}
         }
+
+        return false;
     }
 
     public bool CanRevertTactic()
@@ -146,7 +149,7 @@ public class MainViewModel : BaseViewModel
         //return TacticEngine.HasLastGameBoard();
     }
 
-    public void RevertTactic()
+    public bool RevertTactic()
     {
         GameBoard gameBoard = TacticEngine.LastGameBoard();
         if (gameBoard != null)
@@ -156,6 +159,7 @@ public class MainViewModel : BaseViewModel
 
             ConsoleTexts.Add("Taktikken " + TacticEngine.CurrentTacticName + " blev " + (TacticEngine.DidLastTacticColor ? "unfarvet" : "fjernet"));
         }
+        return (gameBoard != null);
     }
 
     public void Reboot()
@@ -169,13 +173,16 @@ public class MainViewModel : BaseViewModel
         ConsoleTexts.Add("Sudokuen blev nulstillet");
     }
 
-    public void Solve()
+    public bool Solve()
     {
         while (TacticEngine.HasApplicableTactic) TacticEngine.ApplyTactic(GameBoard);
-        ValidateEngine.ValidateFinishedGameBoard(GameBoard);
+        var success = ValidateEngine.ValidateFinishedGameBoard(GameBoard);
         NPC_GameBoard();
+        
+        if (success)
+            ConsoleTexts.Add("Sudokuen blev løst");
 
-        ConsoleTexts.Add("Sudokuen blev løst");
+        return success;
     }
 
     public void New()
@@ -209,32 +216,11 @@ public class MainViewModel : BaseViewModel
 
 
 
-        //XmlSerializer xml = new(typeof(List<Field>), new XmlRootAttribute("Sudoku"));
-
-        //using (Stream stream = Task.Run(() => file.OpenStreamForReadAsync()).Result)
-            //foreach (Field f in ((List<Field>)xml.Deserialize(stream))) GameBoard.Field(f.X, f.Y).Overwrite(f);
-
         //NPC("GameBoard");
         NPC_GameBoard();
 
         ConsoleTexts.Add("Sudoku blev åbnet");
     }
-
-    //public async void Save()
-    //{
-    //    IReadOnlyList<StorageFile> files = await Windows.Storage.KnownFolders.MusicLibrary.GetFilesAsync();
-
-    //    XmlSerializer xml = new XmlSerializer(typeof(List<Field>), new XmlRootAttribute("Sudoku"));
-    //    List<Field> fields;
-    //    foreach (StorageFile file in files)
-    //    {
-    //        using (Stream stream = Task.Run(() => file.OpenStreamForReadAsync()).Result)
-    //            fields = (List<Field>)xml.Deserialize(stream);
-    //        StorageFile file2 = await Windows.Storage.KnownFolders.MusicLibrary.CreateFileAsync(file.Name + "x");
-    //        using (Stream stream = Task.Run(() => file2.OpenStreamForWriteAsync()).Result)
-    //            xml.Serialize(stream, fields);
-    //    }
-    //}
 
     public async void SaveUI()
     {
@@ -243,20 +229,16 @@ public class MainViewModel : BaseViewModel
         InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.Window));
         StorageFile file = await picker.PickSaveFileAsync();
 
-        if (file != null) await Save(file);
+        if (file != null)
+        {
+            using Stream stream = await file.OpenStreamForWriteAsync();
+            Save(stream);
+        }
     }
 
-    public async Task Save(StorageFile file)
+    public void Save(Stream stream)
     {
-        XmlSerializer xml = new(typeof(List<Field>), new XmlRootAttribute("Sudoku"));
-
-        //using (Stream stream = Task.Run(() => file.OpenStreamForWriteAsync()).Result)
-        using Stream stream = await file.OpenStreamForWriteAsync();
-        //xml.Serialize(stream, GameBoard.Fields);
-        await JsonSerializer.SerializeAsync(stream, GameBoard.Fields);
-
-        //var serializer = new Serializer();
-        //serializer.Serialize((stream, GameBoard.Fields);
+        JsonSerializer.Serialize(stream, GameBoard.Fields);
 
         ConsoleTexts.Add("Sudokuen blev gemt");
     }
@@ -269,8 +251,8 @@ public class MainViewModel : BaseViewModel
     public async void PointerReleasedTacticCommand(object sender)
     {
         int tacticNumber = int.Parse(((RotatedTextUC)sender).Name);
-        CurrentTacticName = "Beskrivelse af taktik " + tacticNumber;
-        NPC("CurrentTacticName");
+        //CurrentTacticName = "Beskrivelse af taktik " + tacticNumber;
+        //NPC("CurrentTacticName");
         StorageFolder folder = Windows.ApplicationModel.Package.Current.InstalledLocation;
         StorageFile file = await folder.GetFileAsync(@"Media\Tactic" + tacticNumber + ".txt");
         string text = await Windows.Storage.FileIO.ReadTextAsync(file);
@@ -356,19 +338,19 @@ public class MainViewModel : BaseViewModel
         if (field.Solved) changeField.SetSolved(field.Final);
         else
         {
-            changeField.Solved = false;
+            //changeField.Solved = false;
             changeField.Final = 0;
             for (int i = 1; i <= 9; i++) changeField.SetCandidateValue(i, field.HasCandidate(i));
         }
     }
 
-    //private bool ValidateChange(GameBoard gameBoard, Field changedField)
-    //{
-    //    GameBoard copyGameBoard = gameBoard.Copy;
-    //    ApplyChange(copyGameBoard, changedField);
+    private bool ValidateChange(GameBoard gameBoard, Field changedField)
+    {
+        GameBoard copyGameBoard = gameBoard.Copy;
+        ApplyChange(copyGameBoard, changedField);
 
-    //    return ValidateEngine.ValidateGameBoardWithChange(copyGameBoard);
-    //}
+        return ValidateEngine.ValidateGameBoardWithChange(copyGameBoard);
+    }
 
     public int DifficultyRating()
     {
@@ -413,14 +395,15 @@ public class MainViewModel : BaseViewModel
         return ValidateEngine.ValidateFinishedGameBoard(GameBoard);
     }
 
-    //public bool RequestChange(Field field)
-    //{
-    //    if (ValidateChange(GameBoard, field)) {
-    //        ApplyChange(GameBoard, field);
-    //        return true;
-    //    }
-    //    return false;
-    //}
+    public bool RequestChange(Field field)
+    {
+        if (ValidateChange(GameBoard, field))
+        {
+            ApplyChange(GameBoard, field);
+            return true;
+        }
+        return false;
+    }
 
     public Field Field(int x, int y)
     {

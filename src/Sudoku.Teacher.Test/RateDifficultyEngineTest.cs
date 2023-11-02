@@ -1,16 +1,10 @@
+using Sudoku.Teacher.Engine;
+
 namespace Sudoku.Teacher.Test;
 
 [TestClass]
 public class RateDifficultyEngineTest
 {
-	private RateDifficultyEngine theRateDifficultyEngine;
-
-	[TestInitialize]
-	public void SetUp()
-	{
-		theRateDifficultyEngine = new RateDifficultyEngine();
-	}
-
 	/**
 	 * Tests that the method for giving the difficulties of the tactics returns a list with the correct number of difficulties, 
 	 * and each difficulty is set to a positive number.
@@ -18,30 +12,30 @@ public class RateDifficultyEngineTest
 	[TestMethod]
 	public void TacticsDifficulty()
 	{
-		var theTacticsDifficulty = theRateDifficultyEngine.TacticsDifficulty;
+        var rateDifficultyEngine = new RateDifficultyEngine();
+        var tacticsDifficulty = rateDifficultyEngine.TacticsDifficulty;
 
-		ValidateEngine oneValidateEngine = new ValidateEngine();
-		TacticEngine oneTacticEngine = new TacticEngine(oneValidateEngine);
+		ValidateEngine validateEngine = new();
+		TacticEngine tacticEngine = new(validateEngine);
 
-		int tacticCount = oneTacticEngine.NumberOfTactics;
+		int tacticCount = tacticEngine.NumberOfTactics;
 
-		Assert.IsTrue(theTacticsDifficulty.Count == tacticCount);
+		Assert.AreEqual(tacticsDifficulty.Count, tacticCount);
 
-		foreach (int difficulty in theTacticsDifficulty)
-		{
-			Assert.IsTrue(difficulty != 0);
-		}
+		foreach (int difficulty in tacticsDifficulty)
+			Assert.AreNotEqual(difficulty, 0);
 	}
 
 	[TestMethod]
 	public void DifficultyRating()
-	{
-		var tacticsCount = new List<int>() { 8, 3, 5, 0, 5, 0, 6, 7, 5, 4, 8, 9, 4, 5, 3, 6, 8, 0, 4 };
+    {
+        var tacticsCount = new List<int>() { 8, 3, 5, 0, 5, 0, 6, 7, 5, 4, 8, 9, 4, 5, 3, 6, 8, 0, 4 };
 
-		var tacticsDifficulty = theRateDifficultyEngine.TacticsDifficulty;
+        var rateDifficultyEngine = new RateDifficultyEngine();
+        var tacticsDifficulty = rateDifficultyEngine.TacticsDifficulty;
 
 		int difficultyRating = tacticsCount.Zip(tacticsDifficulty, (x, y) => x * y).Sum();
 
-        Assert.AreEqual(theRateDifficultyEngine.DifficultyRating(tacticsCount), difficultyRating);
+        Assert.AreEqual(rateDifficultyEngine.DifficultyRating(tacticsCount), difficultyRating);
 	}
 }
