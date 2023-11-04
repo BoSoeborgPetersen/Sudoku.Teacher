@@ -16,8 +16,6 @@
             <vm:FieldColorConverter x:Key="FieldColorConverter" />
             <vm:CandidateColorConverter x:Key="CandidateColorConverter" />
             <vm:ZeroIntConverter x:Key="ZeroIntConverter" />
-            <vm:BooleanToVisibilityConverter x:Key="TrueToVisibleConverter" />
-            <vm:BooleanToVisibilityConverter x:Key="FalseToVisibleConverter" IsReversed="True" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

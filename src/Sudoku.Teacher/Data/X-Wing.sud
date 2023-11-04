@@ -1,47 +1,19 @@
 [
   {
-    "Color": 0,
-    "Final": 0,
-    "Solved": false,
-    "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     "X": 0,
-    "Y": 0
-  },
-  {
+    "Y": 0,
+    "Final": 0,
     "Color": 0,
-    "Final": 4,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
-      0,
+      1,
+      2,
+      3,
       4,
-      0,
-      0,
-      0,
-      0,
-      0
+      5,
+      6,
+      7,
+      8,
+      9
     ],
     "CandidateColors": [
       0,
@@ -53,24 +25,15 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 1,
-    "Y": 0
-  },
-  {
+    "Y": 0,
+    "Final": 4,
     "Color": 0,
-    "Final": 3,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
-      3,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      4
     ],
     "CandidateColors": [
       0,
@@ -82,24 +45,15 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 2,
-    "Y": 0
-  },
-  {
+    "Y": 0,
+    "Final": 3,
     "Color": 0,
-    "Final": 9,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      9
+      3
     ],
     "CandidateColors": [
       0,
@@ -111,24 +65,15 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 3,
-    "Y": 0
-  },
-  {
+    "Y": 0,
+    "Final": 9,
     "Color": 0,
-    "Final": 8,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      8,
-      0
+      9
     ],
     "CandidateColors": [
       0,
@@ -140,24 +85,15 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 4,
-    "Y": 0
-  },
-  {
+    "Y": 0,
+    "Final": 8,
     "Color": 0,
-    "Final": 0,
-    "Solved": false,
     "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
+      8
     ],
     "CandidateColors": [
       0,
@@ -169,72 +105,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 5,
-    "Y": 0
-  },
-  {
-    "Color": 0,
-    "Final": 2,
-    "Solved": true,
-    "Candidates": [
-      0,
-      2,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "X": 6,
-    "Y": 0
-  },
-  {
-    "Color": 0,
-    "Final": 5,
-    "Solved": true,
-    "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      5,
-      0,
-      0,
-      0,
-      0
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "X": 7,
-    "Y": 0
-  },
-  {
-    "Color": 0,
+    "Y": 0,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -256,24 +133,83 @@
       0,
       0,
       0
-    ],
-    "X": 8,
-    "Y": 0
+    ]
   },
   {
+    "X": 6,
+    "Y": 0,
+    "Final": 2,
     "Color": 0,
+    "Candidates": [
+      2
+    ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "X": 7,
+    "Y": 0,
+    "Final": 5,
+    "Color": 0,
+    "Candidates": [
+      5
+    ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "X": 8,
+    "Y": 0,
+    "Final": 0,
+    "Color": 0,
+    "Candidates": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "X": 0,
+    "Y": 1,
     "Final": 6,
-    "Solved": true,
+    "Color": 0,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      6,
-      0,
-      0,
-      0
+      6
     ],
     "CandidateColors": [
       0,
@@ -285,43 +221,13 @@
       0,
       0,
       0
-    ],
-    "X": 0,
-    "Y": 1
+    ]
   },
   {
-    "Color": 0,
-    "Final": 0,
-    "Solved": false,
-    "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     "X": 1,
-    "Y": 1
-  },
-  {
-    "Color": 0,
+    "Y": 1,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -343,53 +249,23 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 2,
-    "Y": 1
-  },
-  {
+    "Y": 1,
+    "Final": 0,
     "Color": 0,
-    "Final": 4,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
-      0,
-      4,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "X": 3,
-    "Y": 1
-  },
-  {
-    "Color": 0,
-    "Final": 2,
-    "Solved": true,
-    "Candidates": [
-      0,
+      1,
       2,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
     ],
     "CandidateColors": [
       0,
@@ -401,24 +277,55 @@
       0,
       0,
       0
-    ],
-    "X": 4,
-    "Y": 1
+    ]
   },
   {
+    "X": 3,
+    "Y": 1,
+    "Final": 4,
     "Color": 0,
+    "Candidates": [
+      4
+    ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "X": 4,
+    "Y": 1,
+    "Final": 2,
+    "Color": 0,
+    "Candidates": [
+      2
+    ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "X": 5,
+    "Y": 1,
     "Final": 5,
-    "Solved": true,
+    "Color": 0,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      5,
-      0,
-      0,
-      0,
-      0
+      5
     ],
     "CandidateColors": [
       0,
@@ -430,43 +337,13 @@
       0,
       0,
       0
-    ],
-    "X": 5,
-    "Y": 1
+    ]
   },
   {
-    "Color": 0,
-    "Final": 0,
-    "Solved": false,
-    "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     "X": 6,
-    "Y": 1
-  },
-  {
-    "Color": 0,
+    "Y": 1,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -488,14 +365,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 7,
-    "Y": 1
-  },
-  {
-    "Color": 0,
+    "Y": 1,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -517,24 +393,43 @@
       0,
       0,
       0
-    ],
-    "X": 8,
-    "Y": 1
+    ]
   },
   {
+    "X": 8,
+    "Y": 1,
+    "Final": 0,
     "Color": 0,
+    "Candidates": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "X": 0,
+    "Y": 2,
     "Final": 2,
-    "Solved": true,
+    "Color": 0,
     "Candidates": [
-      0,
-      2,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      2
     ],
     "CandidateColors": [
       0,
@@ -546,43 +441,13 @@
       0,
       0,
       0
-    ],
-    "X": 0,
-    "Y": 2
+    ]
   },
   {
-    "Color": 0,
-    "Final": 0,
-    "Solved": false,
-    "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     "X": 1,
-    "Y": 2
-  },
-  {
-    "Color": 0,
+    "Y": 2,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -604,14 +469,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 2,
-    "Y": 2
-  },
-  {
-    "Color": 0,
+    "Y": 2,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -633,14 +497,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 3,
-    "Y": 2
-  },
-  {
-    "Color": 0,
+    "Y": 2,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -662,24 +525,43 @@
       0,
       0,
       0
-    ],
-    "X": 4,
-    "Y": 2
+    ]
   },
   {
+    "X": 4,
+    "Y": 2,
+    "Final": 0,
     "Color": 0,
+    "Candidates": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "X": 5,
+    "Y": 2,
     "Final": 1,
-    "Solved": true,
+    "Color": 0,
     "Candidates": [
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      1
     ],
     "CandidateColors": [
       0,
@@ -691,52 +573,22 @@
       0,
       0,
       0
-    ],
-    "X": 5,
-    "Y": 2
+    ]
   },
   {
-    "Color": 0,
-    "Final": 0,
-    "Solved": false,
-    "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     "X": 6,
-    "Y": 2
-  },
-  {
+    "Y": 2,
+    "Final": 0,
     "Color": 0,
-    "Final": 9,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
       9
     ],
     "CandidateColors": [
@@ -749,52 +601,14 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 7,
-    "Y": 2
-  },
-  {
-    "Color": 0,
-    "Final": 4,
-    "Solved": true,
-    "Candidates": [
-      0,
-      0,
-      0,
-      4,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "X": 8,
-    "Y": 2
-  },
-  {
-    "Color": 0,
+    "Y": 2,
     "Final": 9,
-    "Solved": true,
+    "Color": 0,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       9
     ],
     "CandidateColors": [
@@ -807,23 +621,34 @@
       0,
       0,
       0
+    ]
+  },
+  {
+    "X": 8,
+    "Y": 2,
+    "Final": 4,
+    "Color": 0,
+    "Candidates": [
+      4
     ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
     "X": 0,
-    "Y": 3
-  },
-  {
+    "Y": 3,
+    "Final": 9,
     "Color": 0,
-    "Final": 0,
-    "Solved": false,
     "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
       9
     ],
     "CandidateColors": [
@@ -836,14 +661,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 1,
-    "Y": 3
-  },
-  {
-    "Color": 0,
+    "Y": 3,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -865,14 +689,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 2,
-    "Y": 3
-  },
-  {
-    "Color": 0,
+    "Y": 3,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -894,14 +717,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 3,
-    "Y": 3
-  },
-  {
-    "Color": 0,
+    "Y": 3,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -923,24 +745,23 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 4,
-    "Y": 3
-  },
-  {
+    "Y": 3,
+    "Final": 0,
     "Color": 0,
-    "Final": 4,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
-      0,
+      1,
+      2,
+      3,
       4,
-      0,
-      0,
-      0,
-      0,
-      0
+      5,
+      6,
+      7,
+      8,
+      9
     ],
     "CandidateColors": [
       0,
@@ -952,24 +773,15 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 5,
-    "Y": 3
-  },
-  {
+    "Y": 3,
+    "Final": 4,
     "Color": 0,
-    "Final": 0,
-    "Solved": false,
     "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
+      4
     ],
     "CandidateColors": [
       0,
@@ -981,24 +793,23 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 6,
-    "Y": 3
-  },
-  {
+    "Y": 3,
+    "Final": 0,
     "Color": 0,
-    "Final": 7,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
       7,
-      0,
-      0
+      8,
+      9
     ],
     "CandidateColors": [
       0,
@@ -1010,24 +821,15 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 7,
-    "Y": 3
-  },
-  {
+    "Y": 3,
+    "Final": 7,
     "Color": 0,
-    "Final": 0,
-    "Solved": false,
     "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
+      7
     ],
     "CandidateColors": [
       0,
@@ -1039,24 +841,23 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 8,
-    "Y": 3
-  },
-  {
+    "Y": 3,
+    "Final": 0,
     "Color": 0,
-    "Final": 3,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
+      1,
+      2,
       3,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
     ],
     "CandidateColors": [
       0,
@@ -1068,24 +869,15 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 0,
-    "Y": 4
-  },
-  {
+    "Y": 4,
+    "Final": 3,
     "Color": 0,
-    "Final": 0,
-    "Solved": false,
     "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
+      3
     ],
     "CandidateColors": [
       0,
@@ -1097,14 +889,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 1,
-    "Y": 4
-  },
-  {
-    "Color": 0,
+    "Y": 4,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -1126,24 +917,43 @@
       0,
       0,
       0
-    ],
-    "X": 2,
-    "Y": 4
+    ]
   },
   {
+    "X": 2,
+    "Y": 4,
+    "Final": 0,
     "Color": 0,
+    "Candidates": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "X": 3,
+    "Y": 4,
     "Final": 6,
-    "Solved": true,
+    "Color": 0,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      6,
-      0,
-      0,
-      0
+      6
     ],
     "CandidateColors": [
       0,
@@ -1155,53 +965,23 @@
       0,
       0,
       0
-    ],
-    "X": 3,
-    "Y": 4
+    ]
   },
   {
-    "Color": 0,
-    "Final": 0,
-    "Solved": false,
-    "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     "X": 4,
-    "Y": 4
-  },
-  {
+    "Y": 4,
+    "Final": 0,
     "Color": 0,
-    "Final": 8,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
       8,
-      0
+      9
     ],
     "CandidateColors": [
       0,
@@ -1213,24 +993,15 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 5,
-    "Y": 4
-  },
-  {
+    "Y": 4,
+    "Final": 8,
     "Color": 0,
-    "Final": 0,
-    "Solved": false,
     "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
+      8
     ],
     "CandidateColors": [
       0,
@@ -1242,14 +1013,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 6,
-    "Y": 4
-  },
-  {
-    "Color": 0,
+    "Y": 4,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -1271,14 +1041,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 7,
-    "Y": 4
-  },
-  {
-    "Color": 0,
+    "Y": 4,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -1300,24 +1069,23 @@
       0,
       0,
       0
-    ],
-    "X": 8,
-    "Y": 4
+    ]
   },
   {
+    "X": 8,
+    "Y": 4,
+    "Final": 0,
     "Color": 0,
-    "Final": 4,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
-      0,
+      1,
+      2,
+      3,
       4,
-      0,
-      0,
-      0,
-      0,
-      0
+      5,
+      6,
+      7,
+      8,
+      9
     ],
     "CandidateColors": [
       0,
@@ -1329,24 +1097,35 @@
       0,
       0,
       0
-    ],
-    "X": 0,
-    "Y": 5
+    ]
   },
   {
+    "X": 0,
+    "Y": 5,
+    "Final": 4,
     "Color": 0,
+    "Candidates": [
+      4
+    ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "X": 1,
+    "Y": 5,
     "Final": 1,
-    "Solved": true,
+    "Color": 0,
     "Candidates": [
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      1
     ],
     "CandidateColors": [
       0,
@@ -1358,14 +1137,13 @@
       0,
       0,
       0
-    ],
-    "X": 1,
-    "Y": 5
+    ]
   },
   {
-    "Color": 0,
+    "X": 2,
+    "Y": 5,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -1387,24 +1165,15 @@
       0,
       0,
       0
-    ],
-    "X": 2,
-    "Y": 5
+    ]
   },
   {
-    "Color": 0,
+    "X": 3,
+    "Y": 5,
     "Final": 2,
-    "Solved": true,
+    "Color": 0,
     "Candidates": [
-      0,
-      2,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      2
     ],
     "CandidateColors": [
       0,
@@ -1416,52 +1185,22 @@
       0,
       0,
       0
-    ],
-    "X": 3,
-    "Y": 5
+    ]
   },
   {
-    "Color": 0,
-    "Final": 0,
-    "Solved": false,
-    "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     "X": 4,
-    "Y": 5
-  },
-  {
+    "Y": 5,
+    "Final": 0,
     "Color": 0,
-    "Final": 9,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
       9
     ],
     "CandidateColors": [
@@ -1474,23 +1213,14 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 5,
-    "Y": 5
-  },
-  {
+    "Y": 5,
+    "Final": 9,
     "Color": 0,
-    "Final": 0,
-    "Solved": false,
     "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
       9
     ],
     "CandidateColors": [
@@ -1503,14 +1233,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 6,
-    "Y": 5
-  },
-  {
-    "Color": 0,
+    "Y": 5,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -1532,53 +1261,23 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 7,
-    "Y": 5
-  },
-  {
+    "Y": 5,
+    "Final": 0,
     "Color": 0,
-    "Final": 3,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
+      1,
+      2,
       3,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "X": 8,
-    "Y": 5
-  },
-  {
-    "Color": 0,
-    "Final": 8,
-    "Solved": true,
-    "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
+      4,
+      5,
+      6,
+      7,
       8,
-      0
+      9
     ],
     "CandidateColors": [
       0,
@@ -1590,24 +1289,55 @@
       0,
       0,
       0
-    ],
-    "X": 0,
-    "Y": 6
+    ]
   },
   {
+    "X": 8,
+    "Y": 5,
+    "Final": 3,
     "Color": 0,
+    "Candidates": [
+      3
+    ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "X": 0,
+    "Y": 6,
+    "Final": 8,
+    "Color": 0,
+    "Candidates": [
+      8
+    ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "X": 1,
+    "Y": 6,
     "Final": 2,
-    "Solved": true,
+    "Color": 0,
     "Candidates": [
-      0,
-      2,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      2
     ],
     "CandidateColors": [
       0,
@@ -1619,14 +1349,13 @@
       0,
       0,
       0
-    ],
-    "X": 1,
-    "Y": 6
+    ]
   },
   {
-    "Color": 0,
+    "X": 2,
+    "Y": 6,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -1648,24 +1377,15 @@
       0,
       0,
       0
-    ],
-    "X": 2,
-    "Y": 6
+    ]
   },
   {
-    "Color": 0,
+    "X": 3,
+    "Y": 6,
     "Final": 5,
-    "Solved": true,
+    "Color": 0,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      5,
-      0,
-      0,
-      0,
-      0
+      5
     ],
     "CandidateColors": [
       0,
@@ -1677,43 +1397,13 @@
       0,
       0,
       0
-    ],
-    "X": 3,
-    "Y": 6
+    ]
   },
   {
-    "Color": 0,
-    "Final": 0,
-    "Solved": false,
-    "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     "X": 4,
-    "Y": 6
-  },
-  {
-    "Color": 0,
+    "Y": 6,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -1735,14 +1425,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 5,
-    "Y": 6
-  },
-  {
-    "Color": 0,
+    "Y": 6,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -1764,14 +1453,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 6,
-    "Y": 6
-  },
-  {
-    "Color": 0,
+    "Y": 6,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -1793,14 +1481,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 7,
-    "Y": 6
-  },
-  {
-    "Color": 0,
+    "Y": 6,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -1822,14 +1509,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 8,
-    "Y": 6
-  },
-  {
-    "Color": 0,
+    "Y": 6,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -1851,14 +1537,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 0,
-    "Y": 7
-  },
-  {
-    "Color": 0,
+    "Y": 7,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -1880,14 +1565,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 1,
-    "Y": 7
-  },
-  {
-    "Color": 0,
+    "Y": 7,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -1909,14 +1593,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 2,
-    "Y": 7
-  },
-  {
-    "Color": 0,
+    "Y": 7,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -1938,24 +1621,43 @@
       0,
       0,
       0
-    ],
-    "X": 3,
-    "Y": 7
+    ]
   },
   {
+    "X": 3,
+    "Y": 7,
+    "Final": 0,
     "Color": 0,
+    "Candidates": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "X": 4,
+    "Y": 7,
     "Final": 4,
-    "Solved": true,
+    "Color": 0,
     "Candidates": [
-      0,
-      0,
-      0,
-      4,
-      0,
-      0,
-      0,
-      0,
-      0
+      4
     ],
     "CandidateColors": [
       0,
@@ -1967,43 +1669,13 @@
       0,
       0,
       0
-    ],
-    "X": 4,
-    "Y": 7
+    ]
   },
   {
-    "Color": 0,
-    "Final": 0,
-    "Solved": false,
-    "Candidates": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     "X": 5,
-    "Y": 7
-  },
-  {
-    "Color": 0,
+    "Y": 7,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -2025,14 +1697,13 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 6,
-    "Y": 7
-  },
-  {
-    "Color": 0,
+    "Y": 7,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -2054,24 +1725,23 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 7,
-    "Y": 7
-  },
-  {
+    "Y": 7,
+    "Final": 0,
     "Color": 0,
-    "Final": 5,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
+      1,
+      2,
+      3,
+      4,
       5,
-      0,
-      0,
-      0,
-      0
+      6,
+      7,
+      8,
+      9
     ],
     "CandidateColors": [
       0,
@@ -2083,24 +1753,15 @@
       0,
       0,
       0
-    ],
+    ]
+  },
+  {
     "X": 8,
-    "Y": 7
-  },
-  {
-    "Color": 0,
+    "Y": 7,
     "Final": 5,
-    "Solved": true,
+    "Color": 0,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      5,
-      0,
-      0,
-      0,
-      0
+      5
     ],
     "CandidateColors": [
       0,
@@ -2112,24 +1773,35 @@
       0,
       0,
       0
-    ],
-    "X": 0,
-    "Y": 8
+    ]
   },
   {
+    "X": 0,
+    "Y": 8,
+    "Final": 5,
     "Color": 0,
+    "Candidates": [
+      5
+    ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "X": 1,
+    "Y": 8,
     "Final": 3,
-    "Solved": true,
+    "Color": 0,
     "Candidates": [
-      0,
-      0,
-      3,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      3
     ],
     "CandidateColors": [
       0,
@@ -2141,53 +1813,15 @@
       0,
       0,
       0
-    ],
-    "X": 1,
-    "Y": 8
+    ]
   },
   {
-    "Color": 0,
-    "Final": 4,
-    "Solved": true,
-    "Candidates": [
-      0,
-      0,
-      0,
-      4,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     "X": 2,
-    "Y": 8
-  },
-  {
+    "Y": 8,
+    "Final": 4,
     "Color": 0,
-    "Final": 8,
-    "Solved": true,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      8,
-      0
+      4
     ],
     "CandidateColors": [
       0,
@@ -2199,15 +1833,17 @@
       0,
       0,
       0
-    ],
-    "X": 3,
-    "Y": 8
+    ]
   },
   {
+    "X": 3,
+    "Y": 8,
+    "Final": 8,
     "Color": 0,
-    "Final": 9,
-    "Solved": true,
     "Candidates": [
+      8
+    ],
+    "CandidateColors": [
       0,
       0,
       0,
@@ -2216,6 +1852,15 @@
       0,
       0,
       0,
+      0
+    ]
+  },
+  {
+    "X": 4,
+    "Y": 8,
+    "Final": 9,
+    "Color": 0,
+    "Candidates": [
       9
     ],
     "CandidateColors": [
@@ -2228,14 +1873,13 @@
       0,
       0,
       0
-    ],
-    "X": 4,
-    "Y": 8
+    ]
   },
   {
-    "Color": 0,
+    "X": 5,
+    "Y": 8,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -2257,24 +1901,15 @@
       0,
       0,
       0
-    ],
-    "X": 5,
-    "Y": 8
+    ]
   },
   {
-    "Color": 0,
+    "X": 6,
+    "Y": 8,
     "Final": 7,
-    "Solved": true,
+    "Color": 0,
     "Candidates": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      7,
-      0,
-      0
+      7
     ],
     "CandidateColors": [
       0,
@@ -2286,43 +1921,33 @@
       0,
       0,
       0
-    ],
-    "X": 6,
-    "Y": 8
+    ]
   },
   {
-    "Color": 0,
-    "Final": 1,
-    "Solved": true,
-    "Candidates": [
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "CandidateColors": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     "X": 7,
-    "Y": 8
+    "Y": 8,
+    "Final": 1,
+    "Color": 0,
+    "Candidates": [
+      1
+    ],
+    "CandidateColors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
   },
   {
-    "Color": 0,
+    "X": 8,
+    "Y": 8,
     "Final": 0,
-    "Solved": false,
+    "Color": 0,
     "Candidates": [
       1,
       2,
@@ -2344,8 +1969,6 @@
       0,
       0,
       0
-    ],
-    "X": 8,
-    "Y": 8
+    ]
   }
 ]

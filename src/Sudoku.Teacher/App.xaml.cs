@@ -1,5 +1,4 @@
 ﻿using Microsoft.UI.Xaml;
-using Sudoku.Teacher.View;
 
 namespace Sudoku.Teacher
 {

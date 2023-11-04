@@ -4,10 +4,12 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodel="using:Sudoku.Teacher.ViewModel"
+    d:DataContext="{d:DesignInstance Type=viewmodel:FieldVM}"
     mc:Ignorable="d"
     d:DesignHeight="300"
     d:DesignWidth="400">
     <Grid Margin="4">
-        <TextBox Text="{Binding Final, Converter={StaticResource ZeroIntConverter}}" Grid.Column="0" Grid.Row="0" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
+        <TextBox Text="{Binding Final}" Grid.Column="0" Grid.Row="0" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
     </Grid>
 </UserControl>

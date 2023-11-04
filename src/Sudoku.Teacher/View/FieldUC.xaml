@@ -5,14 +5,14 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:model="using:Sudoku.Teacher.Model"
-    d:DataContext="{d:DesignInstance Type=model:Field}"
+    xmlns:vm="using:Sudoku.Teacher.ViewModel"
+    d:DataContext="{d:DesignInstance Type=vm:FieldVM}"
     mc:Ignorable="d">
     <Grid>
         <Grid Background="{Binding Color, Converter={StaticResource FieldColorConverter}}" Margin="4" PointerReleased="Grid_PointerReleased">
             <TextBlock Text="{Binding Final}" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
         </Grid>
-        <Grid Background="{Binding Color, Converter={StaticResource FieldColorConverter}}" Margin="4" Visibility="{Binding Solved, Converter={StaticResource FalseToVisibleConverter}}" PointerReleased="Grid_PointerReleased">
+        <Grid Background="{Binding Color, Converter={StaticResource FieldColorConverter}}" Margin="4" Visibility="{Binding Unsolved}" PointerReleased="Grid_PointerReleased">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>
                 <ColumnDefinition/>
@@ -23,15 +23,15 @@
                 <RowDefinition/>
                 <RowDefinition/>
             </Grid.RowDefinitions>
-            <TextBox IsReadOnly="True" Text="{Binding Candidates[0], Converter={StaticResource ZeroIntConverter}}" Background="{Binding CandidateColors[0], Converter={StaticResource CandidateColorConverter}}" Grid.Column="0" Grid.Row="0" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
-            <TextBox IsReadOnly="True" Text="{Binding Candidates[1], Converter={StaticResource ZeroIntConverter}}" Background="{Binding CandidateColors[1], Converter={StaticResource CandidateColorConverter}}" Grid.Column="1" Grid.Row="0" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
-            <TextBox IsReadOnly="True" Text="{Binding Candidates[2], Converter={StaticResource ZeroIntConverter}}" Background="{Binding CandidateColors[2], Converter={StaticResource CandidateColorConverter}}" Grid.Column="2" Grid.Row="0" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
-            <TextBox IsReadOnly="True" Text="{Binding Candidates[3], Converter={StaticResource ZeroIntConverter}}" Background="{Binding CandidateColors[3], Converter={StaticResource CandidateColorConverter}}" Grid.Column="0" Grid.Row="1" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
-            <TextBox IsReadOnly="True" Text="{Binding Candidates[4], Converter={StaticResource ZeroIntConverter}}" Background="{Binding CandidateColors[4], Converter={StaticResource CandidateColorConverter}}" Grid.Column="1" Grid.Row="1" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
-            <TextBox IsReadOnly="True" Text="{Binding Candidates[5], Converter={StaticResource ZeroIntConverter}}" Background="{Binding CandidateColors[5], Converter={StaticResource CandidateColorConverter}}" Grid.Column="2" Grid.Row="1" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
-            <TextBox IsReadOnly="True" Text="{Binding Candidates[6], Converter={StaticResource ZeroIntConverter}}" Background="{Binding CandidateColors[6], Converter={StaticResource CandidateColorConverter}}" Grid.Column="0" Grid.Row="2" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
-            <TextBox IsReadOnly="True" Text="{Binding Candidates[7], Converter={StaticResource ZeroIntConverter}}" Background="{Binding CandidateColors[7], Converter={StaticResource CandidateColorConverter}}" Grid.Column="1" Grid.Row="2" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
-            <TextBox IsReadOnly="True" Text="{Binding Candidates[8], Converter={StaticResource ZeroIntConverter}}" Background="{Binding CandidateColors[8], Converter={StaticResource CandidateColorConverter}}" Grid.Column="2" Grid.Row="2" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBox IsHitTestVisible="False" IsReadOnly="True" Visibility="{Binding HasCandidates[0]}" Text="1" Background="{Binding CandidateColors[0], Converter={StaticResource CandidateColorConverter}}" Grid.Column="0" Grid.Row="0" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBox IsHitTestVisible="False" IsReadOnly="True" Visibility="{Binding HasCandidates[1]}" Text="2" Background="{Binding CandidateColors[1], Converter={StaticResource CandidateColorConverter}}" Grid.Column="1" Grid.Row="0" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBox IsHitTestVisible="False" IsReadOnly="True" Visibility="{Binding HasCandidates[2]}" Text="3" Background="{Binding CandidateColors[2], Converter={StaticResource CandidateColorConverter}}" Grid.Column="2" Grid.Row="0" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBox IsHitTestVisible="False" IsReadOnly="True" Visibility="{Binding HasCandidates[3]}" Text="4" Background="{Binding CandidateColors[3], Converter={StaticResource CandidateColorConverter}}" Grid.Column="0" Grid.Row="1" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBox IsHitTestVisible="False" IsReadOnly="True" Visibility="{Binding HasCandidates[4]}" Text="5" Background="{Binding CandidateColors[4], Converter={StaticResource CandidateColorConverter}}" Grid.Column="1" Grid.Row="1" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBox IsHitTestVisible="False" IsReadOnly="True" Visibility="{Binding HasCandidates[5]}" Text="6" Background="{Binding CandidateColors[5], Converter={StaticResource CandidateColorConverter}}" Grid.Column="2" Grid.Row="1" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBox IsHitTestVisible="False" IsReadOnly="True" Visibility="{Binding HasCandidates[6]}" Text="7" Background="{Binding CandidateColors[6], Converter={StaticResource CandidateColorConverter}}" Grid.Column="0" Grid.Row="2" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBox IsHitTestVisible="False" IsReadOnly="True" Visibility="{Binding HasCandidates[7]}" Text="8" Background="{Binding CandidateColors[7], Converter={StaticResource CandidateColorConverter}}" Grid.Column="1" Grid.Row="2" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBox IsHitTestVisible="False" IsReadOnly="True" Visibility="{Binding HasCandidates[8]}" Text="9" Background="{Binding CandidateColors[8], Converter={StaticResource CandidateColorConverter}}" Grid.Column="2" Grid.Row="2" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="DarkSlateGray" FontWeight="Bold" TextAlignment="Center"/>
         </Grid>
     </Grid>
 </UserControl>

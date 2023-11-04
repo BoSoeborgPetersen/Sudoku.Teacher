@@ -93,21 +93,6 @@ public class FieldTest
     }
 
 	/**
-	 * Tests that the method for setting whether or not the field has the possible value (candidate) works correctly.
-	 */
-	[TestMethod]
-	public void SetCandidateValue()
-	{
-		field.SetCandidateValue(final1, true);
-
-		Assert.AreEqual(true, field.HasCandidate(final1));
-
-		field.SetCandidateValue(final2, false);
-
-		Assert.AreEqual(false, field.HasCandidate(final2));
-	}
-
-	/**
 	 * Tests that the method for solving the field with the given possible value (candidate) works correctly.
 	 */
 	[TestMethod]

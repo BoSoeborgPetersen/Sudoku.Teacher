@@ -1,4 +1,6 @@
 using CommunityToolkit.Mvvm.Input;
+using Sudoku.Teacher.Model.Helpers;
+using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Windows.Input;
 using Windows.Storage;
@@ -7,12 +9,12 @@ using WinRT.Interop;
 
 namespace Sudoku.Teacher.ViewModel;
 
-public class MainViewModel : BaseViewModel
+public class MainVM : ObservableObject
 {
     private const string DataFolderName = "SudokuXXX";
 
-    public GameBoard GameBoard { get; private set; }
-    public ReversedObservableCollection<string> ConsoleTexts { get; private set; }
+    public GameBoardVM GameBoardVM { get; private set; }
+    public ObservableCollection<string> ConsoleTexts { get; private set; }
     public int ConsoleIndex { get; set; }
 
     public List<int> TacticsCount { get { return TacticEngine.TacticsCount; } }
@@ -23,7 +25,7 @@ public class MainViewModel : BaseViewModel
     private ValidateEngine ValidateEngine;
     private RateDifficultyEngine RateDifficultyEngine;
 
-    public GameBoard NewGameBoard { get; private set; }
+    public GameBoardVM NewGameBoard { get; private set; }
     public bool ShowEnterNewGameBoard { get; private set; }
 
     public bool ShowTacticDescription { get; private set; }
@@ -32,7 +34,7 @@ public class MainViewModel : BaseViewModel
     public string CurrentTacticImagePath { get; private set; }
 
     public bool ShowCurrentField { get; private set; }
-    public Field CurrentField { get; private set; }
+    public FieldVM CurrentField { get; private set; }
     public int CurrentFieldX { get; private set; }
     public int CurrentFieldY { get; private set; }
     public int CurrentFieldWidth { get; private set; }
@@ -50,18 +52,18 @@ public class MainViewModel : BaseViewModel
     public ICommand SaveNewGameBoardCommand { get; private set; }
     public ICommand CloseNewGameBoardCommand { get; private set; }
 
-    public MainViewModel()
+    public MainVM()
     {
-        NewGameBoard = new GameBoard();
+        NewGameBoard = new GameBoardVM(this);
 
-        GameBoard = new GameBoard();
-        ConsoleTexts = new ReversedObservableCollection<string>();
+        GameBoardVM = new GameBoardVM(this);
+        ConsoleTexts = new ObservableCollection<string>();
         ValidateEngine = new ValidateEngine();
         TacticEngine = new TacticEngine(ValidateEngine);
         RateDifficultyEngine = new RateDifficultyEngine();
 
         int[] data = { 4, 0, 6, 0, 2, 0, 1, 0, 5, 0, 0, 7, 3, 0, 6, 9, 0, 0, 0, 0, 0, 1, 0, 8, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 8, 0, 9, 0, 5, 3, 1, 0, 4, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 2, 0, 0, 0, 0, 0, 4, 6, 0, 3, 8, 0, 0, 8, 0, 3, 0, 7, 0, 6, 0, 4 };
-        for (int i = 0; i < 9; i++) for (int j = 0; j < 9; j++) if (data[i * 9 + j] != 0) GameBoard.Field(j, i).SetSolved(data[i * 9 + j]);
+        for (int i = 0; i < 9; i++) for (int j = 0; j < 9; j++) if (data[i * 9 + j] != 0) GameBoardVM.GameBoard.Fields.Get(j, i).SetSolved(data[i * 9 + j]);
 
         ApplyTacticCommand = new RelayCommand(() => ApplyTactic(), CanApplyTactic);
         RevertTacticCommand = new RelayCommand(() => RevertTactic(), CanRevertTactic);
@@ -74,26 +76,47 @@ public class MainViewModel : BaseViewModel
         CloseTacticDescriptionCommand = new RelayCommand(CloseTacticDescription);
         SaveNewGameBoardCommand = new RelayCommand(SaveNewGameBoard);
         CloseNewGameBoardCommand = new RelayCommand(CloseNewGameBoard);
+
+		 //MigrateSaveFiles();
+    }
+
+	private void MigrateSaveFiles()
+	{
+        foreach (string path in Directory.GetFiles("C:\\git\\Sudoku.Teacher\\src\\Sudoku.Teacher\\Data"))
+            MigrateSaveFile(path);
+	}
+
+	private void MigrateSaveFile(string path)
+	{
+        Load(File.OpenRead(path));
+        Save(File.OpenWrite(path + ".json"));
     }
 
     private void NPC_GameBoard()
     {
-        GameBoard gb = GameBoard;
-        GameBoard = null;
-        NPC("GameBoard");
+        GameBoardVM gb = GameBoardVM;
+        GameBoardVM = null;
+        //NPC("GameBoard");
+        OnPropertyChanged(nameof(GameBoardVM));
         //RaisePropertyChanged(() => GameBoard);
-        GameBoard = gb;
-        NPC("GameBoard");
+        GameBoardVM = gb;
+        //NPC("GameBoard");
+        OnPropertyChanged(nameof(GameBoardVM));
         //RaisePropertyChanged(() => GameBoard);
 
         //NPC("GameBoard");
-        NPC("TacticsCount");
-        NPC("TacticsIsCurrent");
+        //NPC("TacticsCount");
+        OnPropertyChanged(nameof(TacticsCount));
+        //NPC("TacticsIsCurrent");
+        OnPropertyChanged(nameof(TacticsIsCurrent));
 
         // Not working.
-        NPC("RevertTacticCommand");
-        NPC("CanRevertTactic");
-        NPC("RevertTactic");
+        //NPC("RevertTacticCommand");
+        OnPropertyChanged(nameof(RevertTacticCommand));
+        //NPC("CanRevertTactic");
+        OnPropertyChanged(nameof(CanRevertTactic));
+        //NPC("RevertTactic");
+        OnPropertyChanged(nameof(RevertTactic));
     }
 
     public bool CanApplyTactic()
@@ -105,15 +128,16 @@ public class MainViewModel : BaseViewModel
     {
         if (TacticEngine.HasApplicableTactic)
         {
-            var success = TacticEngine.ApplyTactic(GameBoard);
+            var success = TacticEngine.ApplyTactic(GameBoardVM.GameBoard);
             NPC_GameBoard();
 
-            ConsoleTexts.AddLast("----------------------------------");
-            if (TacticEngine.LastTacticDescription != "") ConsoleTexts.AddLast(TacticEngine.LastTacticDescription);
+            ConsoleTexts.Insert(0, "----------------------------------");
+            if (TacticEngine.LastTacticDescription != "") ConsoleTexts.Insert(0, TacticEngine.LastTacticDescription);
             string s = "Taktikken " + TacticEngine.CurrentTacticName + " blev " + (TacticEngine.DidLastTacticColor ? "farvet" : "brugt");
-            ConsoleTexts.AddLast(s);
+            ConsoleTexts.Insert(0, s);
             ConsoleIndex = 0;
-            NPC("ConsoleIndex");
+            //NPC("ConsoleIndex");
+            OnPropertyChanged(nameof(ConsoleIndex));
 
             return success;
 
@@ -154,7 +178,7 @@ public class MainViewModel : BaseViewModel
         GameBoard gameBoard = TacticEngine.LastGameBoard();
         if (gameBoard != null)
         {
-            GameBoard = gameBoard;
+            GameBoardVM.GameBoard = gameBoard;
             NPC_GameBoard();
 
             ConsoleTexts.Add("Taktikken " + TacticEngine.CurrentTacticName + " blev " + (TacticEngine.DidLastTacticColor ? "unfarvet" : "fjernet"));
@@ -164,7 +188,7 @@ public class MainViewModel : BaseViewModel
 
     public void Reboot()
     {
-        GameBoard = new GameBoard();
+        GameBoardVM = new GameBoardVM(this);
         ValidateEngine = new ValidateEngine();
         TacticEngine = new TacticEngine(ValidateEngine);
         RateDifficultyEngine = new RateDifficultyEngine();
@@ -175,8 +199,8 @@ public class MainViewModel : BaseViewModel
 
     public bool Solve()
     {
-        while (TacticEngine.HasApplicableTactic) TacticEngine.ApplyTactic(GameBoard);
-        var success = ValidateEngine.ValidateFinishedGameBoard(GameBoard);
+        while (TacticEngine.HasApplicableTactic) TacticEngine.ApplyTactic(GameBoardVM.GameBoard);
+        var success = ValidateEngine.ValidateFinishedGameBoard(GameBoardVM.GameBoard);
         NPC_GameBoard();
         
         if (success)
@@ -188,7 +212,8 @@ public class MainViewModel : BaseViewModel
     public void New()
     {
         ShowEnterNewGameBoard = true;
-        NPC("ShowEnterNewGameBoard");
+        //NPC("ShowEnterNewGameBoard");
+        OnPropertyChanged(nameof(ShowEnterNewGameBoard));
     }
 
     public async void LoadUI()
@@ -211,7 +236,7 @@ public class MainViewModel : BaseViewModel
 
         var fields = JsonSerializer.Deserialize(stream, typeof(List<Field>));
 
-        foreach (Field f in ((List<Field>)fields)) GameBoard.Field(f.X, f.Y).Overwrite(f);
+        foreach (Field f in ((List<Field>)fields)) GameBoardVM.GameBoard.Field(f.X, f.Y).Overwrite(f);
 
 
 
@@ -238,7 +263,7 @@ public class MainViewModel : BaseViewModel
 
     public void Save(Stream stream)
     {
-        JsonSerializer.Serialize(stream, GameBoard.Fields);
+        JsonSerializer.Serialize(stream, GameBoardVM.GameBoard.Fields, new JsonSerializerOptions { WriteIndented = true });
 
         ConsoleTexts.Add("Sudokuen blev gemt");
     }
@@ -255,54 +280,67 @@ public class MainViewModel : BaseViewModel
         //NPC("CurrentTacticName");
         StorageFolder folder = Windows.ApplicationModel.Package.Current.InstalledLocation;
         StorageFile file = await folder.GetFileAsync(@"Media\Tactic" + tacticNumber + ".txt");
-        string text = await Windows.Storage.FileIO.ReadTextAsync(file);
+        string text = await FileIO.ReadTextAsync(file);
         CurrentTacticDescription = text;
-        NPC("CurrentTacticDescription");
+        //NPC("CurrentTacticDescription");
+        OnPropertyChanged(nameof(CurrentTacticDescription));
         CurrentTacticImagePath = "/Media/tactic" + tacticNumber + ".png";
-        NPC("CurrentTacticImagePath");
+        //NPC("CurrentTacticImagePath");
+        OnPropertyChanged(nameof(CurrentTacticImagePath));
         ShowTacticDescription = true;
-        NPC("ShowTacticDescription");
+        //NPC("ShowTacticDescription");
+        OnPropertyChanged(nameof(ShowTacticDescription));
     }
 
     public void CloseTacticDescription()
     {
         ShowTacticDescription = false;
-        NPC("ShowTacticDescription");
+        //NPC("ShowTacticDescription");
+        OnPropertyChanged(nameof(ShowTacticDescription));
     }
 
     public void SaveNewGameBoard()
     {
-        foreach (Field f in NewGameBoard.Fields.Where(x => x.Final != 0)) f.SetSolved(f.Final);
-        GameBoard = NewGameBoard;
+        foreach (Field f in NewGameBoard.GameBoard.Fields.Where(x => x.Final != 0)) f.SetSolved(f.Final);
+        GameBoardVM = NewGameBoard;
         NPC_GameBoard();
-        NewGameBoard = new GameBoard();
-        NPC("NewGameBoard");
+        NewGameBoard = new GameBoardVM(this);
+        //NPC("NewGameBoard");
+        OnPropertyChanged(nameof(NewGameBoard));
         ShowEnterNewGameBoard = false;
-        NPC("ShowEnterNewGameBoard");
+        //NPC("ShowEnterNewGameBoard");
+        OnPropertyChanged(nameof(ShowEnterNewGameBoard));
     }
 
     public void CloseNewGameBoard()
     {
         ShowEnterNewGameBoard = false;
-        NPC("ShowEnterNewGameBoard");
+        //NPC("ShowEnterNewGameBoard");
+        OnPropertyChanged(nameof(ShowEnterNewGameBoard));
     }
 
-    public void FieldSelected(Field _field, int _x, int _y, int _width, int _height)
+    public void FieldSelected(FieldVM _field, int _x, int _y, int _width, int _height)
     {
         if (CurrentField == null)
         {
             ShowCurrentField = true;
-            NPC("ShowCurrentField");
+            //NPC("ShowCurrentField");
+            OnPropertyChanged(nameof(ShowCurrentField));
             CurrentField = _field;
-            NPC("CurrentField");
+            //NPC("CurrentField");
+            OnPropertyChanged(nameof(CurrentField));
             CurrentFieldX = _x - _width + (_field.X == 0 ? _width : 0) - (_field.X == 8 ? _width : 0);
-            NPC("CurrentFieldX");
+            //NPC("CurrentFieldX");
+            OnPropertyChanged(nameof(CurrentFieldX));
             CurrentFieldY = _y - _height + (_field.Y == 0 ? _height : 0) - (_field.Y == 8 ? _height : 0);
-            NPC("CurrentFieldY");
+            //NPC("CurrentFieldY");
+            OnPropertyChanged(nameof(CurrentFieldY));
             CurrentFieldWidth = _width * 3;
-            NPC("CurrentFieldWidth");
+            //NPC("CurrentFieldWidth");
+            OnPropertyChanged(nameof(CurrentFieldWidth));
             CurrentFieldHeight = _height * 3;
-            NPC(nameof(CurrentFieldHeight));
+            //NPC(nameof(CurrentFieldHeight));
+            OnPropertyChanged(nameof(CurrentFieldHeight));
         }
         else FieldDeselected();
     }
@@ -310,18 +348,19 @@ public class MainViewModel : BaseViewModel
     public void FieldDeselected()
     {
         ShowCurrentField = false;
-        NPC("ShowCurrentField");
+        //NPC("ShowCurrentField");
+        OnPropertyChanged(nameof(ShowCurrentField));
         CurrentField = null;
     }
 
-    public void ApplyChange(Field _field)
+    public void ApplyChange(FieldVM _field)
     {
         //NPC_GameBoard();
         NPC_Field(_field);
         // TODO: Implement validate.
     }
 
-    public void NPC_Field(Field _field)
+    public void NPC_Field(FieldVM _field)
     {
         //_field.OnPropertyChanged("Final");
         //_field.OnPropertyChanged("Solved");
@@ -340,7 +379,8 @@ public class MainViewModel : BaseViewModel
         {
             //changeField.Solved = false;
             changeField.Final = 0;
-            for (int i = 1; i <= 9; i++) changeField.SetCandidateValue(i, field.HasCandidate(i));
+            //for (int i = 1; i <= 9; i++) changeField.SetCandidateValue(i, field.HasCandidate(i));
+            changeField.KeepCandidates(field.Candidates);
         }
     }
 
@@ -354,7 +394,7 @@ public class MainViewModel : BaseViewModel
 
     public int DifficultyRating()
     {
-        GameBoard copyGameBoard = GameBoard.Copy;
+        GameBoard copyGameBoard = GameBoardVM.GameBoard.Copy;
         ValidateEngine validateEngine = new();
         TacticEngine tacticEngine = new(validateEngine);
         while (tacticEngine.HasApplicableTactic) tacticEngine.ApplyTactic(copyGameBoard);
@@ -368,7 +408,7 @@ public class MainViewModel : BaseViewModel
 
     public List<int> SolvedTacticsCount()
     {
-        GameBoard gameBoard = GameBoard.Copy;
+        GameBoard gameBoard = GameBoardVM.GameBoard.Copy;
         ValidateEngine validateEngine = new();
         TacticEngine tacticEngine = new(validateEngine);
         while (tacticEngine.HasApplicableTactic) tacticEngine.ApplyTactic(gameBoard);
@@ -392,14 +432,14 @@ public class MainViewModel : BaseViewModel
 
     public bool IsGameBoardFinished()
     {
-        return ValidateEngine.ValidateFinishedGameBoard(GameBoard);
+        return ValidateEngine.ValidateFinishedGameBoard(GameBoardVM.GameBoard);
     }
 
     public bool RequestChange(Field field)
     {
-        if (ValidateChange(GameBoard, field))
+        if (ValidateChange(GameBoardVM.GameBoard, field))
         {
-            ApplyChange(GameBoard, field);
+            ApplyChange(GameBoardVM.GameBoard, field);
             return true;
         }
         return false;
@@ -407,12 +447,12 @@ public class MainViewModel : BaseViewModel
 
     public Field Field(int x, int y)
     {
-        return GameBoard.Field(x, y);
+        return GameBoardVM.GameBoard.Field(x, y);
     }
 
     public bool ValidateSudoku()
     {
         //return ValidateEngine.ValidateGameBoardWithChange(GameBoard);
-        return ValidateEngine.ValidateGameBoard(GameBoard);
+        return ValidateEngine.ValidateGameBoard(GameBoardVM.GameBoard);
     }
 }

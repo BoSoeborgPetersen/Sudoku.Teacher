@@ -1,4 +1,5 @@
-﻿using static Sudoku.Teacher.Model.Helpers.LinqHelpers;
+﻿using Sudoku.Teacher.Model.Helpers;
+using static Sudoku.Teacher.Model.Helpers.LinqHelpers;
 using static Sudoku.Teacher.Model.Helpers.MathHelpers;
 
 namespace Sudoku.Teacher.Model;
@@ -25,6 +26,7 @@ public class GameBoard
     public List<SectionV> SectionsV { get; init; }
     public List<Field> Fields { get; init; }
 
+
     public List<Block> Blocks => Rows.Concat<Block>(Columns).Concat(Boxes).ToList();
     public IEnumerable<Block> UnsolvedBlocks => Blocks.Where(f => !f.Solved);
     public IEnumerable<Box> UnsolvedBoxes => Boxes.Where(f => !f.Solved);
@@ -35,8 +37,8 @@ public class GameBoard
     public IEnumerable<Field> UnsolvedFields => Fields.Where(f => !f.Solved);
 
     //public Block Block(Type t, int x) => t == typeof(Row) ? Row(x) : t == typeof(Column) ? Column(x) : t == typeof(Box) ? Box(x) : null;
-    public Line Line(bool isRow, int x) => isRow ? Row(x) : Column(x);
-    public Row Row(int x) => Rows[x];
+    public Line Line(bool isRow, int i) => isRow ? Rows[i] : Columns[i];
+    public Row Row(int y) => Rows[y];
     public Column Column(int x) => Columns[x];
     public Box Box(int i) => Boxes[i];
     public Box Box(int x, int y) => Boxes[x + y * 3];

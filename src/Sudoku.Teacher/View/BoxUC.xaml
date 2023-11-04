@@ -5,9 +5,9 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:model="using:Sudoku.Teacher.Model"
+    xmlns:vm="using:Sudoku.Teacher.ViewModel"
     xmlns:v="using:Sudoku.Teacher.View"
-    d:DataContext="{d:DesignInstance Type=model:Box}"
+    d:DataContext="{d:DesignInstance Type=vm:BoxVM}"
     mc:Ignorable="d">
     <Grid Background="LightGray" Margin="4">
         <Grid.RowDefinitions>

@@ -2,8 +2,6 @@
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using Sudoku.Teacher.Model;
-using Sudoku.Teacher.ViewModel;
 
 namespace Sudoku.Teacher.View
 {
@@ -17,7 +15,7 @@ namespace Sudoku.Teacher.View
         private void Grid_PointerReleasedSolution(object sender, PointerRoutedEventArgs e)
         {
             UserControl userControl = FindParentOfType<UserControl>((DependencyObject)sender);
-            MainViewModel vm = (MainViewModel)userControl.DataContext;
+            MainVM vm = (MainVM)userControl.DataContext;
 
             vm.FieldDeselected();
         }
@@ -25,13 +23,15 @@ namespace Sudoku.Teacher.View
         private void Grid_PointerReleasedCandidate(object sender, PointerRoutedEventArgs e)
         {
             Border border = (Border)sender;
-            Field field = (Field)border.DataContext;
-            UserControl userControl = FindParentOfType<UserControl>((DependencyObject)sender);
-            MainViewModel vm = (MainViewModel)userControl.DataContext;
+            FieldVM field = (FieldVM)border.DataContext;
+            //UserControl userControl = FindParentOfType<UserControl>((DependencyObject)sender);
+            //MainVM vm = (MainVM)userControl.DataContext;
+            MainVM vm = field.MainVM;
+            var candidate = int.Parse((string)border.Tag);
 
-            if ((int)border.Tag != 0)
+            if (candidate != 0)
             {
-                field.SetSolved((int)border.Tag);
+                field.SetSolved(candidate);
                 vm.ApplyChange(field);
             }
 
@@ -50,7 +50,7 @@ namespace Sudoku.Teacher.View
         private void Grid_PointerExited(object sender, PointerRoutedEventArgs e)
         {
             UserControl userControl = FindParentOfType<UserControl>((DependencyObject)sender);
-            MainViewModel vm = (MainViewModel)userControl.DataContext;
+            MainVM vm = (MainVM)userControl.DataContext;
 
             vm.FieldDeselected();
         }

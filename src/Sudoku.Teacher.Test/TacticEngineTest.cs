@@ -245,7 +245,7 @@ public class TacticEngineTest : TestMethods
 	[TestMethod]
 	public void GetLastGameBoard()
 	{
-		MainViewModel mainVM = new();
+		MainVM mainVM = new();
 		mainVM.Load(File.OpenRead("Data/Test13.2.before.sud"));
 		int tacticsUsed = 0;
 		foreach (int i in mainVM.SolvedTacticsCount())

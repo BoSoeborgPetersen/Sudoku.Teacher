@@ -4,6 +4,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Sudoku.Teacher.ViewModel"
+    d:DataContext="{d:DesignInstance Type=vm:MainVM}"
     mc:Ignorable="d"
     d:DesignHeight="200"
     d:DesignWidth="200">
@@ -11,7 +13,7 @@
         <Grid Margin="4" Background="White" PointerReleased="Grid_PointerReleasedSolution">
             <TextBlock Text="{Binding Final}" FontSize="60" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
         </Grid>
-        <Grid Margin="4" Background="Teal" Visibility="{Binding Solved, Converter={StaticResource FalseToVisibleConverter}}">
+        <Grid Margin="4" Background="Teal" Visibility="{Binding Unsolved}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>
                 <ColumnDefinition/>
@@ -22,32 +24,32 @@
                 <RowDefinition/>
                 <RowDefinition/>
             </Grid.RowDefinitions>
-            <Border Grid.Column="0" Grid.Row="0" Background="White" Margin="1" Tag="{Binding Candidates[0]}" PointerReleased="Grid_PointerReleasedCandidate">
-                <TextBlock Text="{Binding Candidates[0], Converter={StaticResource ZeroIntConverter}}" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
+            <Border Grid.Column="0" Grid.Row="0" Background="White" Margin="1" Tag="1" PointerReleased="Grid_PointerReleasedCandidate">
+                <TextBlock Visibility="{Binding HasCandidates[0]}" Text="1" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
             </Border>
-            <Border Grid.Column="1" Grid.Row="0" Background="White" Margin="1" Tag="{Binding Candidates[1]}" PointerReleased="Grid_PointerReleasedCandidate">
-                <TextBlock Text="{Binding Candidates[1], Converter={StaticResource ZeroIntConverter}}" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
+            <Border Grid.Column="1" Grid.Row="0" Background="White" Margin="1" Tag="2" PointerReleased="Grid_PointerReleasedCandidate">
+                <TextBlock Visibility="{Binding HasCandidates[1]}" Text="2" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
             </Border>
-            <Border Grid.Column="2" Grid.Row="0" Background="White" Margin="1" Tag="{Binding Candidates[2]}" PointerReleased="Grid_PointerReleasedCandidate">
-                <TextBlock Text="{Binding Candidates[2], Converter={StaticResource ZeroIntConverter}}" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
+            <Border Grid.Column="2" Grid.Row="0" Background="White" Margin="1" Tag="3" PointerReleased="Grid_PointerReleasedCandidate">
+                <TextBlock Visibility="{Binding HasCandidates[2]}" Text="3" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
             </Border>
-            <Border Grid.Column="0" Grid.Row="1" Background="White" Margin="1" Tag="{Binding Candidates[3]}" PointerReleased="Grid_PointerReleasedCandidate">
-                <TextBlock Text="{Binding Candidates[3], Converter={StaticResource ZeroIntConverter}}" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
+            <Border Grid.Column="0" Grid.Row="1" Background="White" Margin="1" Tag="4" PointerReleased="Grid_PointerReleasedCandidate">
+                <TextBlock Visibility="{Binding HasCandidates[3]}" Text="4" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
             </Border>
-            <Border Grid.Column="1" Grid.Row="1" Background="White" Margin="1" Tag="{Binding Candidates[4]}" PointerReleased="Grid_PointerReleasedCandidate">
-                <TextBlock Text="{Binding Candidates[4], Converter={StaticResource ZeroIntConverter}}" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
+            <Border Grid.Column="1" Grid.Row="1" Background="White" Margin="1" Tag="5" PointerReleased="Grid_PointerReleasedCandidate">
+                <TextBlock Visibility="{Binding HasCandidates[4]}" Text="5" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
             </Border>
-            <Border Grid.Column="2" Grid.Row="1" Background="White" Margin="1" Tag="{Binding Candidates[5]}" PointerReleased="Grid_PointerReleasedCandidate">
-                <TextBlock Text="{Binding Candidates[5], Converter={StaticResource ZeroIntConverter}}" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
+            <Border Grid.Column="2" Grid.Row="1" Background="White" Margin="1" Tag="6" PointerReleased="Grid_PointerReleasedCandidate">
+                <TextBlock Visibility="{Binding HasCandidates[5]}" Text="6" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
             </Border>
-            <Border Grid.Column="0" Grid.Row="2" Background="White" Margin="1" Tag="{Binding Candidates[6]}" PointerReleased="Grid_PointerReleasedCandidate">
-                <TextBlock Text="{Binding Candidates[6], Converter={StaticResource ZeroIntConverter}}" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
+            <Border Grid.Column="0" Grid.Row="2" Background="White" Margin="1" Tag="7" PointerReleased="Grid_PointerReleasedCandidate">
+                <TextBlock Visibility="{Binding HasCandidates[6]}" Text="7" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
             </Border>
-            <Border Grid.Column="1" Grid.Row="2" Background="White" Margin="1" Tag="{Binding Candidates[7]}" PointerReleased="Grid_PointerReleasedCandidate">
-                <TextBlock Text="{Binding Candidates[7], Converter={StaticResource ZeroIntConverter}}" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
+            <Border Grid.Column="1" Grid.Row="2" Background="White" Margin="1" Tag="8" PointerReleased="Grid_PointerReleasedCandidate">
+                <TextBlock Visibility="{Binding HasCandidates[7]}" Text="8" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
             </Border>
-            <Border Grid.Column="2" Grid.Row="2" Background="White" Margin="1" Tag="{Binding Candidates[8]}" PointerReleased="Grid_PointerReleasedCandidate">
-                <TextBlock Text="{Binding Candidates[8], Converter={StaticResource ZeroIntConverter}}" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
+            <Border Grid.Column="2" Grid.Row="2" Background="White" Margin="1" Tag="9" PointerReleased="Grid_PointerReleasedCandidate">
+                <TextBlock Visibility="{Binding HasCandidates[8]}" Text="9" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
             </Border>
         </Grid>
     </Grid>

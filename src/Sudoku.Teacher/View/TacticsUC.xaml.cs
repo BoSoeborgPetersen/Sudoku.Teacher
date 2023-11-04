@@ -13,7 +13,7 @@ namespace Sudoku.Teacher.View
 
         private void TextBlock_PointerReleased(object sender, PointerRoutedEventArgs e)
         {
-            ((MainViewModel)DataContext).PointerReleasedTacticCommand(sender);
+            ((MainVM)DataContext).PointerReleasedTacticCommand(sender);
         }
     }
 }

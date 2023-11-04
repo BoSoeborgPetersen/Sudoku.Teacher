@@ -9,7 +9,7 @@ namespace Sudoku.Teacher.Test;
 public class MainViewModelTest : TestMethods
 {
     //Variable for holding the RateDifficultyEngine to be tested.
-    private MainViewModel mainVM;
+    private MainVM mainVM;
 
     /**
      * Creates a new instance of the Controller class and sets the variable to it, before each test is run.
@@ -17,7 +17,7 @@ public class MainViewModelTest : TestMethods
     [TestInitialize]
     public void SetUp()
     {
-        mainVM = new MainViewModel();
+        mainVM = new MainVM();
     }
 
     /**

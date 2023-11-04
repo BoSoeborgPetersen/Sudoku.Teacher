@@ -10,7 +10,7 @@
     mc:Ignorable="d">
     <Grid>
         <Grid.DataContext>
-            <vm:MainViewModel x:Name="ViewModel" />
+            <vm:MainVM x:Name="ViewModel" />
         </Grid.DataContext>
         <Grid.RowDefinitions>
             <RowDefinition Height="120"/>
@@ -19,7 +19,7 @@
         </Grid.RowDefinitions>
         <v:TacticsUC/>
         <Grid x:Name="Root" Grid.Row="1" Background="{StaticResource ApplicationPageBackgroundThemeBrush}">
-            <!--<VisualStateManager.VisualStateGroups>
+            <VisualStateManager.VisualStateGroups>
                 <VisualStateGroup x:Name="ApplicationViewStates">
                     <VisualState x:Name="FullScreenLandscape">
                         <Storyboard>
@@ -54,18 +54,18 @@
                         </Storyboard>
                     </VisualState>
                 </VisualStateGroup>
-            </VisualStateManager.VisualStateGroups>-->
+            </VisualStateManager.VisualStateGroups>
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition/>
                     <ColumnDefinition Width="auto"/>
                 </Grid.ColumnDefinitions>
-                <v:GameBoardUC DataContext="{Binding GameBoard}"/>
+                <v:GameBoardUC DataContext="{Binding GameBoardVM}"/>
                 <v:ConsoleUC Name="Console" Grid.Column="1" Width="400"/>
-                <!--<v:NewGameBoardUC/>-->
-                <!--<Popup IsOpen="{Binding ShowCurrentField}" HorizontalOffset="{Binding CurrentFieldX}" VerticalOffset="{Binding CurrentFieldY}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <v:NewGameBoardUC/>
+                <Popup IsOpen="{Binding ShowCurrentField}" HorizontalOffset="{Binding CurrentFieldX}" VerticalOffset="{Binding CurrentFieldY}" HorizontalAlignment="Left" VerticalAlignment="Top">
                     <v:ZoomFieldUC Width="{Binding CurrentFieldWidth}" Height="{Binding CurrentFieldHeight}"/>
-                </Popup>-->
+                </Popup>
             </Grid>
             <v:TacticDescriptionUC/>
         </Grid>
