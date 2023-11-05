@@ -88,7 +88,7 @@ public class MainViewModelTest : TestMethods
         mainVM.Load(File.OpenRead("Data/LoadTest1.sud"));
 
         for (int i = 0; i < 81; i++)
-            Assert.IsTrue(CompareFields(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9))));
+            FieldsAreEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
     }
 
     /**
@@ -157,7 +157,7 @@ public class MainViewModelTest : TestMethods
 
         for (int i = 0; i < 81; i++)
         {
-            Assert.IsTrue(CompareFields(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9))));
+            FieldsAreEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
         }
     }
 
@@ -277,7 +277,7 @@ public class MainViewModelTest : TestMethods
 
         for (int i = 0; i < 81; i++)
         {
-            Assert.IsTrue(CompareFields(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9))));
+            FieldsAreEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
         }
     }
 
@@ -299,7 +299,7 @@ public class MainViewModelTest : TestMethods
             tacticEngine.ApplyTactic(gameBoard);
             for (int i = 0; i < 81; i++)
             {
-                Assert.IsTrue(CompareFields(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9))));
+                FieldsAreEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
             }
         }
     }
@@ -328,7 +328,7 @@ public class MainViewModelTest : TestMethods
             gameBoard = tacticEngine.LastGameBoard();
             for (int i = 0; i < 81; i++)
             {
-                Assert.IsTrue(CompareFields(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9))));
+                FieldsAreEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
             }
         }
     }
@@ -502,7 +502,7 @@ public class MainViewModelTest : TestMethods
 
         for (int i = 0; i < 81; i++)
         {
-            Assert.IsTrue(CompareFields(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9))));
+            FieldsAreEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
         }
         CollectionAssert.AreEqual(mainVM.TacticsCount, emptyArray);
         Assert.AreEqual(0, mainVM.TacticCount());
@@ -513,7 +513,7 @@ public class MainViewModelTest : TestMethods
 
         for (int i = 0; i < 81; i++)
         {
-            Assert.IsFalse(CompareFields(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9))));
+            FieldsAreNotEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
         }
         CollectionAssert.AreEqual(mainVM.TacticsCount, emptyArray);
         Assert.IsFalse(mainVM.TacticCount() == 0);
@@ -523,7 +523,7 @@ public class MainViewModelTest : TestMethods
 
         for (int i = 0; i < 81; i++)
         {
-            Assert.IsTrue(CompareFields(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9))));
+            FieldsAreEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
         }
         CollectionAssert.AreEqual(mainVM.TacticsCount, emptyArray);
         Assert.AreEqual(0, mainVM.TacticCount());

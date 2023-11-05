@@ -1,0 +1,11 @@
+﻿namespace Sudoku.Teacher.Engine.Helpers;
+
+public static class BlockHelpers
+{
+    public static IEnumerable<Block> Solved(this IEnumerable<Block> blocks) => blocks.Where(f => f.Solved);
+    public static IEnumerable<Block> Unsolved(this IEnumerable<Block> blocks) => blocks.Where(f => !f.Solved);
+    //public static IEnumerable<(int, int)> CandidatesCount(this Block block) => 
+    //    block.Fields.Unsolved().SelectMany(f => f.Candidates).GroupBy(c => c).Select(g => (g.Key, g.Count()));
+    public static IEnumerable<int> CandidatesWithCount(this Block block, int n) =>
+        block.Fields.Unsolved().SelectMany(f => f.Candidates).GroupBy(c => c).Where(g => g.Count() == n).Select(g => g.Key);
+}

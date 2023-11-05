@@ -166,7 +166,7 @@ public class GameBoardTest : TestMethods
 
         copyGameBoard.Field(4, 7).SetSolved(2);
 
-        Assert.IsFalse(CompareGameBoards(gameBoard, copyGameBoard));
+        GameBoardsAreNotEqual(gameBoard, copyGameBoard);
     }
 
     /**
@@ -181,7 +181,7 @@ public class GameBoardTest : TestMethods
 
         gameBoard2.Overwrite(gameBoard3);
 
-        Assert.IsTrue(CompareGameBoards(gameBoard, gameBoard2));
+        GameBoardsAreEqual(gameBoard, gameBoard2);
     }
 
     // ---------------------------------------------------
