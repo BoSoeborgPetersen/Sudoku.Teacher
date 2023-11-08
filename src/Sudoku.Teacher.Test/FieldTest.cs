@@ -104,7 +104,7 @@ public class FieldTest
 
 		Assert.AreEqual(true, field.Solved);
 
-		CollectionAssert.AreEqual(new List<int>() { final1 }, field.CandidatesList);
+		CollectionAssert.AreEqual(new List<int>() { final1 }, field.Candidates);
     }
 
 	/**
@@ -115,7 +115,7 @@ public class FieldTest
 	{
 		field.RemoveCandidate(final1);
 
-        CollectionAssert.AreEqual(Enumerable.Range(1, 9).Except(new List<int>() { final1 }).ToList(), field.CandidatesList);
+        CollectionAssert.AreEqual(Enumerable.Range(1, 9).Except(new List<int>() { final1 }).ToList(), field.Candidates);
     }
 
 	/**
@@ -128,7 +128,7 @@ public class FieldTest
 
         field.RemoveCandidates(candidates);
 
-        CollectionAssert.AreEqual(Enumerable.Range(1, 9).Except(candidates).ToList(), field.CandidatesList);
+        CollectionAssert.AreEqual(Enumerable.Range(1, 9).Except(candidates).ToList(), field.Candidates);
     }
 
 	/**
@@ -141,7 +141,7 @@ public class FieldTest
 
         field.KeepCandidates(candidates);
 
-        CollectionAssert.AreEqual(candidates, field.CandidatesList);
+        CollectionAssert.AreEqual(candidates, field.Candidates);
     }
 
 	/**
@@ -226,13 +226,14 @@ public class FieldTest
 
         Assert.IsTrue(field.HasCandidateCount(candidates, 4));
 
-		field.RemoveCandidate(1);
-		field.RemoveCandidate(3);
-		field.RemoveCandidate(4);
-		field.RemoveCandidate(7);
-		field.RemoveCandidate(9);
+		//field.RemoveCandidate(1);
+		//field.RemoveCandidate(3);
+		//field.RemoveCandidate(4);
+		//field.RemoveCandidate(7);
+		//field.RemoveCandidate(9);
+        field.RemoveCandidates(new() { 1, 3, 4, 7, 9 });
 
-		Assert.IsTrue(field.HasCandidateCount(candidates, 4));
+        Assert.IsTrue(field.HasCandidateCount(candidates, 4));
 
 		field.RemoveCandidate(5);
 
@@ -240,11 +241,12 @@ public class FieldTest
 		Assert.IsTrue(field.HasCandidateCount(candidates, 3));
 		Assert.IsFalse(field.HasCandidateCount(candidates, 0));
 
-		field.RemoveCandidate(2);
-		field.RemoveCandidate(6);
-		field.RemoveCandidate(8);
+		//field.RemoveCandidate(2);
+		//field.RemoveCandidate(6);
+		//field.RemoveCandidate(8);
+        field.RemoveCandidates(new() { 2, 6, 8 });
 
-		Assert.IsTrue(field.HasCandidateCount(candidates, 0));
+        Assert.IsTrue(field.HasCandidateCount(candidates, 0));
 	}
 
 	/**
@@ -258,13 +260,14 @@ public class FieldTest
 
         Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 4));
 
-		field.RemoveCandidate(1);
-		field.RemoveCandidate(3);
-		field.RemoveCandidate(4);
-		field.RemoveCandidate(7);
-		field.RemoveCandidate(9);
+		//field.RemoveCandidate(1);
+		//field.RemoveCandidate(3);
+		//field.RemoveCandidate(4);
+		//field.RemoveCandidate(7);
+		//field.RemoveCandidate(9);
+        field.RemoveCandidates(new() { 1, 3, 4, 7, 9 });
 
-		Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 4));
+        Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 4));
 
 		field.RemoveCandidate(5);
 
@@ -272,11 +275,12 @@ public class FieldTest
 		Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 3));
 		Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 0));
 
-		field.RemoveCandidate(2);
-		field.RemoveCandidate(6);
-		field.RemoveCandidate(8);
+		//field.RemoveCandidate(2);
+		//field.RemoveCandidate(6);
+		//field.RemoveCandidate(8);
+        field.RemoveCandidates(new() { 2, 6, 8 });
 
-		Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 0));
+        Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 0));
 	}
 
 	/**
@@ -290,10 +294,7 @@ public class FieldTest
 
         Assert.IsTrue(field.HasAtLeastReversedCandidateCount(candidates, 5));
 
-		field.RemoveCandidate(2);
-		field.RemoveCandidate(5);
-		field.RemoveCandidate(6);
-		field.RemoveCandidate(8);
+		field.RemoveCandidates(candidates);
 
 		Assert.IsTrue(field.HasAtLeastReversedCandidateCount(candidates, 5));
 
@@ -303,10 +304,7 @@ public class FieldTest
 		Assert.IsTrue(field.HasAtLeastReversedCandidateCount(candidates, 4));
 		Assert.IsTrue(field.HasAtLeastReversedCandidateCount(candidates, 0));
 
-		field.RemoveCandidate(1);
-		field.RemoveCandidate(3);
-		field.RemoveCandidate(7);
-		field.RemoveCandidate(9);
+		field.RemoveCandidates(new() { 1, 3, 7, 9 });
 
 		Assert.IsTrue(field.HasAtLeastReversedCandidateCount(candidates, 0));
 	}

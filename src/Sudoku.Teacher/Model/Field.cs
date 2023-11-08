@@ -26,8 +26,6 @@ public class Field // Change X, Y to derived with Position.
     public int ArrayPosition => X + Y * 9;
     [JsonIgnore]
     public int CandidateCount => Candidates.Count();
-    [JsonIgnore]
-    public List<int> CandidatesList => Candidates.ToList();
 
     // Only used for console output.
     [JsonIgnore]

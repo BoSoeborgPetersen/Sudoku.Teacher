@@ -6,8 +6,6 @@ public abstract record Area(GameBoard GameBoard, int Position, List<Field> Field
     public Area After { get; set; }
 
     public bool Solved => Fields.All(x => x.Solved);
-    public IEnumerable<Field> SolvedFields => Fields.Where(f => f.Solved);
-    public IEnumerable<Field> UnsolvedFields => Fields.Where(f => !f.Solved);
 
     public bool HasFinal(int v) => Fields.Any(x => x.Solved && x.Final == v);
     public bool HasCandidate(int x) => Fields.Any(f => !f.Solved && f.HasCandidate(x));

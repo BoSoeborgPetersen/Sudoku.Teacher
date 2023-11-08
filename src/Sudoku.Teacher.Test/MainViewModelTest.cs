@@ -37,58 +37,16 @@ public class MainViewModelTest : TestMethods
     {
         GameBoard gameBoard = new GameBoard();
 
-        gameBoard.Rows[0].Fields[1].SetSolved(4);
-        gameBoard.Rows[0].Fields[2].SetSolved(8);
-        gameBoard.Rows[0].Fields[5].SetSolved(7);
-        gameBoard.Rows[0].Fields[6].SetSolved(3);
-        gameBoard.Rows[0].Fields[7].SetSolved(2);
+        int[,] data = new[,] { { 0, 1, 4 }, { 0, 2, 8 }, { 0, 5, 7 }, { 0, 6, 3 }, { 0, 7, 2 }, { 1, 0, 7 }, { 1, 1, 3 }, { 1, 4, 2 }, { 1, 6, 6 }, { 1, 8, 8 }, { 2, 2, 2 }, { 2, 4, 3 }, { 2, 6, 7 }, { 3, 3, 5 }, { 3, 4, 4 }, { 4, 3, 2 }, { 4, 5, 3 }, { 5, 4, 1 }, { 5, 5, 6 }, { 6, 2, 3 }, { 6, 6, 9 }, { 6, 7, 8 }, { 7, 0, 8 }, { 7, 1, 9 }, { 7, 2, 4 }, { 7, 3, 3 }, { 7, 4, 6 }, { 7, 5, 2 }, { 7, 6, 5 }, { 7, 7, 7 }, { 7, 8, 1 }, { 8, 1, 5 }, { 8, 2, 7 }, { 8, 3, 9 }, { 8, 4, 8 }, { 8, 6, 2 }, { 8, 7, 3 } };
 
-        gameBoard.Rows[1].Fields[0].SetSolved(7);
-        gameBoard.Rows[1].Fields[1].SetSolved(3);
-        gameBoard.Rows[1].Fields[4].SetSolved(2);
-        gameBoard.Rows[1].Fields[6].SetSolved(6);
-        gameBoard.Rows[1].Fields[8].SetSolved(8);
-
-        gameBoard.Rows[2].Fields[2].SetSolved(2);
-        gameBoard.Rows[2].Fields[4].SetSolved(3);
-        gameBoard.Rows[2].Fields[6].SetSolved(7);
-
-
-        gameBoard.Rows[3].Fields[3].SetSolved(5);
-        gameBoard.Rows[3].Fields[4].SetSolved(4);
-
-        gameBoard.Rows[4].Fields[3].SetSolved(2);
-        gameBoard.Rows[4].Fields[5].SetSolved(3);
-
-        gameBoard.Rows[5].Fields[4].SetSolved(1);
-        gameBoard.Rows[5].Fields[5].SetSolved(6);
-
-
-        gameBoard.Rows[6].Fields[2].SetSolved(3);
-        gameBoard.Rows[6].Fields[6].SetSolved(9);
-        gameBoard.Rows[6].Fields[7].SetSolved(8);
-
-        gameBoard.Rows[7].Fields[0].SetSolved(8);
-        gameBoard.Rows[7].Fields[1].SetSolved(9);
-        gameBoard.Rows[7].Fields[2].SetSolved(4);
-        gameBoard.Rows[7].Fields[3].SetSolved(3);
-        gameBoard.Rows[7].Fields[4].SetSolved(6);
-        gameBoard.Rows[7].Fields[5].SetSolved(2);
-        gameBoard.Rows[7].Fields[6].SetSolved(5);
-        gameBoard.Rows[7].Fields[7].SetSolved(7);
-        gameBoard.Rows[7].Fields[8].SetSolved(1);
-
-        gameBoard.Rows[8].Fields[1].SetSolved(5);
-        gameBoard.Rows[8].Fields[2].SetSolved(7);
-        gameBoard.Rows[8].Fields[3].SetSolved(9);
-        gameBoard.Rows[8].Fields[4].SetSolved(8);
-        gameBoard.Rows[8].Fields[6].SetSolved(2);
-        gameBoard.Rows[8].Fields[7].SetSolved(3);
+        for (int i = 0; i < data.GetLength(0); i++)
+            gameBoard.Rows[data[i, 0]].Fields[data[i, 1]].SetSolved(data[i, 2]);
 
         mainVM.Load(File.OpenRead("Data/LoadTest1.sud"));
 
-        for (int i = 0; i < 81; i++)
-            FieldsAreEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
+        for (int y = 0; y < 9; y++)
+            for (int x = 0; x < 9; x++)
+                FieldsAreEqual(mainVM.Field(x, y), gameBoard.Field(x, y));
     }
 
     /**
@@ -100,65 +58,19 @@ public class MainViewModelTest : TestMethods
     {
         GameBoard gameBoard = new GameBoard();
 
-        gameBoard.Rows[0].Fields[1].SetSolved(4);
-        gameBoard.Rows[0].Fields[2].SetSolved(8);
-        gameBoard.Rows[0].Fields[5].SetSolved(7);
-        gameBoard.Rows[0].Fields[6].SetSolved(3);
-        gameBoard.Rows[0].Fields[7].SetSolved(2);
+        int[,] data = new[,] { { 0, 1, 4 }, { 0, 2, 8 }, { 0, 5, 7 }, { 0, 6, 3 }, { 0, 7, 2 }, { 1, 0, 7 }, { 1, 1, 3 }, { 1, 4, 2 }, { 1, 6, 6 }, { 1, 8, 8 }, { 2, 2, 2 }, { 2, 4, 3 }, { 2, 6, 7 }, { 3, 3, 5 }, { 3, 4, 4 }, { 4, 3, 2 }, { 4, 5, 3 }, { 5, 4, 1 }, { 5, 5, 6 }, { 6, 2, 3 }, { 6, 6, 9 }, { 6, 7, 8 }, { 7, 0, 8 }, { 7, 1, 9 }, { 7, 2, 4 }, { 7, 3, 3 }, { 7, 4, 6 }, { 7, 5, 2 }, { 7, 6, 5 }, { 7, 7, 7 }, { 7, 8, 1 }, { 8, 1, 5 }, { 8, 2, 7 }, { 8, 3, 9 }, { 8, 4, 8 }, { 8, 6, 2 }, { 8, 7, 3 } };
 
-        gameBoard.Rows[1].Fields[0].SetSolved(7);
-        gameBoard.Rows[1].Fields[1].SetSolved(3);
-        gameBoard.Rows[1].Fields[4].SetSolved(2);
-        gameBoard.Rows[1].Fields[6].SetSolved(6);
-        gameBoard.Rows[1].Fields[8].SetSolved(8);
-
-        gameBoard.Rows[2].Fields[2].SetSolved(2);
-        gameBoard.Rows[2].Fields[4].SetSolved(3);
-        gameBoard.Rows[2].Fields[6].SetSolved(7);
-
-
-        gameBoard.Rows[3].Fields[3].SetSolved(5);
-        gameBoard.Rows[3].Fields[4].SetSolved(4);
-
-        gameBoard.Rows[4].Fields[3].SetSolved(2);
-        gameBoard.Rows[4].Fields[5].SetSolved(3);
-
-        gameBoard.Rows[5].Fields[4].SetSolved(1);
-        gameBoard.Rows[5].Fields[5].SetSolved(6);
-
-
-        gameBoard.Rows[6].Fields[2].SetSolved(3);
-        gameBoard.Rows[6].Fields[6].SetSolved(9);
-        gameBoard.Rows[6].Fields[7].SetSolved(8);
-
-        gameBoard.Rows[7].Fields[0].SetSolved(8);
-        gameBoard.Rows[7].Fields[1].SetSolved(9);
-        gameBoard.Rows[7].Fields[2].SetSolved(4);
-        gameBoard.Rows[7].Fields[3].SetSolved(3);
-        gameBoard.Rows[7].Fields[4].SetSolved(6);
-        gameBoard.Rows[7].Fields[5].SetSolved(2);
-        gameBoard.Rows[7].Fields[6].SetSolved(5);
-        gameBoard.Rows[7].Fields[7].SetSolved(7);
-        gameBoard.Rows[7].Fields[8].SetSolved(1);
-
-        gameBoard.Rows[8].Fields[1].SetSolved(5);
-        gameBoard.Rows[8].Fields[2].SetSolved(7);
-        gameBoard.Rows[8].Fields[3].SetSolved(9);
-        gameBoard.Rows[8].Fields[4].SetSolved(8);
-        gameBoard.Rows[8].Fields[6].SetSolved(2);
-        gameBoard.Rows[8].Fields[7].SetSolved(3);
+        for (int i = 0; i < data.GetLength(0); i++)
+            gameBoard.Rows[data[i, 0]].Fields[data[i, 1]].SetSolved(data[i, 2]);
 
         foreach (Field field in gameBoard.Fields)
-        {
             mainVM.RequestChange(field);
-        }
 
         mainVM.Save(File.OpenWrite("Data/temp.sud"));
 
-        for (int i = 0; i < 81; i++)
-        {
-            FieldsAreEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
-        }
+        for (int y = 0; y < 9; y++)
+            for (int x = 0; x < 9; x++)
+                FieldsAreEqual(mainVM.Field(x, y), gameBoard.Field(x, y));
     }
 
     /**
@@ -222,63 +134,17 @@ public class MainViewModelTest : TestMethods
     {
         GameBoard gameBoard = new();
 
-        gameBoard.Rows[0].Fields[1].SetSolved(4);
-        gameBoard.Rows[0].Fields[2].SetSolved(8);
-        gameBoard.Rows[0].Fields[5].SetSolved(7);
-        gameBoard.Rows[0].Fields[6].SetSolved(3);
-        gameBoard.Rows[0].Fields[7].SetSolved(2);
+        int[,] data = new[,] { { 0, 1, 4 }, { 0, 2, 8 }, { 0, 5, 7 }, { 0, 6, 3 }, { 0, 7, 2 }, { 1, 0, 7 }, { 1, 1, 3 }, { 1, 4, 2 }, { 1, 6, 6 }, { 1, 8, 8 }, { 2, 2, 2 }, { 2, 4, 3 }, { 2, 6, 7 }, { 3, 3, 5 }, { 3, 4, 4 }, { 4, 3, 2 }, { 4, 5, 3 }, { 5, 4, 1 }, { 5, 5, 6 }, { 6, 2, 3 }, { 6, 6, 9 }, { 6, 7, 8 }, { 7, 0, 8 }, { 7, 1, 9 }, { 7, 2, 4 }, { 7, 3, 3 }, { 7, 4, 6 }, { 7, 5, 2 }, { 7, 6, 5 }, { 7, 7, 7 }, { 7, 8, 1 }, { 8, 1, 5 }, { 8, 2, 7 }, { 8, 3, 9 }, { 8, 4, 8 }, { 8, 6, 2 }, { 8, 7, 3 } };
 
-        gameBoard.Rows[1].Fields[0].SetSolved(7);
-        gameBoard.Rows[1].Fields[1].SetSolved(3);
-        gameBoard.Rows[1].Fields[4].SetSolved(2);
-        gameBoard.Rows[1].Fields[6].SetSolved(6);
-        gameBoard.Rows[1].Fields[8].SetSolved(8);
-
-        gameBoard.Rows[2].Fields[2].SetSolved(2);
-        gameBoard.Rows[2].Fields[4].SetSolved(3);
-        gameBoard.Rows[2].Fields[6].SetSolved(7);
-
-
-        gameBoard.Rows[3].Fields[3].SetSolved(5);
-        gameBoard.Rows[3].Fields[4].SetSolved(4);
-
-        gameBoard.Rows[4].Fields[3].SetSolved(2);
-        gameBoard.Rows[4].Fields[5].SetSolved(3);
-
-        gameBoard.Rows[5].Fields[4].SetSolved(1);
-        gameBoard.Rows[5].Fields[5].SetSolved(6);
-
-
-        gameBoard.Rows[6].Fields[2].SetSolved(3);
-        gameBoard.Rows[6].Fields[6].SetSolved(9);
-        gameBoard.Rows[6].Fields[7].SetSolved(8);
-
-        gameBoard.Rows[7].Fields[0].SetSolved(8);
-        gameBoard.Rows[7].Fields[1].SetSolved(9);
-        gameBoard.Rows[7].Fields[2].SetSolved(4);
-        gameBoard.Rows[7].Fields[3].SetSolved(3);
-        gameBoard.Rows[7].Fields[4].SetSolved(6);
-        gameBoard.Rows[7].Fields[5].SetSolved(2);
-        gameBoard.Rows[7].Fields[6].SetSolved(5);
-        gameBoard.Rows[7].Fields[7].SetSolved(7);
-        gameBoard.Rows[7].Fields[8].SetSolved(1);
-
-        gameBoard.Rows[8].Fields[1].SetSolved(5);
-        gameBoard.Rows[8].Fields[2].SetSolved(7);
-        gameBoard.Rows[8].Fields[3].SetSolved(9);
-        gameBoard.Rows[8].Fields[4].SetSolved(8);
-        gameBoard.Rows[8].Fields[6].SetSolved(2);
-        gameBoard.Rows[8].Fields[7].SetSolved(3);
+        for (int i = 0; i < data.GetLength(0); i++)
+            gameBoard.Rows[data[i, 0]].Fields[data[i, 1]].SetSolved(data[i, 2]);
 
         foreach (Field field in gameBoard.Fields)
-        {
             Assert.IsTrue(mainVM.RequestChange(field));
-        }
 
-        for (int i = 0; i < 81; i++)
-        {
-            FieldsAreEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
-        }
+        for (int y = 0; y < 9; y++)
+            for (int x = 0; x < 9; x++)
+                FieldsAreEqual(mainVM.Field(x, y), gameBoard.Field(x, y));
     }
 
     /**
@@ -290,17 +156,16 @@ public class MainViewModelTest : TestMethods
     {
         mainVM.Load(File.OpenRead("Data/Test14.2.before.sud"));
 
-        ValidateEngine validateEngine = new ValidateEngine();
-        TacticEngine tacticEngine = new TacticEngine(validateEngine);
+        ValidateEngine validateEngine = new();
+        TacticEngine tacticEngine = new(validateEngine);
         GameBoard gameBoard = LoadSudoku("Data/Test14.2.before.sud");
 
         while (mainVM.ApplyTactic())
         {
             tacticEngine.ApplyTactic(gameBoard);
-            for (int i = 0; i < 81; i++)
-            {
-                FieldsAreEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
-            }
+            for (int y = 0; y < 9; y++)
+                for (int x = 0; x < 9; x++)
+                    FieldsAreEqual(mainVM.Field(x, y), gameBoard.Field(x, y));
         }
     }
 
@@ -313,8 +178,8 @@ public class MainViewModelTest : TestMethods
     {
         mainVM.Load(File.OpenRead("Data/Test14.2.before.sud"));
 
-        ValidateEngine validateEngine = new ValidateEngine();
-        TacticEngine tacticEngine = new TacticEngine(validateEngine);
+        ValidateEngine validateEngine = new();
+        TacticEngine tacticEngine = new(validateEngine);
         GameBoard gameBoard = LoadSudoku("Data/Test14.2.before.sud");
 
         while (!mainVM.IsGameBoardFinished())
@@ -326,10 +191,9 @@ public class MainViewModelTest : TestMethods
         while (mainVM.RevertTactic())
         {
             gameBoard = tacticEngine.LastGameBoard();
-            for (int i = 0; i < 81; i++)
-            {
-                FieldsAreEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
-            }
+            for (int y = 0; y < 9; y++)
+                for (int x = 0; x < 9; x++)
+                    FieldsAreEqual(mainVM.Field(x, y), gameBoard.Field(x, y));
         }
     }
 
@@ -384,13 +248,11 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void TacticName()
     {
-        ValidateEngine validateEngine = new ValidateEngine();
-        TacticEngine tacticEngine = new TacticEngine(validateEngine);
+        ValidateEngine validateEngine = new();
+        TacticEngine tacticEngine = new(validateEngine);
 
         for (int i = 0; i <= tacticEngine.NumberOfTactics; i++)
-        {
             Assert.AreEqual(mainVM.TacticName(i), tacticEngine.TacticName(i));
-        }
     }
 
     /**
@@ -402,8 +264,8 @@ public class MainViewModelTest : TestMethods
     {
         mainVM.Load(File.OpenRead("Data/Test7.2.before.sud"));
 
-        ValidateEngine validateEngine = new ValidateEngine();
-        TacticEngine tacticEngine = new TacticEngine(validateEngine);
+        ValidateEngine validateEngine = new();
+        TacticEngine tacticEngine = new(validateEngine);
         GameBoard gameBoard = LoadSudoku("Data/Test7.2.before.sud");
 
         while (!mainVM.IsGameBoardFinished())
@@ -446,9 +308,8 @@ public class MainViewModelTest : TestMethods
 
         var testCount = mainVM.TacticsCount;
 
-
-        ValidateEngine validateEngine = new ValidateEngine();
-        TacticEngine tacticEngine = new TacticEngine(validateEngine);
+        ValidateEngine validateEngine = new();
+        TacticEngine tacticEngine = new(validateEngine);
         GameBoard gameBoard = LoadSudoku("Data/Test6.2.before.sud");
 
         while (tacticEngine.ApplyTactic(gameBoard)) { };
@@ -464,7 +325,7 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void GetTacticsDifficulty()
     {
-        RateDifficultyEngine rateDifficultyEngine = new RateDifficultyEngine();
+        RateDifficultyEngine rateDifficultyEngine = new();
 
         CollectionAssert.AreEqual(rateDifficultyEngine.TacticsDifficulty, mainVM.TacticsDifficulty());
     }
@@ -481,11 +342,10 @@ public class MainViewModelTest : TestMethods
 
         var tacticsRating = mainVM.TacticsDifficulty();
 
-        int rating = 0;
-        for (int i = 0; i < tacticsCount.Count; i++)
-        {
-            rating += tacticsCount[i] * tacticsRating[i];
-        }
+        //int rating = 0;
+        //for (int i = 0; i < tacticsCount.Count; i++)
+        //    rating += tacticsCount[i] * tacticsRating[i];
+        int rating = Enumerable.Range(0, tacticsCount.Count).Select(i => tacticsCount[i] * tacticsRating[i]).Sum();
 
         Assert.AreEqual(rating, mainVM.DifficultyRating());
     }
@@ -497,13 +357,12 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void Reboot()
     {
-        GameBoard gameBoard = new GameBoard();
-        var emptyArray = new List<int>() { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+        GameBoard gameBoard = new();
+        var emptyArray = Enumerable.Repeat(0, 19).ToArray();
 
-        for (int i = 0; i < 81; i++)
-        {
-            FieldsAreEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
-        }
+        for (int y = 0; y < 9; y++)
+            for (int x = 0; x < 9; x++)
+                FieldsAreEqual(mainVM.Field(x, y), gameBoard.Field(x, y));
         CollectionAssert.AreEqual(mainVM.TacticsCount, emptyArray);
         Assert.AreEqual(0, mainVM.TacticCount());
         Assert.IsFalse(mainVM.RevertTactic());
@@ -511,20 +370,18 @@ public class MainViewModelTest : TestMethods
         mainVM.Load(File.OpenRead("Data/Test5.2.before.sud"));
         Assert.IsTrue(mainVM.Solve());
 
-        for (int i = 0; i < 81; i++)
-        {
-            FieldsAreNotEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
-        }
+        for (int y = 0; y < 9; y++)
+            for (int x = 0; x < 9; x++)
+                FieldsAreNotEqual(mainVM.Field(x, y), gameBoard.Field(x, y));
         CollectionAssert.AreEqual(mainVM.TacticsCount, emptyArray);
         Assert.IsFalse(mainVM.TacticCount() == 0);
         Assert.IsTrue(mainVM.RevertTactic());
 
         mainVM.Reboot();
 
-        for (int i = 0; i < 81; i++)
-        {
-            FieldsAreEqual(mainVM.Field(i % 9, (i / 9)), gameBoard.Field(i % 9, (i / 9)));
-        }
+        for (int y = 0; y < 9; y++)
+            for (int x = 0; x < 9; x++)
+                FieldsAreEqual(mainVM.Field(x, y), gameBoard.Field(x, y));
         CollectionAssert.AreEqual(mainVM.TacticsCount, emptyArray);
         Assert.AreEqual(0, mainVM.TacticCount());
         Assert.IsFalse(mainVM.RevertTactic());

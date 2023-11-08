@@ -20,85 +20,85 @@ public class TestMethods
         return GameBoard;
     }
 
-  //  /**
-	 //* Counts the number of times each tactic is used to solve the GameBoard.
-	 //* @param countGameBoard, the GameBoard for which the number of times the tactics are used is returned.
-	 //* @return var, list with the number of times each tactic is used to solve the GameBoard.
-	 //*/
-  //  protected int[] CountSolution(GameBoard gameBoard)
-  //  {
-  //      ValidateEngine validateEngine = new();
-  //      TacticEngine tacticEngine = new(validateEngine);
-  //      bool result;
-  //      var count = new[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-  //      GameBoard gameBoardCopy = gameBoard.Copy;
-  //      while (true)
-  //      {
-  //          result = false;
-  //          if (!result && tacticEngine.Tactic1(gameBoardCopy)) { count[0]++; result = true; }
-  //          if (!result && tacticEngine.Tactic2(gameBoardCopy, false)) { count[1]++; result = true; }
-  //          if (!result && tacticEngine.Tactic3(gameBoardCopy, false)) { count[2]++; result = true; }
-  //          if (!result && tacticEngine.Tactic4(gameBoardCopy, false)) { count[3]++; result = true; }
-  //          if (!result && tacticEngine.Tactic5(gameBoardCopy, false)) { count[4]++; result = true; }
-  //          //if (!result && tacticEngine.Tactic6(gameBoardCopy, false)) { count[5]++; result = true; }
-  //          //if (!result && tacticEngine.Tactic7(gameBoardCopy, false)) { count[6]++; result = true; }
-  //          //if (!result && tacticEngine.Tactic8(gameBoardCopy, false)) { count[7]++; result = true; }
-  //          //if (!result && tacticEngine.Tactic9(gameBoardCopy, false)) { count[8]++; result = true; }
-  //          //if (!result && tacticEngine.Tactic10(gameBoardCopy, false)) { count[9]++; result = true; }
-  //          //if (!result && tacticEngine.Tactic11(gameBoardCopy, false)) { count[10]++; result = true; }
-  //          //if (!result && tacticEngine.Tactic12(gameBoardCopy, false)) { count[11]++; result = true; }
-  //          //if (!result && tacticEngine.Tactic13(gameBoardCopy, false)) { count[12]++; result = true; }
-  //          //if (!result && tacticEngine.Tactic14(gameBoardCopy, false)) { count[13]++; result = true; }
-  //          //if (!result && tacticEngine.Tactic15(gameBoardCopy, false)) { count[14]++; result = true; }
-  //          //if (!result && tacticEngine.Tactic16(gameBoardCopy, false)) { count[15]++; result = true; }
-  //          //if (!result && tacticEngine.Tactic17(gameBoardCopy, false)) { count[16]++; result = true; }
-  //          //if (!result && tacticEngine.Tactic18(gameBoardCopy, false)) { count[17]++; result = true; }
-  //          //if (!result && tacticEngine.Tactic19(gameBoardCopy, false)) { count[18]++; result = true; }
-  //          if (!result) { break; }
-  //      }
-  //      gameBoardCopy.Overwrite(gameBoardCopy);
-  //      return count;
-  //  }
+    /**
+	 * Counts the number of times each tactic is used to solve the GameBoard.
+	 * @param countGameBoard, the GameBoard for which the number of times the tactics are used is returned.
+	 * @return var, list with the number of times each tactic is used to solve the GameBoard.
+	 */
+    protected int[] CountSolution(GameBoard gameBoard)
+    {
+        ValidateEngine validateEngine = new();
+        TacticEngine tacticEngine = new(validateEngine);
+        bool result;
+        var count = new[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+        GameBoard gameBoardCopy = gameBoard.Copy;
+        while (true)
+        {
+            result = false;
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic1(gameBoardCopy)).Any()) { count[0]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic2(gameBoardCopy).Take(1)).Any()) { count[1]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic3(gameBoardCopy).Take(1)).Any()) { count[2]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic4(gameBoardCopy).Take(1)).Any()) { count[3]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic5(gameBoardCopy).Take(1)).Any()) { count[4]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic6(gameBoardCopy).Take(1)).Any()) { count[5]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic7(gameBoardCopy).Take(1)).Any()) { count[6]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic8(gameBoardCopy).Take(1)).Any()) { count[7]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic9(gameBoardCopy).Take(1)).Any()) { count[8]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic10(gameBoardCopy).Take(1)).Any()) { count[9]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic11(gameBoardCopy).Take(1)).Any()) { count[10]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.X_Wing(gameBoardCopy).Take(1)).Any()) { count[11]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Sword_Fish(gameBoardCopy).Take(1)).Any()) { count[12]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Jelly_Fish(gameBoardCopy).Take(1)).Any()) { count[13]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic15(gameBoardCopy).Take(1)).Any()) { count[14]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic16(gameBoardCopy).Take(1)).Any()) { count[15]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic17(gameBoardCopy).Take(1)).Any()) { count[16]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic18(gameBoardCopy).Take(1)).Any()) { count[17]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic19(gameBoardCopy).Take(1)).Any()) { count[18]++; result = true; }
+            if (!result) { break; }
+        }
+        gameBoardCopy.Overwrite(gameBoardCopy);
+        return count;
+    }
 
-    ///**
-    // * Creates a list with the number for each tactic used to solve the GameBoard, in the order they are used.
-    // * @param countGameBoard, GameBoard from which the list is created
-    // * @return List<int>, the list created is returned.
-    // */
-    //protected List<int> TraceSolution(GameBoard gameBoard)
-    //{
-    //    ValidateEngine validateEngine = new();
-    //    TacticEngine tacticEngine = new(validateEngine);
-    //    bool result;
-    //    List<int> trace = new();
-    //    GameBoard gameBoardCopy = gameBoard.Copy;
-    //    while (true)
-    //    {
-    //        result = false;
-    //        if (!result && tacticEngine.Tactic1(gameBoardCopy)) { trace.Add(1); result = true; }
-    //        if (!result && tacticEngine.Tactic2(gameBoardCopy, false)) { trace.Add(2); result = true; }
-    //        if (!result && tacticEngine.Tactic3(gameBoardCopy, false)) { trace.Add(3); result = true; }
-    //        if (!result && tacticEngine.Tactic4(gameBoardCopy, false)) { trace.Add(4); result = true; }
-    //        if (!result && tacticEngine.Tactic5(gameBoardCopy, false)) { trace.Add(5); result = true; }
-    //        //if (!result && tacticEngine.Tactic6(gameBoardCopy, false)) { trace.Add(6); result = true; }
-    //        //if (!result && tacticEngine.Tactic7(gameBoardCopy, false)) { trace.Add(7); result = true; }
-    //        //if (!result && tacticEngine.Tactic8(gameBoardCopy, false)) { trace.Add(8); result = true; }
-    //        //if (!result && tacticEngine.Tactic9(gameBoardCopy, false)) { trace.Add(9); result = true; }
-    //        //if (!result && tacticEngine.Tactic10(gameBoardCopy, false)) { trace.Add(10); result = true; }
-    //        //if (!result && tacticEngine.Tactic11(gameBoardCopy, false)) { trace.Add(11); result = true; }
-    //        //if (!result && tacticEngine.Tactic12(gameBoardCopy, false)) { trace.Add(12); result = true; }
-    //        //if (!result && tacticEngine.Tactic13(gameBoardCopy, false)) { trace.Add(13); result = true; }
-    //        //if (!result && tacticEngine.Tactic14(gameBoardCopy, false)) { trace.Add(14); result = true; }
-    //        //if (!result && tacticEngine.Tactic15(gameBoardCopy, false)) { trace.Add(15); result = true; }
-    //        //if (!result && tacticEngine.Tactic16(gameBoardCopy, false)) { trace.Add(16); result = true; }
-    //        //if (!result && tacticEngine.Tactic17(gameBoardCopy, false)) { trace.Add(17); result = true; }
-    //        //if (!result && tacticEngine.Tactic18(gameBoardCopy, false)) { trace.Add(18); result = true; }
-    //        //if (!result && tacticEngine.Tactic19(gameBoardCopy, false)) { trace.Add(19); result = true; }
-    //        if (!result) { trace.Add(20); break; }
-    //    }
-    //    gameBoardCopy.Overwrite(gameBoardCopy);
-    //    return trace;
-    //}
+    /**
+     * Creates a list with the number for each tactic used to solve the GameBoard, in the order they are used.
+     * @param countGameBoard, GameBoard from which the list is created
+     * @return List<int>, the list created is returned.
+     */
+    protected List<int> TraceSolution(GameBoard gameBoard)
+    {
+        ValidateEngine validateEngine = new();
+        TacticEngine tacticEngine = new(validateEngine);
+        bool result;
+        List<int> trace = new();
+        GameBoard gameBoardCopy = gameBoard.Copy;
+        while (true)
+        {
+            result = false;
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic1(gameBoardCopy)).Any()) { trace.Add(1); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic2(gameBoardCopy).Take(1)).Any()) { trace.Add(2); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic3(gameBoardCopy).Take(1)).Any()) { trace.Add(3); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic4(gameBoardCopy).Take(1)).Any()) { trace.Add(4); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic5(gameBoardCopy).Take(1)).Any()) { trace.Add(5); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic6(gameBoardCopy).Take(1)).Any()) { trace.Add(6); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic7(gameBoardCopy).Take(1)).Any()) { trace.Add(7); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic8(gameBoardCopy).Take(1)).Any()) { trace.Add(8); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic9(gameBoardCopy).Take(1)).Any()) { trace.Add(9); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic10(gameBoardCopy).Take(1)).Any()) { trace.Add(10); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic11(gameBoardCopy).Take(1)).Any()) { trace.Add(11); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.X_Wing(gameBoardCopy).Take(1)).Any()) { trace.Add(12); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Sword_Fish(gameBoardCopy).Take(1)).Any()) { trace.Add(13); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Jelly_Fish(gameBoardCopy).Take(1)).Any()) { trace.Add(14); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic15(gameBoardCopy).Take(1)).Any()) { trace.Add(15); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic16(gameBoardCopy).Take(1)).Any()) { trace.Add(16); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic17(gameBoardCopy).Take(1)).Any()) { trace.Add(17); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic18(gameBoardCopy).Take(1)).Any()) { trace.Add(18); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.Tactic19(gameBoardCopy).Take(1)).Any()) { trace.Add(19); result = true; }
+            if (!result) { trace.Add(20); break; }
+        }
+        gameBoardCopy.Overwrite(gameBoardCopy);
+        return trace;
+    }
 
     /**
      * Tests if two fields have the same data, not including x and y positions.
@@ -115,39 +115,36 @@ public class TestMethods
         CollectionAssert.AreEqual(f1.CandidateColors, f2.CandidateColors);
     }
 
-    protected void FieldsAreNotEqual(Field f1, Field f2)
-    {
-        Assert.AreNotEqual(f1.Solved, f2.Solved);
-        Assert.AreNotEqual(f1.Final, f2.Final);
-        Assert.AreNotEqual(f1.Color, f2.Color);
-        CollectionAssert.AreNotEqual(f1.Candidates, f2.Candidates);
-        CollectionAssert.AreNotEqual(f1.CandidateColors, f2.CandidateColors);
-    }
+    protected void FieldsAreNotEqual(Field f1, Field f2) =>
+        Assert.IsFalse(CompareFields(f1, f2));
+
+    protected bool CompareFields(Field f1, Field f2) =>
+        f1.Solved == f2.Solved && f1.Final == f2.Final && f1.Color == f2.Color && Enumerable.SequenceEqual(f1.Candidates, f2.Candidates) && Enumerable.SequenceEqual(f1.CandidateColors, f2.CandidateColors);
 
     protected void GameBoardsAreEqual(GameBoard gameBoard, GameBoard correctGameBoard) => 
         gameBoard.Fields.ForEach(f => FieldsAreEqual(f, correctGameBoard.Field(f.X, f.Y)));
 
     protected void GameBoardsAreNotEqual(GameBoard gameBoard, GameBoard correctGameBoard) =>
-        gameBoard.Fields.ForEach(f => FieldsAreEqual(f, correctGameBoard.Field(f.X, f.Y)));
+        Assert.IsFalse(gameBoard.Fields.All(f => CompareFields(f, correctGameBoard.Field(f.X, f.Y))));
 
-    //  /**
-    //* Tests the method for returning the number of times each tactic is used to solve a GameBoard, 
-    //* by comparing the results of the method to number of times gotten manually, by hand.
-    //*/
-    //  [TestMethod]
-    //  public void SelftestCountSolution() =>
-    //      CollectionAssert.AreEqual(new int[] { 36, 46, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 }, 
-    //          CountSolution(LoadSudoku("Data/Test18.2.before.sud")));
+    /**
+      * Tests the method for returning the number of times each tactic is used to solve a GameBoard, 
+      * by comparing the results of the method to number of times gotten manually, by hand.
+      */
+    [TestMethod]
+    public void SelftestCountSolution() =>
+        CollectionAssert.AreEqual(new int[] { 36, 46, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 },
+            CountSolution(LoadSudoku("Data/Test18.2.before.sud")));
 
 
-    ///**
-    // * Tests the method for returning a list with the number for each tactic used to solve the GameBoard, in the order they are used, 
-    // * by comparing the results of the method with the number of each tactic used in the order they are used, calculated manually.
-    // */
-    //[TestMethod]
-    //public void SelftestTraceSolution() =>
-    //    CollectionAssert.AreEqual(new int[]{ 1, 2, 1,3, 3, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 3, 1, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 2, 2, 2, 2, 2, 20 }, 
-    //        TraceSolution(LoadSudoku("Data/Test1.1.before.sud")));
+    /**
+     * Tests the method for returning a list with the number for each tactic used to solve the GameBoard, in the order they are used, 
+     * by comparing the results of the method with the number of each tactic used in the order they are used, calculated manually.
+     */
+    [TestMethod]
+    public void SelftestTraceSolution() =>
+        CollectionAssert.AreEqual(new int[] { 1, 2, 1, 3, 3, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 3, 1, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 2, 2, 2, 2, 2, 20 },
+            TraceSolution(LoadSudoku("Data/Test1.1.before.sud")));
 
     /**
      * Tests the method for loading a GameBoard from file, by comparing it to the GameBoard, entered manually.
@@ -159,53 +156,10 @@ public class TestMethods
 
         GameBoard gameBoard2 = new();
 
-        gameBoard2.Rows[0].Fields[1].SetSolved(4);
-        gameBoard2.Rows[0].Fields[2].SetSolved(8);
-        gameBoard2.Rows[0].Fields[5].SetSolved(7);
-        gameBoard2.Rows[0].Fields[6].SetSolved(3);
-        gameBoard2.Rows[0].Fields[7].SetSolved(2);
+        var data = new[,] { { 0, 1, 4 }, { 0, 2, 8 }, { 0, 5, 7 }, { 0, 6, 3 }, { 0, 7, 2 }, { 1, 0, 7 }, { 1, 1, 3 }, { 1, 4, 2 }, { 1, 6, 6 }, { 1, 8, 8 }, { 2, 2, 2 }, { 2, 4, 3 }, { 2, 6, 7 }, { 3, 3, 5 }, { 3, 4, 4 }, { 4, 3, 2 }, { 4, 5, 3 }, { 5, 4, 1 }, { 5, 5, 6 }, { 6, 2, 3 }, { 6, 6, 9 }, { 6, 7, 8 }, { 7, 0, 8 }, { 7, 1, 9 }, { 7, 2, 4 }, { 7, 3, 3 }, { 7, 4, 6 }, { 7, 5, 2 }, { 7, 6, 5 }, { 7, 7, 7 }, { 7, 8, 1 }, { 8, 1, 5 }, { 8, 2, 7 }, { 8, 3, 9 }, { 8, 4, 8 }, { 8, 6, 2 }, { 8, 7, 3 } };
 
-        gameBoard2.Rows[1].Fields[0].SetSolved(7);
-        gameBoard2.Rows[1].Fields[1].SetSolved(3);
-        gameBoard2.Rows[1].Fields[4].SetSolved(2);
-        gameBoard2.Rows[1].Fields[6].SetSolved(6);
-        gameBoard2.Rows[1].Fields[8].SetSolved(8);
-
-        gameBoard2.Rows[2].Fields[2].SetSolved(2);
-        gameBoard2.Rows[2].Fields[4].SetSolved(3);
-        gameBoard2.Rows[2].Fields[6].SetSolved(7);
-
-
-        gameBoard2.Rows[3].Fields[3].SetSolved(5);
-        gameBoard2.Rows[3].Fields[4].SetSolved(4);
-
-        gameBoard2.Rows[4].Fields[3].SetSolved(2);
-        gameBoard2.Rows[4].Fields[5].SetSolved(3);
-
-        gameBoard2.Rows[5].Fields[4].SetSolved(1);
-        gameBoard2.Rows[5].Fields[5].SetSolved(6);
-
-
-        gameBoard2.Rows[6].Fields[2].SetSolved(3);
-        gameBoard2.Rows[6].Fields[6].SetSolved(9);
-        gameBoard2.Rows[6].Fields[7].SetSolved(8);
-
-        gameBoard2.Rows[7].Fields[0].SetSolved(8);
-        gameBoard2.Rows[7].Fields[1].SetSolved(9);
-        gameBoard2.Rows[7].Fields[2].SetSolved(4);
-        gameBoard2.Rows[7].Fields[3].SetSolved(3);
-        gameBoard2.Rows[7].Fields[4].SetSolved(6);
-        gameBoard2.Rows[7].Fields[5].SetSolved(2);
-        gameBoard2.Rows[7].Fields[6].SetSolved(5);
-        gameBoard2.Rows[7].Fields[7].SetSolved(7);
-        gameBoard2.Rows[7].Fields[8].SetSolved(1);
-
-        gameBoard2.Rows[8].Fields[1].SetSolved(5);
-        gameBoard2.Rows[8].Fields[2].SetSolved(7);
-        gameBoard2.Rows[8].Fields[3].SetSolved(9);
-        gameBoard2.Rows[8].Fields[4].SetSolved(8);
-        gameBoard2.Rows[8].Fields[6].SetSolved(2);
-        gameBoard2.Rows[8].Fields[7].SetSolved(3);
+        for (int i = 0; i < data.GetLength(0); i++)
+            gameBoard2.Rows[data[i, 0]].Fields[data[i, 1]].SetSolved(data[i, 2]);
 
         //Test Load Method.
         GameBoardsAreEqual(gameBoard, gameBoard2);
