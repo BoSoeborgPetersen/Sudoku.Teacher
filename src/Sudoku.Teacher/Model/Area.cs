@@ -4,6 +4,7 @@ public abstract record Area(GameBoard GameBoard, int Position, List<Field> Field
 {
     public Area Before { get; set; }
     public Area After { get; set; }
+    public Area[] Neighbors => new Area[] { Before, After };
 
     public bool Solved => Fields.All(x => x.Solved);
 

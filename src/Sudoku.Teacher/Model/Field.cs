@@ -1,5 +1,8 @@
+using System.Diagnostics;
+
 namespace Sudoku.Teacher.Model;
 
+[DebuggerDisplay("X: {X}, Y: {Y}")]
 public class Field // Change X, Y to derived with Position.
 {
     [JsonIgnore]

@@ -36,14 +36,14 @@ public class TestMethods
         {
             result = false;
             if (!result && tacticEngine.Execute(tacticEngine.Tactic1(gameBoardCopy)).Any()) { count[0]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic2(gameBoardCopy).Take(1)).Any()) { count[1]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.NakedSingles(gameBoardCopy).Take(1)).Any()) { count[1]++; result = true; }
             if (!result && tacticEngine.Execute(tacticEngine.Tactic3(gameBoardCopy).Take(1)).Any()) { count[2]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic4(gameBoardCopy).Take(1)).Any()) { count[3]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic5(gameBoardCopy).Take(1)).Any()) { count[4]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic6(gameBoardCopy).Take(1)).Any()) { count[5]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic7(gameBoardCopy).Take(1)).Any()) { count[6]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic8(gameBoardCopy).Take(1)).Any()) { count[7]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic9(gameBoardCopy).Take(1)).Any()) { count[8]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.NakedPairs(gameBoardCopy).Take(1)).Any()) { count[3]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.HiddenPairs(gameBoardCopy).Take(1)).Any()) { count[4]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.NakedTriples(gameBoardCopy).Take(1)).Any()) { count[5]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.HiddenTriples(gameBoardCopy).Take(1)).Any()) { count[6]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.NakedQuads(gameBoardCopy).Take(1)).Any()) { count[7]++; result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.HiddenQuads(gameBoardCopy).Take(1)).Any()) { count[8]++; result = true; }
             if (!result && tacticEngine.Execute(tacticEngine.Tactic10(gameBoardCopy).Take(1)).Any()) { count[9]++; result = true; }
             if (!result && tacticEngine.Execute(tacticEngine.Tactic11(gameBoardCopy).Take(1)).Any()) { count[10]++; result = true; }
             if (!result && tacticEngine.Execute(tacticEngine.X_Wing(gameBoardCopy).Take(1)).Any()) { count[11]++; result = true; }
@@ -76,14 +76,14 @@ public class TestMethods
         {
             result = false;
             if (!result && tacticEngine.Execute(tacticEngine.Tactic1(gameBoardCopy)).Any()) { trace.Add(1); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic2(gameBoardCopy).Take(1)).Any()) { trace.Add(2); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.NakedSingles(gameBoardCopy).Take(1)).Any()) { trace.Add(2); result = true; }
             if (!result && tacticEngine.Execute(tacticEngine.Tactic3(gameBoardCopy).Take(1)).Any()) { trace.Add(3); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic4(gameBoardCopy).Take(1)).Any()) { trace.Add(4); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic5(gameBoardCopy).Take(1)).Any()) { trace.Add(5); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic6(gameBoardCopy).Take(1)).Any()) { trace.Add(6); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic7(gameBoardCopy).Take(1)).Any()) { trace.Add(7); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic8(gameBoardCopy).Take(1)).Any()) { trace.Add(8); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic9(gameBoardCopy).Take(1)).Any()) { trace.Add(9); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.NakedPairs(gameBoardCopy).Take(1)).Any()) { trace.Add(4); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.HiddenPairs(gameBoardCopy).Take(1)).Any()) { trace.Add(5); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.NakedTriples(gameBoardCopy).Take(1)).Any()) { trace.Add(6); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.HiddenTriples(gameBoardCopy).Take(1)).Any()) { trace.Add(7); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.NakedQuads(gameBoardCopy).Take(1)).Any()) { trace.Add(8); result = true; }
+            if (!result && tacticEngine.Execute(tacticEngine.HiddenQuads(gameBoardCopy).Take(1)).Any()) { trace.Add(9); result = true; }
             if (!result && tacticEngine.Execute(tacticEngine.Tactic10(gameBoardCopy).Take(1)).Any()) { trace.Add(10); result = true; }
             if (!result && tacticEngine.Execute(tacticEngine.Tactic11(gameBoardCopy).Take(1)).Any()) { trace.Add(11); result = true; }
             if (!result && tacticEngine.Execute(tacticEngine.X_Wing(gameBoardCopy).Take(1)).Any()) { trace.Add(12); result = true; }
@@ -121,8 +121,8 @@ public class TestMethods
     protected bool CompareFields(Field f1, Field f2) =>
         f1.Solved == f2.Solved && f1.Final == f2.Final && f1.Color == f2.Color && Enumerable.SequenceEqual(f1.Candidates, f2.Candidates) && Enumerable.SequenceEqual(f1.CandidateColors, f2.CandidateColors);
 
-    protected void GameBoardsAreEqual(GameBoard gameBoard, GameBoard correctGameBoard) => 
-        gameBoard.Fields.ForEach(f => FieldsAreEqual(f, correctGameBoard.Field(f.X, f.Y)));
+    protected void GameBoardsAreEqual(GameBoard correctGameBoard, GameBoard gameBoard) => 
+        gameBoard.Fields.ForEach(f => FieldsAreEqual(correctGameBoard.Field(f.X, f.Y), f));
 
     protected void GameBoardsAreNotEqual(GameBoard gameBoard, GameBoard correctGameBoard) =>
         Assert.IsFalse(gameBoard.Fields.All(f => CompareFields(f, correctGameBoard.Field(f.X, f.Y))));

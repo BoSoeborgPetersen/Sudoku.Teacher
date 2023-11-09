@@ -683,7 +683,7 @@ public class TacticEngineTest : TestMethods
 
         Assert.IsTrue(tacticEngine.Color(tacticEngine.Calc(gameBoard, tacticNumber).Take(1)).Any());
 
-        GameBoardsAreEqual(gameBoard, LoadSudoku($"{testNumber}.after.sud"));
+        GameBoardsAreEqual(LoadSudoku($"{testNumber}.after.sud"), gameBoard);
     }
 
     /**

@@ -4,7 +4,7 @@ public static class BlockHelpers
 {
     public static IEnumerable<Block> WithFields(this IEnumerable<Block> blocks, IEnumerable<Field> fields) => blocks.Where(b => fields.All(b.Fields.Contains));
     public static IEnumerable<Block> Solved(this IEnumerable<Block> blocks) => blocks.Where(f => f.Solved);
-    public static IEnumerable<Block> Unsolved(this IEnumerable<Block> blocks) => blocks.Where(f => !f.Solved);
+    public static IEnumerable<T> Unsolved<T>(this IEnumerable<T> blocks) where T : Block => blocks.Where(f => !f.Solved);
     //public static IEnumerable<(int, int)> CandidatesCount(this Block block) => 
     //    block.Fields.Unsolved().SelectMany(f => f.Candidates).GroupBy(c => c).Select(g => (g.Key, g.Count()));
     public static IEnumerable<int> CandidatesWithCount(this Block block, int n) =>
