@@ -5,8 +5,8 @@ using static Sudoku.Teacher.Engine.Helpers.SectionHelpers;
 using static Sudoku.Teacher.Engine.Helpers.LineHelpers;
 using static Sudoku.Teacher.Engine.Helpers.AreaHelpers;
 using static System.Linq.Enumerable;
-using Sudoku.Teacher.Model;
-using Windows.AI.MachineLearning;
+using Fields = System.Collections.Generic.IEnumerable<Sudoku.Teacher.Model.Field>;
+using Sudoku.Teacher.Engine.Tactics;
 
 namespace Sudoku.Teacher.Engine;
 
@@ -63,11 +63,11 @@ public class TacticEngine
         tacticNumber == 1 ? Tactic1(board) :
         tacticNumber == 2 ? NakedSingles(board) :
         tacticNumber == 3 ? Tactic3(board) :
-        tacticNumber == 4 ? NakedPairs(board) :
+        tacticNumber == 4 ? board.NakedPairs() :
         tacticNumber == 5 ? HiddenPairs(board) :
-        tacticNumber == 6 ? NakedTriples(board) :
+        tacticNumber == 6 ? board.NakedTriples() :
         tacticNumber == 7 ? HiddenTriples(board) :
-        tacticNumber == 8 ? NakedQuads(board) :
+        tacticNumber == 8 ? board.NakedQuads() :
         tacticNumber == 9 ? HiddenQuads(board) :
         tacticNumber == 10 ? Tactic10(board) :
         tacticNumber == 11 ? Tactic11(board) :
@@ -192,168 +192,97 @@ public class TacticEngine
     }
 
     // Maybe Call 'EitherOr'.
-    private bool HasStrongLink(GameBoard gb, Field f1, Field f2, int c)
+    private bool HasStrongLink(GameBoard gb, Field f1, Field f2, int c) =>
+        !f1.Solved && f1.HasCandidate(c) && !f2.Solved && f2.HasCandidate(c) && gb.Blocks.With(f1, f2).WithCandidateCount(c, 2).Any();
+
+    private List<List<Field>> UniqueChains(List<List<Field>> chains)
     {
-        var result = !f1.Solved && !f2.Solved &&
-            gb.Blocks.WithFields(Fields(f1, f2)) is IEnumerable<Block> blocks &&
-            blocks.Any(b => !b.Fields.Unsolved().Except(f1, f2).WithCandidate(c).Any());
-        return result;
+        //var filtered = chains.Where(c1 => !chains.Except(c1).Any(c2 => c1.Count == c2.Count && c1.All(c2.Contains))).ToList();
+        var filtered = chains.Count() < 2 ? chains : chains.DistinctBy(c => string.Join(":", c.Select(f => f.ArrayPosition).Order())).ToList();
+        return filtered;
+    }
+
+    private List<List<Field>> BuildChains(GameBoard gb, int c, Fields chain, Fields fields)
+    {
+        //return BuildChain(chain.Concat(fields.Take(1)), fields.Skip(1));
+        return fields.Any() && fields.Where(f => chain.Any(f2 => HasStrongLink(gb, f, f2, c))) is var linkedFields && linkedFields.Any() ?
+            linkedFields.SelectMany(f => UniqueChains(BuildChains(gb, c, chain.Concat(Fields(f)), fields.Except(f)))).ToList()
+            : new() { chain.ToList() };
     }
 
     private List<List<Field>> Chains(GameBoard gb, int c)
     {
+        //var fields = gb.Fields.Unsolved().WithCandidate(c);
+        ////List<List<Field>> chains = UniqueChains(fields.SelectMany(f => UniqueChains(BuildChains(gb, c, Fields(f), fields.Except(f))).Where(c1 => c1.Count() > 1)).ToList()).ToList();
+        //List<List<Field>> chains = fields.SelectMany(f => UniqueChains(BuildChains(gb, c, Fields(f), fields.Except(f))).Where(c1 => c1.Count() > 1)).ToList();
+        //var chains2 = UniqueChains(chains);
+        //return chains;
+
         //var chains = gb.Fields.Unsolved().WithCandidate(c).Permute(chain => chain.All(f1 => chain.Except(f1).Any(f2 => HasStrongLink(gb, f1, f2, c)))).Where(set => set.Count() > 1).Select(set => set.ToList()).ToList();
         //Func<IEnumerable<Field>,bool> filter = chain => chain.Count() < 2 || chain.All(f1 => chain.Except(f1).Any(f2 => f2.ArrayPosition > f1.ArrayPosition && HasStrongLink(gb, f1, f2, c)));
         //Func<IEnumerable<Field>,bool> filter = chain => 
-            //chain.Count() < 2 || chain.All(f1 => chain.Except(f1).Any(f2 => HasStrongLink(gb, f1, f2, c)));
+        //chain.Count() < 2 || chain.All(f1 => chain.Except(f1).Any(f2 => HasStrongLink(gb, f1, f2, c)));
         //Func<IEnumerable<Field>,bool> filter = chain => chain.Count() < 2 || HasStrongLink(gb, chain.First(), chain.Skip(1).First(), c);
-        Func<IEnumerable<Field>,bool> filter = chain => chain.Count() < 2 || chain.Except(chain.First()).Any(f2 => HasStrongLink(gb, chain.First(), f2, c));
-        var chains = gb.Fields.Unsolved().WithCandidate(c).Take(3).CartesianProductWhere(filter).Where(set => set.Count() > 1).Select(set => set.ToList()).ToList();
+        Func<IEnumerable<Field>, bool> filter = chain => chain.Count() < 2 || chain.Except(chain.First()).Any(f2 => HasStrongLink(gb, chain.First(), f2, c));
+        var chains = gb.Fields.Unsolved().WithCandidate(c).CartesianProductWhere(filter).Where(set => set.Count() > 1).Select(set => set.ToList()).ToList();
         var chains2 = chains.Where(chain => !chains.Except(chain).Any(chain2 => chain.All(chain2.Contains))).Select(set => set.ToList()).ToList();
         var chainPermutations = chains2.CartesianProductWhere(set => set.All(c1 => set.Except(c1).Any(c2 => c1.Any(c2.Contains)))).Select(set => set.SelectMany(y => y).Distinct().ToList()).ToList();
         return chainPermutations.Where(c1 => c1.Any() && !chainPermutations.Any(c2 => c2.Count() > c1.Count() && c1.Any(c2.Contains))).Select(set => set.ToList()).ToList();
     }
 
-    private Opportunity SolveChains(GameBoard gb, List<List<Field>> chains, int c, bool checkType2) //, bool keepColor)
+    private void ColorChains(GameBoard gb, List<List<Field>> chains, int c, Dictionary<Field, int> colors)
     {
-        //bool color = false;
-        // TODO Temp enabled.
-        //bool changeDone = false;
+        foreach (var chain in chains)
+            foreach (Field f1 in chain)
+                colors[f1] = chain.Except(f1).Where(f => colors[f] != 0 && HasStrongLink(gb, f1, f, c)).Select(f => colors[f] % 2 + 1).FirstOrDefault(1);
+    }
 
+    private Opportunity InconsistentChain(List<List<Field>> chains, int c, Dictionary<Field, int> colors)
+    {
         foreach (List<Field> c1 in chains)
-        {
-            Queue<Field> colored = new();
-            List<Field> toBeColored = new();
-            Dictionary<Field, int> colors = new();
-            List<Field> toBeRemoved = new();
-            // TODO Temp enabled.
-            //c1[0].Color = 1;
-            colors.Add(c1[0], 1);
-            colored.Enqueue(c1[0]);
-            //foreach (Field f1 in c1) toBeColored.Add(f1);
-            toBeColored.AddRange(c1.Except(c1[0]));
-            //toBeColored.Remove(c1[0]);
-            while (colored.Any())
-            {
-                Field f1 = colored.Dequeue();
-                foreach (Field f2 in toBeColored)
-                {
-                    if (HasStrongLink(gb, f1, f2, c))
-                    {
-                        //f2.Color = (f1.Color % 2) + 1;
-                        colors.Add(f2, (colors[f1] % 2) + 1);
-                        colored.Enqueue(f2);
-                        toBeRemoved.Add(f2);
-                    }
-                }
-                foreach (Field f2 in toBeRemoved) toBeColored.Remove(f2);
-                toBeRemoved.Clear();
-            }
-
             foreach (Field f1 in c1)
-            {
                 foreach (Field f2 in c1)
-                {
                     if (f2.ArrayPosition > f1.ArrayPosition && colors[f1] == colors[f2] && f1.SameBlock(f2))
-                    {
-                        // TODO Temp enabled.
-                        var f3s = c1.Where(f => colors[f] == colors[f1]).ToArray();
-                        //foreach (Field f3 in chain1)
-                        //{
-                        //    if (f3.Color == f1.Color)
-                        //    {
-                        //        f3.SetCandidateColor(number, color ? 2 : 0);
-
-                        //        if (!color) f3.RemoveCandidate(number);
-                        //        changeDone = true;
-                        //    }
-                        //}
-                        // TODO Temp enabled.
-                        if (f3s.Any())
-                        {
-                            //foreach (Field f3 in chain1)
-                            //{
-                            //    if (f3.Color == ((f1.Color % 2) + 1)) f3.SetCandidateColor(number, color ? 3 : 0);
-                            //    if (!color) f3.Color = 0;
-                            //}
-
-                            //return true;
-                            return new RemoveFieldsCandidate(f3s, c, 
-                                new FieldsColoring(colors.Where(x => x.Value == 1).Select(x => x.Key).ToArray(), 1), 
-                                new FieldsColoring(colors.Where(x => x.Value == 2).Select(x => x.Key).ToArray(), 2),
-                                new FieldsColoring(colors.Where(x => x.Value == 3).Select(x => x.Key).ToArray(), 3),
+                        if (c1.Where(f => colors[f] == colors[f1]).ToArray() is var f3s && f3s.Any())
+                            return new RemoveFieldsCandidate(f3s, c,
+                                new FieldsColoring(c1.Where(f => colors[f] == 1).ToArray(), 1),
+                                new FieldsColoring(c1.Where(f => colors[f] == 2).ToArray(), 2),
                                 new FieldsCandidateColoring(f3s, c, 2),
                                 new FieldsCandidateColoring(c1.Where(f => colors[f] == ((colors[f1] % 2) + 1)).ToArray(), c, 3));
-                            //var chain1WithColor = chain1.WithColor(f1.Color).ToArray();
-                            //return new RemoveCandidateFromFields(chain1WithColor, number, new FieldColoring(chain1[0], 1),
-                            //    new CandidatesColoring2(chain1WithColor, Candidates(number), 2), 
-                            //    new CandidatesColoring2(chain1.Where(f => f.Color == ((f1.Color % 2) + 1)).ToArray(), Candidates(number), 3));
-                        }
-                    }
-                }
-            }
+        return null;
+    }
 
-            var f3ss = new List<Field>();
-            if (checkType2)
-            {
-                foreach (Field f1 in c1)
-                {
-                    foreach (Field f2 in c1)
-                    {
-                        if (f2.ArrayPosition > f1.ArrayPosition && colors[f1] == ((colors[f2] % 2) + 1))
-                        {
-                            foreach (Field f3 in gb.Fields.Unsolved())
-                            {
-                                if (f3.HasCandidate(c) && f1.SameBlock(f3) && f2.SameBlock(f3) && !c1.Contains(f3))
-                                {
-                                    f3ss.Add(f3);
-                                    //f3.SetCandidateColor(number, color ? 2 : 0);
-                                    //f3.Color = color ? 3 : 0;
+    private Opportunity ChainExcludes(GameBoard gb, List<List<Field>> chains, int c, Dictionary<Field, int> colors)
+    {
+        foreach (List<Field> c1 in chains)
+            foreach (Field f1 in c1)
+                foreach (Field f2 in c1)
+                    if (f2.ArrayPosition > f1.ArrayPosition && colors[f1] == ((colors[f2] % 2) + 1))
+                        if (gb.Fields.Unsolved().WithCandidate(c).Where(f => f1.SameBlock(f) && f2.SameBlock(f) && !c1.Contains(f)).ToArray() is var f3s && f3s.Any())
+                            return new RemoveFieldsCandidate(f3s, c,
+                                new FieldsColoring(f3s, 3),
+                                new FieldsColoring(c1.Where(f => colors[f] == 1).ToArray(), 1),
+                                new FieldsColoring(c1.Where(f => colors[f] == 2).ToArray(), 2),
+                                new FieldsCandidateColoring(f3s, c, 2),
+                                new FieldsCandidateColoring(c1.ToArray(), c, 3));
+        return null;
+    }
 
-                                    //if (!color) { f3.RemoveCandidate(number); }
-                                    //changeDone = true;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+    private (Opportunity, Dictionary<Field, int>) SolveChains(GameBoard gb, List<List<Field>> chains, int c, bool checkType2) //, bool keepColor)
+    {
+        Dictionary<Field, int> colors = gb.Fields.ToDictionary(f => f, f => 0);
+        ColorChains(gb, chains, c, colors);
 
-            if (f3ss.Any())
-            {
-                //foreach (Field f3 in gb.Fields.Unsolved().Where(c1.Contains))
-                //{
-                //    //if (!color) f3.Color = 0;
-                //    f3.SetCandidateColor(c, color ? 3 : 0);
-                //}
+        var inconsistentChain = InconsistentChain(chains, c, colors);
+        if (inconsistentChain != null) return (inconsistentChain, colors);
 
-                //return true;
-
-
-                //return new RemoveFieldsCandidate(f3s, c,
-                //    new FieldsColoring(colors.Where(x => x.Value == 1).Select(x => x.Key).ToArray(), 1),
-                //    new FieldsColoring(colors.Where(x => x.Value == 2).Select(x => x.Key).ToArray(), 2),
-                //    new FieldsColoring(colors.Where(x => x.Value == 3).Select(x => x.Key).ToArray(), 3),
-                //    new FieldsCandidateColoring(f3s, c, 2),
-                //    new FieldsCandidateColoring(c1.Where(f => colors[f] == ((colors[f1] % 2) + 1)).ToArray(), c, 3));
-
-
-                return new RemoveFieldsCandidate(f3ss.ToArray(), c, 
-                    new FieldsColoring(f3ss.ToArray(), 3),
-                    new FieldsColoring(colors.Where(x => x.Value == 1).Select(x => x.Key).ToArray(), 1),
-                    new FieldsColoring(colors.Where(x => x.Value == 2).Select(x => x.Key).ToArray(), 2),
-                    new FieldsColoring(colors.Where(x => x.Value == 3).Select(x => x.Key).ToArray(), 3),
-                    new FieldsCandidateColoring(f3ss.ToArray(), c, 2), 
-                    new FieldsCandidateColoring(c1.ToArray(), c, 3));
-            }
-            //if (!keepColor)
-            //{
-            //    foreach (Field f1 in gb.UnsolvedFields) f1.Color = 0;
-            //}
+        if (checkType2)
+        {
+            var chainExcludes = ChainExcludes(gb, chains, c, colors);
+            if (chainExcludes != null) return (chainExcludes, colors);
         }
 
-        //return false;
-        return null;
+        return (null, colors);
     }
 
     public abstract record Coloring();
@@ -416,26 +345,6 @@ public class TacticEngine
                     yield return new SolveField(f, c, new BlockColoring(b, 1), new FieldCandidateColoring(f, c, 1));
     }
 
-    /// <summary>
-    /// NakedX. This tactic goes trough each block and finds X fields with some of the same X candidates, and only them. Then the other fields of the block gets the X candidates eliminated.
-    /// </summary>
-    public IEnumerable<Opportunity> NakedX(GameBoard gb, int size)
-    {
-        foreach (Block b in gb.Blocks.Unsolved())
-            //foreach (Field[] fields in b.Fields.Unsolved().WithMaxCandidateCount(size).CartesianProductOfLength(size).Where(set => set.HasMaxSharedCandidatesCount(size)))
-            foreach (Field[] fields in b.Fields.Unsolved().WithMaxCandidateCount(size).CartesianProductOfLength(size).WithMaxSharedCandidatesCount(size))
-                if (b.Fields.Unsolved().Except2(fields).WithAnyCandidates(SharedCandidates(fields)).ToArray() is Field[] fields2 && fields2.Any())
-                    yield return new RemoveFieldsCandidates(fields2, SharedCandidates(fields),
-                    new BlockColoring(b, 1),
-                    new FieldsCandidatesColoring(fields2, SharedCandidates(fields), 2),
-                    new FieldsCandidatesColoring(fields, SharedCandidates(fields), 3));
-    }
-
-    /// <summary>
-    /// 4. NakedPairs. This tactic goes trough each block and finds two fields with the same to candidates, and only them. Then the other fields of the block gets the two candidates eliminated.
-    /// </summary>
-    public IEnumerable<Opportunity> NakedPairs(GameBoard gb) => NakedX(gb, 2);
-
     private IEnumerable<IEnumerable<int>> CandidateCountSets(Block b, int count) =>
         b.CandidatesCount().CountInRange(2, count).ToArray() is int[] cands && cands.Length >= count ?
             cands.CartesianProductOfLength(count) : Repeat(Empty<int>(), 1);
@@ -464,20 +373,10 @@ public class TacticEngine
     public IEnumerable<Opportunity> HiddenPairs(GameBoard gb) => HiddenX(gb, 2);
 
     /// <summary>
-    /// 6. NakedTriples. This tactic goes trough each block and finds three fields with some of the same three candidates, and only them. Then the other fields of the block gets the three candidates eliminated.
-    /// </summary>
-    public IEnumerable<Opportunity> NakedTriples(GameBoard gb) => NakedX(gb, 3);
-
-    /// <summary>
     /// 7. HiddenTriples. This tactic goes trough each block and with help from the BlockCount method, checks each set of three candidates with a maximum of three occurrences each, 
     /// and if they are in the same three fields, then the other candidates in those fields are eliminated.
     /// </summary>
     public IEnumerable<Opportunity> HiddenTriples(GameBoard gb) => HiddenX(gb, 3);
-
-    /// <summary>
-    /// 8. NakedQuads. This tactic goes trough each block and finds four fields with some of the same four candidates, and only them. Then the other fields of the block gets the four candidates eliminated.
-    /// </summary>
-    public IEnumerable<Opportunity> NakedQuads(GameBoard gb) => NakedX(gb, 4);
 
     /// <summary>
     /// 9. HiddenQuads. This tactic goes trough each block and with help from the BlockCount method, checks each par of four candidates with a maximum of four occurrences each, 
@@ -528,7 +427,7 @@ public class TacticEngine
     {
         foreach (int c in Range(1, 9))
             foreach (var lines in gb.Lines.Unsolved().WithCandidate(c).CartesianProductOfLength(size).Where(set => set.SameType() && set.All(l => l.CandidatesCount()[c] <= size)).Select(set => set.Cast<Line>().ToArray()))
-                if (OppositeLines(gb, lines, c) is Line[] oppositeLines && oppositeLines.Count() == size)
+                if (OppositeLines(gb, lines, c) is var oppositeLines && oppositeLines.Length == size)
                     if (oppositeLines.Unsolved().SelectMany(ol => ol.Fields.Unsolved().WithCandidate(c).Where(f => lines.All(l => !l.Fields.Contains(f)))) is IEnumerable<Field> fields && fields.Any())
                         yield return new RemoveFieldsCandidate(fields.ToArray(), c, new AreasColoring(oppositeLines, 2), 
                             new AreasColoring(lines, 1), new AreasCandidateColoring(lines, c, 3),
@@ -563,9 +462,58 @@ public class TacticEngine
             List<List<Field>> chains = Chains(gb, c);
             //if (SolveChains(gb, theChains, c, color, true, false))
             //return true;
-            yield return SolveChains(gb, chains, c, true); //, false);
+            yield return SolveChains(gb, chains, c, true).Item1; //, false);
+            
         }
         //return new List<Opportunity>();
+    }
+
+    private IEnumerable<Opportunity> InconsistentChains(GameBoard gb)
+    {
+        foreach (int c in Range(1, 9))
+            if (Chains(gb, c) is var chains && SolveChains(gb, chains, c, false) is var result && result.Item2 is var colors && result.Item1 is null)
+                foreach (var c1 in chains)
+                    foreach (var c2 in chains.Except(c1))
+                        foreach (var f1 in c1)
+                            foreach (var f2 in c1.Except(f1))
+                                foreach (var f3 in c2.SameBlock(f1))
+                                    foreach (var f4 in c2.Except(f3).SameBlock(f2))
+                                        //if (!f1.SameColor(f2) && f3.SameColor(f4))
+                                        if (colors[f1] != colors[f2] && colors[f3] == colors[f4])
+                                            //if (c2.WithColor(f3.Color) is var f5s && f5s.Any())
+                                            if (c2.Where(f => colors[f] == colors[f3]).ToArray() is var f5s && f5s.Any())
+                                                yield return new RemoveFieldsCandidate(f5s.ToArray(), c,
+                                                    new FieldsColoring(c1.Where(f => colors[f] == 1).ToArray(), 1),
+                                                    new FieldsColoring(c1.Where(f => colors[f] == 2).ToArray(), 2),
+                                                    new FieldsColoring(f5s, 3),
+                                                    new FieldsColoring(c2.Where(f => !f5s.Contains(f)).ToArray(), 4),
+                                                    new FieldsCandidateColoring(c1.ToArray(), c, 3),
+                                                    new FieldsCandidateColoring(f5s, c, 2),
+                                                    new FieldsCandidateColoring(c2.Where(f => !f5s.Contains(f)).ToArray(), c, 3));
+    }
+
+    private IEnumerable<Opportunity> ChainsExclude(GameBoard gb)
+    {
+        foreach (int c in Range(1, 9))
+            if (Chains(gb, c) is var chains && SolveChains(gb, chains, c, false) is var result && result.Item2 is var colors && result.Item1 is null)
+                foreach (var c1 in chains)
+                    foreach (var c2 in chains.Except(c1))
+                        foreach (var f1 in c1)
+                            foreach (var f2 in c1.Except(f1))
+                                foreach (var f3 in c2.SameBlock(f1))
+                                    foreach (var f4 in c2.Except(f3))
+                                        //if ((colors[f1] != colors[f3] && colors[f2] != colors[f4]) || (colors[f1] == colors[f3] && colors[f2] == colors[f4]))
+                                        if ((colors[f1] == colors[f3]) == (colors[f2] == colors[f4]))
+                                            if (gb.Fields.Unsolved().WithCandidate(c).SameBlock(f2).SameBlock(f4).Where(f => !c1.Contains(f) && !c2.Contains(f)).ToArray() is var f5s && f5s.Any())
+                                                yield return new RemoveFieldsCandidate(f5s.ToArray(), c,
+                                                    //new FieldsColoring(f5s.ToArray(), ),
+                                                    new FieldsColoring(c1.Where(f => colors[f] == 1).ToArray(), 1),
+                                                    new FieldsColoring(c1.Where(f => colors[f] == 2).ToArray(), 2),
+                                                    new FieldsColoring(c2.Where(f => colors[f] == 1).ToArray(), colors[f1] == colors[f3] ? 3 : 4),
+                                                    new FieldsColoring(c2.Where(f => colors[f] == 2).ToArray(), colors[f1] == colors[f3] ? 4 : 3),
+                                                    new FieldsCandidateColoring(f5s, c, 2),
+                                                    new FieldsCandidateColoring(c1.ToArray(), c, 3),
+                                                    new FieldsCandidateColoring(c2.ToArray(), c, 3));
     }
 
     /// <summary>
@@ -582,331 +530,10 @@ public class TacticEngine
     /// <summary>
     public IEnumerable<Opportunity> Tactic16(GameBoard gb)
     {
-        //foreach (int i in Candidates())
-        //{
-        //    List<List<Field>> theChains = Chains(gb, i);
-        //    if (!SolveChains(gb, theChains, i, color, false, true))
-        //    {
-        //        int removeColor = 0;
-        //        int removeSide = 0;
-        //        foreach (List<Field> c1 in theChains)
-        //        {
-        //            foreach (List<Field> c2 in theChains.Where(x => c1 != x))
-        //            {
-        //                bool even = false;
-        //                bool odd = false;
-        //                int leftAndRightColor = 0;
-        //                //int leftAndRightColor = 0;
-        //                int evenColor = 0;
-        //                foreach (Field f1 in c1)
-        //                {
-        //                    foreach (Field f2 in c2.Where(x => f1.SameBlock(x)))
-        //                    {
-        //                        if (!changeDone && ((f1.Color != f2.Color && even) || (f1.Color == f2.Color && odd)))
-        //                        {
-        //                            //if(f1.Color == leftAndRightColor){
-        //                            //removeSide = 1;
-        //                            //removeColor = leftAndRightColor;
-        //                            //}
-        //                            //if(f2.Color == leftAndRightColor){
-        //                            //removeSide = 2;
-        //                            //removeColor = leftAndRightColor;
-        //                            //}
-        //                            removeSide = f1.Color == leftAndRightColor ? 1 : f2.Color == leftAndRightColor ? 2 : 0;
-        //                            removeColor = leftAndRightColor;
-        //                            changeDone = true;
-        //                        }
-        //                        if (f1.Color == f2.Color)
-        //                        {
-        //                            even = true;
-        //                            evenColor = f1.Color;
-        //                        }
-        //                        else
-        //                        {
-        //                            odd = true;
-        //                        }
-        //                        //if(even || odd){
-        //                        leftAndRightColor = f1.Color;
-        //                        //leftAndRightColor = f1.Color;
-        //                        //}
-        //                    }
-        //                }
-        //                foreach (Field f1 in c1)
-        //                {
-        //                    foreach (Field f2 in c2)
-        //                    {
-        //                        if (!changeDone && f1.Color == f2.Color && even && f1.Color != evenColor)
-        //                        {
-        //                            foreach (Field f3 in gb.UnsolvedFields.Where(x => x != f1 && x != f2 && x.HasCandidate(i) && x.SameBlock(f1) && x.SameBlock(f2)))
-        //                            {
-        //                                //if(f3 != f1 && f3 != f2 && !f3.Solved && f3.HasCandidate(i) && f3.HasWeakLink(f1) && f3.HasWeakLink(f2)){
-        //                                f3.SetCandidateColor(i, color ? 2 : 0);
-
-        //                                if (!color) f3.RemoveCandidate(i);
-        //                                changeDone = true;
-        //                                //}
-        //                            }
-        //                        }
-        //                        if (f1.SameBlock(f2) && f1.Color == f2.Color) evenColor = f1.Color;
-        //                    }
-        //                }
-        //                if (changeDone)
-        //                {
-        //                    foreach (List<Field> chain3 in theChains.Where(x => x != c1 && x != c2))
-        //                        foreach (Field f1 in chain3)
-        //                            f1.Color = 0;
-        //                    if (removeSide == 0)
-        //                    {
-        //                        foreach (Field f2 in c2)
-        //                            f2.Color = f2.Color + 2;
-        //                        foreach (Field f1 in c1)
-        //                        {
-        //                            f1.SetCandidateColor(i, color ? 3 : 0);
-        //                            if (!color) f1.Color = 0;
-        //                        }
-        //                        foreach (Field f2 in c2)
-        //                        {
-        //                            f2.SetCandidateColor(i, color ? 3 : 0);
-        //                            if (!color) f2.Color = 0;
-        //                        }
-        //                    }
-        //                    if (removeSide == 1)
-        //                    {
-        //                        foreach (Field f1 in c1)
-        //                        {
-        //                            if (f1.Color == removeColor)
-        //                            {
-        //                                f1.Color = color ? 3 : 0;
-        //                                f1.SetCandidateColor(i, color ? 2 : 0);
-
-        //                                if (!color) f1.RemoveCandidate(i);
-        //                            }
-        //                            else
-        //                            {
-        //                                f1.Color = color ? 4 : 0;
-        //                                f1.SetCandidateColor(i, color ? 3 : 0);
-        //                            }
-        //                        }
-        //                        foreach (Field f2 in c2)
-        //                        {
-        //                            f2.SetCandidateColor(i, color ? 3 : 0);
-        //                            if (!color) f2.Color = 0;
-        //                        }
-        //                    }
-        //                    if (removeSide == 2)
-        //                    {
-        //                        foreach (Field f2 in c2)
-        //                        {
-        //                            if (f2.Color == removeColor)
-        //                            {
-        //                                f2.Color = color ? 3 : 0;
-        //                                f2.SetCandidateColor(i, color ? 2 : 0);
-
-        //                                if (!color) f2.RemoveCandidate(i);
-        //                            }
-        //                            else
-        //                            {
-        //                                f2.Color = color ? 4 : 0;
-        //                                f2.SetCandidateColor(i, color ? 3 : 0);
-        //                            }
-        //                            //f2.Color = Mux(color, f2.Color == removeColor ? 3 : 4);
-        //                            //f2.SetCandidateColor(i, Mux(color, f2.Color == removeColor ? 2 : 3));
-
-        //                            //if (f2.Color == removeColor && !color) f2.RemoveCandidate(i);
-        //                        }
-        //                        foreach (Field f1 in c1)
-        //                        {
-        //                            f1.SetCandidateColor(i, color ? 3 : 0);
-        //                            if (!color) f1.Color = 0;
-        //                        }
-        //                    }
-        //                    return true;
-        //                }
-        //            }
-        //        }
-        //    }
-        //    foreach (Field f in theChains.SelectMany(x => x)) f.Color = 0;
-        //    //foreach (Field f in theChains.Aggregate(new List<Field>(), (x, y) => x.Union(y).ToList()))
-        //    //foreach (List<Field> oneChain in theChains)
-        //    //foreach (Field oneField in oneChain)
-        //    //f.Color = 0;
-        //}
-
-
-        //bool changeDone = false;
-
-        //foreach (int c in Range(1, 9))
-        //{
-        //    List<List<Field>> chains = Chains(gb, c);
-        //    if (!SolveChains(gb, chains, c, false, true))
-        //    {
-        //        int removeColor = 0;
-        //        int removeSide = 0;
-        //        foreach (List<Field> c1 in chains)
-        //        {
-        //            foreach (List<Field> c2 in chains)
-        //            {
-        //                if (c1 != c2)
-        //                {
-        //                    bool even = false;
-        //                    bool odd = false;
-        //                    int leftColor = 0;
-        //                    int rightColor = 0;
-        //                    int evenColor = 0;
-        //                    foreach (Field f1 in c1)
-        //                    {
-        //                        foreach (Field f2 in c2)
-        //                        {
-        //                            if (f1.SameBlock(f2))
-        //                            {
-        //                                if (!changeDone && ((f1.Color != f2.Color && even) || (f1.Color == f2.Color && odd)))
-        //                                {
-        //                                    if (f1.Color == leftColor)
-        //                                    {
-        //                                        removeSide = 1;
-        //                                        removeColor = leftColor;
-        //                                    }
-        //                                    if (f1.Color == rightColor)
-        //                                    {
-        //                                        removeSide = 2;
-        //                                        removeColor = rightColor;
-        //                                    }
-        //                                    changeDone = true;
-        //                                }
-        //                                if (f1.Color == f2.Color)
-        //                                {
-        //                                    even = true;
-        //                                    evenColor = f1.Color;
-        //                                }
-        //                                else
-        //                                {
-        //                                    odd = true;
-        //                                }
-        //                                if (even || odd)
-        //                                {
-        //                                    leftColor = f1.Color;
-        //                                    rightColor = f1.Color;
-        //                                }
-        //                            }
-        //                        }
-        //                    }
-        //                    foreach (Field f1 in c1)
-        //                    {
-        //                        foreach (Field f2 in c2)
-        //                        {
-        //                            if (!changeDone && f1.Color == f2.Color && even && f1.Color != evenColor)
-        //                            {
-        //                                foreach (Field f3 in gb.Fields)
-        //                                {
-        //                                    if (f3 != f1 && f3 != f2 && !f3.Solved && f3.HasCandidate(c) && f3.SameBlock(f1) && f3.SameBlock(f2))
-        //                                    {
-        //                                        //f3.SetCandidateColor(i, Color ? 2 : 0);
-
-        //                                        //if (!color) { f3.RemoveCandidate(c); }
-        //                                        changeDone = true;
-        //                                    }
-        //                                }
-        //                            }
-        //                            if (f1.SameBlock(f2))
-        //                            {
-        //                                if (f1.Color == f2.Color)
-        //                                {
-        //                                    evenColor = f1.Color;
-        //                                }
-        //                            }
-        //                        }
-        //                    }
-        //                }
-        //                if (changeDone)
-        //                {
-        //                    foreach (List<Field> c3 in chains)
-        //                    {
-        //                        if (c3 != c1 && c3 != c2)
-        //                        {
-        //                            foreach (Field oneField in c3)
-        //                            {
-        //                                oneField.Color = 0;
-        //                            }
-        //                        }
-        //                    }
-        //                    if (removeSide == 0)
-        //                    {
-        //                        foreach (Field f2 in c2)
-        //                        {
-        //                            f2.Color = f2.Color + 2;
-        //                        }
-        //                        foreach (Field f1 in c1)
-        //                        {
-        //                            f1.SetCandidateColor(c, 3);
-        //                            if (!color) { f1.Color = 0; }
-        //                        }
-        //                        foreach (Field f2 in c2)
-        //                        {
-        //                            f2.SetCandidateColor(c, 3);
-        //                            if (!color) { f2.Color = 0; }
-        //                        }
-        //                    }
-        //                    if (removeSide == 1)
-        //                    {
-        //                        foreach (Field f1 in c1)
-        //                        {
-        //                            if (f1.Color == removeColor)
-        //                            {
-        //                                f1.Color = 3;
-        //                                f1.SetCandidateColor(c, 2);
-
-        //                                if (!color) { f1.RemoveCandidate(c); }
-        //                            }
-        //                            else
-        //                            {
-        //                                f1.Color = 4;
-        //                                f1.SetCandidateColor(c, 3);
-        //                            }
-        //                        }
-        //                        foreach (Field f2 in c2)
-        //                        {
-        //                            f2.setPossibleValueColor(i, 3);
-        //                            if (!color) { f2.Color = 0; }
-        //                        }
-        //                    }
-        //                    if (removeSide == 2)
-        //                    {
-        //                        foreach (Field f2 in c2)
-        //                        {
-        //                            if (f2.getColor() == removeColor)
-        //                            {
-        //                                f2.setColor(3);
-        //                                f2.setPossibleValueColor(c, 2);
-
-        //                                if (!color) { twoField.removePossibleValue(i); }
-        //                            }
-        //                            else
-        //                            {
-        //                                f2.setColor(4);
-        //                                f2.setPossibleValueColor(c, 3);
-        //                            }
-        //                        }
-        //                        foreach (Field f1 in c1)
-        //                        {
-        //                            f1.setPossibleValueColor(c, 3);
-        //                            if (!color) { f1.Color = 0; }
-        //                        }
-        //                    }
-        //                    return true;
-        //                }
-        //            }
-        //        }
-        //    }
-        //    foreach (List<Field> c1 in chains)
-        //    {
-        //        foreach (Field f1 in c1)
-        //        {
-        //            f1.Color = 0;
-        //        }
-        //    }
-        //}
-
-        return new List<Opportunity>();
+        foreach (var o in InconsistentChains(gb))
+            yield return o;
+        foreach (var o in ChainsExclude(gb))
+            yield return o;
     }
 
     /// <summary>

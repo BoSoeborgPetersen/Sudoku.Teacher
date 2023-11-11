@@ -57,6 +57,7 @@ public class Field // Change X, Y to derived with Position.
         KeepCandidates(new List<int>() { v });
         Final = v;
     }
+    public bool SameColor(Field f) => Color == f.Color;
     public bool SameRow(Field f) => Y == f.Y;
     public bool SameColumn(Field f) => X == f.X;
     public bool SameLine(Field f) => SameRow(f) || SameColumn(f);

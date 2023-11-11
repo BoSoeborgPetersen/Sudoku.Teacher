@@ -21,6 +21,7 @@ public static class FieldHelpers
     public static IEnumerable<Field> WithSharedCandidatesCount(this IEnumerable<Field> fields, IEnumerable<Field> fields2, int n) => fields.Where(f => fields2.Union(new Field[] { f }).SelectMany(f2 => f2.Candidates).Distinct().Count() == n);
     public static IEnumerable<Field[]> WithMaxSharedCandidatesCount(this IEnumerable<IEnumerable<Field>> sets, int n) => sets.Where(set => set.SelectMany(f2 => f2.Candidates).Distinct().Count() <= n).Select(set => set.ToArray());
     public static IEnumerable<Field[]> WithSameBlock(this IEnumerable<IEnumerable<Field>> sets) => sets.Where(set => set.Any() && set.Skip(1).All(f => f.SameBlock(set.First()))).Select(set => set.ToArray());
+    public static IEnumerable<Field> SameBlock(this IEnumerable<Field> fields, Field f) => fields.Where(x => x.SameBlock(f));
     //public static IEnumerable<Field> HasAtLeastReversedCandidateCount(this IEnumerable<Field> fields, IEnumerable<int> candidates, int n) => fields.Where(f => f.Candidates.Except(candidates).Count > n);
     public static IEnumerable<Field> SameCandidates(this IEnumerable<Field> fields, Field f1) => fields.Where(f => f.Candidates.SequenceEqual(f1.Candidates));
     public static IEnumerable<Field> HasCandidates(this IEnumerable<Field> fields, Field f1) => fields.Where(f => f1.Candidates.All(f.Candidates.Contains));
