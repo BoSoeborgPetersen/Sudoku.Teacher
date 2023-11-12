@@ -1,3 +1,4 @@
+using Sudoku.Teacher.Engine.Tactics;
 using System.Text.Json;
 
 namespace Sudoku.Teacher.Test;
@@ -35,25 +36,25 @@ public class TestMethods
         while (true)
         {
             result = false;
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic1(gameBoardCopy)).Any()) { count[0]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.NakedSingles(gameBoardCopy).Take(1)).Any()) { count[1]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic3(gameBoardCopy).Take(1)).Any()) { count[2]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.NakedPairs(gameBoardCopy).Take(1)).Any()) { count[3]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.HiddenPairs(gameBoardCopy).Take(1)).Any()) { count[4]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.NakedTriples(gameBoardCopy).Take(1)).Any()) { count[5]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.HiddenTriples(gameBoardCopy).Take(1)).Any()) { count[6]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.NakedQuads(gameBoardCopy).Take(1)).Any()) { count[7]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.HiddenQuads(gameBoardCopy).Take(1)).Any()) { count[8]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic10(gameBoardCopy).Take(1)).Any()) { count[9]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic11(gameBoardCopy).Take(1)).Any()) { count[10]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.X_Wing(gameBoardCopy).Take(1)).Any()) { count[11]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Sword_Fish(gameBoardCopy).Take(1)).Any()) { count[12]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Jelly_Fish(gameBoardCopy).Take(1)).Any()) { count[13]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic15(gameBoardCopy).Take(1)).Any()) { count[14]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic16(gameBoardCopy).Take(1)).Any()) { count[15]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic17(gameBoardCopy).Take(1)).Any()) { count[16]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic18(gameBoardCopy).Take(1)).Any()) { count[17]++; result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic19(gameBoardCopy).Take(1)).Any()) { count[18]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.CleanUnits()).Any()) { count[0]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.NakedSingles().Take(1)).Any()) { count[1]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenSingles().Take(1)).Any()) { count[2]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.NakedPairs().Take(1)).Any()) { count[3]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenPairs().Take(1)).Any()) { count[4]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.NakedTriples().Take(1)).Any()) { count[5]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenTriples().Take(1)).Any()) { count[6]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.NakedQuads().Take(1)).Any()) { count[7]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenQuads().Take(1)).Any()) { count[8]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.LineClaimsBox().Take(1)).Any()) { count[9]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.BoxClaimsLine().Take(1)).Any()) { count[10]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.X_Wing().Take(1)).Any()) { count[11]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.Sword_Fish().Take(1)).Any()) { count[12]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.Jelly_Fish().Take(1)).Any()) { count[13]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.SimpleColoring().Take(1)).Any()) { count[14]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.MultiColoring().Take(1)).Any()) { count[15]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.XY_Wing().Take(1)).Any()) { count[16]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.XYZ_Wing().Take(1)).Any()) { count[17]++; result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.WXYZ_Wing().Take(1)).Any()) { count[18]++; result = true; }
             if (!result) { break; }
         }
         gameBoardCopy.Overwrite(gameBoardCopy);
@@ -75,25 +76,25 @@ public class TestMethods
         while (true)
         {
             result = false;
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic1(gameBoardCopy)).Any()) { trace.Add(1); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.NakedSingles(gameBoardCopy).Take(1)).Any()) { trace.Add(2); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic3(gameBoardCopy).Take(1)).Any()) { trace.Add(3); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.NakedPairs(gameBoardCopy).Take(1)).Any()) { trace.Add(4); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.HiddenPairs(gameBoardCopy).Take(1)).Any()) { trace.Add(5); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.NakedTriples(gameBoardCopy).Take(1)).Any()) { trace.Add(6); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.HiddenTriples(gameBoardCopy).Take(1)).Any()) { trace.Add(7); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.NakedQuads(gameBoardCopy).Take(1)).Any()) { trace.Add(8); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.HiddenQuads(gameBoardCopy).Take(1)).Any()) { trace.Add(9); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic10(gameBoardCopy).Take(1)).Any()) { trace.Add(10); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic11(gameBoardCopy).Take(1)).Any()) { trace.Add(11); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.X_Wing(gameBoardCopy).Take(1)).Any()) { trace.Add(12); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Sword_Fish(gameBoardCopy).Take(1)).Any()) { trace.Add(13); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Jelly_Fish(gameBoardCopy).Take(1)).Any()) { trace.Add(14); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic15(gameBoardCopy).Take(1)).Any()) { trace.Add(15); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic16(gameBoardCopy).Take(1)).Any()) { trace.Add(16); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic17(gameBoardCopy).Take(1)).Any()) { trace.Add(17); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic18(gameBoardCopy).Take(1)).Any()) { trace.Add(18); result = true; }
-            if (!result && tacticEngine.Execute(tacticEngine.Tactic19(gameBoardCopy).Take(1)).Any()) { trace.Add(19); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.CleanUnits()).Any()) { trace.Add(1); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.NakedSingles().Take(1)).Any()) { trace.Add(2); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenSingles().Take(1)).Any()) { trace.Add(3); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.NakedPairs().Take(1)).Any()) { trace.Add(4); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenPairs().Take(1)).Any()) { trace.Add(5); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.NakedTriples().Take(1)).Any()) { trace.Add(6); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenTriples().Take(1)).Any()) { trace.Add(7); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.NakedQuads().Take(1)).Any()) { trace.Add(8); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenQuads().Take(1)).Any()) { trace.Add(9); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.LineClaimsBox().Take(1)).Any()) { trace.Add(10); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.BoxClaimsLine().Take(1)).Any()) { trace.Add(11); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.X_Wing().Take(1)).Any()) { trace.Add(12); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.Sword_Fish().Take(1)).Any()) { trace.Add(13); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.Jelly_Fish().Take(1)).Any()) { trace.Add(14); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.SimpleColoring().Take(1)).Any()) { trace.Add(15); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.MultiColoring().Take(1)).Any()) { trace.Add(16); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.XY_Wing().Take(1)).Any()) { trace.Add(17); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.XYZ_Wing().Take(1)).Any()) { trace.Add(18); result = true; }
+            if (!result && tacticEngine.Execute(gameBoardCopy.WXYZ_Wing().Take(1)).Any()) { trace.Add(19); result = true; }
             if (!result) { trace.Add(20); break; }
         }
         gameBoardCopy.Overwrite(gameBoardCopy);

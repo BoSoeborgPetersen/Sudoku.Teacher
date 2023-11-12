@@ -54,6 +54,7 @@
 	</ItemGroup>
 	<ItemGroup>
 		<Folder Include="Common\" />
+		<Folder Include="Engine\NewFolder\" />
 	</ItemGroup>
 
 	<!-- 

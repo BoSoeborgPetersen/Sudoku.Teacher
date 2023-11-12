@@ -1,3 +1,4 @@
+using Sudoku.Teacher.Engine.Tactics;
 using Sudoku.Teacher.ViewModel;
 
 namespace Sudoku.Teacher.Test;
@@ -566,7 +567,7 @@ public class TacticEngineTest : TestMethods
 	{
 		gameBoard = LoadSudoku("Data/Test1.1.before.sud");
 
-        Assert.IsTrue(tacticEngine.Execute(tacticEngine.Tactic1(gameBoard)).Any());
+        Assert.IsTrue(tacticEngine.Execute(gameBoard.CleanUnits()).Any());
 
 		GameBoardsAreEqual(gameBoard, LoadSudoku("Data/Test1.1.after.sud"));
 	}
@@ -637,9 +638,7 @@ public class TacticEngineTest : TestMethods
     {
         gameBoard = LoadSudoku($"{testNumber}.before.sud");
 
-        //var tactics = new int[] { 2, 3, 12 };
         var i = 0;
-
         while (i < tactics.Length)
         {
 			tacticEngine.Execute(tacticEngine.Calc(gameBoard, 1));
@@ -647,7 +646,7 @@ public class TacticEngineTest : TestMethods
             if (result) i = 0;
         }
 
-        GameBoardsAreEqual(gameBoard, LoadSudoku($"{testNumber}.after.sud"));
+        GameBoardsAreEqual(LoadSudoku($"{testNumber}.after.sud"), gameBoard);
     }
 
     /**
@@ -727,7 +726,7 @@ public class TacticEngineTest : TestMethods
 
         var compareCount = CountSolution(LoadSudoku($"{testNumber}.before.sud"));
 
-        CollectionAssert.AreEqual(testCount, compareCount);
+        CollectionAssert.AreEqual(compareCount, testCount);
     }
 
     /**
