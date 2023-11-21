@@ -20,11 +20,11 @@ public class BlockTest
     private List<Field> rowFields;
     private List<Field> columnFields;
 
-    private readonly List<SectionH> boxSectionsH = new();
-    private readonly List<SectionV> boxSectionsV = new();
+    private readonly List<SectionH> boxSectionsH = [];
+    private readonly List<SectionV> boxSectionsV = [];
 
-    private readonly List<Section> rowSections = new();
-    private readonly List<Section> columnSections = new();
+    private readonly List<Section> rowSections = [];
+    private readonly List<Section> columnSections = [];
 
     /**
      * The box, row and column are created with the correct fields and sections, which also holds the fields.

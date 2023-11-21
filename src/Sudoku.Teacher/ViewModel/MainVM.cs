@@ -9,73 +9,74 @@ using WinRT.Interop;
 
 namespace Sudoku.Teacher.ViewModel;
 
-public class MainVM : ObservableObject
+public partial class MainVM : ObservableObject
 {
     private const string DataFolderName = "SudokuXXX";
 
-    public GameBoardVM GameBoardVM { get; private set; }
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TacticsCount))]
+    [NotifyPropertyChangedFor(nameof(TacticsIsCurrent))]
+    //[NotifyCanExecuteChangedFor(nameof(RevertTacticCommand))]
+    private GameBoardVM gameBoardVM;
     public ObservableCollection<string> ConsoleTexts { get; private set; }
-    public int ConsoleIndex { get; set; }
-
-    public List<int> TacticsCount { get { return TacticEngine.TacticsCount; } }
-    public List<bool> TacticsIsCurrent { get { return Enumerable.Range(1, TacticEngine.NumberOfTactics).Select(x => x == TacticEngine.LastTacticNumber).ToList(); } }
+    [ObservableProperty]
+    private int consoleIndex;
+    
+    public List<int> TacticsCount => TacticEngine.TacticsCount;
+    public List<bool> TacticsIsCurrent => Enumerable.Range(1, TacticEngine.NumberOfTactics).Select(x => x == TacticEngine.LastTacticNumber).ToList();
     public List<string> TacticsName { get { return TacticEngine.TacticsName; } }
 
     private TacticEngine TacticEngine;
     private ValidateEngine ValidateEngine;
     private RateDifficultyEngine RateDifficultyEngine;
 
-    public GameBoardVM NewGameBoard { get; private set; }
-    public bool ShowEnterNewGameBoard { get; private set; }
+    [ObservableProperty]
+    private GameBoardVM newGameBoard;
 
-    public bool ShowTacticDescription { get; private set; }
+    [ObservableProperty]
+    private bool showEnterNewGameBoard;
+
+    [ObservableProperty]
+    private bool showTacticDescription;
     public string CurrentTacticName => TacticEngine.CurrentTacticName;
-    public string CurrentTacticDescription { get; private set; }
-    public string CurrentTacticImagePath { get; private set; }
+    [ObservableProperty]
+    private string currentTacticDescription;
+    [ObservableProperty]
+    private string currentTacticImagePath;
 
-    public bool ShowCurrentField { get; private set; }
-    public FieldVM CurrentField { get; private set; }
-    public int CurrentFieldX { get; private set; }
-    public int CurrentFieldY { get; private set; }
-    public int CurrentFieldWidth { get; private set; }
-    public int CurrentFieldHeight { get; private set; }
+    [ObservableProperty]
+    private bool showCurrentField;
+    [ObservableProperty]
+    private FieldVM currentField;
+    [ObservableProperty]
+    private int currentFieldX;
+    [ObservableProperty]
+    private int currentFieldY;
+    [ObservableProperty]
+    private int currentFieldWidth;
+    [ObservableProperty]
+    private int currentFieldHeight;
 
     public ICommand ApplyTacticCommand { get; private set; }
-    public ICommand RevertTacticCommand { get; private set; }
-    public ICommand RebootCommand { get; private set; }
+    public IRelayCommand RevertTacticCommand { get; private set; }
     public ICommand SolveCommand { get; private set; }
-    public ICommand NewCommand { get; private set; }
-    public ICommand LoadCommand { get; private set; }
-    public ICommand SaveCommand { get; private set; }
-    public ICommand ClearConsoleCommand { get; private set; }
-    public ICommand CloseTacticDescriptionCommand { get; private set; }
-    public ICommand SaveNewGameBoardCommand { get; private set; }
-    public ICommand CloseNewGameBoardCommand { get; private set; }
 
     public MainVM()
     {
-        NewGameBoard = new GameBoardVM(this);
+        NewGameBoard = new(this);
 
-        GameBoardVM = new GameBoardVM(this);
-        ConsoleTexts = new ObservableCollection<string>();
-        ValidateEngine = new ValidateEngine();
-        TacticEngine = new TacticEngine(ValidateEngine);
-        RateDifficultyEngine = new RateDifficultyEngine();
+        GameBoardVM = new(this);
+        ConsoleTexts = [];
+        ValidateEngine = new();
+        TacticEngine = new(ValidateEngine);
+        RateDifficultyEngine = new();
 
-        int[] data = { 4, 0, 6, 0, 2, 0, 1, 0, 5, 0, 0, 7, 3, 0, 6, 9, 0, 0, 0, 0, 0, 1, 0, 8, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 8, 0, 9, 0, 5, 3, 1, 0, 4, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 2, 0, 0, 0, 0, 0, 4, 6, 0, 3, 8, 0, 0, 8, 0, 3, 0, 7, 0, 6, 0, 4 };
+        int[] data = [ 4, 0, 6, 0, 2, 0, 1, 0, 5, 0, 0, 7, 3, 0, 6, 9, 0, 0, 0, 0, 0, 1, 0, 8, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 8, 0, 9, 0, 5, 3, 1, 0, 4, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 2, 0, 0, 0, 0, 0, 4, 6, 0, 3, 8, 0, 0, 8, 0, 3, 0, 7, 0, 6, 0, 4];
         for (int i = 0; i < 9; i++) for (int j = 0; j < 9; j++) if (data[i * 9 + j] != 0) GameBoardVM.GameBoard.Fields.Get(j, i).SetSolved(data[i * 9 + j]);
 
         ApplyTacticCommand = new RelayCommand(() => ApplyTactic(), CanApplyTactic);
         RevertTacticCommand = new RelayCommand(() => RevertTactic(), CanRevertTactic);
-        RebootCommand = new RelayCommand(Reboot);
         SolveCommand = new RelayCommand(() => Solve());
-        NewCommand = new RelayCommand(New);
-        LoadCommand = new RelayCommand(LoadUI);
-        SaveCommand = new RelayCommand(SaveUI);
-        ClearConsoleCommand = new RelayCommand(ClearConsole);
-        CloseTacticDescriptionCommand = new RelayCommand(CloseTacticDescription);
-        SaveNewGameBoardCommand = new RelayCommand(SaveNewGameBoard);
-        CloseNewGameBoardCommand = new RelayCommand(CloseNewGameBoard);
 
 		 //MigrateSaveFiles();
     }
@@ -96,27 +97,7 @@ public class MainVM : ObservableObject
     {
         GameBoardVM gb = GameBoardVM;
         GameBoardVM = null;
-        //NPC("GameBoard");
-        OnPropertyChanged(nameof(GameBoardVM));
-        //RaisePropertyChanged(() => GameBoard);
         GameBoardVM = gb;
-        //NPC("GameBoard");
-        OnPropertyChanged(nameof(GameBoardVM));
-        //RaisePropertyChanged(() => GameBoard);
-
-        //NPC("GameBoard");
-        //NPC("TacticsCount");
-        OnPropertyChanged(nameof(TacticsCount));
-        //NPC("TacticsIsCurrent");
-        OnPropertyChanged(nameof(TacticsIsCurrent));
-
-        // Not working.
-        //NPC("RevertTacticCommand");
-        OnPropertyChanged(nameof(RevertTacticCommand));
-        //NPC("CanRevertTactic");
-        OnPropertyChanged(nameof(CanRevertTactic));
-        //NPC("RevertTactic");
-        OnPropertyChanged(nameof(RevertTactic));
     }
 
     public bool CanApplyTactic()
@@ -136,8 +117,6 @@ public class MainVM : ObservableObject
             string s = "Taktikken " + TacticEngine.CurrentTacticName + " blev " + (TacticEngine.DidLastTacticColor ? "farvet" : "brugt");
             ConsoleTexts.Insert(0, s);
             ConsoleIndex = 0;
-            //NPC("ConsoleIndex");
-            OnPropertyChanged(nameof(ConsoleIndex));
 
             return success;
 
@@ -186,6 +165,7 @@ public class MainVM : ObservableObject
         return (gameBoard != null);
     }
 
+    [RelayCommand]
     public void Reboot()
     {
         GameBoardVM = new GameBoardVM(this);
@@ -209,14 +189,11 @@ public class MainVM : ObservableObject
         return success;
     }
 
-    public void New()
-    {
-        ShowEnterNewGameBoard = true;
-        //NPC("ShowEnterNewGameBoard");
-        OnPropertyChanged(nameof(ShowEnterNewGameBoard));
-    }
+    [RelayCommand]
+    public void New() => ShowEnterNewGameBoard = true;
 
-    public async void LoadUI()
+    [RelayCommand]
+    public async Task LoadUI()
     {
         var picker = new FileOpenPicker() { SuggestedStartLocation = PickerLocationId.DocumentsLibrary, FileTypeFilter = { ".sud" } };
         InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.Window));
@@ -238,16 +215,14 @@ public class MainVM : ObservableObject
 
         foreach (Field f in ((List<Field>)fields)) GameBoardVM.GameBoard.Field(f.X, f.Y).Overwrite(f);
 
-
-
-
         //NPC("GameBoard");
         NPC_GameBoard();
 
         ConsoleTexts.Add("Sudoku blev åbnet");
     }
 
-    public async void SaveUI()
+    [RelayCommand]
+    public async Task SaveUI()
     {
         FileSavePicker picker = new() { SuggestedStartLocation = PickerLocationId.DocumentsLibrary };
         picker.FileTypeChoices.Add("Sudoku fil", new List<string> { ".json" });
@@ -268,10 +243,8 @@ public class MainVM : ObservableObject
         ConsoleTexts.Add("Sudokuen blev gemt");
     }
 
-    public void ClearConsole()
-    {
-        ConsoleTexts.Clear();
-    }
+    [RelayCommand]
+    public void ClearConsole() => ConsoleTexts.Clear();
 
     public async void PointerReleasedTacticCommand(object sender)
     {
@@ -282,65 +255,38 @@ public class MainVM : ObservableObject
         StorageFile file = await folder.GetFileAsync(@"Media\Tactic" + tacticNumber + ".txt");
         string text = await FileIO.ReadTextAsync(file);
         CurrentTacticDescription = text;
-        //NPC("CurrentTacticDescription");
-        OnPropertyChanged(nameof(CurrentTacticDescription));
         CurrentTacticImagePath = "/Media/tactic" + tacticNumber + ".png";
-        //NPC("CurrentTacticImagePath");
-        OnPropertyChanged(nameof(CurrentTacticImagePath));
         ShowTacticDescription = true;
-        //NPC("ShowTacticDescription");
-        OnPropertyChanged(nameof(ShowTacticDescription));
     }
 
     public void CloseTacticDescription()
     {
         ShowTacticDescription = false;
-        //NPC("ShowTacticDescription");
-        OnPropertyChanged(nameof(ShowTacticDescription));
     }
 
+    [RelayCommand]
     public void SaveNewGameBoard()
     {
         foreach (Field f in NewGameBoard.GameBoard.Fields.Where(x => x.Final != 0)) f.SetSolved(f.Final);
         GameBoardVM = NewGameBoard;
         NPC_GameBoard();
         NewGameBoard = new GameBoardVM(this);
-        //NPC("NewGameBoard");
-        OnPropertyChanged(nameof(NewGameBoard));
         ShowEnterNewGameBoard = false;
-        //NPC("ShowEnterNewGameBoard");
-        OnPropertyChanged(nameof(ShowEnterNewGameBoard));
     }
 
-    public void CloseNewGameBoard()
-    {
-        ShowEnterNewGameBoard = false;
-        //NPC("ShowEnterNewGameBoard");
-        OnPropertyChanged(nameof(ShowEnterNewGameBoard));
-    }
+    [RelayCommand]
+    public void CloseNewGameBoard() => ShowEnterNewGameBoard = false;
 
     public void FieldSelected(FieldVM _field, int _x, int _y, int _width, int _height)
     {
         if (CurrentField == null)
         {
             ShowCurrentField = true;
-            //NPC("ShowCurrentField");
-            OnPropertyChanged(nameof(ShowCurrentField));
             CurrentField = _field;
-            //NPC("CurrentField");
-            OnPropertyChanged(nameof(CurrentField));
             CurrentFieldX = _x - _width + (_field.X == 0 ? _width : 0) - (_field.X == 8 ? _width : 0);
-            //NPC("CurrentFieldX");
-            OnPropertyChanged(nameof(CurrentFieldX));
             CurrentFieldY = _y - _height + (_field.Y == 0 ? _height : 0) - (_field.Y == 8 ? _height : 0);
-            //NPC("CurrentFieldY");
-            OnPropertyChanged(nameof(CurrentFieldY));
             CurrentFieldWidth = _width * 3;
-            //NPC("CurrentFieldWidth");
-            OnPropertyChanged(nameof(CurrentFieldWidth));
             CurrentFieldHeight = _height * 3;
-            //NPC(nameof(CurrentFieldHeight));
-            OnPropertyChanged(nameof(CurrentFieldHeight));
         }
         else FieldDeselected();
     }
@@ -348,8 +294,6 @@ public class MainVM : ObservableObject
     public void FieldDeselected()
     {
         ShowCurrentField = false;
-        //NPC("ShowCurrentField");
-        OnPropertyChanged(nameof(ShowCurrentField));
         CurrentField = null;
     }
 
@@ -401,10 +345,7 @@ public class MainVM : ObservableObject
         return RateDifficultyEngine.DifficultyRating(tacticEngine.TacticsCount);
     }
 
-    public List<int> TacticsDifficulty()
-    {
-        return RateDifficultyEngine.TacticsDifficulty;
-    }
+    public List<int> TacticsDifficulty() => RateDifficultyEngine.TacticsDifficulty;
 
     public List<int> SolvedTacticsCount()
     {
@@ -415,25 +356,16 @@ public class MainVM : ObservableObject
         return tacticEngine.TacticsCount;
     }
 
-    public int TacticCount()
-    {
-        return TacticEngine.LastTacticNumber;
-    }
+    public int TacticCount() => TacticEngine.LastTacticNumber;
 
     //public string CurrentTacticName()
     //{
     //    return TacticEngine.CurrentTacticName;
     //}
 
-    public string TacticName(int number)
-    {
-        return TacticEngine.TacticName(number);
-    }
+    public string TacticName(int number) => TacticEngine.TacticName(number);
 
-    public bool IsGameBoardFinished()
-    {
-        return ValidateEngine.ValidateFinishedGameBoard(GameBoardVM.GameBoard);
-    }
+    public bool IsGameBoardFinished() => ValidateEngine.ValidateFinishedGameBoard(GameBoardVM.GameBoard);
 
     public bool RequestChange(Field field)
     {
@@ -445,14 +377,7 @@ public class MainVM : ObservableObject
         return false;
     }
 
-    public Field Field(int x, int y)
-    {
-        return GameBoardVM.GameBoard.Field(x, y);
-    }
+    public Field Field(int x, int y) => GameBoardVM.GameBoard.Field(x, y);
 
-    public bool ValidateSudoku()
-    {
-        //return ValidateEngine.ValidateGameBoardWithChange(GameBoard);
-        return ValidateEngine.ValidateGameBoard(GameBoardVM.GameBoard);
-    }
+    public bool ValidateSudoku() => ValidateEngine.ValidateGameBoard(GameBoardVM.GameBoard);
 }

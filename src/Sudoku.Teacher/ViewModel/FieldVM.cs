@@ -1,11 +1,11 @@
 ﻿namespace Sudoku.Teacher.ViewModel;
 
-public class FieldVM : ObservableObject
+public class FieldVM(MainVM mainVM, Field field) // : ObservableObject
 {
-    public MainVM MainVM { get; set; }
+    public MainVM MainVM { get; set; } = mainVM;
     public int X => Field.X;
     public int Y => Field.Y;
-    public Field Field { get; set; }
+    public Field Field { get; set; } = field;
     //public List<Field> Fields => Box.Fields;
     public int Color => Field.Color;
     public string Final => Field.Final == 0 ? "" : Field.Final.ToString();
@@ -16,11 +16,4 @@ public class FieldVM : ObservableObject
     public List<int> CandidateColors => Field.CandidateColors;
     //public void RemoveCandidate(int v) { if (1 <= v && v <= 9) { Candidates[v - 1] = 0; OnPropertyChanged(nameof(Candidates)); } else throw new ArgumentException(); }
     public void SetSolved(int v) => Field.SetSolved(v);
-
-
-    public FieldVM(MainVM mainVM, Field field)
-    {
-        MainVM = mainVM;
-        Field = field;
-    }
 }

@@ -54,7 +54,7 @@ public class TacticEngine
         return gameBoard;
     }
 
-    public IEnumerable<Opportunity> Calc(GameBoard board, int tacticNumber) =>
+    public Opportunity Calc(GameBoard board, int tacticNumber) =>
         tacticNumber == 1 ? board.CleanUnits() :
         tacticNumber == 2 ? board.NakedSingles() :
         tacticNumber == 3 ? board.HiddenSingles() :
@@ -74,51 +74,44 @@ public class TacticEngine
         tacticNumber == 17 ? board.XY_Wing() :
         tacticNumber == 18 ? board.XYZ_Wing() :
         tacticNumber == 19 ? board.WXYZ_Wing() :
-        new List<Opportunity>();
+        null;
 
-    public IEnumerable<Opportunity> Color(IEnumerable<Opportunity> opportunities)
+    public Opportunity Color(Opportunity opportunity)
     {
-        foreach (var opportunity in opportunities)
+        foreach (var coloring in opportunity.Colorings)
         {
-            foreach (var coloring in opportunity.Colorings)
-            {
-                if (coloring is AreaCandidateColoring cca) cca.Area.SetCandidateColor(cca.Candidate, cca.Color);
-                else if (coloring is AreasCandidateColoring ccas) ccas.Areas.ToList().ForEach(a => a.SetCandidateColor(ccas.Candidate, ccas.Color));
-                else if (coloring is FieldCandidateColoring cc) cc.Field.SetCandidateColor(cc.Candidate, cc.Color);
-                else if (coloring is FieldsCandidateColoring ccs) ccs.Fields.ToList().ForEach(f => f.SetCandidateColor(ccs.Candidate, ccs.Color));
-                else if (coloring is FieldCandidatesColoring csc) csc.Field.SetCandidatesColor(csc.Candidates.ToList(), csc.Color);
-                else if (coloring is FieldsCandidatesColoring csc2) csc2.Fields.ToList().ForEach(f => f.SetCandidatesColor(csc2.Candidates.ToList(), csc2.Color));
-                else if (coloring is KeepFieldCandidatesColoring rcc) rcc.Field.SetReversedCandidatesColor(rcc.Candidates.ToList(), rcc.Color);
-                else if (coloring is KeepFieldsCandidatesColoring rcc2) rcc2.Fields.ToList().ForEach(f => f.SetReversedCandidatesColor(rcc2.Candidates.ToList(), rcc2.Color));
-                else if (coloring is BlockColoring bc) bc.Block.SetColor(bc.Color);
-                else if (coloring is AreaColoring ac) ac.Area.SetColor(ac.Color);
-                else if (coloring is AreasColoring acs) acs.Areas.ToList().ForEach(a => a.SetColor(acs.Color));
-                else if (coloring is FieldColoring fc) fc.Field.Color = fc.Color;
-                else if (coloring is FieldsColoring fcs) fcs.Fields.ToList().ForEach(f => f.Color = fcs.Color);
+            if (coloring is AreaCandidateColoring cca) cca.Area.SetCandidateColor(cca.Candidate, cca.Color);
+            else if (coloring is AreasCandidateColoring ccas) ccas.Areas.ToList().ForEach(a => a.SetCandidateColor(ccas.Candidate, ccas.Color));
+            else if (coloring is FieldCandidateColoring cc) cc.Field.SetCandidateColor(cc.Candidate, cc.Color);
+            else if (coloring is FieldsCandidateColoring ccs) ccs.Fields.ToList().ForEach(f => f.SetCandidateColor(ccs.Candidate, ccs.Color));
+            else if (coloring is FieldCandidatesColoring csc) csc.Field.SetCandidatesColor(csc.Candidates.ToList(), csc.Color);
+            else if (coloring is FieldsCandidatesColoring csc2) csc2.Fields.ToList().ForEach(f => f.SetCandidatesColor(csc2.Candidates.ToList(), csc2.Color));
+            else if (coloring is KeepFieldCandidatesColoring rcc) rcc.Field.SetReversedCandidatesColor(rcc.Candidates.ToList(), rcc.Color);
+            else if (coloring is KeepFieldsCandidatesColoring rcc2) rcc2.Fields.ToList().ForEach(f => f.SetReversedCandidatesColor(rcc2.Candidates.ToList(), rcc2.Color));
+            else if (coloring is BlockColoring bc) bc.Block.SetColor(bc.Color);
+            else if (coloring is AreaColoring ac) ac.Area.SetColor(ac.Color);
+            else if (coloring is AreasColoring acs) acs.Areas.ToList().ForEach(a => a.SetColor(acs.Color));
+            else if (coloring is FieldColoring fc) fc.Field.Color = fc.Color;
+            else if (coloring is FieldsColoring fcs) fcs.Fields.ToList().ForEach(f => f.Color = fcs.Color);
 
-                //string temp = coloring switch
-                //{
-                //    CandidateColoring cc => cc.Field.SetCandidateColor(cc.Candidate, cc.Color),
-                //};
-            }
+            //string temp = coloring switch
+            //{
+            //    CandidateColoring cc => cc.Field.SetCandidateColor(cc.Candidate, cc.Color),
+            //};
         }
-        return opportunities;
+        return opportunity;
     }
 
-    public IEnumerable<Opportunity> Execute(IEnumerable<Opportunity> opportunities)
+    public Opportunity Execute(Opportunity opportunity)
     {
-        var copy = opportunities.ToList();
-
-        foreach (var opportunity in copy)
-        {
-            if (opportunity is RemoveSectionsCandidate rcs) rcs.Sections.ToList().ForEach(s => s.RemoveCandidate(rcs.Candidate));
-            else if (opportunity is RemoveFieldCandidate rcf) rcf.Field.RemoveCandidate(rcf.Candidate);
-            else if (opportunity is RemoveFieldsCandidate rcfs) rcfs.Fields.ToList().ForEach(f => f.RemoveCandidate(rcfs.Candidate));
-            else if (opportunity is RemoveFieldsCandidates rcsfs) rcsfs.Fields.ToList().ForEach(f => f.RemoveCandidates(rcsfs.Candidates.ToList()));
-            else if (opportunity is KeepFieldsCandidates kcs) kcs.Fields.ToList().ForEach(f => f.KeepCandidates(kcs.Candidates.ToList()));
-            else if (opportunity is SolveField sf) sf.Field.SetSolved(sf.Final);
-        }
-        return copy;
+        if (opportunity is RemoveSectionsCandidate rsc) rsc.Sections.ToList().ForEach(s => s.RemoveCandidate(rsc.Candidate));
+        else if (opportunity is RemoveCandidates rcs) rcs.Candidates.ToList().ForEach(c => c.Field.RemoveCandidate(c.Value));
+        else if (opportunity is RemoveFieldCandidate rcf) rcf.Field.RemoveCandidate(rcf.Candidate);
+        else if (opportunity is RemoveFieldsCandidate rcfs) rcfs.Fields.ToList().ForEach(f => f.RemoveCandidate(rcfs.Candidate));
+        else if (opportunity is RemoveFieldsCandidates rcsfs) rcsfs.Fields.ToList().ForEach(f => f.RemoveCandidates(rcsfs.Candidates.ToList()));
+        else if (opportunity is KeepFieldsCandidates kcs) kcs.Fields.ToList().ForEach(f => f.KeepCandidates(kcs.Candidates.ToList()));
+        else if (opportunity is SolveField sf) sf.Field.SetSolved(sf.Final);
+        return opportunity;
     }
 
     public bool ApplyTactic(GameBoard gameBoard)
@@ -133,19 +126,19 @@ public class TacticEngine
         {
             GameBoard copyGameBoard = gameBoard.Copy;
 
-            var opportunities = Calc(copyGameBoard, TacticCount);
+            var opportunity = Calc(copyGameBoard, TacticCount);
 
-            result = opportunities.Any();
-            if (TacticCounter == 1) Execute(opportunities);
-            else if (justColor) Color(opportunities.Take(1));
-            else
-            {
-                copyGameBoard.Fields.ForEach(f => { f.Color = 0; f.CandidateColors = Repeat(0, 9).ToList(); });
-                Execute(opportunities.Take(1));
-            }
+            result = opportunity is not null;
 
             if (result)
             {
+                if (TacticCounter == 1) Execute(opportunity);
+                else if (justColor) Color(opportunity);
+                else
+                {
+                    copyGameBoard.Fields.ForEach(f => { f.Color = 0; f.CandidateColors = Repeat(0, 9).ToList(); });
+                    Execute(opportunity);
+                }
                 //if (justColor)
                 //{
                 //    gameBoardLog.Push(gameBoard.Copy);

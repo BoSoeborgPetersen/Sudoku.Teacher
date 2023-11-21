@@ -567,7 +567,7 @@ public class TacticEngineTest : TestMethods
 	{
 		gameBoard = LoadSudoku("Data/Test1.1.before.sud");
 
-        Assert.IsTrue(tacticEngine.Execute(gameBoard.CleanUnits()).Any());
+        Assert.IsTrue(tacticEngine.Execute(gameBoard.CleanUnits()) is not null);
 
 		GameBoardsAreEqual(gameBoard, LoadSudoku("Data/Test1.1.after.sud"));
 	}
@@ -577,8 +577,9 @@ public class TacticEngineTest : TestMethods
 	 * where the tactic has been used manually, by hand. 
 	 */
 	[TestMethod]
+	[DataRow(1, "Data/Test1.1", DisplayName = "Tactic 1 - Once")]
 	[DataRow(2, "Data/Test2.1", DisplayName = "Tactic 2 - Once")]
-	[DataRow(3, "Data/Test3.1", DisplayName = "Tactic 3 - Once")]
+    [DataRow(3, "Data/Test3.1", DisplayName = "Tactic 3 - Once")]
 	[DataRow(4, "Data/Test4.1", DisplayName = "Tactic 4 - Once")]
 	[DataRow(5, "Data/Test5.1", DisplayName = "Tactic 5 - Once")]
 	[DataRow(6, "Data/Test6.1", DisplayName = "Tactic 6 - Once")]
@@ -601,9 +602,16 @@ public class TacticEngineTest : TestMethods
     {
         gameBoard = LoadSudoku($"{testNumber}.before.sud");
 
-        Assert.IsFalse(tacticEngine.Execute(tacticEngine.Calc(gameBoard, 1)).Any());
+		if (tacticNumber == 1)
+        {
+            Assert.IsTrue(tacticEngine.Execute(tacticEngine.Calc(gameBoard, 1)) is not null);
+        }
+		else
+        {
+            Assert.IsFalse(tacticEngine.Execute(tacticEngine.Calc(gameBoard, 1)) is not null);
 
-        Assert.IsTrue(tacticEngine.Execute(tacticEngine.Calc(gameBoard, tacticNumber).Take(1)).Any());
+            Assert.IsTrue(tacticEngine.Execute(tacticEngine.Calc(gameBoard, tacticNumber)) is not null);
+        }
 
         GameBoardsAreEqual(gameBoard, LoadSudoku($"{testNumber}.after.sud"));
     }
@@ -642,7 +650,7 @@ public class TacticEngineTest : TestMethods
         while (i < tactics.Length)
         {
 			tacticEngine.Execute(tacticEngine.Calc(gameBoard, 1));
-            var result = tacticEngine.Execute(tacticEngine.Calc(gameBoard, tactics[i++]).Take(1)).Any();
+            var result = tacticEngine.Execute(tacticEngine.Calc(gameBoard, tactics[i++])) is not null;
             if (result) i = 0;
         }
 
@@ -678,9 +686,9 @@ public class TacticEngineTest : TestMethods
     {
         gameBoard = LoadSudoku($"{testNumber}.before.sud");
 
-        Assert.IsFalse(tacticEngine.Execute(tacticEngine.Calc(gameBoard, 1)).Any());
+        Assert.IsFalse(tacticEngine.Execute(tacticEngine.Calc(gameBoard, 1)) is not null);
 
-        Assert.IsTrue(tacticEngine.Color(tacticEngine.Calc(gameBoard, tacticNumber).Take(1)).Any());
+        Assert.IsTrue(tacticEngine.Color(tacticEngine.Calc(gameBoard, tacticNumber)) is not null);
 
         GameBoardsAreEqual(LoadSudoku($"{testNumber}.after.sud"), gameBoard);
     }

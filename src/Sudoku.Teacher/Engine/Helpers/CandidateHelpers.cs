@@ -1,6 +1,4 @@
-﻿using System.Linq;
-
-namespace Sudoku.Teacher.Engine.Helpers;
+﻿namespace Sudoku.Teacher.Engine.Helpers;
 
 public static class CandidateHelpers
 {
