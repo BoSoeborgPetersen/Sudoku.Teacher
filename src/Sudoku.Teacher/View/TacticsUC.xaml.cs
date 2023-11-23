@@ -1,19 +1,16 @@
-﻿using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Input;
-using Sudoku.Teacher.ViewModel;
+﻿using Microsoft.UI.Xaml.Input;
 
-namespace Sudoku.Teacher.View
+namespace Sudoku.Teacher.View;
+
+public sealed partial class TacticsUC : UserControl
 {
-    public sealed partial class TacticsUC : UserControl
+    public TacticsUC()
     {
-        public TacticsUC()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+    }
 
-        private void TextBlock_PointerReleased(object sender, PointerRoutedEventArgs e)
-        {
-            ((MainVM)DataContext).PointerReleasedTacticCommand(sender);
-        }
+    private void TextBlock_PointerReleased(object sender, PointerRoutedEventArgs e)
+    {
+        ((MainVM)DataContext).PointerReleasedTacticCommand(sender);
     }
 }

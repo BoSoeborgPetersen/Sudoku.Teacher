@@ -28,7 +28,7 @@ public class SectionTest
     private static int sectionV_Y = 0;//0-2.
 
     //Variable for holding the fields used to test the horizontal section.
-    private List<Field> sectionH_Fields = new();
+    private List<Field> sectionH_Fields = [];
 
     //Constant for holding the first field used to test the horizontal section.
     private Field sectionH_Field1 = new(gameBoard, sectionH_X * 3 + 0, sectionH_Y);//hXPosition * 3 + 0, hYPosition.
@@ -40,7 +40,7 @@ public class SectionTest
     private Field sectionH_Field3 = new(gameBoard, sectionH_X * 3 + 2, sectionH_Y);//hXPosition * 3 + 2, hYPosition.
 
     //Variable for holding the fields used to test the vertical section.
-    private List<Field> sectionV_Fields = new();
+    private List<Field> sectionV_Fields = [];
 
     //Constant for holding the first field used to test the vertical section.
     private Field sectionV_Field1 = new(gameBoard, sectionV_X, sectionV_Y * 3 + 0);//vXPosition, vYPosition * 3 + 0.

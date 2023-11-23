@@ -71,7 +71,7 @@ public class TestMethods
         ValidateEngine validateEngine = new();
         TacticEngine tacticEngine = new(validateEngine);
         bool result;
-        List<int> trace = new();
+        List<int> trace = [];
         GameBoard gameBoardCopy = gameBoard.Copy;
         while (true)
         {

@@ -110,7 +110,7 @@ public class TacticEngineTest : TestMethods
 	[TestMethod]
 	public void GetTacticCount_getCurrentTacticName()
 	{
-        List<int> compareTrace = new() { 1, 2, 1, 3, 3, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 3, 1, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 2, 2, 2, 2, 2, 20 };
+        List<int> compareTrace = [1, 2, 1, 3, 3, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 3, 1, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 2, 2, 2, 2, 2, 20];
 
         GameBoard gameBoard = LoadSudoku("Data/Test1.1.before.sud");
 		int i = 0;
@@ -768,7 +768,7 @@ public class TacticEngineTest : TestMethods
     {
         gameBoard = LoadSudoku($"{testNumber}.before.sud");
 
-        List<int> testTrace = new();
+        List<int> testTrace = [];
         TacticEngine tacticEngine = new(new ValidateEngine());
 
         while (tacticEngine.HasApplicableTactic)

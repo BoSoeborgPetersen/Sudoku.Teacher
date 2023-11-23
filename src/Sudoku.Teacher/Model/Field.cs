@@ -54,7 +54,7 @@ public class Field // Change X, Y to derived with Position.
     public void SetReversedCandidatesColor(List<int> values, int c) { for (int v = 1; v <= 9; v++) if (!values.Contains(v)) SetCandidateColor(v, c); }
     public void SetSolved(int v)
     {
-        KeepCandidates(new List<int>() { v });
+        KeepCandidates([v]);
         Final = v;
     }
     public bool SameColor(Field f) => Color == f.Color;

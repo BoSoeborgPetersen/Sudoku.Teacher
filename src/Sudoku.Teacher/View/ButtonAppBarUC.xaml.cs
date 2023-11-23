@@ -1,12 +1,9 @@
-﻿using Microsoft.UI.Xaml.Controls;
+﻿namespace Sudoku.Teacher.View;
 
-namespace Sudoku.Teacher.View
+public sealed partial class ButtonAppBarUC : UserControl
 {
-    public sealed partial class ButtonAppBarUC : UserControl
+    public ButtonAppBarUC()
     {
-        public ButtonAppBarUC()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
 }

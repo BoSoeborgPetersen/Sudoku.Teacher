@@ -26,7 +26,7 @@ public static class ColoringTactics
         //return BuildChain(chain.Concat(fields.Take(1)), fields.Skip(1));
         return fields.Any() && fields.Where(f => chain.Any(f2 => HasStrongLink(gb, f, f2, c))) is var linkedFields && linkedFields.Any() ?
             linkedFields.SelectMany(f => UniqueChains(BuildChains(gb, c, chain.Concat(Fields(f)), fields.Except(f)))).ToList()
-            : new() { chain.ToList() };
+            : [chain.ToList()];
     }
 
     private static List<List<Field>> Chains(GameBoard gb, int c)

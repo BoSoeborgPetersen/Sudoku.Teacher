@@ -1,12 +1,9 @@
-﻿using Microsoft.UI.Xaml.Controls;
+﻿namespace Sudoku.Teacher.View;
 
-namespace Sudoku.Teacher.View
+public sealed partial class ConsoleUC : UserControl
 {
-    public sealed partial class ConsoleUC : UserControl
+    public ConsoleUC()
     {
-        public ConsoleUC()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
 }

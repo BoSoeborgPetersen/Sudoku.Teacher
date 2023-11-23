@@ -137,7 +137,7 @@ public class ConstraintGraphSearchEngine
         //bool validate = true;
         //if(printOut) Console.Write("validate: ");
         //List<int> antalTal = new List<int>();
-        List<int> antalTal = new() { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+        List<int> antalTal = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
         for (int x = 0; x < 9; x++)
         {
             for (int y = 0; y < 9; y++)

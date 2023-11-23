@@ -193,7 +193,7 @@ public partial class MainVM : ObservableObject
     public void New() => ShowEnterNewGameBoard = true;
 
     [RelayCommand]
-    public async Task LoadUI()
+    public async Task Load()
     {
         var picker = new FileOpenPicker() { SuggestedStartLocation = PickerLocationId.DocumentsLibrary, FileTypeFilter = { ".sud" } };
         InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.Window));
@@ -222,7 +222,7 @@ public partial class MainVM : ObservableObject
     }
 
     [RelayCommand]
-    public async Task SaveUI()
+    public async Task Save()
     {
         FileSavePicker picker = new() { SuggestedStartLocation = PickerLocationId.DocumentsLibrary };
         picker.FileTypeChoices.Add("Sudoku fil", new List<string> { ".json" });
@@ -259,6 +259,7 @@ public partial class MainVM : ObservableObject
         ShowTacticDescription = true;
     }
 
+    [RelayCommand]
     public void CloseTacticDescription()
     {
         ShowTacticDescription = false;

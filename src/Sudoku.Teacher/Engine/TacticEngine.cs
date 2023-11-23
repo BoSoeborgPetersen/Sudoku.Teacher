@@ -19,7 +19,7 @@ public class TacticEngine
     private int TacticCounter;
     public int TacticCount => TacticCounter;
     public List<int> TacticsCount { get; private set; }
-    public List<string> TacticsName { get; } = new List<string>() { "Oprydning", "Blottet enkel", "Skjult enkel", "Blottet par", "Skjult par", "Blottet tripling", "Skjult tripling", "Blottet firling", "Skjult firling", "Linje tager boks", "Boks tager linje", "X-vinge", "Sværdfisk", "Vandmand", "Simpel farvning", "Multi farvning", "XY-vinge", "XYZ-vinge", "WXYZ-vinge" };
+    public List<string> TacticsName { get; } = ["Oprydning", "Blottet enkel", "Skjult enkel", "Blottet par", "Skjult par", "Blottet tripling", "Skjult tripling", "Blottet firling", "Skjult firling", "Linje tager boks", "Boks tager linje", "X-vinge", "Sværdfisk", "Vandmand", "Simpel farvning", "Multi farvning", "XY-vinge", "XYZ-vinge", "WXYZ-vinge"];
     public int NumberOfTactics { get; } = 19;
 
     public bool HasApplicableTactic => TacticCounter < (NumberOfTactics + 1);
