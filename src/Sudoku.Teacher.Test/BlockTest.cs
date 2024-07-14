@@ -38,10 +38,10 @@ public class BlockTest
 
         for (int i = 0; i < 3; i++)
         {
-            var boxSectionsH_Fields = Enumerable.Range(0, 3).Select(j => boxFields[i * 3 + j]).ToList();
-            var boxSectionsV_Fields = Enumerable.Range(0, 3).Select(j => boxFields[j * 3 + i]).ToList();
-            var rowSectionsFields = Enumerable.Range(0, 3).Select(j => rowFields[i * 3 + j]).ToList();
-            var columnSectionsFields = Enumerable.Range(0, 3).Select(j => columnFields[i * 3 + j]).ToList();
+            var boxSectionsH_Fields = Enumerable.Range(0, 3).Select(j => boxFields[(i * 3) + j]).ToList();
+            var boxSectionsV_Fields = Enumerable.Range(0, 3).Select(j => boxFields[(j * 3) + i]).ToList();
+            var rowSectionsFields = Enumerable.Range(0, 3).Select(j => rowFields[(i * 3) + j]).ToList();
+            var columnSectionsFields = Enumerable.Range(0, 3).Select(j => columnFields[(i * 3) + j]).ToList();
             //var columnSectionsFields = SelectRange(0, 3, columnFields[i * 3 + j]);
 
             //for (int j = 0; j < 3; j++)
@@ -79,7 +79,7 @@ public class BlockTest
         Assert.IsFalse(box.Solved);
 
         for (int i = 0; i < 9; i++)
-            Assert.AreEqual(boxFields[i], box.Field(i % 3, (i / 3)));
+            Assert.AreEqual(boxFields[i], box.Field(i % 3, i / 3));
 
         Assert.AreEqual(boxFields, box.Fields);
 
@@ -88,7 +88,7 @@ public class BlockTest
             Assert.AreEqual(boxSectionsH[i], box.SectionsH[i]);
 
             for (int j = 0; j < 3; j++)
-                Assert.AreEqual(boxFields[i * 3 + j], box.SectionsH[i].Fields[j]);
+                Assert.AreEqual(boxFields[(i * 3) + j], box.SectionsH[i].Fields[j]);
         }
 
         Assert.AreEqual(boxSectionsH, box.SectionsH);
@@ -98,7 +98,7 @@ public class BlockTest
             Assert.AreEqual(boxSectionsV[i], box.SectionsV[i]);
 
             for (int j = 0; j < 3; j++)
-                Assert.AreEqual(boxFields[j * 3 + i], box.SectionsV[i].Fields[j]);
+                Assert.AreEqual(boxFields[(j * 3) + i], box.SectionsV[i].Fields[j]);
         }
 
         Assert.AreEqual(boxSectionsV, box.SectionsV);
@@ -150,7 +150,7 @@ public class BlockTest
 
         for (int i = 0; i < 3; i++)
             for (int j = 0; j < 3; j++)
-                Assert.AreEqual(rowFields[i * 3 + j], row.Sections[i].Fields[j]);
+                Assert.AreEqual(rowFields[(i * 3) + j], row.Sections[i].Fields[j]);
 
         CollectionAssert.AreEqual(rowSections, row.Sections);
     }
@@ -208,7 +208,7 @@ public class BlockTest
             Assert.AreEqual(columnSections[i], column.Sections[i]);
 
             for (int j = 0; j < 3; j++)
-                Assert.AreEqual(columnFields[i * 3 + j], column.Sections[i].Fields[j]);
+                Assert.AreEqual(columnFields[(i * 3) + j], column.Sections[i].Fields[j]);
         }
 
         CollectionAssert.AreEqual(columnSections, column.Sections);

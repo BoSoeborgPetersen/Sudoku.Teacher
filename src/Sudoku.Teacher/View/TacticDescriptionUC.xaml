@@ -1,31 +1,14 @@
-﻿<UserControl
-    x:Class="Sudoku.Teacher.View.TacticDescriptionUC"
+﻿<UserControl x:Class="Sudoku.Teacher.View.TacticDescriptionUC"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d"
-    d:DesignHeight="300"
-    d:DesignWidth="400">
-    <Popup IsOpen="{Binding ShowTacticDescription}" HorizontalOffset="40" VerticalOffset="130">
-        <Border BorderBrush="White" Background="Gray">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                </Grid.RowDefinitions>
-                <TextBlock Text="{Binding CurrentTacticName}" FontSize="20" HorizontalAlignment="Center" Margin="4,2"/>
-                <Grid Grid.Row="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="{Binding CurrentTacticDescription}" Width="400" Margin="8,4" FontSize="16" TextWrapping="Wrap"/>
-                    <Image Grid.Column="1" Source="{Binding CurrentTacticImagePath}" Margin="8,4"/>
-                </Grid>
-                <Button Grid.Row="2" Command="{Binding CloseTacticDescriptionCommand}" Content="Luk vindue" HorizontalAlignment="Center" Margin="4,2"/>
-            </Grid>
-        </Border>
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Popup IsOpen="{x:Bind VM.Show}">
+        <StackPanel BorderBrush="Brown" Padding="4" BorderThickness="20" Background="Navy" >
+            <TextBlock Text="{x:Bind VM.Name}" FontSize="20" HorizontalAlignment="Center" Margin="4"/>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{x:Bind VM.Description}" Width="400" Margin="8" FontSize="16" TextWrapping="Wrap"/>
+                <Image Source="{x:Bind VM.ImagePath}" Margin="8"/>
+            </StackPanel>
+            <Button Click="{x:Bind VM.Close}" Background="Crimson" Content="Close" HorizontalAlignment="Center" Margin="4"/>
+        </StackPanel>
     </Popup>
 </UserControl>

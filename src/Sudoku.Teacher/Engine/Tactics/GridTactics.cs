@@ -12,7 +12,7 @@ public static class GridTactics
         lines.SelectMany(l => l.Fields.Unsolved().WithCandidate(c).Select(f => OppositeLine(gb, l, f))).DistinctBy(l => l.Position).ToArray();
 
     /// <summary>
-    /// GridX. This tactic goes trough the lines and finds X with the same candidate only possible in maximum X fields of each line. 
+    /// GridX. This tactic goes trough the lines and finds X with the same candidate only possible in maximum X fields of each line.
     /// Then the candidate is remove from the opposite lines found with the getOppositeLines method, if they contain the candidate.
     /// </summary>
     public static Opportunity GridX(this GameBoard gb, int size)
@@ -28,21 +28,20 @@ public static class GridTactics
     }
 
     /// <summary>
-    /// 12. X-Wing (Grid 2 x 2). This tactic goes trough the lines and finds two with the same candidate only possible in exactly two fields of each line. 
+    /// 12. X-Wing (Grid 2 x 2). This tactic goes trough the lines and finds two with the same candidate only possible in exactly two fields of each line.
     /// Then the candidate is remove from the opposite lines found with the getOppositeLines method, if they contain the candidate.
     /// </summary>
     public static Opportunity X_Wing(this GameBoard gb) => gb.GridX(2);
 
     /// <summary>
-    /// 13. Sword-Fish (Grid 3 x 3). This tactic goes trough the lines and finds three with the same candidate only possible in maximum three fields of each line. 
+    /// 13. Sword-Fish (Grid 3 x 3). This tactic goes trough the lines and finds three with the same candidate only possible in maximum three fields of each line.
     /// Then the candidate is remove from the opposite lines found with the getOppositeLines method, if they contain the candidate.
     /// </summary>
     public static Opportunity Sword_Fish(this GameBoard gb) => gb.GridX(3);
 
     /// <summary>
-    /// 14. Jelly-Fish (Grid 4 x 4). This tactic goes trough the lines and finds four with the same candidate only possible in maximum four fields of each line. 
+    /// 14. Jelly-Fish (Grid 4 x 4). This tactic goes trough the lines and finds four with the same candidate only possible in maximum four fields of each line.
     /// Then the candidate is remove from the opposite lines found with the getOppositeLines method, if they contain the candidate.
     /// </summary>
     public static Opportunity Jelly_Fish(this GameBoard gb) => gb.GridX(4);
-
 }

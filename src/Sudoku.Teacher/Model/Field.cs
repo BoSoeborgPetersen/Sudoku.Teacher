@@ -28,20 +28,20 @@ public class Field // Change X, Y to derived with Position.
     [JsonIgnore]
     public int ArrayPosition => X + Y * 9;
     [JsonIgnore]
-    public int CandidateCount => Candidates.Count();
+    public int CandidateCount => Candidates.Count;
 
     // Only used for console output.
     [JsonIgnore]
     public string NumberX => $"{X + 1}";
     [JsonIgnore]
-    public char LetterY => (char)(Y + 65); 
+    public char LetterY => (char)(Y + 65);
 
     public int Position(bool isX) => isX ? X : Y;
     public bool HasCandidate(int c) => Candidates.Contains(c);
-    public bool HasCandidateCount(List<int> values, int c) => c == values.Where(v => HasCandidate(v)).Count();
-    public bool HasAtLeastCandidateCount(List<int> values, int c) => c <= values.Where(v => HasCandidate(v)).Count();
+    public bool HasCandidateCount(List<int> values, int c) => c == values.Count(v => HasCandidate(v));
+    public bool HasAtLeastCandidateCount(List<int> values, int c) => c <= values.Count(v => HasCandidate(v));
     public bool HasAtLeastReversedCandidateCount(List<int> values, int c) =>
-        Enumerable.Range(1, 9).Where(x => !values.Contains(x) && HasCandidate(x)).Count() >= c;
+        Enumerable.Range(1, 9).Count(x => !values.Contains(x) && HasCandidate(x)) >= c;
     public void AddCandidate(int c) => Candidates.Add(c);
     //public void RemoveCandidate(int v) { if (1 <= v && v <= 9) { Candidates[v - 1] = 0; OnPropertyChanged(nameof(Candidates)); } else throw new ArgumentException(); }
     public void RemoveCandidate(int c) => Candidates.Remove(c);

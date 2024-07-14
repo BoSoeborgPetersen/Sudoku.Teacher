@@ -13,43 +13,43 @@ public class SectionTest
     private SectionV sectionV;
 
     //Constant for holding a GameBoard, which is given to the section initializers, which is required.
-    private static GameBoard gameBoard = new();
+    private static readonly GameBoard gameBoard = new();
 
     //Constant for holding the x position of the test horizontal section.
-    private static int sectionH_X = 2;//0-2.
+    private static readonly int sectionH_X = 2;//0-2.
 
     //Constant for holding the y position of the test horizontal section.
-    private static int sectionH_Y = 6;//0-8.
+    private static readonly int sectionH_Y = 6;//0-8.
 
     //Constant for holding the x position of the test vertical section.
-    private static int sectionV_X = 8;//0-8.
+    private static readonly int sectionV_X = 8;//0-8.
 
     //Constant for holding the y position of the test vertical section.
-    private static int sectionV_Y = 0;//0-2.
+    private static readonly int sectionV_Y = 0;//0-2.
 
     //Variable for holding the fields used to test the horizontal section.
-    private List<Field> sectionH_Fields = [];
+    private readonly List<Field> sectionH_Fields = [];
 
     //Constant for holding the first field used to test the horizontal section.
-    private Field sectionH_Field1 = new(gameBoard, sectionH_X * 3 + 0, sectionH_Y);//hXPosition * 3 + 0, hYPosition.
+    private readonly Field sectionH_Field1 = new(gameBoard, (sectionH_X * 3) + 0, sectionH_Y);//hXPosition * 3 + 0, hYPosition.
 
     //Constant for holding the second field used to test the horizontal section.
-    private Field sectionH_Field2 = new(gameBoard, sectionH_X * 3 + 1, sectionH_Y);//hXPosition * 3 + 1, hYPosition.
+    private readonly Field sectionH_Field2 = new(gameBoard, (sectionH_X * 3) + 1, sectionH_Y);//hXPosition * 3 + 1, hYPosition.
 
     //Constant for holding the third field used to test the horizontal section.
-    private Field sectionH_Field3 = new(gameBoard, sectionH_X * 3 + 2, sectionH_Y);//hXPosition * 3 + 2, hYPosition.
+    private readonly Field sectionH_Field3 = new(gameBoard, (sectionH_X * 3) + 2, sectionH_Y);//hXPosition * 3 + 2, hYPosition.
 
     //Variable for holding the fields used to test the vertical section.
-    private List<Field> sectionV_Fields = [];
+    private readonly List<Field> sectionV_Fields = [];
 
     //Constant for holding the first field used to test the vertical section.
-    private Field sectionV_Field1 = new(gameBoard, sectionV_X, sectionV_Y * 3 + 0);//vXPosition, vYPosition * 3 + 0.
+    private readonly Field sectionV_Field1 = new(gameBoard, sectionV_X, (sectionV_Y * 3) + 0);//vXPosition, vYPosition * 3 + 0.
 
     //Constant for holding the second field used to test the vertical section.
-    private Field sectionV_Field2 = new(gameBoard, sectionV_X, sectionV_Y * 3 + 1);//vXPosition, vYPosition * 3 + 1.
+    private readonly Field sectionV_Field2 = new(gameBoard, sectionV_X, (sectionV_Y * 3) + 1);//vXPosition, vYPosition * 3 + 1.
 
     //Constant for holding the third field used to test the vertical section.
-    private Field sectionV_Field3 = new(gameBoard, sectionV_X, sectionV_Y * 3 + 2);//vXPosition, vYPosition * 3 + 2.
+    private readonly Field sectionV_Field3 = new(gameBoard, sectionV_X, (sectionV_Y * 3) + 2);//vXPosition, vYPosition * 3 + 2.
 
     /**
 	 * Creates the horizontal and vertical sections with the correct fields.
@@ -153,7 +153,7 @@ public class SectionTest
     }
 
     /**
-	 * Tests that the method for checking if the horizontal section has the possible value (candidate), 
+	 * Tests that the method for checking if the horizontal section has the possible value (candidate),
 	 * as a possibility in one of its fields.
 	 */
     [TestMethod]
@@ -170,7 +170,7 @@ public class SectionTest
     }
 
     /**
-	 * Tests that the method for checking if the vertical section has the possible value (candidate), 
+	 * Tests that the method for checking if the vertical section has the possible value (candidate),
 	 * as a possibility in one of its fields.
 	 */
     [TestMethod]

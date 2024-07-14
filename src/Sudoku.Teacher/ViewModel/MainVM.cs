@@ -1,30 +1,28 @@
-using CommunityToolkit.Mvvm.Input;
-using Sudoku.Teacher.Model.Helpers;
-using System.Collections.ObjectModel;
-using System.Text.Json;
-using System.Windows.Input;
-using Windows.Storage;
-using Windows.Storage.Pickers;
-using WinRT.Interop;
-
 namespace Sudoku.Teacher.ViewModel;
 
-public partial class MainVM : ObservableObject
+public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescription>
 {
+    public TacticDescriptionVM TacticDescriptionVM { get; set; } = new TacticDescriptionVM();
+    // --------------------------------
+
     private const string DataFolderName = "SudokuXXX";
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TacticCountIndex))]
     [NotifyPropertyChangedFor(nameof(TacticsCount))]
     [NotifyPropertyChangedFor(nameof(TacticsIsCurrent))]
-    //[NotifyCanExecuteChangedFor(nameof(RevertTacticCommand))]
     private GameBoardVM gameBoardVM;
-    public ObservableCollection<string> ConsoleTexts { get; private set; }
+    public ObservableCollection<StringVM> ConsoleTexts { get; private set; }
     [ObservableProperty]
     private int consoleIndex;
-    
+
+    public List<TacticVM> Tactics => TacticEngine.TacticsName.Zip(TacticEngine.TacticsCount, (n, c) => new TacticVM() { Name = n, Count = c }).ToList();
+    public List<string> TacticsName => TacticEngine.TacticsName;
     public List<int> TacticsCount => TacticEngine.TacticsCount;
     public List<bool> TacticsIsCurrent => Enumerable.Range(1, TacticEngine.NumberOfTactics).Select(x => x == TacticEngine.LastTacticNumber).ToList();
-    public List<string> TacticsName { get { return TacticEngine.TacticsName; } }
+
+    public int TacticCount => TacticEngine.LastTacticNumber;
+    public int TacticCountIndex => TacticEngine.LastTacticNumber == 0 ? 19 : TacticEngine.LastTacticNumber - 1;
 
     private TacticEngine TacticEngine;
     private ValidateEngine ValidateEngine;
@@ -34,36 +32,23 @@ public partial class MainVM : ObservableObject
     private GameBoardVM newGameBoard;
 
     [ObservableProperty]
+    private ZoomFieldVM zoomField;
+
+    [ObservableProperty]
     private bool showEnterNewGameBoard;
 
-    [ObservableProperty]
-    private bool showTacticDescription;
+    //[ObservableProperty]
+    //private bool showTacticDescription;
     public string CurrentTacticName => TacticEngine.CurrentTacticName;
-    [ObservableProperty]
-    private string currentTacticDescription;
-    [ObservableProperty]
-    private string currentTacticImagePath;
-
-    [ObservableProperty]
-    private bool showCurrentField;
-    [ObservableProperty]
-    private FieldVM currentField;
-    [ObservableProperty]
-    private int currentFieldX;
-    [ObservableProperty]
-    private int currentFieldY;
-    [ObservableProperty]
-    private int currentFieldWidth;
-    [ObservableProperty]
-    private int currentFieldHeight;
-
-    public ICommand ApplyTacticCommand { get; private set; }
-    public IRelayCommand RevertTacticCommand { get; private set; }
-    public ICommand SolveCommand { get; private set; }
+    //[ObservableProperty]
+    //private string currentTacticDescription;
+    //[ObservableProperty]
+    //private string currentTacticImagePath;
 
     public MainVM()
     {
         NewGameBoard = new(this);
+        ZoomField = new();
 
         GameBoardVM = new(this);
         ConsoleTexts = [];
@@ -74,14 +59,11 @@ public partial class MainVM : ObservableObject
         int[] data = [ 4, 0, 6, 0, 2, 0, 1, 0, 5, 0, 0, 7, 3, 0, 6, 9, 0, 0, 0, 0, 0, 1, 0, 8, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 8, 0, 9, 0, 5, 3, 1, 0, 4, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 2, 0, 0, 0, 0, 0, 4, 6, 0, 3, 8, 0, 0, 8, 0, 3, 0, 7, 0, 6, 0, 4];
         for (int i = 0; i < 9; i++) for (int j = 0; j < 9; j++) if (data[i * 9 + j] != 0) GameBoardVM.GameBoard.Fields.Get(j, i).SetSolved(data[i * 9 + j]);
 
-        ApplyTacticCommand = new RelayCommand(() => ApplyTactic(), CanApplyTactic);
-        RevertTacticCommand = new RelayCommand(() => RevertTactic(), CanRevertTactic);
-        SolveCommand = new RelayCommand(() => Solve());
-
-		 //MigrateSaveFiles();
+        //MigrateSaveFiles();
+        IsActive = true;
     }
 
-	private void MigrateSaveFiles()
+    private void MigrateSaveFiles()
 	{
         foreach (string path in Directory.GetFiles("C:\\git\\Sudoku.Teacher\\src\\Sudoku.Teacher\\Data"))
             MigrateSaveFile(path);
@@ -89,8 +71,8 @@ public partial class MainVM : ObservableObject
 
 	private void MigrateSaveFile(string path)
 	{
-        Load(File.OpenRead(path));
-        Save(File.OpenWrite(path + ".json"));
+        LoadStream(File.OpenRead(path));
+        SaveStream(File.OpenWrite(path + ".json"));
     }
 
     private void NPC_GameBoard()
@@ -100,10 +82,7 @@ public partial class MainVM : ObservableObject
         GameBoardVM = gb;
     }
 
-    public bool CanApplyTactic()
-    {
-        return TacticEngine.HasApplicableTactic;
-    }
+    public bool CanApplyTactic => TacticEngine.HasApplicableTactic;
 
     public bool ApplyTactic()
     {
@@ -112,10 +91,10 @@ public partial class MainVM : ObservableObject
             var success = TacticEngine.ApplyTactic(GameBoardVM.GameBoard);
             NPC_GameBoard();
 
-            ConsoleTexts.Insert(0, "----------------------------------");
-            if (TacticEngine.LastTacticDescription != "") ConsoleTexts.Insert(0, TacticEngine.LastTacticDescription);
+            ConsoleTexts.Insert(0, new("----------------------------------"));
+            if (TacticEngine.LastTacticDescription != "") ConsoleTexts.Insert(0, new(TacticEngine.LastTacticDescription));
             string s = "Taktikken " + TacticEngine.CurrentTacticName + " blev " + (TacticEngine.DidLastTacticColor ? "farvet" : "brugt");
-            ConsoleTexts.Insert(0, s);
+            ConsoleTexts.Insert(0, new(s));
             ConsoleIndex = 0;
 
             return success;
@@ -146,11 +125,7 @@ public partial class MainVM : ObservableObject
         return false;
     }
 
-    public bool CanRevertTactic()
-    {
-        return true;
-        //return TacticEngine.HasLastGameBoard();
-    }
+    public bool CanRevertTactic => true; // TacticEngine.HasLastGameBoard();
 
     public bool RevertTactic()
     {
@@ -160,13 +135,12 @@ public partial class MainVM : ObservableObject
             GameBoardVM.GameBoard = gameBoard;
             NPC_GameBoard();
 
-            ConsoleTexts.Add("Taktikken " + TacticEngine.CurrentTacticName + " blev " + (TacticEngine.DidLastTacticColor ? "unfarvet" : "fjernet"));
+            ConsoleTexts.Add(new("Taktikken " + TacticEngine.CurrentTacticName + " blev " + (TacticEngine.DidLastTacticColor ? "unfarvet" : "fjernet")));
         }
-        return (gameBoard != null);
+        return gameBoard != null;
     }
 
-    [RelayCommand]
-    public void Reboot()
+    public void Reset()
     {
         GameBoardVM = new GameBoardVM(this);
         ValidateEngine = new ValidateEngine();
@@ -174,7 +148,7 @@ public partial class MainVM : ObservableObject
         RateDifficultyEngine = new RateDifficultyEngine();
         NPC_GameBoard();
 
-        ConsoleTexts.Add("Sudokuen blev nulstillet");
+        ConsoleTexts.Add(new("Sudokuen blev nulstillet"));
     }
 
     public bool Solve()
@@ -182,91 +156,80 @@ public partial class MainVM : ObservableObject
         while (TacticEngine.HasApplicableTactic) TacticEngine.ApplyTactic(GameBoardVM.GameBoard);
         var success = ValidateEngine.ValidateFinishedGameBoard(GameBoardVM.GameBoard);
         NPC_GameBoard();
-        
+
         if (success)
-            ConsoleTexts.Add("Sudokuen blev løst");
+            ConsoleTexts.Add(new("Sudokuen blev løst"));
 
         return success;
     }
 
-    [RelayCommand]
     public void New() => ShowEnterNewGameBoard = true;
 
-    [RelayCommand]
     public async Task Load()
     {
         var picker = new FileOpenPicker() { SuggestedStartLocation = PickerLocationId.DocumentsLibrary, FileTypeFilter = { ".sud" } };
-        InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.Window));
+        //InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.Window));
 
         var file = await picker.PickSingleFileAsync();
 
         if (file != null)
         {
-            using Stream stream = await file.OpenStreamForReadAsync();
-            Load(stream);
+            await using Stream stream = await file.OpenStreamForReadAsync();
+            LoadStream(stream);
         }
     }
 
-    public void Load(Stream stream)
+    public void LoadStream(Stream stream)
     {
-        Reboot();
+        Reset();
 
-        var fields = JsonSerializer.Deserialize(stream, typeof(List<Field>));
-
-        foreach (Field f in ((List<Field>)fields)) GameBoardVM.GameBoard.Field(f.X, f.Y).Overwrite(f);
+        var fields = JsonSerializer.Deserialize<List<Field>>(stream);
+        fields.ForEach(f => GameBoardVM.GameBoard.Field(f.X, f.Y).Overwrite(f));
 
         //NPC("GameBoard");
         NPC_GameBoard();
 
-        ConsoleTexts.Add("Sudoku blev åbnet");
+        ConsoleTexts.Add(new("Sudoku file was opened"));
     }
 
-    [RelayCommand]
     public async Task Save()
     {
         FileSavePicker picker = new() { SuggestedStartLocation = PickerLocationId.DocumentsLibrary };
-        picker.FileTypeChoices.Add("Sudoku fil", new List<string> { ".json" });
-        InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.Window));
+        picker.FileTypeChoices.Add("Sudoku fil", [".json"]);
+        //InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.Window));
         StorageFile file = await picker.PickSaveFileAsync();
 
         if (file != null)
         {
-            using Stream stream = await file.OpenStreamForWriteAsync();
-            Save(stream);
+            await using Stream stream = await file.OpenStreamForWriteAsync();
+            SaveStream(stream);
         }
     }
 
-    public void Save(Stream stream)
+    public void SaveStream(Stream stream)
     {
         JsonSerializer.Serialize(stream, GameBoardVM.GameBoard.Fields, new JsonSerializerOptions { WriteIndented = true });
 
-        ConsoleTexts.Add("Sudokuen blev gemt");
+        ConsoleTexts.Add(new("Sudokuen blev gemt"));
     }
 
-    [RelayCommand]
     public void ClearConsole() => ConsoleTexts.Clear();
 
-    public async void PointerReleasedTacticCommand(object sender)
+    public void Receive(ShowTacticDescription message)
     {
-        int tacticNumber = int.Parse(((RotatedTextUC)sender).Name);
-        //CurrentTacticName = "Beskrivelse af taktik " + tacticNumber;
-        //NPC("CurrentTacticName");
-        StorageFolder folder = Windows.ApplicationModel.Package.Current.InstalledLocation;
-        StorageFile file = await folder.GetFileAsync(@"Media\Tactic" + tacticNumber + ".txt");
-        string text = await FileIO.ReadTextAsync(file);
-        CurrentTacticDescription = text;
-        CurrentTacticImagePath = "/Media/tactic" + tacticNumber + ".png";
-        ShowTacticDescription = true;
+        TacticDescriptionVM.Open(message.Value, TacticEngine.TacticName(message.Value));
     }
 
-    [RelayCommand]
-    public void CloseTacticDescription()
-    {
-        ShowTacticDescription = false;
-    }
+    //public void ShowTacticDescription(object sender)
+    //{
+    //    //int tacticNumber = int.Parse(((RotatedTextUC)sender).Name);
 
-    [RelayCommand]
-    public void SaveNewGameBoard()
+    //    //TacticDescriptionVM.Open(tacticNumber, TacticEngine.TacticName(tacticNumber));
+    //}
+
+    //public void CloseTacticDescription() => ShowTacticDescription = false;
+
+    public void SaveNew()
     {
         foreach (Field f in NewGameBoard.GameBoard.Fields.Where(x => x.Final != 0)) f.SetSolved(f.Final);
         GameBoardVM = NewGameBoard;
@@ -275,28 +238,7 @@ public partial class MainVM : ObservableObject
         ShowEnterNewGameBoard = false;
     }
 
-    [RelayCommand]
-    public void CloseNewGameBoard() => ShowEnterNewGameBoard = false;
-
-    public void FieldSelected(FieldVM _field, int _x, int _y, int _width, int _height)
-    {
-        if (CurrentField == null)
-        {
-            ShowCurrentField = true;
-            CurrentField = _field;
-            CurrentFieldX = _x - _width + (_field.X == 0 ? _width : 0) - (_field.X == 8 ? _width : 0);
-            CurrentFieldY = _y - _height + (_field.Y == 0 ? _height : 0) - (_field.Y == 8 ? _height : 0);
-            CurrentFieldWidth = _width * 3;
-            CurrentFieldHeight = _height * 3;
-        }
-        else FieldDeselected();
-    }
-
-    public void FieldDeselected()
-    {
-        ShowCurrentField = false;
-        CurrentField = null;
-    }
+    public void CloseNew() => ShowEnterNewGameBoard = false;
 
     public void ApplyChange(FieldVM _field)
     {
@@ -310,10 +252,6 @@ public partial class MainVM : ObservableObject
         //_field.OnPropertyChanged("Final");
         //_field.OnPropertyChanged("Solved");
     }
-
-
-
-
 
     private void ApplyChange(GameBoard gameBoard, Field field)
     {
@@ -356,8 +294,6 @@ public partial class MainVM : ObservableObject
         while (tacticEngine.HasApplicableTactic) tacticEngine.ApplyTactic(gameBoard);
         return tacticEngine.TacticsCount;
     }
-
-    public int TacticCount() => TacticEngine.LastTacticNumber;
 
     //public string CurrentTacticName()
     //{

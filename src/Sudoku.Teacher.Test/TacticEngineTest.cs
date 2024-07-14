@@ -3,7 +3,6 @@ using Sudoku.Teacher.ViewModel;
 
 namespace Sudoku.Teacher.Test;
 
-
 /**
  * Test of the TacticEngine class.
  */
@@ -11,12 +10,12 @@ namespace Sudoku.Teacher.Test;
 public class TacticEngineTest : TestMethods
 {
 	//Variable for holding the TacticEngine to be tested.
-	TacticEngine tacticEngine = new(new ValidateEngine());
+	readonly TacticEngine tacticEngine = new(new ValidateEngine());
 	//Variable for holding the GameBoard to be used in the tests.
 	GameBoard gameBoard;
 
 	/**
-	 * Creates a new instance of the GameBoard class and sets the variable to it, 
+	 * Creates a new instance of the GameBoard class and sets the variable to it,
 	 * before each test is run.
 	 */
 	[TestInitialize]
@@ -26,7 +25,7 @@ public class TacticEngineTest : TestMethods
 	}
 
 	/**
-	 * Sets the variable for holding the GameBoard to null, after each class, 
+	 * Sets the variable for holding the GameBoard to null, after each class,
 	 * to make sure the same GameBoard is not used in two tests.
 	 */
 	[TestCleanup]
@@ -44,9 +43,8 @@ public class TacticEngineTest : TestMethods
 		Assert.IsTrue(tacticEngine.NumberOfTactics > 0);
 	}
 
-
 	/**
-	 * Tests that the TacticEngines method, for counting the number of times, 
+	 * Tests that the TacticEngines method, for counting the number of times,
 	 * each tactic is used to solve a Sudoku, is correct by comparing it to a manual count.
 	 */
 	[TestMethod]
@@ -55,7 +53,7 @@ public class TacticEngineTest : TestMethods
 		var compareCount = new int[] { 36, 46, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 };
 
 		GameBoard gameBoard = LoadSudoku("Data/Test18.2.before.sud");
-		while (tacticEngine.ApplyTactic(gameBoard)) { };
+		while (tacticEngine.ApplyTactic(gameBoard));
 
 		var testCount = tacticEngine.TacticsCount;
 
@@ -63,7 +61,7 @@ public class TacticEngineTest : TestMethods
 	}
 
 	/**
-	 * Tests the method for telling whether or not their is still a applicable tactic, 
+	 * Tests the method for telling whether or not their is still a applicable tactic,
 	 * by using a ValidateEngine to keep track of when the GameBoard is solved.
 	 */
 	[TestMethod]
@@ -83,8 +81,8 @@ public class TacticEngineTest : TestMethods
 	}
 
 	/**
-	 * Tests the method for reseting the count of the number of times each tactic is used, 
-	 * by comparing the count to an empty count after a GameBoard is first solved, 
+	 * Tests the method for reseting the count of the number of times each tactic is used,
+	 * by comparing the count to an empty count after a GameBoard is first solved,
 	 * and the method is then executed.
 	 */
 	[TestMethod]
@@ -93,7 +91,7 @@ public class TacticEngineTest : TestMethods
 		var compareCount = new List<int>() { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
 		GameBoard gameBoard = LoadSudoku("Data/Test18.2.before.sud");
-		while (tacticEngine.ApplyTactic(gameBoard)) { };
+		while (tacticEngine.ApplyTactic(gameBoard));
 
 		tacticEngine.ResetTacticsCount();
 
@@ -103,8 +101,8 @@ public class TacticEngineTest : TestMethods
 	}
 
 	/**
-	 * Tests the methods for returning the name and number of the current tactic, 
-	 * in each step of the solving of a Sudoku, by comparing the tactics used, 
+	 * Tests the methods for returning the name and number of the current tactic,
+	 * in each step of the solving of a Sudoku, by comparing the tactics used,
 	 * to a manually written list.
 	 */
 	[TestMethod]
@@ -126,19 +124,19 @@ public class TacticEngineTest : TestMethods
 	}
 
 	/**
-	 * Tests the method for returning the last state of the GameBoard, changing the state of the current tactic, 
-	 * and count of the number of times each tactic have been used, to the last state. 
-	 * This is done by counting the tactics used to solve a GameBoard, then going trough half of these steps, 
-	 * using a tactic each time, and saving the last state of GameBoard, current tactic and count, 
-	 * then calling the method and checking it against the last states of the GameBoard, current tactic and count. 
-	 * Then reverting the state of the GameBoard, current tactic and count, as much as possible, 
+	 * Tests the method for returning the last state of the GameBoard, changing the state of the current tactic,
+	 * and count of the number of times each tactic have been used, to the last state.
+	 * This is done by counting the tactics used to solve a GameBoard, then going trough half of these steps,
+	 * using a tactic each time, and saving the last state of GameBoard, current tactic and count,
+	 * then calling the method and checking it against the last states of the GameBoard, current tactic and count.
+	 * Then reverting the state of the GameBoard, current tactic and count, as much as possible,
 	 * and comparing them to the beginning states of the GameBoard, current tactic and count.
 	 */
 	[TestMethod]
 	public void GetLastGameBoard()
 	{
 		MainVM mainVM = new();
-		mainVM.Load(File.OpenRead("Data/Test13.2.before.sud"));
+		mainVM.LoadStream(File.OpenRead("Data/Test13.2.before.sud"));
 		int tacticsUsed = 0;
 		foreach (int i in mainVM.SolvedTacticsCount())
 		{
@@ -153,7 +151,7 @@ public class TacticEngineTest : TestMethods
 		{
 			if (i == (tacticsUsed / 2)) { lastGameBoard = gameBoard.Copy; }
 			if (i == (tacticsUsed / 2)) { lastTacticCount = tacticEngine.TacticCount; }
-			if (i == (tacticsUsed / 2)) { lastTacticsCount = tacticEngine.TacticsCount.ToList(); }
+			if (i == (tacticsUsed / 2)) { lastTacticsCount = [.. tacticEngine.TacticsCount]; }
 			tacticEngine.ApplyTactic(gameBoard);
 		}
 
@@ -189,7 +187,7 @@ public class TacticEngineTest : TestMethods
 	}
 
 	/**
-	 * Tests the method for applying the lowest tactic, which will give result, by checking that the correct tactics are used, 
+	 * Tests the method for applying the lowest tactic, which will give result, by checking that the correct tactics are used,
 	 * in the correct order, by comparing the method to a manual runing count of the number of times each tactic is used.
 	 */
 	[TestMethod]
@@ -559,8 +557,8 @@ public class TacticEngineTest : TestMethods
 	}
 
 	/**
-	 * The tactic is tested by loading a GameBoard, using the tactic, and then comparing it to a matching GameBoard, 
-	 * where the tactic has been used manually, by hand. 
+	 * The tactic is tested by loading a GameBoard, using the tactic, and then comparing it to a matching GameBoard,
+	 * where the tactic has been used manually, by hand.
 	 */
 	[TestMethod]
 	public void Tactic1()
@@ -573,8 +571,8 @@ public class TacticEngineTest : TestMethods
 	}
 
 	/**
-	 * The tactic is tested by loading a GameBoard, using the tactic, and then comparing it to a matching GameBoard, 
-	 * where the tactic has been used manually, by hand. 
+	 * The tactic is tested by loading a GameBoard, using the tactic, and then comparing it to a matching GameBoard,
+	 * where the tactic has been used manually, by hand.
 	 */
 	[TestMethod]
 	[DataRow(1, "Data/Test1.1", DisplayName = "Tactic 1 - Once")]
@@ -617,8 +615,8 @@ public class TacticEngineTest : TestMethods
     }
 
     /**
-	 * The tactic is tested by loading a GameBoard, using the tactic and the necessary earlier tactics, 
-	 * as many times as possible value still getting results. Then comparing the GameBoard, to a matching one, 
+	 * The tactic is tested by loading a GameBoard, using the tactic and the necessary earlier tactics,
+	 * as many times as possible value still getting results. Then comparing the GameBoard, to a matching one,
 	 * where these tactics have been used manually, by hand, also as many times as possible while getting results.
 	 */
     [TestMethod]
@@ -658,7 +656,7 @@ public class TacticEngineTest : TestMethods
     }
 
     /**
-	 * The coloring of the tactic is tested by loading a GameBoard, using the coloring, and comparing the GameBoard, 
+	 * The coloring of the tactic is tested by loading a GameBoard, using the coloring, and comparing the GameBoard,
 	 * to a matching one, which have had the coloring applied manually, by hand.
 	 */
     [TestMethod]
@@ -694,7 +692,7 @@ public class TacticEngineTest : TestMethods
     }
 
     /**
-	 * Tests the tactic, by loading a GameBoard, solving it, and then comparing the count of the number of times, 
+	 * Tests the tactic, by loading a GameBoard, solving it, and then comparing the count of the number of times,
 	 * each tactic have been used, to a count of the same, done by the test method for the same thing.
 	 */
     [TestMethod]
@@ -738,8 +736,8 @@ public class TacticEngineTest : TestMethods
     }
 
     /**
-	 * Tests the tactic, by loading a GameBoard, solving the GameBoard, and while doing so, 
-	 * saving the current tactic each time a tactic is used, and comparing the list of which tactic was used, 
+	 * Tests the tactic, by loading a GameBoard, solving the GameBoard, and while doing so,
+	 * saving the current tactic each time a tactic is used, and comparing the list of which tactic was used,
 	 * and when to a list of the same, created by the test method for exactly that.
 	 */
     [TestMethod]

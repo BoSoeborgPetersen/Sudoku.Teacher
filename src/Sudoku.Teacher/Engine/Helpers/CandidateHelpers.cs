@@ -21,11 +21,11 @@ public static class CandidateHelpers
     //        source.AllPermutations(predicate, size == -1 ? source.Count() : --size).SelectMany(t => source, (t1, t2) => t1.Concat(new T[] { t2 })).Where(set => set.Count() < 2 || predicate.Invoke(set));
     public static IEnumerable<T[]> Permute<T>(this IEnumerable<T> source, Func<IEnumerable<T>, bool> predicate)
     {
-        return permut(source.ToArray(), Enumerable.Empty<T>());
+        return permut(source.ToArray(), []);
 
         IEnumerable<T[]> permut(IEnumerable<T> remainder, IEnumerable<T> prefix) =>
-            !remainder.Any() ? 
-                new[] { prefix.ToArray() } :
+            !remainder.Any() ?
+                [prefix.ToArray()] :
                 remainder.SelectMany((c, i) => permut(
                     remainder.Take(i).Concat(remainder.Skip(i + 1)).ToArray(),
                     prefix.Append(c)).Where(predicate.Invoke));

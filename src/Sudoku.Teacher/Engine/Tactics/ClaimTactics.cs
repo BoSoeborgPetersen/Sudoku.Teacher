@@ -8,9 +8,8 @@ namespace Sudoku.Teacher.Engine.Tactics;
 
 public static class ClaimTactics
 {
-
     /// <summary>
-    /// 10. Line Claims Box. This tactic goes trough each line with two sections that does not have the candidate and one that does. 
+    /// 10. Line Claims Box. This tactic goes trough each line with two sections that does not have the candidate and one that does.
     /// For the box containing the third section of the line, the candidate is remove from the fields not also part of the line.
     /// </summary>
     public static Opportunity LineClaimsBox(this GameBoard gb)
@@ -26,7 +25,7 @@ public static class ClaimTactics
     }
 
     /// <summary>
-    /// 11. Box Claims Line. This tactic goes trough each box with two sections that does not have the candidate and one that does. 
+    /// 11. Box Claims Line. This tactic goes trough each box with two sections that does not have the candidate and one that does.
     /// For the line containing the third section of the box, the candidate is remove from the fields not also part of the box.
     /// The sections in have to be the same kind, either all have to be horizontal sections or vertical sections.
     /// </summary>
@@ -41,5 +40,4 @@ public static class ClaimTactics
                             new AreaCandidateColoring(b1, c1, 3), new AreasCandidateColoring(sections.Cast<Area>().ToArray(), c1, 2));
         return null;
     }
-
 }

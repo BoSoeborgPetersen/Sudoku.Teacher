@@ -26,7 +26,6 @@ public class GameBoard
     public List<SectionV> SectionsV { get; init; }
     public List<Field> Fields { get; init; }
 
-
     public List<Block> Blocks => Rows.Concat<Block>(Columns).Concat(Boxes).ToList();
     public IEnumerable<Block> UnsolvedBlocks => Blocks.Where(f => !f.Solved);
     public IEnumerable<Box> UnsolvedBoxes => Boxes.Where(f => !f.Solved);

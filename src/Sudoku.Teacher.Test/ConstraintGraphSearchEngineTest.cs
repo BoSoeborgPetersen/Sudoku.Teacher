@@ -1,18 +1,18 @@
 namespace Sudoku.Teacher.Test;
 
-/** 
- * The test class to ConstraintGraphSearchEngine. 
+/**
+ * The test class to ConstraintGraphSearchEngine.
  */
 [TestClass]
 public class ConstraintGraphSearchEngineTest
 {
     Field[,] sudoku;
-    long MAXSTEPS = 1000000000;
+    readonly long MAXSTEPS = 1000000000;
 
-    /** 
-     * Sets up the test fixture. 
-     * 
-     * Called before every test case method. 
+    /**
+     * Sets up the test fixture.
+     *
+     * Called before every test case method.
      */
     [TestInitialize]
     public void SetUp()
@@ -28,7 +28,6 @@ public class ConstraintGraphSearchEngineTest
         sudoku[0, 0].Final = 3;
         sudoku[1, 0].Final = 4;
 
-
         sudoku[1, 2].Final = 6;
         sudoku[2, 2].Final = 8;
 
@@ -38,7 +37,6 @@ public class ConstraintGraphSearchEngineTest
 
         sudoku[7, 1].Final = 9;
         sudoku[6, 2].Final = 3;
-
 
         sudoku[0, 3].Final = 9;
         sudoku[2, 3].Final = 1;
@@ -63,7 +61,6 @@ public class ConstraintGraphSearchEngineTest
         sudoku[7, 6].Final = 4;
         sudoku[7, 8].Final = 5;
         sudoku[8, 8].Final = 8;
-
     }
 
     /**
@@ -72,10 +69,8 @@ public class ConstraintGraphSearchEngineTest
     [TestMethod]
     public void TestPossitiveFindSolution()
     {
-        ConstraintGraphSearchEngine t;
-
         //positive search for one, find one solution 
-        t = new ConstraintGraphSearchEngine(sudoku, true, false, 1, MAXSTEPS);
+        ConstraintGraphSearchEngine t = new(sudoku, true, false, 1, MAXSTEPS);
         Assert.AreEqual(1, t.SolutionsCount);
     }
 
@@ -85,12 +80,9 @@ public class ConstraintGraphSearchEngineTest
     [TestMethod]
     public void TestFindOnlyOneSolution()
     {
-        ConstraintGraphSearchEngine t;
         //search for two, find the only one 
-        t = new ConstraintGraphSearchEngine(sudoku, true, false, 2, MAXSTEPS);
+        ConstraintGraphSearchEngine t = new ConstraintGraphSearchEngine(sudoku, true, false, 2, MAXSTEPS);
         Assert.AreEqual(1, t.SolutionsCount);
-
-
     }
 
     /**
@@ -173,6 +165,5 @@ public class ConstraintGraphSearchEngineTest
         t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
         s = t.Solution;
         Assert.AreEqual(4, s[0, 0]);
-
     }
 }

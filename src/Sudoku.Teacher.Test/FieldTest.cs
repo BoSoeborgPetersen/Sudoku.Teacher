@@ -1,31 +1,25 @@
 namespace Sudoku.Teacher.Test;
 
-/**
- * Test of the Field class.
- */
 [TestClass]
 public class FieldTest
 {
 	//Constant for holding the x position of the test field.
-	private int x = 3;//0-8.
+	private readonly int x = 3;//0-8.
 
 	//Constant for holding the y position of the test field.
-	private int y = 7;//0-8.
+	private readonly int y = 7;//0-8.
 
 	//Constant for holding a GameBoard, which is given to the field initializer, which is required.
-	private GameBoard gameBoard = new();
+	private readonly GameBoard gameBoard = new();
 
 	//Variable for holding the field to be tested.
 	private Field field;
 
-	//Variable for holding possible values (candidates), used by the tests.
-	//private List<int> candidates;
-
 	//Constant for holding the first number, used by the tests.
-	private int final2 = 4;//0-8.
+	private readonly int final2 = 4;//0-8.
 
 	//Constant for holding the second number, used by the tests.
-	private int final1 = 2;//0-8.
+	private readonly int final1 = 2;//0-8.
 
 	/**
 	 * Creates the field with the x and y position.
@@ -37,14 +31,13 @@ public class FieldTest
 	}
 
 	/**
-	 * Sets the variables holding the test field and test possible values (candidates) to null, 
+	 * Sets the variables holding the test field and test possible values (candidates) to null,
 	 * to make sure the same field and possible values (candidates) are not used in different tests.
 	 */
 	[TestCleanup]
 	public void TearDown()
 	{
 		field = null;
-		//candidates = null;
 	}
 
 	/**
@@ -57,7 +50,7 @@ public class FieldTest
 		Assert.AreEqual(x, field.Position(true));
 		Assert.AreEqual(y, field.Y);
 		Assert.AreEqual(y, field.Position(false));
-		Assert.AreEqual(x + y * 9, field.ArrayPosition);
+		Assert.AreEqual(x + (y * 9), field.ArrayPosition);
 		Assert.AreEqual(gameBoard, field.GameBoard);
 
 		Assert.AreEqual(0, field.Final);
@@ -115,7 +108,7 @@ public class FieldTest
 	{
 		field.RemoveCandidate(final1);
 
-        CollectionAssert.AreEqual(Enumerable.Range(1, 9).Except(new List<int>() { final1 }).ToList(), field.Candidates);
+        CollectionAssert.AreEqual(Enumerable.Range(1, 9).Except([final1]).ToList(), field.Candidates);
     }
 
 	/**
@@ -226,11 +219,6 @@ public class FieldTest
 
         Assert.IsTrue(field.HasCandidateCount(candidates, 4));
 
-		//field.RemoveCandidate(1);
-		//field.RemoveCandidate(3);
-		//field.RemoveCandidate(4);
-		//field.RemoveCandidate(7);
-		//field.RemoveCandidate(9);
         field.RemoveCandidates([1, 3, 4, 7, 9]);
 
         Assert.IsTrue(field.HasCandidateCount(candidates, 4));
@@ -241,9 +229,6 @@ public class FieldTest
 		Assert.IsTrue(field.HasCandidateCount(candidates, 3));
 		Assert.IsFalse(field.HasCandidateCount(candidates, 0));
 
-		//field.RemoveCandidate(2);
-		//field.RemoveCandidate(6);
-		//field.RemoveCandidate(8);
         field.RemoveCandidates([2, 6, 8]);
 
         Assert.IsTrue(field.HasCandidateCount(candidates, 0));
@@ -260,11 +245,6 @@ public class FieldTest
 
         Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 4));
 
-		//field.RemoveCandidate(1);
-		//field.RemoveCandidate(3);
-		//field.RemoveCandidate(4);
-		//field.RemoveCandidate(7);
-		//field.RemoveCandidate(9);
         field.RemoveCandidates([1, 3, 4, 7, 9]);
 
         Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 4));
@@ -275,9 +255,6 @@ public class FieldTest
 		Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 3));
 		Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 0));
 
-		//field.RemoveCandidate(2);
-		//field.RemoveCandidate(6);
-		//field.RemoveCandidate(8);
         field.RemoveCandidates([2, 6, 8]);
 
         Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 0));

@@ -12,16 +12,33 @@
 		<ImplicitUsings>true</ImplicitUsings>
 		<UseRidGraph>true</UseRidGraph>
 	</PropertyGroup>
-
+	
 	<ItemGroup>
 		<Using Include="CommunityToolkit.Mvvm.ComponentModel" />
+		<Using Include="CommunityToolkit.Mvvm.DependencyInjection" />
+		<Using Include="CommunityToolkit.Mvvm.Input" />
+		<Using Include="CommunityToolkit.Mvvm.Messaging" />
+		<Using Include="CommunityToolkit.Mvvm.Messaging.Messages" />
+		<Using Include="Microsoft.Extensions.DependencyInjection" />
+		<Using Include="Microsoft.UI" />
+		<Using Include="Microsoft.UI.Xaml" />
 		<Using Include="Microsoft.UI.Xaml.Controls" />
+		<Using Include="Microsoft.UI.Xaml.Input" />
+		<Using Include="Microsoft.UI.Xaml.Media" />
 		<Using Include="Sudoku.Teacher.Model" />
+		<Using Include="Sudoku.Teacher.Model.Helpers" />
 		<Using Include="Sudoku.Teacher.Engine" />
 		<Using Include="Sudoku.Teacher.ViewModel" />
+		<Using Include="Sudoku.Teacher.ViewModel.Messages" />
 		<Using Include="Sudoku.Teacher.View" />
+		<Using Include="System.Collections.ObjectModel" />
+		<Using Include="System.Diagnostics.CodeAnalysis" />
+		<Using Include="System.Text.Json" />
 		<Using Include="System.Text.Json.Serialization" />
+		<Using Include="System.Windows.Input" />
 		<Using Include="YamlDotNet.Serialization" />
+		<Using Include="Windows.Storage" />
+		<Using Include="Windows.Storage.Pickers" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -30,11 +47,16 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <None Remove="Resources\ResourceDictionary.xaml" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
-		<PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.0.230907" />
-		<PackageReference Include="Microsoft.WindowsAppSDK" Version="1.4.231115000" />
-		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.22621.2428" />
-		<PackageReference Include="YamlDotNet" Version="13.7.1" />
+		<PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.0.240109" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+		<PackageReference Include="Microsoft.WindowsAppSDK" Version="1.5.240627000" />
+		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1" />
+		<PackageReference Include="YamlDotNet" Version="16.0.0" />
 		<Manifest Include="$(ApplicationManifest)" />
 	</ItemGroup>
 
@@ -52,7 +74,9 @@
 		</Page>
 	</ItemGroup>
 	<ItemGroup>
-		<Folder Include="Common\" />
+	  <Page Update="Resources\ResourceDictionary.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
 	</ItemGroup>
 
 	<!-- 

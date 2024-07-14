@@ -1,10 +1,11 @@
-namespace Sudoku.Teacher.View
+namespace Sudoku.Teacher.View;
+
+public sealed partial class GameBoardUC : UserControl
 {
-    public sealed partial class GameBoardUC : UserControl
+    public GameBoardVM VM { get; set; }
+
+    public GameBoardUC()
     {
-        public GameBoardUC()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
 }

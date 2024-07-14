@@ -13,10 +13,10 @@ public static class HiddenTactics
             cands.CartesianProductOfLength(count) : Repeat(Empty<int>(), 1);
 
     private static bool CheckFieldsWithCandidatesCountAndAnyOtherCandidates(IEnumerable<Field> fields, IEnumerable<int> candidates, int count) =>
-        fields.WithAtLeastCandidateCount(candidates, 1).ToArray() is var fs && fs.Count() == count && fs.WithAtLeastOtherCandidateCount(candidates, 1).Any();
+        fields.WithAtLeastCandidateCount(candidates, 1).ToArray() is var fs && fs.Length == count && fs.WithAtLeastOtherCandidateCount(candidates, 1).Any();
 
     /// <summary>
-    /// HiddenX. This tactic goes trough each block and with help from the BlockCount method, checks each set of X candidates with a maximum of X occurrences each, 
+    /// HiddenX. This tactic goes trough each block and with help from the BlockCount method, checks each set of X candidates with a maximum of X occurrences each,
     /// and if they are in the same X fields, then the other candidates in those fields are eliminated.
     /// </summary>
     public static Opportunity HiddenX(this GameBoard gb, int size)
@@ -31,7 +31,7 @@ public static class HiddenTactics
     }
 
     /// <summary>
-    /// 3. Hidden Singles. 
+    /// 3. Hidden Singles.
     /// For each block with a candidate that is only present in one field, the candidate is used to solve that field.
     /// </summary>
     public static Opportunity HiddenSingles(this GameBoard gb)
@@ -44,24 +44,23 @@ public static class HiddenTactics
     }
 
     /// <summary>
-    /// 5. Hidden Pairs. 
-    /// For each block, checks each par of two candidates with exactly two occurrences each, 
+    /// 5. Hidden Pairs.
+    /// For each block, checks each par of two candidates with exactly two occurrences each,
     /// and if they are in the same two fields, then the other candidates in those fields are eliminated.
     /// </summary>
     public static Opportunity HiddenPairs(this GameBoard gb) => gb.HiddenX(2);
 
     /// <summary>
-    /// 7. Hidden Triples. 
-    /// For each block, checks each set of three candidates with a maximum of three occurrences each, 
+    /// 7. Hidden Triples.
+    /// For each block, checks each set of three candidates with a maximum of three occurrences each,
     /// and if they are in the same three fields, then the other candidates in those fields are eliminated.
     /// </summary>
     public static Opportunity HiddenTriples(this GameBoard gb) => gb.HiddenX(3);
 
     /// <summary>
-    /// 9. Hidden Quads. 
-    /// For each block, checks each set of four candidates with a maximum of four occurrences each, 
+    /// 9. Hidden Quads.
+    /// For each block, checks each set of four candidates with a maximum of four occurrences each,
     /// and if they are in the same four fields, then the other candidates in those fields are eliminated.
     /// </summary>
     public static Opportunity HiddenQuads(this GameBoard gb) => gb.HiddenX(4);
-
 }

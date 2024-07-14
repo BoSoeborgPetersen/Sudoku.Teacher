@@ -1,6 +1,3 @@
-using Sudoku.Teacher.Engine.Tactics;
-using System.Text.Json;
-
 namespace Sudoku.Teacher.Test;
 
 [TestClass]
@@ -14,10 +11,10 @@ public class TestMethods
     protected GameBoard LoadSudoku(string path)
     {
         using Stream stream = File.OpenRead(path);
-        var fields = JsonSerializer.Deserialize(stream, typeof(List<Field>));
+        var fields = JsonSerializer.Deserialize<List<Field>>(stream);
 
         var GameBoard = new GameBoard();
-        foreach (Field f in ((List<Field>)fields)) GameBoard.Field(f.X, f.Y).Overwrite(f);
+        fields.ForEach(f => GameBoard.Field(f.X, f.Y).Overwrite(f));
         return GameBoard;
     }
 
@@ -28,12 +25,11 @@ public class TestMethods
 	 */
     protected int[] CountSolution(GameBoard gameBoard)
     {
-        ValidateEngine validateEngine = new();
-        TacticEngine tacticEngine = new(validateEngine);
+        TacticEngine tacticEngine = new(new());
         bool result;
-        var count = new[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+        var count = Enumerable.Repeat(0, 19).ToArray();
         GameBoard gameBoardCopy = gameBoard.Copy;
-        while (true)
+        do
         {
             result = false;
             if (!result && tacticEngine.Execute(gameBoardCopy.CleanUnits()) is not null) { count[0]++; result = true; }
@@ -55,8 +51,8 @@ public class TestMethods
             if (!result && tacticEngine.Execute(gameBoardCopy.XY_Wing()) is not null) { count[16]++; result = true; }
             if (!result && tacticEngine.Execute(gameBoardCopy.XYZ_Wing()) is not null) { count[17]++; result = true; }
             if (!result && tacticEngine.Execute(gameBoardCopy.WXYZ_Wing()) is not null) { count[18]++; result = true; }
-            if (!result) { break; }
         }
+        while (result);
         gameBoardCopy.Overwrite(gameBoardCopy);
         return count;
     }
@@ -68,8 +64,7 @@ public class TestMethods
      */
     protected List<int> TraceSolution(GameBoard gameBoard)
     {
-        ValidateEngine validateEngine = new();
-        TacticEngine tacticEngine = new(validateEngine);
+        TacticEngine tacticEngine = new(new());
         bool result;
         List<int> trace = [];
         GameBoard gameBoardCopy = gameBoard.Copy;
@@ -120,16 +115,16 @@ public class TestMethods
         Assert.IsFalse(CompareFields(f1, f2));
 
     protected bool CompareFields(Field f1, Field f2) =>
-        f1.Solved == f2.Solved && f1.Final == f2.Final && f1.Color == f2.Color && Enumerable.SequenceEqual(f1.Candidates, f2.Candidates) && Enumerable.SequenceEqual(f1.CandidateColors, f2.CandidateColors);
+        f1.Solved == f2.Solved && f1.Final == f2.Final && f1.Color == f2.Color && f1.Candidates.SequenceEqual(f2.Candidates) && f1.CandidateColors.SequenceEqual(f2.CandidateColors);
 
-    protected void GameBoardsAreEqual(GameBoard correctGameBoard, GameBoard gameBoard) => 
+    protected void GameBoardsAreEqual(GameBoard correctGameBoard, GameBoard gameBoard) =>
         gameBoard.Fields.ForEach(f => FieldsAreEqual(correctGameBoard.Field(f.X, f.Y), f));
 
     protected void GameBoardsAreNotEqual(GameBoard gameBoard, GameBoard correctGameBoard) =>
         Assert.IsFalse(gameBoard.Fields.All(f => CompareFields(f, correctGameBoard.Field(f.X, f.Y))));
 
     /**
-      * Tests the method for returning the number of times each tactic is used to solve a GameBoard, 
+      * Tests the method for returning the number of times each tactic is used to solve a GameBoard,
       * by comparing the results of the method to number of times gotten manually, by hand.
       */
     [TestMethod]
@@ -137,9 +132,8 @@ public class TestMethods
         CollectionAssert.AreEqual(new int[] { 36, 46, 8, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 1, 1, 2, 0 },
             CountSolution(LoadSudoku("Data/Test18.2.before.sud")));
 
-
     /**
-     * Tests the method for returning a list with the number for each tactic used to solve the GameBoard, in the order they are used, 
+     * Tests the method for returning a list with the number for each tactic used to solve the GameBoard, in the order they are used,
      * by comparing the results of the method with the number of each tactic used in the order they are used, calculated manually.
      */
     [TestMethod]
@@ -174,95 +168,21 @@ public class TestMethods
     {
         GameBoard gameBoard = LoadSudoku("Data/LoadTest2.sud");
 
-        Assert.AreEqual(1, gameBoard.Rows[0].Fields[0].Final);
-        Assert.AreEqual(4, gameBoard.Rows[0].Fields[1].Final);
-        Assert.AreEqual(8, gameBoard.Rows[0].Fields[2].Final);
-        Assert.AreEqual(6, gameBoard.Rows[0].Fields[3].Final);
-        Assert.AreEqual(5, gameBoard.Rows[0].Fields[4].Final);
-        Assert.AreEqual(7, gameBoard.Rows[0].Fields[5].Final);
-        Assert.AreEqual(3, gameBoard.Rows[0].Fields[6].Final);
-        Assert.AreEqual(2, gameBoard.Rows[0].Fields[7].Final);
-        Assert.AreEqual(9, gameBoard.Rows[0].Fields[8].Final);
+        int[,] expected = new[,] {
+            { 1, 4, 8, 6, 5, 7, 3, 2, 9 },
+            { 7, 3, 5, 1, 2, 9, 6, 4, 8 },
+            { 9, 6, 2, 8, 3, 4, 7, 1, 5 },
+            { 3, 7, 6, 5, 4, 8, 1, 9, 2 },
+            { 5, 8, 1, 2, 9, 3, 4, 6, 7 },
+            { 4, 2, 9, 7, 1, 6, 8, 5, 3 },
+            { 2, 1, 3, 4, 7, 5, 9, 8, 6 },
+            { 8, 9, 4, 3, 6, 2, 5, 7, 1 },
+            { 6, 5, 7, 9, 8, 1, 2, 3, 4 }
+        };
 
-        Assert.AreEqual(7, gameBoard.Rows[1].Fields[0].Final);
-        Assert.AreEqual(3, gameBoard.Rows[1].Fields[1].Final);
-        Assert.AreEqual(5, gameBoard.Rows[1].Fields[2].Final);
-        Assert.AreEqual(1, gameBoard.Rows[1].Fields[3].Final);
-        Assert.AreEqual(2, gameBoard.Rows[1].Fields[4].Final);
-        Assert.AreEqual(9, gameBoard.Rows[1].Fields[5].Final);
-        Assert.AreEqual(6, gameBoard.Rows[1].Fields[6].Final);
-        Assert.AreEqual(4, gameBoard.Rows[1].Fields[7].Final);
-        Assert.AreEqual(8, gameBoard.Rows[1].Fields[8].Final);
-
-        Assert.AreEqual(9, gameBoard.Rows[2].Fields[0].Final);
-        Assert.AreEqual(6, gameBoard.Rows[2].Fields[1].Final);
-        Assert.AreEqual(2, gameBoard.Rows[2].Fields[2].Final);
-        Assert.AreEqual(8, gameBoard.Rows[2].Fields[3].Final);
-        Assert.AreEqual(3, gameBoard.Rows[2].Fields[4].Final);
-        Assert.AreEqual(4, gameBoard.Rows[2].Fields[5].Final);
-        Assert.AreEqual(7, gameBoard.Rows[2].Fields[6].Final);
-        Assert.AreEqual(1, gameBoard.Rows[2].Fields[7].Final);
-        Assert.AreEqual(5, gameBoard.Rows[2].Fields[8].Final);
-
-        Assert.AreEqual(3, gameBoard.Rows[3].Fields[0].Final);
-        Assert.AreEqual(7, gameBoard.Rows[3].Fields[1].Final);
-        Assert.AreEqual(6, gameBoard.Rows[3].Fields[2].Final);
-        Assert.AreEqual(5, gameBoard.Rows[3].Fields[3].Final);
-        Assert.AreEqual(4, gameBoard.Rows[3].Fields[4].Final);
-        Assert.AreEqual(8, gameBoard.Rows[3].Fields[5].Final);
-        Assert.AreEqual(1, gameBoard.Rows[3].Fields[6].Final);
-        Assert.AreEqual(9, gameBoard.Rows[3].Fields[7].Final);
-        Assert.AreEqual(2, gameBoard.Rows[3].Fields[8].Final);
-
-        Assert.AreEqual(5, gameBoard.Rows[4].Fields[0].Final);
-        Assert.AreEqual(8, gameBoard.Rows[4].Fields[1].Final);
-        Assert.AreEqual(1, gameBoard.Rows[4].Fields[2].Final);
-        Assert.AreEqual(2, gameBoard.Rows[4].Fields[3].Final);
-        Assert.AreEqual(9, gameBoard.Rows[4].Fields[4].Final);
-        Assert.AreEqual(3, gameBoard.Rows[4].Fields[5].Final);
-        Assert.AreEqual(4, gameBoard.Rows[4].Fields[6].Final);
-        Assert.AreEqual(6, gameBoard.Rows[4].Fields[7].Final);
-        Assert.AreEqual(7, gameBoard.Rows[4].Fields[8].Final);
-
-        Assert.AreEqual(4, gameBoard.Rows[5].Fields[0].Final);
-        Assert.AreEqual(2, gameBoard.Rows[5].Fields[1].Final);
-        Assert.AreEqual(9, gameBoard.Rows[5].Fields[2].Final);
-        Assert.AreEqual(7, gameBoard.Rows[5].Fields[3].Final);
-        Assert.AreEqual(1, gameBoard.Rows[5].Fields[4].Final);
-        Assert.AreEqual(6, gameBoard.Rows[5].Fields[5].Final);
-        Assert.AreEqual(8, gameBoard.Rows[5].Fields[6].Final);
-        Assert.AreEqual(5, gameBoard.Rows[5].Fields[7].Final);
-        Assert.AreEqual(3, gameBoard.Rows[5].Fields[8].Final);
-
-        Assert.AreEqual(2, gameBoard.Rows[6].Fields[0].Final);
-        Assert.AreEqual(1, gameBoard.Rows[6].Fields[1].Final);
-        Assert.AreEqual(3, gameBoard.Rows[6].Fields[2].Final);
-        Assert.AreEqual(4, gameBoard.Rows[6].Fields[3].Final);
-        Assert.AreEqual(7, gameBoard.Rows[6].Fields[4].Final);
-        Assert.AreEqual(5, gameBoard.Rows[6].Fields[5].Final);
-        Assert.AreEqual(9, gameBoard.Rows[6].Fields[6].Final);
-        Assert.AreEqual(8, gameBoard.Rows[6].Fields[7].Final);
-        Assert.AreEqual(6, gameBoard.Rows[6].Fields[8].Final);
-
-        Assert.AreEqual(8, gameBoard.Rows[7].Fields[0].Final);
-        Assert.AreEqual(9, gameBoard.Rows[7].Fields[1].Final);
-        Assert.AreEqual(4, gameBoard.Rows[7].Fields[2].Final);
-        Assert.AreEqual(3, gameBoard.Rows[7].Fields[3].Final);
-        Assert.AreEqual(6, gameBoard.Rows[7].Fields[4].Final);
-        Assert.AreEqual(2, gameBoard.Rows[7].Fields[5].Final);
-        Assert.AreEqual(5, gameBoard.Rows[7].Fields[6].Final);
-        Assert.AreEqual(7, gameBoard.Rows[7].Fields[7].Final);
-        Assert.AreEqual(1, gameBoard.Rows[7].Fields[8].Final);
-
-        Assert.AreEqual(6, gameBoard.Rows[8].Fields[0].Final);
-        Assert.AreEqual(5, gameBoard.Rows[8].Fields[1].Final);
-        Assert.AreEqual(7, gameBoard.Rows[8].Fields[2].Final);
-        Assert.AreEqual(9, gameBoard.Rows[8].Fields[3].Final);
-        Assert.AreEqual(8, gameBoard.Rows[8].Fields[4].Final);
-        Assert.AreEqual(1, gameBoard.Rows[8].Fields[5].Final);
-        Assert.AreEqual(2, gameBoard.Rows[8].Fields[6].Final);
-        Assert.AreEqual(3, gameBoard.Rows[8].Fields[7].Final);
-        Assert.AreEqual(4, gameBoard.Rows[8].Fields[8].Final);
+        foreach (int y in Enumerable.Range(0, 9))
+            foreach (int x in Enumerable.Range(0, 9))
+                Assert.AreEqual(expected[y, x], gameBoard.Rows[y].Fields[x].Final);
     }
 
     [TestMethod]
@@ -271,95 +191,24 @@ public class TestMethods
         var gameBoard = LoadSudoku("Data/CompareFieldsTest1.sud");
         var gameBoard2 = LoadSudoku("Data/CompareFieldsTest2.sud");
 
-        FieldsAreEqual(gameBoard.Field(0, 0), gameBoard2.Field(0, 0));
-        FieldsAreEqual(gameBoard.Field(1, 0), gameBoard2.Field(1, 0));
-        FieldsAreEqual(gameBoard.Field(2, 0), gameBoard2.Field(2, 0));
-        FieldsAreEqual(gameBoard.Field(3, 0), gameBoard2.Field(3, 0));
-        FieldsAreEqual(gameBoard.Field(4, 0), gameBoard2.Field(4, 0));
-        FieldsAreNotEqual(gameBoard.Field(5, 0), gameBoard2.Field(5, 0));
-        FieldsAreEqual(gameBoard.Field(6, 0), gameBoard2.Field(6, 0));
-        FieldsAreEqual(gameBoard.Field(7, 0), gameBoard2.Field(7, 0));
-        FieldsAreNotEqual(gameBoard.Field(8, 0), gameBoard2.Field(8, 0));
+        bool[,] expected = new[,] {
+            { true, true, true, true, true, false, true, true, false },
+            { true, false, false, true, true, true, false, false, false },
+            { true, false, false, false, false, true, false, true, true },
+            { true, true, true, true, false, true, true, true, false },
+            { true, true, true, true, true, true, false, false, false },
+            { true, true, true, true, true, true, true, false, true },
+            { true, true, false, true, false, false, false, false, false },
+            { false, true, true, false, true, false, false, false, true },
+            { true, true, true, true, true, false, true, true, false },
+        };
 
-        FieldsAreEqual(gameBoard.Field(0, 1), gameBoard2.Field(0, 1));
-        FieldsAreNotEqual(gameBoard.Field(1, 1), gameBoard2.Field(1, 1));
-        FieldsAreNotEqual(gameBoard.Field(2, 1), gameBoard2.Field(2, 1));
-        FieldsAreEqual(gameBoard.Field(3, 1), gameBoard2.Field(3, 1));
-        FieldsAreEqual(gameBoard.Field(4, 1), gameBoard2.Field(4, 1));
-        FieldsAreEqual(gameBoard.Field(5, 1), gameBoard2.Field(5, 1));
-        FieldsAreNotEqual(gameBoard.Field(6, 1), gameBoard2.Field(6, 1));
-        FieldsAreNotEqual(gameBoard.Field(7, 1), gameBoard2.Field(7, 1));
-        FieldsAreNotEqual(gameBoard.Field(8, 1), gameBoard2.Field(8, 1));
-
-        FieldsAreEqual(gameBoard.Field(0, 2), gameBoard2.Field(0, 2));
-        FieldsAreNotEqual(gameBoard.Field(1, 2), gameBoard2.Field(1, 2));
-        FieldsAreNotEqual(gameBoard.Field(2, 2), gameBoard2.Field(2, 2));
-        FieldsAreNotEqual(gameBoard.Field(3, 2), gameBoard2.Field(3, 2));
-        FieldsAreNotEqual(gameBoard.Field(4, 2), gameBoard2.Field(4, 2));
-        FieldsAreEqual(gameBoard.Field(5, 2), gameBoard2.Field(5, 2));
-        FieldsAreNotEqual(gameBoard.Field(6, 2), gameBoard2.Field(6, 2));
-        FieldsAreEqual(gameBoard.Field(7, 2), gameBoard2.Field(7, 2));
-        FieldsAreEqual(gameBoard.Field(8, 2), gameBoard2.Field(8, 2));
-
-        FieldsAreEqual(gameBoard.Field(0, 3), gameBoard2.Field(0, 3));
-        FieldsAreEqual(gameBoard.Field(1, 3), gameBoard2.Field(1, 3));
-        FieldsAreEqual(gameBoard.Field(2, 3), gameBoard2.Field(2, 3));
-        FieldsAreEqual(gameBoard.Field(3, 3), gameBoard2.Field(3, 3));
-        FieldsAreNotEqual(gameBoard.Field(4, 3), gameBoard2.Field(4, 3));
-        FieldsAreEqual(gameBoard.Field(5, 3), gameBoard2.Field(5, 3));
-        FieldsAreEqual(gameBoard.Field(6, 3), gameBoard2.Field(6, 3));
-        FieldsAreEqual(gameBoard.Field(7, 3), gameBoard2.Field(7, 3));
-        FieldsAreNotEqual(gameBoard.Field(8, 3), gameBoard2.Field(8, 3));
-
-        FieldsAreEqual(gameBoard.Field(0, 4), gameBoard2.Field(0, 4));
-        FieldsAreEqual(gameBoard.Field(1, 4), gameBoard2.Field(1, 4));
-        FieldsAreEqual(gameBoard.Field(2, 4), gameBoard2.Field(2, 4));
-        FieldsAreEqual(gameBoard.Field(3, 4), gameBoard2.Field(3, 4));
-        FieldsAreEqual(gameBoard.Field(4, 4), gameBoard2.Field(4, 4));
-        FieldsAreEqual(gameBoard.Field(5, 4), gameBoard2.Field(5, 4));
-        FieldsAreNotEqual(gameBoard.Field(6, 4), gameBoard2.Field(6, 4));
-        FieldsAreNotEqual(gameBoard.Field(7, 4), gameBoard2.Field(7, 4));
-        FieldsAreNotEqual(gameBoard.Field(8, 4), gameBoard2.Field(8, 4));
-
-        FieldsAreEqual(gameBoard.Field(0, 5), gameBoard2.Field(0, 5));
-        FieldsAreEqual(gameBoard.Field(1, 5), gameBoard2.Field(1, 5));
-        FieldsAreEqual(gameBoard.Field(2, 5), gameBoard2.Field(2, 5));
-        FieldsAreEqual(gameBoard.Field(3, 5), gameBoard2.Field(3, 5));
-        FieldsAreEqual(gameBoard.Field(4, 5), gameBoard2.Field(4, 5));
-        FieldsAreEqual(gameBoard.Field(5, 5), gameBoard2.Field(5, 5));
-        FieldsAreEqual(gameBoard.Field(6, 5), gameBoard2.Field(6, 5));
-        FieldsAreNotEqual(gameBoard.Field(7, 5), gameBoard2.Field(7, 5));
-        FieldsAreEqual(gameBoard.Field(8, 5), gameBoard2.Field(8, 5));
-
-        FieldsAreEqual(gameBoard.Field(0, 6), gameBoard2.Field(0, 6));
-        FieldsAreEqual(gameBoard.Field(1, 6), gameBoard2.Field(1, 6));
-        FieldsAreNotEqual(gameBoard.Field(2, 6), gameBoard2.Field(2, 6));
-        FieldsAreEqual(gameBoard.Field(3, 6), gameBoard2.Field(3, 6));
-        FieldsAreNotEqual(gameBoard.Field(4, 6), gameBoard2.Field(4, 6));
-        FieldsAreNotEqual(gameBoard.Field(5, 6), gameBoard2.Field(5, 6));
-        FieldsAreNotEqual(gameBoard.Field(6, 6), gameBoard2.Field(6, 6));
-        FieldsAreNotEqual(gameBoard.Field(7, 6), gameBoard2.Field(7, 6));
-        FieldsAreNotEqual(gameBoard.Field(8, 6), gameBoard2.Field(8, 6));
-
-        FieldsAreNotEqual(gameBoard.Field(0, 7), gameBoard2.Field(0, 7));
-        FieldsAreEqual(gameBoard.Field(1, 7), gameBoard2.Field(1, 7));
-        FieldsAreEqual(gameBoard.Field(2, 7), gameBoard2.Field(2, 7));
-        FieldsAreNotEqual(gameBoard.Field(3, 7), gameBoard2.Field(3, 7));
-        FieldsAreEqual(gameBoard.Field(4, 7), gameBoard2.Field(4, 7));
-        FieldsAreNotEqual(gameBoard.Field(5, 7), gameBoard2.Field(5, 7));
-        FieldsAreNotEqual(gameBoard.Field(6, 7), gameBoard2.Field(6, 7));
-        FieldsAreNotEqual(gameBoard.Field(7, 7), gameBoard2.Field(7, 7));
-        FieldsAreEqual(gameBoard.Field(8, 7), gameBoard2.Field(8, 7));
-
-        FieldsAreEqual(gameBoard.Field(0, 8), gameBoard2.Field(0, 8));
-        FieldsAreEqual(gameBoard.Field(1, 8), gameBoard2.Field(1, 8));
-        FieldsAreEqual(gameBoard.Field(2, 8), gameBoard2.Field(2, 8));
-        FieldsAreEqual(gameBoard.Field(3, 8), gameBoard2.Field(3, 8));
-        FieldsAreEqual(gameBoard.Field(4, 8), gameBoard2.Field(4, 8));
-        FieldsAreNotEqual(gameBoard.Field(5, 8), gameBoard2.Field(5, 8));
-        FieldsAreEqual(gameBoard.Field(6, 8), gameBoard2.Field(6, 8));
-        FieldsAreEqual(gameBoard.Field(7, 8), gameBoard2.Field(7, 8));
-        FieldsAreNotEqual(gameBoard.Field(8, 8), gameBoard2.Field(8, 8));
+        foreach (int y in Enumerable.Range(0, 9))
+            foreach (int x in Enumerable.Range(0, 9))
+                if (expected[y, x])
+                    FieldsAreEqual(gameBoard.Field(x, y), gameBoard2.Field(x, y));
+                else
+                    FieldsAreNotEqual(gameBoard.Field(x, y), gameBoard2.Field(x, y));
     }
 
     /**

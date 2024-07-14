@@ -6,7 +6,7 @@ namespace Sudoku.Teacher.Test;
 public class RateDifficultyEngineTest
 {
 	/**
-	 * Tests that the method for giving the difficulties of the tactics returns a list with the correct number of difficulties, 
+	 * Tests that the method for giving the difficulties of the tactics returns a list with the correct number of difficulties,
 	 * and each difficulty is set to a positive number.
 	 */
 	[TestMethod]

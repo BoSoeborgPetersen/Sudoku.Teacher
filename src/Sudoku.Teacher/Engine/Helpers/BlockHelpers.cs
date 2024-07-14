@@ -13,7 +13,7 @@ public static class BlockHelpers
     public static IEnumerable<Block> WithCandidateCount(this IEnumerable<Block> blocks, int c, int n) =>
         blocks.Where(b => b.HasCandidateCount(c, n));
     public static bool HasCandidateCount(this Block block, int c, int n) =>
-        block.Fields.Unsolved().Where(f => f.HasCandidate(c)).Count() == n;
+        block.Fields.Unsolved().Count(f => f.HasCandidate(c)) == n;
     //public static IEnumerable<IGrouping<int, int>> CandidatesCount(this Block block) => block.Fields.Unsolved().SelectMany(f => f.Candidates).GroupBy(c => c);
     //public static Dictionary<int, int> CandidatesCount(this Block block) => block.Fields.Unsolved().SelectMany(f => f.Candidates).GroupBy(c => c).ToDictionary(g => g.Key, g => g.Count());
 }

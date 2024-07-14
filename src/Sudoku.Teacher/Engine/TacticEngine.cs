@@ -14,7 +14,7 @@ public class TacticEngine
     private readonly Stack<int> tacticCounterLog = new();
 
     public int LastTacticNumber { get; private set; }
-    public string LastTacticDescription { get; private set; }
+    public string LastTacticDescription { get; }
     public bool DidLastTacticColor { get; private set; }
     private int TacticCounter;
     public int TacticCount => TacticCounter;
@@ -119,7 +119,7 @@ public class TacticEngine
         bool result = false;
 
         gameBoardLog.Push(gameBoard.Copy);
-        tacticsCountLog.Push(TacticsCount.ToList());
+        tacticsCountLog.Push([.. TacticsCount]);
         tacticCounterLog.Push(TacticCounter);
 
         while (!result && TacticCounter != NumberOfTactics + 1)
@@ -162,12 +162,12 @@ public class TacticEngine
                 LastTacticNumber = TacticCounter;
                 DidLastTacticColor = TacticCounter != 1 && justColor;
 
-                if (justColor == false || TacticCounter == 1)
+                if (!justColor || TacticCounter == 1)
                 {
                     TacticsCount[TacticCounter - 1]++;
                 }
 
-                if (justColor == false)
+                if (!justColor)
                 {
                     TacticCounter = 0;
                 }
@@ -183,5 +183,4 @@ public class TacticEngine
 
         return result;
     }
-
 }

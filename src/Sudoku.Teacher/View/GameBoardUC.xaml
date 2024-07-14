@@ -1,95 +1,29 @@
-<?xml version="1.0" encoding="utf-8"?>
-<UserControl
-    x:Class="Sudoku.Teacher.View.GameBoardUC"
+<UserControl x:Class="Sudoku.Teacher.View.GameBoardUC"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:vm="using:Sudoku.Teacher.ViewModel"
     xmlns:v="using:Sudoku.Teacher.View"
-    d:DataContext="{d:DesignInstance Type=vm:GameBoardVM}"
-    mc:Ignorable="d">
-    <Grid Background="Gray">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-        </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition/>
-            <ColumnDefinition/>
-            <ColumnDefinition/>
-        </Grid.ColumnDefinitions>
-        <Grid Grid.Column="1" Margin="4">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-            <TextBlock Grid.Column="1" Text="2" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-            <TextBlock Grid.Column="2" Text="3" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-        </Grid>
-        <Grid Grid.Column="2" Margin="4">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="4" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-            <TextBlock Grid.Column="1" Text="5" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-            <TextBlock Grid.Column="2" Text="6" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-        </Grid>
-        <Grid Grid.Column="3" Margin="4">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="7" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-            <TextBlock Grid.Column="1" Text="8" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-            <TextBlock Grid.Column="2" Text="9" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-        </Grid>
-        <Grid Grid.Row="1" Margin="4">
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Text="A" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-            <TextBlock Grid.Row="1" Text="B" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-            <TextBlock Grid.Row="2" Text="C" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-        </Grid>
-        <Grid Grid.Row="2" Margin="4">
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Text="D" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-            <TextBlock Grid.Row="1" Text="E" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-            <TextBlock Grid.Row="2" Text="F" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-        </Grid>
-        <Grid Grid.Row="3" Margin="4">
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Text="G" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-            <TextBlock Grid.Row="1" Text="H" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-            <TextBlock Grid.Row="2" Text="I" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-        </Grid>
-        <v:BoxUC DataContext="{Binding Boxes[0]}" Grid.Column="1" Grid.Row="1"/>
-        <v:BoxUC DataContext="{Binding Boxes[1]}" Grid.Column="2" Grid.Row="1"/>
-        <v:BoxUC DataContext="{Binding Boxes[2]}" Grid.Column="3" Grid.Row="1"/>
-        <v:BoxUC DataContext="{Binding Boxes[3]}" Grid.Column="1" Grid.Row="2"/>
-        <v:BoxUC DataContext="{Binding Boxes[4]}" Grid.Column="2" Grid.Row="2"/>
-        <v:BoxUC DataContext="{Binding Boxes[5]}" Grid.Column="3" Grid.Row="2"/>
-        <v:BoxUC DataContext="{Binding Boxes[6]}" Grid.Column="1" Grid.Row="3"/>
-        <v:BoxUC DataContext="{Binding Boxes[7]}" Grid.Column="2" Grid.Row="3"/>
-        <v:BoxUC DataContext="{Binding Boxes[8]}" Grid.Column="3" Grid.Row="3"/>
+    xmlns:vm="using:Sudoku.Teacher.ViewModel">
+    <Grid RowDefinitions="auto, *" ColumnDefinitions="auto, *" Background="Gray" Padding="4">
+        <ItemsControl Grid.Column="1" Margin="4" ItemsSource="{x:Bind VM.ColumnNames}" ItemsPanel="{StaticResource UniformGridSingleRowTemplate}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:StringVM">
+                    <TextBlock Text="{x:Bind Text}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl Grid.Row="1" Margin="4" ItemsSource="{x:Bind VM.RowNames}" ItemsPanel="{StaticResource UniformGridSingleColumnTemplate}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:StringVM">
+                    <TextBlock Text="{x:Bind Text}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl Grid.Column="1" Grid.Row="1" Margin="4" ItemsSource="{x:Bind VM.Boxes}" ItemsPanel="{StaticResource UniformGridTemplate}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:BoxVM">
+                    <v:BoxUC VM="{x:Bind}"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
     </Grid>
 </UserControl>

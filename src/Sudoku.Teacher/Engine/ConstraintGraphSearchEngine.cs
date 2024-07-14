@@ -2,20 +2,18 @@ namespace Sudoku.Teacher.Engine;
 
 public class ConstraintGraphSearchEngine
 {
-
     private bool hasEndedCalculation = true;
     private bool useposVals = true;
     private bool printOut = true;
     private int maxcount;
-    private int[,] solution = new int[9, 9];
-    private int[,] sudokuStart = new int[9, 9];
-    private bool[,,] candidateList = new bool[9, 9, 10];//bool[0]=true -> is solved
+    private readonly int[,] solution = new int[9, 9];
+    private readonly int[,] sudokuStart = new int[9, 9];
+    private readonly bool[,,] candidateList = new bool[9, 9, 10];//bool[0]=true -> is solved
 
     private long statesExpanded = 0;
     private int backTraceSteps = 0;
     private int solutionCount = 0;
-    private long maxsteps;
-
+    private readonly long maxsteps;
 
     /// <summary>
     /// <returns>the number of solutions counted so far</returns>
@@ -26,7 +24,7 @@ public class ConstraintGraphSearchEngine
     /// </summary>
     public int[,] Solution => solution;
     /// <summary>
-    /// <returns>the times, the algorithm backtracked to find find all found solutions</returns>
+    /// <returns>the times, the algorithm backtracked to find all found solutions</returns>
     /// </summary>
     public int BackTraceSteps => backTraceSteps;
     public bool HasEndedCalculation => hasEndedCalculation;
@@ -49,10 +47,10 @@ public class ConstraintGraphSearchEngine
         for (int y = 0; y < 9; y++)
         {
             Field f = new(null, x, y);
-            if (!(sudoku[x, y] == 0)) f.Final = sudoku[x, y];
+            if (sudoku[x, y] != 0) f.Final = sudoku[x, y];
             felter[x, y] = f;
         }
-        run(felter, false, printout, countnumber);
+        Run(felter, false, printout, countnumber);
     }
 
     /// <summary>
@@ -67,7 +65,7 @@ public class ConstraintGraphSearchEngine
         this.maxsteps = maxsteps;
         Field[,] felter = new Field[9, 9];
         for (int y = 0; y < 9; y++) for (int x = 0; x < 9; x++) felter[x, y] = gb.Field(x, y);
-        run(felter, useposvalues, printout, maxcount);
+        Run(felter, useposvalues, printout, maxcount);
     }
 
     /// <summary>
@@ -79,7 +77,7 @@ public class ConstraintGraphSearchEngine
     public ConstraintGraphSearchEngine(Field[,] felter, bool useposvalues, bool printout, int maxcount, long maxsteps)
     {
         this.maxsteps = maxsteps;
-        run(felter, useposvalues, printout, maxcount);
+        Run(felter, useposvalues, printout, maxcount);
     }
 
     /// <summary>
@@ -90,7 +88,7 @@ public class ConstraintGraphSearchEngine
     /// <param name="printout">print out information to the standard out, as searching.</param>
     /// <param name="maxcount"></param>
     /// </summary>
-    private void run(Field[,] felter, bool useposvalues, bool printout, int maxcount)
+    private void Run(Field[,] felter, bool useposvalues, bool printout, int maxcount)
     {
         //initialize fields:
         this.maxcount = maxcount;
@@ -147,7 +145,7 @@ public class ConstraintGraphSearchEngine
                 //        if(printOut) Console.WriteLine("error in algorithm at (x,y)=(" + x + "," + y + ") saw:" + solution[x, y] + " suspected:" + sudokuStart[x, y]);
                 //    }
                 //}
-                antalTal[solution[x, y]] += 1;
+                antalTal[solution[x, y]]++;
             }
         }
 
@@ -170,14 +168,14 @@ public class ConstraintGraphSearchEngine
     }
 
     /// <summary>
-    /// This method searches recursively though the sudoku. 
-    /// A recursive call returns, when a state is met, not leading to 
+    /// This method searches recursively though the sudoku.
+    /// A recursive call returns, when a state is met, not leading to
     /// a solution, or the max-amount of allowed steps are met.
     /// <param name="xpos">the current xpos on the sudoku-board to be searched.</param>
     /// <param name="ypos">the current ypos on the sudoku-board to be searched.</param>
     /// <returns>bool - true, if a solution is found in allowed steps.</returns>
     /// </summary>
-    private bool solve(int xpos, int ypos)
+    private bool Solve(int xpos, int ypos)
     {
         //see if max-statestep are met:
         if (statesExpanded > this.maxsteps)
@@ -191,7 +189,7 @@ public class ConstraintGraphSearchEngine
             statesExpanded++;
             if (CanBeThis(xpos, ypos, candidate))
             {
-                setSolved(xpos, ypos, candidate);
+                SetSolved(xpos, ypos, candidate);
                 int nextx = xpos + 1;
                 int nexty = ypos;
                 if (nextx > 8) { nexty++; nextx = 0; }
@@ -207,7 +205,7 @@ public class ConstraintGraphSearchEngine
                     }
                     return true;
                 }
-                if (solve(nextx, nexty) == true)
+                if (Solve(nextx, nexty))
                 {
                     //hurra solution found:)
                     return true;
@@ -216,9 +214,8 @@ public class ConstraintGraphSearchEngine
                 {
                     //solution not found, error here, backtraced to here.
                     //reverts the changes done by this step (backtracking)
-                    setSolved(xpos, ypos, sudokuStart[xpos, ypos]);
+                    SetSolved(xpos, ypos, sudokuStart[xpos, ypos]);
                 }
-
             }
         }
         backTraceSteps++;
@@ -231,7 +228,7 @@ public class ConstraintGraphSearchEngine
     /// <param name="y">current yposition in the sudoku</param>
     /// <param name="val">the value, the position (x,y) should be set to.</param>
     /// </summary>
-    private void setSolved(int x, int y, int val)
+    private void SetSolved(int x, int y, int val)
     {
         int startval = sudokuStart[x, y];
         if (startval == 0 || startval == val)
@@ -244,9 +241,9 @@ public class ConstraintGraphSearchEngine
     }
 
     /// <summary>
-    /// This auxillary-method determinate wheather a given number can be 
+    /// This auxillary-method determinate wheather a given number can be
     /// placed as solution to a given field in the sudoku. This is determined
-    /// by the candidate-list for the field (if wanted) and the sudoku-rules. 
+    /// by the candidate-list for the field (if wanted) and the sudoku-rules.
     /// <param name="xpos">the x-position in the sudoku</param>
     /// <param name="ypos">the y-position in the sudoku</param>
     /// <param name="candidate">the number to be testet as solution.</param>
@@ -264,7 +261,7 @@ public class ConstraintGraphSearchEngine
         }
         else if (useposVals)
         {
-            if (candidateList[x, y, candidate] == false)
+            if (!candidateList[x, y, candidate])
             {
                 return false;
             }

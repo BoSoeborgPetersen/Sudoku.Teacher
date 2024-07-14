@@ -4,8 +4,8 @@ namespace Sudoku.Teacher.Test;
 public class ValidateEngineTest : TestMethods
 {
     /**
-     * Tests that the method for checking if a GameBoard complies with the Sudoku rules, will approve the unsolved GameBoard which is valid, 
-     * if it will deny the unsolved GameBoard that is not Valid, if it will approve the solved GameBoard that is valid and if it will deny, 
+     * Tests that the method for checking if a GameBoard complies with the Sudoku rules, will approve the unsolved GameBoard which is valid,
+     * if it will deny the unsolved GameBoard that is not Valid, if it will approve the solved GameBoard that is valid and if it will deny,
      * the solved GameBoard that is not valid.
      */
     [TestMethod]
@@ -20,8 +20,8 @@ public class ValidateEngineTest : TestMethods
     }
 
     /**
-     * Tests that the method for checking if a GameBoard is solved and complies with the Sudoku rules, will deny the unsolved GameBoard which is valid, 
-     * if it will deny the unsolved GameBoard that is not Valid, if it will approve the solved GameBoard that is valid and if it will deny, 
+     * Tests that the method for checking if a GameBoard is solved and complies with the Sudoku rules, will deny the unsolved GameBoard which is valid,
+     * if it will deny the unsolved GameBoard that is not Valid, if it will approve the solved GameBoard that is valid and if it will deny,
      * the solved GameBoard that is not valid.
      */
     [TestMethod]
@@ -36,8 +36,8 @@ public class ValidateEngineTest : TestMethods
     }
 
     /**
-     * Tests that the method for checking if a GameBoard complies with the Sudoku rules, and has at least one solution, 
-     * will approve the unsolved GameBoard which is valid and has at least one solution, and if it will deny, 
+     * Tests that the method for checking if a GameBoard complies with the Sudoku rules, and has at least one solution,
+     * will approve the unsolved GameBoard which is valid and has at least one solution, and if it will deny,
      * the unsolved GameBoard that is valid but does not have any solutions.
      */
     [TestMethod]

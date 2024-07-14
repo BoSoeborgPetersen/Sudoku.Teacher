@@ -3,7 +3,7 @@ namespace Sudoku.Teacher.Test;
 [TestClass]
 public class GameBoardTest : TestMethods
 {
-    private GameBoard gameBoard = new();
+    private readonly GameBoard gameBoard = new();
 
     [TestMethod]
     public void Initialization()
@@ -15,15 +15,15 @@ public class GameBoardTest : TestMethods
         for (int i = 0; i < 9; i++)
         {
             Box box = gameBoard.Box(i % 3, i / 3);
-            Assert.AreEqual(box.X, (i % 3));
-            Assert.AreEqual(box.Y, (i / 3));
+            Assert.AreEqual(box.X, i % 3);
+            Assert.AreEqual(box.Y, i / 3);
             Assert.IsTrue(CheckBoxFields(box));
             //Test neighbor before.
-            Assert.AreEqual((((i % 3) + 2) % 3), ((Box)box.Before).X);
-            Assert.AreEqual((((i + 8) % 9) / 3), ((Box)box.Before).Y);
+            Assert.AreEqual(((i % 3) + 2) % 3, ((Box)box.Before).X);
+            Assert.AreEqual(((i + 8) % 9) / 3, ((Box)box.Before).Y);
             //Test neighbor after.
-            Assert.AreEqual((((i % 3) + 1) % 3), ((Box)box.After).X);
-            Assert.AreEqual((((i + 1) % 9) / 3), ((Box)box.After).Y);
+            Assert.AreEqual(((i % 3) + 1) % 3, ((Box)box.After).X);
+            Assert.AreEqual(((i + 1) % 9) / 3, ((Box)box.After).Y);
         }
         //Test of the fields of the box.
         Assert.IsTrue(gameBoard.Boxes.All(b => CheckBoxFields(b)));
@@ -37,9 +37,9 @@ public class GameBoardTest : TestMethods
             Assert.AreEqual(i, row.Position);
             Assert.IsTrue(CheckRowFields(row));
             //Test neighbor before.
-            Assert.AreEqual((((i / 3) * 3) + (((i % 3) + 2) % 3)), ((Row)row.Before).Position);
+            Assert.AreEqual(((i / 3) * 3) + (((i % 3) + 2) % 3), ((Row)row.Before).Position);
             //Test neighbor after.
-            Assert.AreEqual((((i / 3) * 3) + (((i % 3) + 1) % 3)), ((Row)row.After).Position);
+            Assert.AreEqual(((i / 3) * 3) + (((i % 3) + 1) % 3), ((Row)row.After).Position);
         }
         //Test of the fields of the row.
         Assert.IsTrue(gameBoard.Rows.All(r => CheckRowFields(r)));
@@ -53,9 +53,9 @@ public class GameBoardTest : TestMethods
             Assert.AreEqual(i, column.Position);
             Assert.IsTrue(CheckColumnFields(column));
             //Test neighbor before.
-            Assert.AreEqual((((i / 3) * 3) + (((i % 3) + 2) % 3)), ((Column)column.Before).Position);
+            Assert.AreEqual(((i / 3) * 3) + (((i % 3) + 2) % 3), ((Column)column.Before).Position);
             //Test neighbor after.
-            Assert.AreEqual((((i / 3) * 3) + (((i % 3) + 1) % 3)), ((Column)column.After).Position);
+            Assert.AreEqual(((i / 3) * 3) + (((i % 3) + 1) % 3), ((Column)column.After).Position);
         }
         //Test of the fields of the column.
         Assert.IsTrue(gameBoard.Columns.All(c => CheckColumnFields(c)));
@@ -86,15 +86,15 @@ public class GameBoardTest : TestMethods
         for (int i = 0; i < 27; i++)
         {
             SectionH sectionH = gameBoard.SectionH(i % 3, i / 3);
-            Assert.AreEqual((i % 3), sectionH.X);
-            Assert.AreEqual((i / 3), sectionH.Y);
+            Assert.AreEqual(i % 3, sectionH.X);
+            Assert.AreEqual(i / 3, sectionH.Y);
             Assert.IsTrue(CheckSectionHFields(sectionH));
             //Test neighbor before.
-            Assert.AreEqual((i % 3), ((SectionH)sectionH.Before).X);
-            Assert.AreEqual((((i / 9) * 3) + ((((i / 3) % 3) + 2) % 3)), ((SectionH)sectionH.Before).Y);
+            Assert.AreEqual(i % 3, ((SectionH)sectionH.Before).X);
+            Assert.AreEqual(((i / 9) * 3) + ((((i / 3) % 3) + 2) % 3), ((SectionH)sectionH.Before).Y);
             //Test neighbor after.
-            Assert.AreEqual((i % 3), ((SectionH)sectionH.After).X);
-            Assert.AreEqual((((i / 9) * 3) + ((((i / 3) % 3) + 1) % 3)), ((SectionH)sectionH.After).Y);
+            Assert.AreEqual(i % 3, ((SectionH)sectionH.After).X);
+            Assert.AreEqual(((i / 9) * 3) + ((((i / 3) % 3) + 1) % 3), ((SectionH)sectionH.After).Y);
         }
         //Test of the fields of the horizontal section.
         Assert.IsTrue(gameBoard.SectionsH.All(s => CheckSectionHFields(s)));
@@ -105,15 +105,15 @@ public class GameBoardTest : TestMethods
         for (int i = 0; i < 27; i++)
         {
             SectionV sectionV = gameBoard.SectionV(i % 9, i / 9);
-            Assert.AreEqual((i % 9), sectionV.X);
-            Assert.AreEqual((i / 9), sectionV.Y);
+            Assert.AreEqual(i % 9, sectionV.X);
+            Assert.AreEqual(i / 9, sectionV.Y);
             Assert.IsTrue(CheckSectionVFields(sectionV));
             //Check neighbor before.
-            Assert.AreEqual(((((i % 9) / 3) * 3) + ((((i % 9) % 3) + 2) % 3)), ((SectionV)sectionV.Before).X);
-            Assert.AreEqual((i / 9), ((SectionV)sectionV.Before).Y);
+            Assert.AreEqual((((i % 9) / 3) * 3) + (((i % 9 % 3) + 2) % 3), ((SectionV)sectionV.Before).X);
+            Assert.AreEqual(i / 9, ((SectionV)sectionV.Before).Y);
             //Check neighbor after.
-            Assert.AreEqual(((((i % 9) / 3) * 3) + ((((i % 3) % 3) + 1) % 3)), ((SectionV)sectionV.After).X);
-            Assert.AreEqual((i / 9), ((SectionV)sectionV.After).Y);
+            Assert.AreEqual((((i % 9) / 3) * 3) + (((i % 3 % 3) + 1) % 3), ((SectionV)sectionV.After).X);
+            Assert.AreEqual(i / 9, ((SectionV)sectionV.After).Y);
         }
         //Test of the fields of the vertical section.
         Assert.IsTrue(gameBoard.SectionsV.All(s => CheckSectionVFields(s)));
@@ -203,10 +203,10 @@ public class GameBoardTest : TestMethods
         block is Box box ? CheckBoxFields(box) : block is Row row ? CheckRowFields(row) : block is Column column && CheckColumnFields(column);
 
     private bool CheckLineFields(Line line) =>
-        line is Row row ? CheckRowFields(row) : line is Column column ? CheckColumnFields(column) : false;
+        line is Row row ? CheckRowFields(row) : line is Column column && CheckColumnFields(column);
 
     private bool CheckSectionFields(Section section) =>
-        section is SectionH sectionH ? CheckSectionHFields(sectionH) : section is SectionV sectionV ? CheckSectionVFields(sectionV) : false;
+        section is SectionH sectionH ? CheckSectionHFields(sectionH) : section is SectionV sectionV && CheckSectionVFields(sectionV);
 
     // ---------------------------------------------------
 

@@ -6,8 +6,8 @@ namespace Sudoku.Teacher.Engine.Tactics;
 public static class CleanTactics
 {
     /// <summary>
-    /// 1. Clean Units. 
-    /// This tactic goes trough the blocks that are not solved and for each solved field, the other fields in the block, 
+    /// 1. Clean Units.
+    /// This tactic goes trough the blocks that are not solved and for each solved field, the other fields in the block,
     /// who has the number that solves the original field as a possible value (candidate), gets it removed.
     /// </summary>
     /// "For hver søjle, række og boks, blev kandidaterne fjernet for de tal der var løsningen til nogen af felterne."
