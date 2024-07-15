@@ -3,12 +3,12 @@
     xmlns:c="using:CommunityToolkit.WinUI.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:Sudoku.Teacher.ViewModel">
-    <Grid BorderBrush="White" BorderThickness="2" PointerReleased="{x:Bind VM.Selected}">
-        <TextBlock Text="{x:Bind VM.Final}" SelectionHighlightColor="{x:Bind VM.Color}" FontSize="40" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center"/>
-        <ItemsControl ItemsSource="{x:Bind VM.Candidates}" Visibility="{x:Bind VM.Unsolved}" Background="LightBlue">
+    <Grid BorderBrush="White" BorderThickness="2" PointerReleased="{x:Bind VM.Selected, Mode=OneWay}" SizeChanged="{x:Bind VM.SizeChanged}">
+        <TextBlock Text="{x:Bind VM.Final, Mode=OneWay}" SelectionHighlightColor="{x:Bind VM.Color, Mode=OneWay}" FontSize="40" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center"/>
+        <ItemsControl ItemsSource="{x:Bind VM.Candidates, Mode=OneWay}" Visibility="{x:Bind VM.Unsolved, Mode=OneWay}" Background="LightBlue">
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:CandidateVM">
-                    <TextBlock Text="{x:Bind Value}" SelectionHighlightColor="{x:Bind Color}" Foreground="DarkSlateGray" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <TextBlock Text="{x:Bind Value, Mode=OneWay}" SelectionHighlightColor="{x:Bind Color, Mode=OneWay}" Foreground="DarkSlateGray" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
             <ItemsControl.ItemsPanel>

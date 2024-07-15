@@ -18,7 +18,7 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <ItemsControl Grid.Column="1" Grid.Row="1" Margin="4" ItemsSource="{x:Bind VM.Boxes}" ItemsPanel="{StaticResource UniformGridTemplate}">
+        <ItemsControl Grid.Column="1" Grid.Row="1" Margin="4" ItemsSource="{x:Bind VM.Boxes, Mode=OneWay}" ItemsPanel="{StaticResource UniformGridTemplate}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:BoxVM">
                     <v:BoxUC VM="{x:Bind}"/>

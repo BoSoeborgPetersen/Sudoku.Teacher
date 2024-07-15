@@ -4,7 +4,7 @@
     xmlns:vm="using:Sudoku.Teacher.ViewModel">
     <Grid RowDefinitions="*, auto">
         <Border BorderBrush="White" BorderThickness="2" Margin="2">
-            <ListBox ItemsSource="{x:Bind VM.ConsoleTexts}" Margin="6" FontSize="20" SelectedIndex="{x:Bind VM.ConsoleIndex,Mode=TwoWay}">
+            <ListBox ItemsSource="{x:Bind VM.ConsoleTexts}" Margin="6" FontSize="20" SelectedIndex="{x:Bind VM.ConsoleIndex, Mode=OneWay}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:StringVM">
                         <TextBlock Text="{x:Bind Text}" TextWrapping="Wrap"/>

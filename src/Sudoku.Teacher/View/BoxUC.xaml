@@ -4,7 +4,7 @@
     xmlns:c="using:CommunityToolkit.WinUI.Controls"
     xmlns:v="using:Sudoku.Teacher.View"
     xmlns:vm="using:Sudoku.Teacher.ViewModel">
-    <ItemsControl ItemsSource="{x:Bind VM.Fields}" Margin="4">
+    <ItemsControl ItemsSource="{x:Bind VM.Fields, Mode=OneWay}" Margin="4">
         <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:FieldVM">
                 <v:FieldUC VM="{x:Bind}"/>

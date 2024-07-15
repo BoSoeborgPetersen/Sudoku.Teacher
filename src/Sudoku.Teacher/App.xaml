@@ -8,11 +8,11 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
-                <!-- Other merged dictionaries here -->
+                <!--  Other merged dictionaries here  -->
                 <!--<ResourceDictionary Source="ms-appx:///Sudoku.Teacher/Resources/ResourceDictionary.xaml" />-->
-                <ResourceDictionary Source="Resources/ResourceDictionary.xaml"/>
+                <ResourceDictionary Source="Resources/ResourceDictionary.xaml" />
             </ResourceDictionary.MergedDictionaries>
-            <!-- Other app resources here -->
+            <!--  Other app resources here  -->
             <!--<DataTemplate x:Key="HeaderTemplate" x:DataType="vm:HeaderVM">
                 <TextBlock Text="{x:Bind Text}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
             </DataTemplate>-->

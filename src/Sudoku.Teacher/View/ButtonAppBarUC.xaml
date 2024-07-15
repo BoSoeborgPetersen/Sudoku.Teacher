@@ -2,13 +2,13 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel Orientation="Horizontal">
-        <Button Click="{x:Bind VM.ApplyTactic}" IsEnabled="{x:Bind VM.CanApplyTactic}" Content="Apply tactic"/>
-        <Button Click="{x:Bind VM.RevertTactic}" IsEnabled="{x:Bind VM.CanRevertTactic}" Content="Revert tactic"/>
+        <Button Click="{x:Bind VM.ApplyTactic}" IsEnabled="{x:Bind VM.CanApplyTactic, Mode=OneWay}" Content="Apply tactic"/>
+        <Button Click="{x:Bind VM.RevertTactic}" IsEnabled="{x:Bind VM.CanRevertTactic, Mode=OneWay}" Content="Revert tactic"/>
         <Button Click="{x:Bind VM.Reset}" Content="Reset"/>
         <Button Click="{x:Bind VM.Solve}" Content="Solve"/>
         <Button Click="{x:Bind VM.New}" Content="New"/>
         <Button Click="{x:Bind VM.Load}" Content="Load"/>
         <Button Click="{x:Bind VM.Save}" Content="Save"/>
-        <TextBlock Text="{x:Bind VM.CurrentTacticName}"/>
+        <TextBlock Text="{x:Bind VM.CurrentTacticName, Mode=OneWay}"/>
     </StackPanel>
 </UserControl>

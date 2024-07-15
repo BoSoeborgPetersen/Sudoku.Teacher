@@ -6,7 +6,7 @@
         <v:TacticsUC VM="{x:Bind VM}"/>
         <Grid Grid.Row="1">
             <Grid ColumnDefinitions="*, auto">
-                <v:GameBoardUC VM="{x:Bind VM.GameBoardVM}"/>
+                <v:GameBoardUC VM="{x:Bind VM.GameBoardVM, Mode=OneWay}"/>
                 <v:ConsoleUC VM="{x:Bind VM}" Grid.Column="1" Width="400"/>
                 <v:NewGameBoardUC VM="{x:Bind VM}"/>
                 <v:ZoomFieldUC VM="{x:Bind VM.ZoomField}"/>

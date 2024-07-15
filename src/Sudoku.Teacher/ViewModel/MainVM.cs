@@ -2,7 +2,7 @@ namespace Sudoku.Teacher.ViewModel;
 
 public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescription>
 {
-    public TacticDescriptionVM TacticDescriptionVM { get; set; } = new TacticDescriptionVM();
+    public TacticDescriptionVM TacticDescriptionVM { get; set; } = new();
     // --------------------------------
 
     private const string DataFolderName = "SudokuXXX";
@@ -12,11 +12,12 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     [NotifyPropertyChangedFor(nameof(TacticsCount))]
     [NotifyPropertyChangedFor(nameof(TacticsIsCurrent))]
     private GameBoardVM gameBoardVM;
-    public ObservableCollection<StringVM> ConsoleTexts { get; private set; }
+    public ObservableCollection<StringVM> ConsoleTexts { get; } = [];
     [ObservableProperty]
     private int consoleIndex;
 
-    public List<TacticVM> Tactics => TacticEngine.TacticsName.Zip(TacticEngine.TacticsCount, (n, c) => new TacticVM() { Name = n, Count = c }).ToList();
+    //public List<TacticVM> Tactics => TacticEngine.TacticsName.Zip(TacticEngine.TacticsCount, (n, c) => new TacticVM() { Name = n, Count = c }).ToList();
+    public List<TacticVM> Tactics => Enumerable.Range(1, TacticsCount.Count).Zip(TacticEngine.TacticsCount, (n, c) => new TacticVM() { Number = n, Name = TacticsName[n - 1], Count = c }).ToList();
     public List<string> TacticsName => TacticEngine.TacticsName;
     public List<int> TacticsCount => TacticEngine.TacticsCount;
     public List<bool> TacticsIsCurrent => Enumerable.Range(1, TacticEngine.NumberOfTactics).Select(x => x == TacticEngine.LastTacticNumber).ToList();
@@ -51,7 +52,6 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         ZoomField = new();
 
         GameBoardVM = new(this);
-        ConsoleTexts = [];
         ValidateEngine = new();
         TacticEngine = new(ValidateEngine);
         RateDifficultyEngine = new();
@@ -77,9 +77,11 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
 
     private void NPC_GameBoard()
     {
+        OnPropertyChanged(nameof(GameBoardVM));
         GameBoardVM gb = GameBoardVM;
         GameBoardVM = null;
         GameBoardVM = gb;
+        OnPropertyChanged(nameof(GameBoardVM));
     }
 
     public bool CanApplyTactic => TacticEngine.HasApplicableTactic;
@@ -92,9 +94,8 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
             NPC_GameBoard();
 
             ConsoleTexts.Insert(0, new("----------------------------------"));
-            if (TacticEngine.LastTacticDescription != "") ConsoleTexts.Insert(0, new(TacticEngine.LastTacticDescription));
-            string s = "Taktikken " + TacticEngine.CurrentTacticName + " blev " + (TacticEngine.DidLastTacticColor ? "farvet" : "brugt");
-            ConsoleTexts.Insert(0, new(s));
+            if (!string.IsNullOrWhiteSpace(TacticEngine.LastTacticDescription)) ConsoleTexts.Insert(0, new(TacticEngine.LastTacticDescription));
+            ConsoleTexts.Insert(0, new("Tactic " + TacticEngine.CurrentTacticName + " was " + (TacticEngine.DidLastTacticColor ? "colored" : "applied")));
             ConsoleIndex = 0;
 
             return success;

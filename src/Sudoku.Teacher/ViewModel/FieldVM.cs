@@ -5,6 +5,15 @@ public partial class FieldVM(MainVM mainVM, Field field) : ObservableObject
     public MainVM MainVM { get; set; } = mainVM;
     public int X => Field.X;
     public int Y => Field.Y;
+    private double width;
+    //public double Width(double d) => width = d;
+    //public double Width { set { width = value; } }
+    //public double Width { get; set; }
+    private double height;
+    //public double Height(double h) => height = h;
+    //public double Height { set { height = value; } }
+    //public double Height { get; set; }
+    public void SizeChanged(object _, SizeChangedEventArgs args) { width = args.NewSize.Width; height = args.NewSize.Height; }
     public Field Field { get; set; } = field;
     //public List<Field> Fields => Box.Fields;
     public SolidColorBrush Color => new(Field.Color == 0 ? Colors.White : Field.Color == 1 ? Colors.DarkOrange : Field.Color == 2 ? Colors.DarkGreen : Field.Color == 3 ? Colors.DarkBlue : Field.Color == 4 ? Colors.Beige : Colors.Black);
@@ -20,5 +29,5 @@ public partial class FieldVM(MainVM mainVM, Field field) : ObservableObject
     //public void RemoveCandidate(int v) { if (1 <= v && v <= 9) { Candidates[v - 1] = 0; OnPropertyChanged(nameof(Candidates)); } else throw new ArgumentException(); }
     public void SetSolved(int v) => Field.SetSolved(v);
     //public void Selected() => MainVM.FieldSelected(this, 0, 0, 0, 0);
-    public void Selected() => WeakReferenceMessenger.Default.Send(new FieldSelected(this));
+    public void Selected() => WeakReferenceMessenger.Default.Send(new FieldSelected(this, (int)width, (int)height));
 }
