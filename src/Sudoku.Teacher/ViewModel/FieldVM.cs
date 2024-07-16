@@ -30,4 +30,6 @@ public partial class FieldVM(MainVM mainVM, Field field) : ObservableObject
     public void SetSolved(int v) => Field.SetSolved(v);
     //public void Selected() => MainVM.FieldSelected(this, 0, 0, 0, 0);
     public void Selected() => WeakReferenceMessenger.Default.Send(new FieldSelected(this, (int)width, (int)height));
+
+    public void NPC() => OnPropertyChanged(nameof(Final));
 }

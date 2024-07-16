@@ -17,7 +17,8 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     private int consoleIndex;
 
     //public List<TacticVM> Tactics => TacticEngine.TacticsName.Zip(TacticEngine.TacticsCount, (n, c) => new TacticVM() { Name = n, Count = c }).ToList();
-    public List<TacticVM> Tactics => Enumerable.Range(1, TacticsCount.Count).Zip(TacticEngine.TacticsCount, (n, c) => new TacticVM() { Number = n, Name = TacticsName[n - 1], Count = c }).ToList();
+    //public List<TacticVM> Tactics => Enumerable.Range(1, TacticsCount.Count).Zip(TacticEngine.TacticsCount, (n, c) => new TacticVM() { Number = n, Name = TacticsName[n - 1], Count = c }).ToList();
+    public List<TacticVM> Tactics => Enumerable.Range(1, TacticsCount.Count).Zip(TacticEngine.TacticsCount, (n, c) => new TacticVM() { Number = n, Name = TacticsName[n - 1], Count = c, Selected = n == TacticEngine.LastTacticNumber }).ToList();
     public List<string> TacticsName => TacticEngine.TacticsName;
     public List<int> TacticsCount => TacticEngine.TacticsCount;
     public List<bool> TacticsIsCurrent => Enumerable.Range(1, TacticEngine.NumberOfTactics).Select(x => x == TacticEngine.LastTacticNumber).ToList();
@@ -75,13 +76,23 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         SaveStream(File.OpenWrite(path + ".json"));
     }
 
+    private GameBoard gb;
     private void NPC_GameBoard()
     {
-        OnPropertyChanged(nameof(GameBoardVM));
-        GameBoardVM gb = GameBoardVM;
-        GameBoardVM = null;
-        GameBoardVM = gb;
-        OnPropertyChanged(nameof(GameBoardVM));
+        //OnPropertyChanged(nameof(GameBoardVM));
+        //GameBoardVM gb = GameBoardVM;
+        //GameBoardVM = null;
+        //GameBoardVM = gb;
+        //OnPropertyChanged(nameof(GameBoardVM));
+
+        //if (GameBoardVM.GameBoard != null) GameBoardVM.GameBoard = null;
+        //else GameBoardVM.GameBoard = 
+
+        //GameBoardVM.Fields.ForEach(f => f.Final = "3");
+        //GameBoardVM.Fields.ForEach(f => f.NPC());
+        GameBoardVM = new GameBoardVM(this);
+        GameBoardVM.GameBoard.Fields[new Random().Next(0, 81)].SetSolved(2);
+        OnPropertyChanged(nameof(Tactics));
     }
 
     public bool CanApplyTactic => TacticEngine.HasApplicableTactic;

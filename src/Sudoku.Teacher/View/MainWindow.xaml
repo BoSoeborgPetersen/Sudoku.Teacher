@@ -10,9 +10,6 @@
                 <v:ConsoleUC VM="{x:Bind VM}" Grid.Column="1" Width="400"/>
                 <v:NewGameBoardUC VM="{x:Bind VM}"/>
                 <v:ZoomFieldUC VM="{x:Bind VM.ZoomField}"/>
-                <!--<Popup IsOpen="{x:Bind VM.ShowCurrentField}" HorizontalOffset="{x:Bind VM.CurrentFieldX}" VerticalOffset="{x:Bind VM.CurrentFieldY}" HorizontalAlignment="Left" VerticalAlignment="Top">
-                    <v:ZoomFieldUC VM="{x:Bind VM.CurrentField}" Width="{x:Bind VM.CurrentFieldWidth}" Height="{x:Bind VM.CurrentFieldHeight}"/>
-                </Popup>-->
             </Grid>
             <v:TacticDescriptionUC VM="{x:Bind VM.TacticDescriptionVM}"/>
         </Grid>

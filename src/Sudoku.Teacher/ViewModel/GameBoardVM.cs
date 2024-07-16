@@ -9,3 +9,4 @@ public class GameBoardVM(MainVM mainVM)
     public IEnumerable<StringVM> ColumnNames => Enumerable.Range(1, 9).Select(c => new StringVM(c.ToString()));
     public IEnumerable<StringVM> RowNames => Enumerable.Range(65, 9).Select(c => new StringVM("" + (char)c));
 }
+ 
