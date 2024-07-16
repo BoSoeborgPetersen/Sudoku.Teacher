@@ -311,7 +311,7 @@ public class MainViewModelTest : TestMethods
         TacticEngine tacticEngine = new(validateEngine);
         GameBoard gameBoard = LoadSudoku("Data/Test6.2.before.sud");
 
-        while (tacticEngine.ApplyTactic(gameBoard));
+        while (tacticEngine.ApplyTactic(gameBoard)) ;
 
         var compareCount = tacticEngine.TacticsCount;
 

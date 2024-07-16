@@ -57,7 +57,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         TacticEngine = new(ValidateEngine);
         RateDifficultyEngine = new();
 
-        int[] data = [ 4, 0, 6, 0, 2, 0, 1, 0, 5, 0, 0, 7, 3, 0, 6, 9, 0, 0, 0, 0, 0, 1, 0, 8, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 8, 0, 9, 0, 5, 3, 1, 0, 4, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 2, 0, 0, 0, 0, 0, 4, 6, 0, 3, 8, 0, 0, 8, 0, 3, 0, 7, 0, 6, 0, 4];
+        int[] data = [4, 0, 6, 0, 2, 0, 1, 0, 5, 0, 0, 7, 3, 0, 6, 9, 0, 0, 0, 0, 0, 1, 0, 8, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 8, 0, 9, 0, 5, 3, 1, 0, 4, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 2, 0, 0, 0, 0, 0, 4, 6, 0, 3, 8, 0, 0, 8, 0, 3, 0, 7, 0, 6, 0, 4];
         for (int i = 0; i < 9; i++) for (int j = 0; j < 9; j++) if (data[i * 9 + j] != 0) GameBoardVM.GameBoard.Fields.Get(j, i).SetSolved(data[i * 9 + j]);
 
         //MigrateSaveFiles();
@@ -65,13 +65,13 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     }
 
     private void MigrateSaveFiles()
-	{
+    {
         foreach (string path in Directory.GetFiles("C:\\git\\Sudoku.Teacher\\src\\Sudoku.Teacher\\Data"))
             MigrateSaveFile(path);
-	}
+    }
 
-	private void MigrateSaveFile(string path)
-	{
+    private void MigrateSaveFile(string path)
+    {
         LoadStream(File.OpenRead(path));
         SaveStream(File.OpenWrite(path + ".json"));
     }

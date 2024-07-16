@@ -1,5 +1,4 @@
-﻿using Sudoku.Teacher.Model.Helpers;
-using static Sudoku.Teacher.Model.Helpers.LinqHelpers;
+﻿using static Sudoku.Teacher.Model.Helpers.LinqHelpers;
 using static Sudoku.Teacher.Model.Helpers.MathHelpers;
 
 namespace Sudoku.Teacher.Model;

@@ -44,12 +44,12 @@ public class ConstraintGraphSearchEngine
         this.maxsteps = maxsteps;
         Field[,] felter = new Field[9, 9];
         for (int x = 0; x < 9; x++)
-        for (int y = 0; y < 9; y++)
-        {
-            Field f = new(null, x, y);
-            if (sudoku[x, y] != 0) f.Final = sudoku[x, y];
-            felter[x, y] = f;
-        }
+            for (int y = 0; y < 9; y++)
+            {
+                Field f = new(null, x, y);
+                if (sudoku[x, y] != 0) f.Final = sudoku[x, y];
+                felter[x, y] = f;
+            }
         Run(felter, false, printout, countnumber);
     }
 
@@ -97,19 +97,19 @@ public class ConstraintGraphSearchEngine
         //set up sudoku structure...
         Field field;
         for (int x = 0; x < 9; x++)
-        for (int y = 0; y < 9; y++)
-        {
-            field = felter[x, y];
-            if (field.Solved)
+            for (int y = 0; y < 9; y++)
             {
-                sudokuStart[x, y] = field.Final;
-                candidateList[x, y, 0] = true;
+                field = felter[x, y];
+                if (field.Solved)
+                {
+                    sudokuStart[x, y] = field.Final;
+                    candidateList[x, y, 0] = true;
+                }
+                else
+                {
+                    for (int candidate = 1; candidate <= 9; candidate++) if (field.HasCandidate(candidate)) candidateList[x, y, candidate] = true;
+                }
             }
-            else
-            {
-                for (int candidate = 1; candidate <= 9; candidate++) if (field.HasCandidate(candidate)) candidateList[x, y, candidate] = true;
-            }
-        }
 
         for (int i = 0; i < 9; i++) for (int ii = 0; ii < 9; ii++) solution[i, ii] = sudokuStart[i, ii];
 
