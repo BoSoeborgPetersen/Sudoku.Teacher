@@ -4,21 +4,21 @@
     xmlns:v="using:Sudoku.Teacher.View"
     xmlns:vm="using:Sudoku.Teacher.ViewModel">
     <Grid RowDefinitions="auto, *" ColumnDefinitions="auto, *" Background="Gray" Padding="4">
-        <ItemsControl Grid.Column="1" Margin="4" ItemsSource="{x:Bind VM.ColumnNames}" ItemsPanel="{StaticResource UniformGridSingleRowTemplate}">
+        <ItemsControl Grid.Column="1" Margin="4" ItemsSource="{x:Bind VM.GameBoardVM.ColumnNames}" ItemsPanel="{StaticResource UniformGridSingleRowTemplate}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:StringVM">
                     <TextBlock Text="{x:Bind Text}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <ItemsControl Grid.Row="1" Margin="4" ItemsSource="{x:Bind VM.RowNames}" ItemsPanel="{StaticResource UniformGridSingleColumnTemplate}">
+        <ItemsControl Grid.Row="1" Margin="4" ItemsSource="{x:Bind VM.GameBoardVM.RowNames}" ItemsPanel="{StaticResource UniformGridSingleColumnTemplate}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:StringVM">
                     <TextBlock Text="{x:Bind Text}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <ItemsControl Grid.Column="1" Grid.Row="1" Margin="4" ItemsSource="{x:Bind VM.Boxes, Mode=OneWay}" ItemsPanel="{StaticResource UniformGridTemplate}">
+        <ItemsControl Grid.Column="1" Grid.Row="1" Margin="4" ItemsSource="{x:Bind VM.GameBoardVM.Boxes, Mode=OneWay}" ItemsPanel="{StaticResource UniformGridTemplate}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:BoxVM">
                     <v:BoxUC VM="{x:Bind}"/>

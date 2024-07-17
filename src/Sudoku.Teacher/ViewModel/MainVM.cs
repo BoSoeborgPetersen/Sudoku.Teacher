@@ -76,10 +76,10 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         SaveStream(File.OpenWrite(path + ".json"));
     }
 
-    private GameBoard gb;
+    //private GameBoard gb;
     private void NPC_GameBoard()
     {
-        //OnPropertyChanged(nameof(GameBoardVM));
+        OnPropertyChanged(nameof(GameBoardVM));
         //GameBoardVM gb = GameBoardVM;
         //GameBoardVM = null;
         //GameBoardVM = gb;
@@ -90,8 +90,8 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
 
         //GameBoardVM.Fields.ForEach(f => f.Final = "3");
         //GameBoardVM.Fields.ForEach(f => f.NPC());
-        GameBoardVM = new GameBoardVM(this);
-        GameBoardVM.GameBoard.Fields[new Random().Next(0, 81)].SetSolved(2);
+        //GameBoardVM = new GameBoardVM(this);
+        //GameBoardVM.GameBoard.Fields[new Random().Next(0, 81)].SetSolved(2);
         OnPropertyChanged(nameof(Tactics));
     }
 
@@ -147,7 +147,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
             GameBoardVM.GameBoard = gameBoard;
             NPC_GameBoard();
 
-            ConsoleTexts.Add(new("Taktikken " + TacticEngine.CurrentTacticName + " blev " + (TacticEngine.DidLastTacticColor ? "unfarvet" : "fjernet")));
+            ConsoleTexts.Add(new("Tactic " + TacticEngine.CurrentTacticName + " was " + (TacticEngine.DidLastTacticColor ? "uncolored" : "reverted")));
         }
         return gameBoard != null;
     }
@@ -160,7 +160,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         RateDifficultyEngine = new RateDifficultyEngine();
         NPC_GameBoard();
 
-        ConsoleTexts.Add(new("Sudokuen blev nulstillet"));
+        ConsoleTexts.Add(new("The Sudoku was reset"));
     }
 
     public bool Solve()
@@ -170,7 +170,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         NPC_GameBoard();
 
         if (success)
-            ConsoleTexts.Add(new("Sudokuen blev løst"));
+            ConsoleTexts.Add(new("The Sudoku was solved"));
 
         return success;
     }
@@ -182,7 +182,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         var picker = new FileOpenPicker() { SuggestedStartLocation = PickerLocationId.DocumentsLibrary, FileTypeFilter = { ".sud" } };
         //InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.Window));
 
-        var file = await picker.PickSingleFileAsync();
+        var file = await picker.PickSingleFileAsync(); // TODO: Debug
 
         if (file != null)
         {
