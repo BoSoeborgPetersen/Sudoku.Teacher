@@ -22,3 +22,15 @@ jobs:
         run: dotnet test src/Sudoku.Teacher.Core.Test -c Release
       - name: Test the app
         run: dotnet test src/Sudoku.Teacher.Test -c Release -p:Platform=x64
+      - name: Start the app
+        shell: pwsh
+        run: |
+          dotnet build src/Sudoku.Teacher -c Release -p:Platform=x64 -r win-x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true --self-contained -o start-app
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .github/start-app.ps1 -App start-app/Sudoku.Teacher.exe -Screenshot "$PWD/screenshot.png"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: screenshot
+          path: screenshot.png
+          if-no-files-found: ignore
