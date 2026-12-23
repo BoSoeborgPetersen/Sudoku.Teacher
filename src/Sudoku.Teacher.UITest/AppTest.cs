@@ -125,8 +125,12 @@ public class AppTest
         Rectangle bounds = element.BoundingRectangle;
         Mouse.MoveTo(bounds.X + bounds.Width / 2, bounds.Y + bounds.Height / 2);
         // The above only moves the cursor, which the app is not told about on a computer without a mouse.
-        mouse_event(MouseEventMove, 1, 1, 0, 0);
-        Wait.UntilInputIsProcessed();
+        // A real mouse always sends several movements, and the app can need more than one to know where the pointer is.
+        foreach (int x in (int[])[1, -1, 1, -1])
+        {
+            mouse_event(MouseEventMove, x, 0, 0, 0);
+            Wait.UntilInputIsProcessed();
+        }
     }
 
     private const uint MouseEventMove = 1;
@@ -211,17 +215,7 @@ public class AppTest
         // The enlarged field is hidden when the mouse leaves it.
         Click(Field(position == "5D" ? "5F" : "5D"));
         WaitFor(() => ById("Candidate").Length == 9, "the candidates");
-        Screenshot("before leaving");
-        Trace("opened");
         MoveTo(Button("Solve"));
-        Trace("left");
-        Thread.Sleep(1000);
-        Trace("waited");
-        Screenshot("after leaving");
-        mouse_event(MouseEventMove, 3, 3, 0, 0);
-        Thread.Sleep(1000);
-        Trace("moved again");
-        void Trace(string step) => TestContext.WriteLine($"TRACE {step}: mouse {Mouse.Position}, candidates {ById("Candidate").Length} at {ById("Candidate").FirstOrDefault()?.BoundingRectangle}, console {ConsoleTexts().FirstOrDefault()}");
         WaitFor(() => ById("Candidate").Length == 0, "the candidates to be hidden");
     }
 
