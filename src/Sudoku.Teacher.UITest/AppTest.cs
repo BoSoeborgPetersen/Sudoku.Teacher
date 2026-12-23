@@ -120,22 +120,32 @@ public class AppTest
         Wait.UntilInputIsProcessed();
     }
 
-    private static void MoveTo(AutomationElement element)
+    /**
+     * Moves the mouse in steps like a hand, or directly to the element.
+     */
+    private static void MoveTo(AutomationElement element, int steps = 10)
     {
         Rectangle bounds = element.BoundingRectangle;
-        Mouse.MoveTo(bounds.X + bounds.Width / 2, bounds.Y + bounds.Height / 2);
-        // The above only moves the cursor, which the app is not told about on a computer without a mouse.
-        // A real mouse always sends several movements, and the app can need more than one to know where the pointer is.
-        foreach (int x in (int[])[1, -1, 1, -1])
+        Point from = Mouse.Position, to = new(bounds.X + bounds.Width / 2, bounds.Y + bounds.Height / 2);
+        for (int i = 1; i <= steps; i++)
         {
-            mouse_event(MouseEventMove, x, 0, 0, 0);
-            Log($"nudged {x} to {Mouse.Position}");
-            Thread.Sleep(50);
+            SendMove(from.X + (to.X - from.X) * i / steps, from.Y + (to.Y - from.Y) * i / steps);
+            Thread.Sleep(20);
         }
+        Assert.AreEqual(to, Mouse.Position);
+    }
+
+    // The mouse class only moves the cursor, which the app is not told about on a computer without a mouse.
+    private static void SendMove(int x, int y)
+    {
+        Size screen = new(GetSystemMetrics(0), GetSystemMetrics(1));
+        mouse_event(MouseEventMove | MouseEventAbsolute, (x * 65536 + screen.Width - 1) / screen.Width, (y * 65536 + screen.Height - 1) / screen.Height, 0, 0);
     }
 
     private static void Log(string text) => File.AppendAllText(Path.Combine(Path.GetTempPath(), "zoom.log"), $"ZOOM {DateTime.Now:HH:mm:ss.fff} TEST {text}\n");
-    private const uint MouseEventMove = 1;
+    private const uint MouseEventMove = 0x0001, MouseEventAbsolute = 0x8000;
+    [DllImport("user32.dll")]
+    private static extern int GetSystemMetrics(int index);
     [DllImport("user32.dll")]
     private static extern void mouse_event(uint flags, int x, int y, uint data, nuint extraInfo);
 
@@ -214,12 +224,16 @@ public class AppTest
         Click(ById("Candidate").Single(e => e.Name == solution));
         WaitFor(() => Field(position).Name == $"{position}: {solution}", "the field to be solved");
 
-        // The enlarged field is hidden when the mouse leaves it.
-        Click(Field(position == "5D" ? "5F" : "5D"));
-        WaitFor(() => ById("Candidate").Length == 9, "the candidates");
-        Log("open, leaving");
-        MoveTo(Button("Solve"));
-        WaitFor(() => ById("Candidate").Length == 0, "the candidates to be hidden");
+        // The enlarged field is hidden when the mouse leaves it, also when it is so fast that it is not seen on the way.
+        foreach (int steps in (int[])[10, 1])
+        {
+            Click(Field(position == "5D" ? "5F" : "5D"));
+            WaitFor(() => ById("Candidate").Length == 9, "the candidates");
+            Log($"open, leaving in {steps} steps");
+            MoveTo(Button("Solve"), steps);
+            WaitFor(() => ById("Candidate").Length == 0, "the candidates to be hidden");
+            Log("hidden");
+        }
     }
 
     /**
