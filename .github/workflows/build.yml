@@ -60,7 +60,7 @@ jobs:
           Add-Type -AssemblyName System.Drawing
           $codec = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
           $quality = [Drawing.Imaging.EncoderParameters]::new(1); $quality.Param[0] = [Drawing.Imaging.EncoderParameter]::new([Drawing.Imaging.Encoder]::Quality, [long]60)
-          foreach ($file in Get-ChildItem screenshots -Include '*dialog*', '*enlarged*', '*colored*', 'New - end*', 'Start*' -Recurse) {
+          foreach ($file in Get-ChildItem screenshots -Include '*(2A*leaving*', '*(1C*leaving*' -Recurse) {
             $image = [Drawing.Image]::FromFile($file.FullName); $stream = [IO.MemoryStream]::new(); $image.Save($stream, $codec, $quality)
             "IMAGE|$($file.BaseName)|$([Convert]::ToBase64String($stream.ToArray()))"
           }

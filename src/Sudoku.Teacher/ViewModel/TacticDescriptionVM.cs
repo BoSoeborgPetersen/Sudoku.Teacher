@@ -30,7 +30,7 @@ public partial class TacticDescriptionVM : ObservableObject
     public static string ReadDescription(int tacticNumber)
     {
         string path = Path.Combine(AppContext.BaseDirectory, "Media", $"Tactic{tacticNumber}.txt");
-        return File.Exists(path) ? File.ReadAllText(path) : "";
+        return File.Exists(path) ? File.ReadAllText(path).Trim() : "";
     }
 
     public void Close() => Show = false;

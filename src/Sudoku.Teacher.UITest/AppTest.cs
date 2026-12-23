@@ -211,7 +211,17 @@ public class AppTest
         // The enlarged field is hidden when the mouse leaves it.
         Click(Field(position == "5D" ? "5F" : "5D"));
         WaitFor(() => ById("Candidate").Length == 9, "the candidates");
+        Screenshot("before leaving");
+        Trace("opened");
         MoveTo(Button("Solve"));
+        Trace("left");
+        Thread.Sleep(1000);
+        Trace("waited");
+        Screenshot("after leaving");
+        mouse_event(MouseEventMove, 3, 3, 0, 0);
+        Thread.Sleep(1000);
+        Trace("moved again");
+        void Trace(string step) => TestContext.WriteLine($"TRACE {step}: mouse {Mouse.Position}, candidates {ById("Candidate").Length} at {ById("Candidate").FirstOrDefault()?.BoundingRectangle}, console {ConsoleTexts().FirstOrDefault()}");
         WaitFor(() => ById("Candidate").Length == 0, "the candidates to be hidden");
     }
 
