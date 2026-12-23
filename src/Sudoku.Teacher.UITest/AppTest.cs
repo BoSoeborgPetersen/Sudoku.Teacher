@@ -1,4 +1,5 @@
 using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Text;
 using FlaUI.Core;
 using FlaUI.Core.AutomationElements;
@@ -50,15 +51,21 @@ public class AppTest
     {
         if (app is null) return;
 
-        string folder = Environment.GetEnvironmentVariable("SUDOKU_TEACHER_SCREENSHOTS") ?? Path.GetTempPath();
-        Directory.CreateDirectory(folder);
-        Capture.Screen().ToFile(Path.Combine(folder, $"{string.Concat((TestContext.TestDisplayName ?? TestContext.TestName!).Split(Path.GetInvalidFileNameChars()))}.png"));
+        Screenshot("end");
 
         if (TestContext.CurrentTestOutcome != UnitTestOutcome.Passed) TestContext.WriteLine(Describe(window));
 
         if (!app.HasExited) app.Kill();
         app.Dispose();
         automation.Dispose();
+    }
+
+    private void Screenshot(string name)
+    {
+        string folder = Environment.GetEnvironmentVariable("SUDOKU_TEACHER_SCREENSHOTS") ?? Path.GetTempPath();
+        Directory.CreateDirectory(folder);
+        string test = string.Concat((TestContext.TestDisplayName ?? TestContext.TestName!).Split(Path.GetInvalidFileNameChars()));
+        Capture.Screen().ToFile(Path.Combine(folder, $"{test} - {name}.png"));
     }
 
     private static string Describe(AutomationElement root)
@@ -108,12 +115,23 @@ public class AppTest
 
     private static void Click(AutomationElement element)
     {
-        Rectangle bounds = element.BoundingRectangle;
-        Mouse.MoveTo(bounds.X + bounds.Width / 2, bounds.Y + bounds.Height / 2);
-        Wait.UntilInputIsProcessed();
+        MoveTo(element);
         Mouse.Click();
         Wait.UntilInputIsProcessed();
     }
+
+    private static void MoveTo(AutomationElement element)
+    {
+        Rectangle bounds = element.BoundingRectangle;
+        Mouse.MoveTo(bounds.X + bounds.Width / 2, bounds.Y + bounds.Height / 2);
+        // The above only moves the cursor, which the app is not told about on a computer without a mouse.
+        mouse_event(MouseEventMove, 1, 1, 0, 0);
+        Wait.UntilInputIsProcessed();
+    }
+
+    private const uint MouseEventMove = 1;
+    [DllImport("user32.dll")]
+    private static extern void mouse_event(uint flags, int x, int y, uint data, nuint extraInfo);
 
     /**
      * Tests that the whole window is shown.
@@ -141,6 +159,7 @@ public class AppTest
 
         Click("Apply tactic");
         WaitFor(() => ConsoleTexts().FirstOrDefault()?.EndsWith("was colored") == true, "the console");
+        Screenshot("colored");
 
         Click("Revert tactic");
         WaitFor(() => ConsoleTexts().FirstOrDefault()?.EndsWith("was uncolored") == true, "the console");
@@ -177,6 +196,7 @@ public class AppTest
         WaitFor(() => ById("Candidate").Length == 9, "the candidates");
         Rectangle candidates = ById("Candidate").Select(e => e.BoundingRectangle).Aggregate(Rectangle.Union);
         Assert.IsTrue(candidates.IntersectsWith(field), $"The enlarged field {candidates} is not at the field {field}.");
+        Screenshot("enlarged");
 
         string wrong = (int.Parse(solution) % 9 + 1).ToString();
         Click(ById("Candidate").Single(e => e.Name == wrong));
@@ -191,7 +211,7 @@ public class AppTest
         // The enlarged field is hidden when the mouse leaves it.
         Click(Field(position == "5D" ? "5F" : "5D"));
         WaitFor(() => ById("Candidate").Length == 9, "the candidates");
-        Mouse.MoveTo(Button("Solve").BoundingRectangle.Location);
+        MoveTo(Button("Solve"));
         WaitFor(() => ById("Candidate").Length == 0, "the candidates to be hidden");
     }
 
@@ -205,6 +225,7 @@ public class AppTest
         WaitFor(() => All(ControlType.Edit).Length == 81, "the fields to enter");
         AssertIsReachable(All(ControlType.Edit));
         AssertIsReachable(Button("SaveNew"), Button("CloseNew"));
+        Screenshot("dialog");
 
         Click("CloseNew");
         WaitFor(() => All(ControlType.Edit).Length == 0, "the dialog to be closed");
@@ -272,6 +293,7 @@ public class AppTest
         Rectangle image = All(ControlType.Image).Single().BoundingRectangle;
         Assert.IsTrue(image.Width > 50 && image.Height > 50, $"The image is not shown {image}.");
         AssertIsReachable(Button("CloseDescription"));
+        Screenshot("dialog");
 
         Click("CloseDescription");
         WaitFor(() => !HasText($"Beskrivelse af taktik {name}"), "the description to be closed");

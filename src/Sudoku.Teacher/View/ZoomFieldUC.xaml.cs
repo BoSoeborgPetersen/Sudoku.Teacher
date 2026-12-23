@@ -9,7 +9,6 @@ public sealed partial class ZoomFieldUC : UserControl
     public ZoomFieldUC()
     {
         InitializeComponent();
-        Loaded += (_, _) => XamlRoot.Content.AddHandler(PointerMovedEvent, new PointerEventHandler(Window_PointerMoved), true);
     }
 
     // The position of the field is relative to the window, but the popup is placed relative to this control.
@@ -17,16 +16,9 @@ public sealed partial class ZoomFieldUC : UserControl
     private double ToLocalY(double y) => y - Origin.Y;
     private Point Origin => IsLoaded ? TransformToVisual(null).TransformPoint(new Point(0, 0)) : new Point(0, 0);
 
-    // The event is also raised when the pointer moves between the candidates.
-    private void ZoomField_PointerExited(object sender, PointerRoutedEventArgs e) => HideIfOutside(e);
-
-    // The other event is not always enough, because its position can still be inside the field when the pointer moves fast.
-    private void Window_PointerMoved(object sender, PointerRoutedEventArgs e) => HideIfOutside(e);
-
-    private void HideIfOutside(PointerRoutedEventArgs e)
+    private void ZoomField_PointerExited(object sender, PointerRoutedEventArgs e)
     {
-        if (!VM.ShowCurrentField) return;
-
+        // The event is also raised when the pointer moves between the candidates.
         Point position = e.GetCurrentPoint(ZoomField).Position;
         bool isInside = position.X > 0 && position.X < ZoomField.ActualWidth && position.Y > 0 && position.Y < ZoomField.ActualHeight;
         if (!isInside) VM.FieldDeselected();
