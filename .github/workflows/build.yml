@@ -1,0 +1,62 @@
+name: Build and test
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: dotnet build src/Sudoku.Teacher.slnx -c Release -p:Platform=x64
+      - name: Test the engine
+        run: dotnet test src/Sudoku.Teacher.Core.Test -c Release
+      - name: Test the app
+        run: dotnet test src/Sudoku.Teacher.Test -c Release -p:Platform=x64
+
+  test-ui:
+    name: Test the user interface (${{ matrix.app }})
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [installed, not installed]
+    env:
+      SUDOKU_TEACHER_SCREENSHOTS: ${{ github.workspace }}/screenshots
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Build the app
+        if: matrix.app == 'not installed'
+        run: |
+          dotnet build src/Sudoku.Teacher -c Release -p:Platform=x64 -r win-x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true --self-contained -o app
+          "SUDOKU_TEACHER_APP=$PWD/app/Sudoku.Teacher.exe" >> $env:GITHUB_ENV
+      - name: Build and install the app
+        if: matrix.app == 'installed'
+        run: .github/install-app.ps1
+      # The other one is tested on the small screen that the computer has by default.
+      - name: Use a large screen
+        if: matrix.app == 'installed'
+        run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
+      - name: Test the user interface
+        run: dotnet test src/Sudoku.Teacher.UITest -c Release --logger "console;verbosity=normal"
+        timeout-minutes: 8
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: screenshots (${{ matrix.app }})
+          path: screenshots
+          if-no-files-found: ignore

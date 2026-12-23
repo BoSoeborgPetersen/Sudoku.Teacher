@@ -9,7 +9,5 @@ public record RemoveFieldsCandidate(Field[] Fields, int Candidate, params Colori
 public record RemoveFieldsCandidates(Field[] Fields, IEnumerable<int> Candidates, params Coloring[] Colorings) : Opportunity(Colorings);
 public record KeepFieldsCandidates(Field[] Fields, IEnumerable<int> Candidates, params Coloring[] Colorings) : Opportunity(Colorings);
 public record SolveField(Field Field, int Final, params Coloring[] Colorings) : Opportunity(Colorings);
-//public record NoOpportunity(params Coloring[] Colorings) : Opportunity(Colorings);
-//public record TacticResult(IEnumerable<Opportunity> Opportunities);
 public record RemoveCandidates(Candidate[] Candidates, params Coloring[] Colorings) : Opportunity(Colorings);
 public record Candidate(Field Field, int Value);

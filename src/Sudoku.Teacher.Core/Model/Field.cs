@@ -6,7 +6,7 @@ namespace Sudoku.Teacher.Model;
 public class Field // Change X, Y to derived with Position.
 {
     [JsonIgnore]
-    public GameBoard GameBoard { get; private set; }
+    public GameBoard GameBoard { get; private set; } = null!; // Not set for a field that is not on a GameBoard, e.g. when it is read from a file.
 
     public int X { get; set; }
     public int Y { get; set; }
@@ -20,8 +20,8 @@ public class Field // Change X, Y to derived with Position.
     public int Color { get; set; }
 
     // Unsolved.
-    public List<int> Candidates { get; set; }
-    public List<int> CandidateColors { get; set; }
+    public List<int> Candidates { get; set; } = [];
+    public List<int> CandidateColors { get; set; } = [];
 
     [JsonIgnore]
     public List<Block> Blocks => [GameBoard.Row(Y), GameBoard.Column(X), GameBoard.Box(X / 3, Y / 3)];
@@ -51,7 +51,6 @@ public class Field // Change X, Y to derived with Position.
     public void RemoveCandidate(int c) => Candidates.Remove(c);
     public void RemoveCandidates(List<int> candidates) => candidates.ForEach(c => Candidates.Remove(c));
     public void KeepCandidates(List<int> candidates) { for (int v = 1; v <= 9; v++) if (!candidates.Contains(v)) RemoveCandidate(v); }
-    //public void SetCandidateValue(int c, bool isTrue) { if (1 <= c && c <= 9) Candidates[v - 1] = isTrue ? c : 0; else throw new ArgumentException(); }
     public int CandidateColor(int v) => CandidateColors[v - 1];
     public void SetCandidateColor(int v, int c) => CandidateColors[v - 1] = HasCandidate(v) || c == 0 ? c : CandidateColors[v - 1];
     public void SetCandidatesColor(List<int> values, int c) => values.ForEach(v => SetCandidateColor(v, c));
@@ -71,11 +70,11 @@ public class Field // Change X, Y to derived with Position.
 
     public Field() { }
 
-    public Field(GameBoard gameBoard, int x, int y)
+    public Field(GameBoard? gameBoard, int x, int y)
     {
         Candidates = Enumerable.Range(1, 9).ToList();
         CandidateColors = Enumerable.Repeat(0, 9).ToList();
-        GameBoard = gameBoard;
+        GameBoard = gameBoard!;
         X = x;
         Y = y;
     }

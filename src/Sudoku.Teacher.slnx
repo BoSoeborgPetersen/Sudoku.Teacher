@@ -4,6 +4,8 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="Sudoku.Teacher.Core.Test/Sudoku.Teacher.Core.Test.csproj" />
+  <Project Path="Sudoku.Teacher.Core/Sudoku.Teacher.Core.csproj" />
   <Project Path="Sudoku.Teacher.Test/Sudoku.Teacher.Test.csproj">
     <Platform Solution="*|ARM64" Project="ARM64" />
     <Platform Solution="*|x64" Project="x64" />
@@ -15,4 +17,5 @@
     <Platform Solution="*|x86" Project="x86" />
     <Deploy />
   </Project>
+  <Project Path="Sudoku.Teacher.UITest/Sudoku.Teacher.UITest.csproj" />
 </Solution>

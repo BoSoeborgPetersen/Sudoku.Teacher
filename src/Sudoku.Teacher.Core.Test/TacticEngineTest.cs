@@ -1,5 +1,3 @@
-using Sudoku.Teacher.ViewModel;
-
 namespace Sudoku.Teacher.Test;
 
 /**
@@ -134,13 +132,7 @@ public class TacticEngineTest : TestMethods
     [TestMethod]
     public void GetLastGameBoard()
     {
-        MainVM mainVM = new();
-        mainVM.LoadStream(File.OpenRead("Data/Test13.2.before.sud"));
-        int tacticsUsed = 0;
-        foreach (int i in mainVM.SolvedTacticsCount())
-        {
-            tacticsUsed += i;
-        }
+        int tacticsUsed = CountSolution(LoadSudoku("Data/Test13.2.before.sud")).Sum();
 
         GameBoard gameBoard = LoadSudoku("Data/Test13.2.before.sud");
         GameBoard lastGameBoard = null;

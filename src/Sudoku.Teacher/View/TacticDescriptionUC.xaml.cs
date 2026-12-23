@@ -8,4 +8,11 @@ public sealed partial class TacticDescriptionUC : UserControl
     {
         InitializeComponent();
     }
+
+    // Limits the size of the dialog to the room for it, so the button can always be reached.
+    private void UserControl_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        DialogView.MaxWidth = e.NewSize.Width;
+        DialogView.MaxHeight = e.NewSize.Height;
+    }
 }
