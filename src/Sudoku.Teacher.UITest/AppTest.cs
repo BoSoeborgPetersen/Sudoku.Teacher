@@ -142,7 +142,6 @@ public class AppTest
         mouse_event(MouseEventMove | MouseEventAbsolute, (x * 65536 + screen.Width - 1) / screen.Width, (y * 65536 + screen.Height - 1) / screen.Height, 0, 0);
     }
 
-    private static void Log(string text) => File.AppendAllText(Path.Combine(Path.GetTempPath(), "zoom.log"), $"ZOOM {DateTime.Now:HH:mm:ss.fff} TEST {text}\n");
     private const uint MouseEventMove = 0x0001, MouseEventAbsolute = 0x8000;
     [DllImport("user32.dll")]
     private static extern int GetSystemMetrics(int index);
@@ -229,10 +228,8 @@ public class AppTest
         {
             Click(Field(position == "5D" ? "5F" : "5D"));
             WaitFor(() => ById("Candidate").Length == 9, "the candidates");
-            Log($"open, leaving in {steps} steps");
             MoveTo(Button("Solve"), steps);
             WaitFor(() => ById("Candidate").Length == 0, "the candidates to be hidden");
-            Log("hidden");
         }
     }
 
