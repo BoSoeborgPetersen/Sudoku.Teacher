@@ -129,10 +129,12 @@ public class AppTest
         foreach (int x in (int[])[1, -1, 1, -1])
         {
             mouse_event(MouseEventMove, x, 0, 0, 0);
-            Wait.UntilInputIsProcessed();
+            Log($"nudged {x} to {Mouse.Position}");
+            Thread.Sleep(50);
         }
     }
 
+    private static void Log(string text) => File.AppendAllText(Path.Combine(Path.GetTempPath(), "zoom.log"), $"ZOOM {DateTime.Now:HH:mm:ss.fff} TEST {text}\n");
     private const uint MouseEventMove = 1;
     [DllImport("user32.dll")]
     private static extern void mouse_event(uint flags, int x, int y, uint data, nuint extraInfo);
@@ -215,6 +217,7 @@ public class AppTest
         // The enlarged field is hidden when the mouse leaves it.
         Click(Field(position == "5D" ? "5F" : "5D"));
         WaitFor(() => ById("Candidate").Length == 9, "the candidates");
+        Log("open, leaving");
         MoveTo(Button("Solve"));
         WaitFor(() => ById("Candidate").Length == 0, "the candidates to be hidden");
     }

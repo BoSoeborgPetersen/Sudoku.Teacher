@@ -54,6 +54,8 @@ jobs:
       - name: Test the user interface
         run: dotnet test src/Sudoku.Teacher.UITest -c Release --logger "console;verbosity=normal"
         timeout-minutes: 8
+      - if: always()
+        run: Get-Content "$env:TEMP\zoom.log"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
