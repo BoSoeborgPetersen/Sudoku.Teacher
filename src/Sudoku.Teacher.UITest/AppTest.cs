@@ -240,12 +240,14 @@ public class AppTest
         WaitFor(() => ConsoleTexts().FirstOrDefault()?.StartsWith("The new Sudoku breaks the rules") == true, "the console");
 
         Click(All(ControlType.Edit)[1]);
-        Keyboard.Press(VirtualKeyShort.BACK);
+        Keyboard.Type("7");
+        Click(All(ControlType.Edit)[2]);
         Keyboard.Type("x");
         Click("SaveNew");
         WaitFor(() => All(ControlType.Edit).Length == 0, "the dialog to be closed");
         Assert.AreEqual("1A: 5", Field("1A").Name);
-        Assert.AreEqual("2A: 1, 2, 3, 4, 5, 6, 7, 8, 9", Field("2A").Name);
+        Assert.AreEqual("2A: 7", Field("2A").Name);
+        Assert.AreEqual("3A: 1, 2, 3, 4, 5, 6, 7, 8, 9", Field("3A").Name);
     }
 
     [TestMethod]

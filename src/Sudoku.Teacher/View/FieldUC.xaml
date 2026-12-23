@@ -11,7 +11,10 @@
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:CandidateVM">
                     <Border Background="{x:Bind Color}">
-                        <TextBlock Text="{x:Bind Value}" Foreground="DarkSlateGray" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <!-- The numbers are made smaller if there is not room for them. -->
+                        <Viewbox StretchDirection="DownOnly" Margin="1">
+                            <TextBlock Text="{x:Bind Value}" Foreground="DarkSlateGray" FontSize="18" FontWeight="Bold" TextLineBounds="Tight"/>
+                        </Viewbox>
                     </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>

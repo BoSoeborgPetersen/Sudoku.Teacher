@@ -47,16 +47,20 @@ jobs:
       - name: Build and install the app
         if: matrix.app == 'installed'
         run: .github/install-app.ps1
+      # The other one is tested on the small screen that the computer has by default.
+      - name: Use a large screen
+        if: matrix.app == 'installed'
+        run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
       - name: Test the user interface
         run: dotnet test src/Sudoku.Teacher.UITest -c Release --logger "console;verbosity=normal"
         timeout-minutes: 8
       - name: Show the screenshots in the log
-        if: always() && matrix.app == 'installed'
+        if: always()
         run: |
           Add-Type -AssemblyName System.Drawing
           $codec = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
           $quality = [Drawing.Imaging.EncoderParameters]::new(1); $quality.Param[0] = [Drawing.Imaging.EncoderParameter]::new([Drawing.Imaging.Encoder]::Quality, [long]60)
-          foreach ($file in Get-ChildItem screenshots -Include '*dialog*', '*enlarged*', '*colored*', 'Solve*', 'Start*' -Recurse) {
+          foreach ($file in Get-ChildItem screenshots -Include '*dialog*', '*enlarged*', '*colored*', 'New - end*', 'Start*' -Recurse) {
             $image = [Drawing.Image]::FromFile($file.FullName); $stream = [IO.MemoryStream]::new(); $image.Save($stream, $codec, $quality)
             "IMAGE|$($file.BaseName)|$([Convert]::ToBase64String($stream.ToArray()))"
           }

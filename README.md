@@ -42,4 +42,12 @@ The tests of the app itself require Windows:
 dotnet test src/Sudoku.Teacher.Test -p:Platform=x64
 ```
 
-Both are also run by GitHub Actions on every push.
+`Sudoku.Teacher.UITest` tests the running app with the mouse and keyboard, so leave them alone while it runs. It needs to know where the app is:
+
+```
+dotnet build src/Sudoku.Teacher -p:Platform=x64 -r win-x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true --self-contained -o app
+$env:SUDOKU_TEACHER_APP = "$PWD/app/Sudoku.Teacher.exe"
+dotnet test src/Sudoku.Teacher.UITest
+```
+
+All tests are also run by GitHub Actions on every push, where the user interface is tested both with and without installing the app. The screenshots taken by the tests are saved with each run.

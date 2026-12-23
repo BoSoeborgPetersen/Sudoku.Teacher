@@ -26,7 +26,7 @@
                         <ItemsControl.ItemTemplate>
                             <!-- The number is saved when it is typed, because the text box can lose focus after the button is clicked. -->
                             <DataTemplate x:DataType="vm:FieldVM">
-                                <TextBox Text="{x:Bind Final, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MaxLength="1" Background="LightGray" Foreground="Black" Margin="4" FontSize="30" FontWeight="Bold" TextAlignment="Center"/>
+                                <TextBox GotFocus="Field_GotFocus" Text="{x:Bind Final, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MaxLength="1" Background="LightGray" Foreground="Black" Margin="4" FontSize="30" FontWeight="Bold" TextAlignment="Center"/>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
