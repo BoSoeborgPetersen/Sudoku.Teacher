@@ -164,4 +164,22 @@ public class ConstraintGraphSearchEngineTest
         s = t.Solution;
         Assert.AreEqual(4, s[0, 0]);
     }
+
+    /**
+     * Tests, that the search quickly finds out that a sudoku has no solution, also when it does not break the rules.
+     */
+    [TestMethod]
+    [DataRow(".....5.8....6.1.43..........1.5........1.6...3.......553.....61........4.........")]
+    [DataRow("..9.287..8.6..4..5..3.....46.........2.71345.........23.....5..9..4..8.7..125.3..")]
+    public void TestNoSolution(string numbers)
+    {
+        GameBoard gameBoard = new();
+        for (int i = 0; i < 81; i++) if (numbers[i] != '.') gameBoard.Fields[i].SetSolved(numbers[i] - '0');
+
+        ConstraintGraphSearchEngine t = new(gameBoard, true, false, 1, 100000);
+
+        Assert.IsTrue(new ValidateEngine().ValidateGameBoard(gameBoard));
+        Assert.IsTrue(t.HasEndedCalculation);
+        Assert.AreEqual(0, t.SolutionsCount);
+    }
 }

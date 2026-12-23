@@ -158,14 +158,17 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     {
         FileOpenPicker picker = new(App.Window.AppWindow.Id) { SuggestedStartLocation = PickerLocationId.DocumentsLibrary, FileTypeFilter = { ".sud" } };
         PickFileResult file = await picker.PickSingleFileAsync();
-        if (file is null) return;
+        if (file is not null) LoadFile(file.Path);
+    }
 
+    public void LoadFile(string path)
+    {
         try
         {
-            using Stream stream = File.OpenRead(file.Path);
+            using Stream stream = File.OpenRead(path);
             LoadStream(stream);
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
         {
             Log($"The Sudoku file could not be opened: {e.Message}");
         }
@@ -193,11 +196,14 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         FileSavePicker picker = new(App.Window.AppWindow.Id) { SuggestedStartLocation = PickerLocationId.DocumentsLibrary, DefaultFileExtension = ".sud" };
         picker.FileTypeChoices.Add("Sudoku file", [".sud"]);
         PickFileResult file = await picker.PickSaveFileAsync();
-        if (file is null) return;
+        if (file is not null) SaveFile(file.Path);
+    }
 
+    public void SaveFile(string path)
+    {
         try
         {
-            using Stream stream = File.OpenWrite(file.Path);
+            using Stream stream = File.OpenWrite(path);
             SaveStream(stream);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)

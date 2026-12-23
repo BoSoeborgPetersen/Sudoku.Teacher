@@ -432,6 +432,46 @@ public class MainViewModelTest : TestMethods
     }
 
     /**
+     * Tests that the user is told about a file that can not be opened, instead of throwing an exception, and that the current Sudoku is kept.
+     */
+    [TestMethod]
+    [DataRow("not a sudoku")]
+    [DataRow("[]")]
+    [DataRow(null)]
+    public void LoadFile_Error(string content)
+    {
+        string path = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        if (content is not null) File.WriteAllText(path, content);
+        GameBoard gameBoard = mainVM.GameBoardVM.GameBoard;
+
+        mainVM.LoadFile(path);
+
+        File.Delete(path);
+        Assert.AreSame(gameBoard, mainVM.GameBoardVM.GameBoard);
+        Assert.StartsWith("The Sudoku file could not be opened", mainVM.ConsoleTexts[0].Text);
+    }
+
+    /**
+     * Tests that a Sudoku can be saved to a file and opened again, and that the user is told if it can not be saved.
+     */
+    [TestMethod]
+    public void SaveFile()
+    {
+        string path = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        GameBoard gameBoard = mainVM.GameBoardVM.GameBoard;
+
+        mainVM.SaveFile(path);
+        mainVM.Reset();
+        mainVM.LoadFile(path);
+        File.Delete(path);
+
+        GameBoardsAreEqual(gameBoard, mainVM.GameBoardVM.GameBoard);
+
+        mainVM.SaveFile(Path.Combine(path, "missing folder", "file.sud"));
+        Assert.StartsWith("The Sudoku file could not be saved", mainVM.ConsoleTexts[0].Text);
+    }
+
+    /**
      * Tests that a file with 81 fields is not accepted, when a field is missing and another is there twice, or has an illegal number.
      */
     [TestMethod]
