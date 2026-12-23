@@ -20,16 +20,16 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     public TacticDescriptionVM TacticDescriptionVM { get; } = new();
 
     [ObservableProperty]
-    private GameBoardVM gameBoardVM;
+    public partial GameBoardVM GameBoardVM { get; set; }
 
     [ObservableProperty]
-    private GameBoardVM newGameBoard;
+    public partial GameBoardVM NewGameBoard { get; set; }
 
     [ObservableProperty]
-    private bool showEnterNewGameBoard;
+    public partial bool ShowEnterNewGameBoard { get; set; }
 
     [ObservableProperty]
-    private int consoleIndex;
+    public partial int ConsoleIndex { get; set; }
 
     public ObservableCollection<StringVM> ConsoleTexts { get; } = [];
     public ZoomFieldVM ZoomField { get; } = new();
@@ -156,15 +156,13 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     [RelayCommand]
     private async Task Load()
     {
-        var picker = new FileOpenPicker() { SuggestedStartLocation = PickerLocationId.DocumentsLibrary, FileTypeFilter = { ".sud" } };
-        InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.Window));
-
-        StorageFile file = await picker.PickSingleFileAsync();
-        if (file == null) return;
+        FileOpenPicker picker = new(App.Window.AppWindow.Id) { SuggestedStartLocation = PickerLocationId.DocumentsLibrary, FileTypeFilter = { ".sud" } };
+        PickFileResult file = await picker.PickSingleFileAsync();
+        if (file is null) return;
 
         try
         {
-            await using Stream stream = await file.OpenStreamForReadAsync();
+            using Stream stream = File.OpenRead(file.Path);
             LoadStream(stream);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
@@ -192,16 +190,14 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     [RelayCommand]
     private async Task Save()
     {
-        FileSavePicker picker = new() { SuggestedStartLocation = PickerLocationId.DocumentsLibrary };
+        FileSavePicker picker = new(App.Window.AppWindow.Id) { SuggestedStartLocation = PickerLocationId.DocumentsLibrary, DefaultFileExtension = ".sud" };
         picker.FileTypeChoices.Add("Sudoku file", [".sud"]);
-        InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.Window));
-
-        StorageFile file = await picker.PickSaveFileAsync();
-        if (file == null) return;
+        PickFileResult file = await picker.PickSaveFileAsync();
+        if (file is null) return;
 
         try
         {
-            await using Stream stream = await file.OpenStreamForWriteAsync();
+            using Stream stream = File.OpenWrite(file.Path);
             SaveStream(stream);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)

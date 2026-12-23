@@ -10,8 +10,8 @@
         <ItemsControl ItemsSource="{x:Bind VM.Candidates, Mode=OneWay}" Visibility="{x:Bind VM.Unsolved, Mode=OneWay}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:CandidateVM">
-                    <Border Background="{x:Bind Color, Mode=OneWay}">
-                        <TextBlock Text="{x:Bind Value, Mode=OneWay}" Foreground="DarkSlateGray" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Border Background="{x:Bind Color}">
+                        <TextBlock Text="{x:Bind Value}" Foreground="DarkSlateGray" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>

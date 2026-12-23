@@ -1,1 +1,35 @@
 # Sudoku.Teacher
+
+A Windows app that solves Sudokus step by step, and explains the tactic used in each step.
+
+## Features
+
+- Applies 19 tactics, from the simplest to the most advanced, and first highlights what a tactic is based on before applying it.
+- Goes back step by step.
+- Opens and saves Sudokus as `.sud` files (see `src/Sudoku.Teacher/Data` for examples), or lets you enter your own.
+- Click a field to enlarge it, and click a candidate to solve the field with it.
+- Click the name of a tactic to read about it.
+
+## Technology
+
+- .NET 10 and C# 14
+- WinUI 3 (Windows App SDK 2)
+- MVVM Toolkit
+- MSTest 4
+
+## Build and run
+
+Requires Windows 10 version 1809 or later, and either:
+
+- Visual Studio 2026 with the *WinUI application development* workload: Open `src/Sudoku.Teacher.slnx`, choose the platform of your computer (e.g. x64) and run `Sudoku.Teacher`.
+- The .NET 10 SDK:
+
+```
+dotnet build src/Sudoku.Teacher.slnx -p:Platform=x64
+```
+
+## Test
+
+```
+dotnet test src/Sudoku.Teacher.Test -p:Platform=x64
+```

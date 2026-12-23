@@ -5,15 +5,15 @@ namespace Sudoku.Teacher.ViewModel;
 public partial class TacticDescriptionVM : ObservableObject
 {
     [ObservableProperty]
-    private bool show;
+    public partial bool Show { get; set; }
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Image))]
-    private int tacticNumber;
+    public partial int TacticNumber { get; set; }
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Name))]
-    private string tacticName;
+    public partial string TacticName { get; set; }
     [ObservableProperty]
-    private string description;
+    public partial string Description { get; set; }
 
     public string Name => $"Beskrivelse af taktik {TacticName}";
     public ImageSource Image => TacticNumber == 0 ? null : new BitmapImage(new Uri($"ms-appx:///Media/Tactic{TacticNumber}.png"));

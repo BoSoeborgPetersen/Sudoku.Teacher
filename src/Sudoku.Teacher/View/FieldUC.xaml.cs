@@ -4,7 +4,8 @@ namespace Sudoku.Teacher.View;
 
 public sealed partial class FieldUC : UserControl
 {
-    public FieldVM VM { get; set; }
+    // The bindings are updated, because the control can be reused for another field.
+    public FieldVM VM { get; set { field = value; Bindings.Update(); } }
 
     public FieldUC()
     {

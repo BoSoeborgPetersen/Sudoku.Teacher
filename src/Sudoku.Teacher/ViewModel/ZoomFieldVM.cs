@@ -5,17 +5,17 @@ namespace Sudoku.Teacher.ViewModel;
 public partial class ZoomFieldVM : ObservableRecipient, IRecipient<FieldSelected>
 {
     [ObservableProperty]
-    private bool showCurrentField;
+    public partial bool ShowCurrentField { get; set; }
     [ObservableProperty]
-    private FieldVM currentField;
+    public partial FieldVM CurrentField { get; set; }
     [ObservableProperty]
-    private double currentFieldX;
+    public partial double CurrentFieldX { get; set; }
     [ObservableProperty]
-    private double currentFieldY;
+    public partial double CurrentFieldY { get; set; }
     [ObservableProperty]
-    private double currentFieldWidth;
+    public partial double CurrentFieldWidth { get; set; }
     [ObservableProperty]
-    private double currentFieldHeight;
+    public partial double CurrentFieldHeight { get; set; }
 
     public ZoomFieldVM()
     {

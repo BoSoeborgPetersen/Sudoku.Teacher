@@ -18,10 +18,10 @@ public class RateDifficultyEngineTest
 
         int tacticCount = tacticEngine.NumberOfTactics;
 
-        Assert.AreEqual(tacticsDifficulty.Count, tacticCount);
+        Assert.AreEqual(tacticCount, tacticsDifficulty.Count);
 
         foreach (int difficulty in tacticsDifficulty)
-            Assert.AreNotEqual(difficulty, 0);
+            Assert.AreNotEqual(0, difficulty);
     }
 
     [TestMethod]
