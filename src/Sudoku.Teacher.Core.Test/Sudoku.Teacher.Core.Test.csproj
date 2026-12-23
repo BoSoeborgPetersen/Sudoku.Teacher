@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>Sudoku.Teacher.Test</RootNamespace>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<IsPackable>false</IsPackable>
+		<IsTestProject>true</IsTestProject>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Using Include="Sudoku.Teacher.Engine" />
+		<Using Include="Sudoku.Teacher.Engine.Tactics" />
+		<Using Include="Sudoku.Teacher.Model" />
+		<Using Include="Sudoku.Teacher.Model.Helpers" />
+		<Using Include="System.Diagnostics.CodeAnalysis" />
+		<Using Include="System.Text.Json" />
+		<Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="MSTest" Version="4.5.3" />
+		<PackageReference Include="coverlet.collector" Version="10.1.1">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Sudoku.Teacher.Core\Sudoku.Teacher.Core.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="Data\*.sud">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	</ItemGroup>
+
+</Project>

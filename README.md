@@ -30,6 +30,16 @@ dotnet build src/Sudoku.Teacher.slnx -p:Platform=x64
 
 ## Test
 
+The model and the engine that solves the Sudokus are in `Sudoku.Teacher.Core`, which does not depend on Windows, so its tests run everywhere:
+
+```
+dotnet test src/Sudoku.Teacher.Core.Test
+```
+
+The tests of the app itself require Windows:
+
 ```
 dotnet test src/Sudoku.Teacher.Test -p:Platform=x64
 ```
+
+Both are also run by GitHub Actions on every push.

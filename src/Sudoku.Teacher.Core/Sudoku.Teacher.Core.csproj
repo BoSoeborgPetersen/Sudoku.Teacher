@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- The model and the engine that solves Sudokus. It must not depend on Windows, so it can be tested and used everywhere. -->
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>Sudoku.Teacher</RootNamespace>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Using Include="Sudoku.Teacher.Engine" />
+		<Using Include="Sudoku.Teacher.Model" />
+		<Using Include="Sudoku.Teacher.Model.Helpers" />
+		<Using Include="System.Diagnostics.CodeAnalysis" />
+		<Using Include="System.Text.Json.Serialization" />
+	</ItemGroup>
+
+</Project>

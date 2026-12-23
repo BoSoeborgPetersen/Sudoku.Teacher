@@ -34,9 +34,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <None Update="Data\*.sud">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
+	  <Compile Include="..\Sudoku.Teacher.Core.Test\TestMethods.cs" Link="TestMethods.cs" />
+	  <None Include="..\Sudoku.Teacher.Core.Test\Data\*.sud" LinkBase="Data" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 
 </Project>
