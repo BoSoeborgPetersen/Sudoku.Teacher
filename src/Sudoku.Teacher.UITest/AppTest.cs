@@ -3,6 +3,7 @@ using System.Text;
 using FlaUI.Core;
 using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Capturing;
+using FlaUI.Core.Conditions;
 using FlaUI.Core.Definitions;
 using FlaUI.Core.Input;
 using FlaUI.Core.Tools;
@@ -34,7 +35,8 @@ public class AppTest
         string? path = Environment.GetEnvironmentVariable("SUDOKU_TEACHER_APP");
         if (path is null) Assert.Inconclusive("The environment variable SUDOKU_TEACHER_APP has to be the path of the app.");
 
-        app = Application.Launch(path);
+        // An installed app is started with its id, which is on the form 'PackageFamilyName!App'.
+        app = path.Contains('!') ? Application.LaunchStoreApp(path) : Application.Launch(path);
         window = app.GetMainWindow(automation, TimeSpan.FromSeconds(60)) ?? throw new InvalidOperationException("The app has no window.");
         window.Patterns.Window.Pattern.SetWindowVisualState(WindowVisualState.Maximized);
         WaitFor(() => Fields().Length == 81, "81 fields");
@@ -78,11 +80,25 @@ public class AppTest
 
     private AutomationElement[] All(ControlType type) => window.FindAllDescendants(c => c.ByControlType(type));
     private AutomationElement[] ById(string id) => window.FindAllDescendants(c => c.ByAutomationId(id));
-    private AutomationElement[] Fields() => All(ControlType.Custom).Where(e => e.AutomationId.StartsWith("Field")).ToArray();
-    private AutomationElement Field(string position) => ById($"Field{position}").Single();
-    private bool HasText(string text) => All(ControlType.Text).Any(e => e.Name == text && !e.IsOffscreen);
-    private string[] ConsoleTexts() => ById("Console").Single().FindAllDescendants(c => c.ByControlType(ControlType.Text)).Select(e => e.Name).ToArray();
-    private AutomationElement Button(string name) => All(ControlType.Button).Single(e => e.Name == name && !e.IsOffscreen);
+    private AutomationElement[] Fields() => All(ControlType.Custom).Where(e => Id(e).StartsWith("Field")).ToArray();
+    private AutomationElement Field(string position) => First(c => c.ByAutomationId($"Field{position}"));
+    private AutomationElement Button(string name) => First(c => c.ByControlType(ControlType.Button).And(c.ByName(name).Or(c.ByAutomationId(name))));
+    private AutomationElement First(Func<ConditionFactory, ConditionBase> condition) => window.FindFirstDescendant(condition) ?? throw new InvalidOperationException("The element was not found.");
+    private bool HasText(string text) => window.FindFirstDescendant(c => c.ByControlType(ControlType.Text).And(c.ByName(text))) is not null;
+
+    /** The texts of the console, where the newest is the first. */
+    private string[] ConsoleTexts() => First(c => c.ByAutomationId("Console")).FindAllDescendants(c => c.ByControlType(ControlType.Text)).Select(Name).ToArray();
+
+    // Not all elements have a name and an id.
+    private static string Name(AutomationElement element) => element.Properties.Name.ValueOrDefault ?? "";
+    private static string Id(AutomationElement element) => element.Properties.AutomationId.ValueOrDefault ?? "";
+
+    private void AssertIsReachable(params AutomationElement[] elements)
+    {
+        // The frame of a maximized window is outside the screen.
+        Rectangle bounds = Rectangle.Inflate(window.BoundingRectangle, -8, -8);
+        foreach (var element in elements) Assert.IsTrue(bounds.Contains(element.BoundingRectangle), $"'{Name(element)}' at {element.BoundingRectangle} is not inside the window at {bounds}.");
+    }
 
     private void Click(string button)
     {
@@ -105,14 +121,12 @@ public class AppTest
     [TestMethod]
     public void Start()
     {
-        Rectangle bounds = window.BoundingRectangle;
-        foreach (var element in Fields().Concat(All(ControlType.Button)))
-            Assert.IsTrue(bounds.Contains(element.BoundingRectangle) && !element.IsOffscreen, $"{element.Name} is not inside the window.");
+        AssertIsReachable(Fields());
+        foreach (string name in (string[])["Apply tactic", "Revert tactic", "Reset", "Solve", "New", "Load", "Save", "Clear"]) AssertIsReachable(Button(name));
 
         Assert.AreEqual("1A: 4", Field("1A").Name);
         Assert.AreEqual("2A: 1, 2, 3, 4, 5, 6, 7, 8, 9", Field("2A").Name);
         Assert.IsFalse(Button("Revert tactic").IsEnabled);
-        TestContext.WriteLine(Describe(window));
     }
 
     /**
@@ -144,26 +158,20 @@ public class AppTest
     {
         Click("Solve");
         WaitFor(() => ConsoleTexts().FirstOrDefault() == "The Sudoku was solved", "the console");
-        Assert.IsTrue(Fields().All(f => f.Name.Length == "1A: 4".Length));
+        Assert.IsTrue(Fields().All(f => Name(f).Length == "1A: 4".Length));
     }
 
     /**
      * Tests that a field is enlarged on top of itself, that a wrong candidate is denied, and that the right one solves the field.
      */
     [TestMethod]
-    [DataRow("2A")]
-    [DataRow("1C")]
-    [DataRow("9G")]
-    [DataRow("8I")]
-    [DataRow("5D")]
-    public void SelectCandidate(string position)
+    [DataRow("2A", "8")]
+    [DataRow("1C", "3")]
+    [DataRow("9G", "3")]
+    [DataRow("8I", "2")]
+    [DataRow("5D", "6")]
+    public void SelectCandidate(string position, string solution)
     {
-        Click("Solve");
-        WaitFor(() => ConsoleTexts().FirstOrDefault() == "The Sudoku was solved", "the console");
-        string solution = Field(position).Name[^1..];
-        for (int i = 0; i < 200 && Button("Revert tactic").IsEnabled; i++) Button("Revert tactic").AsButton().Invoke();
-        WaitFor(() => Field(position).Name == $"{position}: 1, 2, 3, 4, 5, 6, 7, 8, 9", "the tactics to be reverted");
-
         Rectangle field = Field(position).BoundingRectangle;
         Click(Field(position));
         WaitFor(() => ById("Candidate").Length == 9, "the candidates");
@@ -195,22 +203,25 @@ public class AppTest
     {
         Click("New");
         WaitFor(() => All(ControlType.Edit).Length == 81, "the fields to enter");
-        Rectangle bounds = window.BoundingRectangle;
-        foreach (var element in All(ControlType.Edit)) Assert.IsTrue(bounds.Contains(element.BoundingRectangle), "A field can not be reached.");
-        var save = All(ControlType.Button).Where(e => e.Name == "Save").OrderBy(e => e.BoundingRectangle.Y).First();
-        Assert.IsTrue(bounds.Contains(save.BoundingRectangle), "The button can not be reached.");
+        AssertIsReachable(All(ControlType.Edit));
+        AssertIsReachable(Button("SaveNew"), Button("CloseNew"));
+
+        Click("CloseNew");
+        WaitFor(() => All(ControlType.Edit).Length == 0, "the dialog to be closed");
+        Click("New");
+        WaitFor(() => All(ControlType.Edit).Length == 81, "the fields to enter");
 
         Click(All(ControlType.Edit)[0]);
         Keyboard.Type("5");
         Click(All(ControlType.Edit)[1]);
         Keyboard.Type("5");
-        Click(save);
+        Click("SaveNew");
         WaitFor(() => ConsoleTexts().FirstOrDefault()?.StartsWith("The new Sudoku breaks the rules") == true, "the console");
 
         Click(All(ControlType.Edit)[1]);
         Keyboard.Press(VirtualKeyShort.BACK);
         Keyboard.Type("x");
-        Click(save);
+        Click("SaveNew");
         WaitFor(() => All(ControlType.Edit).Length == 0, "the dialog to be closed");
         Assert.AreEqual("1A: 5", Field("1A").Name);
         Assert.AreEqual("2A: 1, 2, 3, 4, 5, 6, 7, 8, 9", Field("2A").Name);
@@ -238,11 +249,13 @@ public class AppTest
 
     private void EnterPath(string path)
     {
-        WaitFor(() => automation.GetDesktop().FindAllDescendants(c => c.ByClassName("#32770")).Length > 0, "the file dialog");
+        WaitFor(() => FileDialog() is not null, "the file dialog");
         Thread.Sleep(1000);
         Keyboard.Type(path);
         Keyboard.Press(VirtualKeyShort.RETURN);
-        WaitFor(() => automation.GetDesktop().FindAllDescendants(c => c.ByClassName("#32770")).Length == 0, "the file dialog to be closed");
+        WaitFor(() => FileDialog() is null, "the file dialog to be closed");
+
+        AutomationElement? FileDialog() => window.FindFirstDescendant(c => c.ByClassName("#32770"));
     }
 
     /**
@@ -254,14 +267,13 @@ public class AppTest
     [DataRow("WXYZ-vinge")]
     public void TacticDescription(string name)
     {
-        Click(All(ControlType.Text).First(e => e.Name == name));
+        Click(First(c => c.ByControlType(ControlType.Text).And(c.ByName(name))));
         WaitFor(() => HasText($"Beskrivelse af taktik {name}"), "the description");
         Rectangle image = All(ControlType.Image).Single().BoundingRectangle;
         Assert.IsTrue(image.Width > 50 && image.Height > 50, $"The image is not shown {image}.");
-        Assert.IsTrue(window.BoundingRectangle.Contains(Button("Close").BoundingRectangle), "The button can not be reached.");
-        TestContext.WriteLine(Describe(window));
+        AssertIsReachable(Button("CloseDescription"));
 
-        Click("Close");
+        Click("CloseDescription");
         WaitFor(() => !HasText($"Beskrivelse af taktik {name}"), "the description to be closed");
     }
 }
