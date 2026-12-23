@@ -17,4 +17,5 @@
     <Platform Solution="*|x86" Project="x86" />
     <Deploy />
   </Project>
+  <Project Path="Sudoku.Teacher.UITest/Sudoku.Teacher.UITest.csproj" />
 </Solution>

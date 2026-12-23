@@ -12,7 +12,7 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:CandidateVM">
                         <Border Background="White" Margin="1" PointerReleased="{x:Bind Select}">
-                            <TextBlock Text="{x:Bind Value}" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
+                            <TextBlock AutomationProperties.AutomationId="Candidate" Text="{x:Bind Value}" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
                         </Border>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

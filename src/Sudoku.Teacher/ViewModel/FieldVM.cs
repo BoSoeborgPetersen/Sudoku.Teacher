@@ -8,6 +8,8 @@ public class FieldVM(MainVM mainVM, Field field) : ObservableObject
     public Field Field { get; } = field;
     public int X => Field.X;
     public int Y => Field.Y;
+    public string Position => $"{Field.NumberX}{Field.LetterY}";
+    public string Description => $"{Position}: {(Field.Solved ? Field.Final : string.Join(", ", Field.Candidates))}";
     public SolidColorBrush Color => new(Field.Color switch
     {
         0 => Colors.White,
