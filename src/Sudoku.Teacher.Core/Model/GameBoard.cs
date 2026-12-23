@@ -34,13 +34,11 @@ public class GameBoard
     public bool Solved => Fields.All(x => x.Solved);
     public IEnumerable<Field> UnsolvedFields => Fields.Where(f => !f.Solved);
 
-    //public Block Block(Type t, int x) => t == typeof(Row) ? Row(x) : t == typeof(Column) ? Column(x) : t == typeof(Box) ? Box(x) : null;
     public Line Line(bool isRow, int i) => isRow ? Rows[i] : Columns[i];
     public Row Row(int y) => Rows[y];
     public Column Column(int x) => Columns[x];
     public Box Box(int i) => Boxes[i];
     public Box Box(int x, int y) => Boxes[x + y * 3];
-    //public Section Section(bool isHorizontal, int x, int y) => isHorizontal ? SectionH(x, y) : SectionV(x, y);
     public SectionH SectionH(int x, int y) => SectionsH[x + y * 3];
     public SectionV SectionV(int x, int y) => SectionsV[x + y * 9];
     public Field Field(int x, int y) => Fields[x + y * 9];
@@ -59,7 +57,6 @@ public class GameBoard
 
         // Set neightbors ('Before' and 'After') to the two other sections in the same box.
         SectionsV = SelectProduct(9, 3, (x, y) => new SectionV(this, x, y, SelectRange(3, y2 => Field(x, 3 * y + y2))));
-        //SectionsV.ForEach(v => v.Before = GetSectionV(Step3(v.X) + Mod3(v.X - 1), v.Y));
         SectionsV.ForEach(v => v.Before = SectionsV[Step3(v.Position) + Mod3(v.Position - 1)]);
         SectionsV.ForEach(v => v.After = SectionsV[Step3(v.Position) + Mod3(v.Position + 1)]);
 

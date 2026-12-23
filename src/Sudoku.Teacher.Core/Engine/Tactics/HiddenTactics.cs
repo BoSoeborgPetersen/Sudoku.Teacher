@@ -19,7 +19,7 @@ public static class HiddenTactics
     /// HiddenX. This tactic goes trough each block and with help from the BlockCount method, checks each set of X candidates with a maximum of X occurrences each,
     /// and if they are in the same X fields, then the other candidates in those fields are eliminated.
     /// </summary>
-    public static Opportunity HiddenX(this GameBoard gb, int size)
+    public static Opportunity? HiddenX(this GameBoard gb, int size)
     {
         foreach (Block b in gb.Blocks.Unsolved())
             foreach (var candidates in CandidateCountSets(b, size))
@@ -34,7 +34,7 @@ public static class HiddenTactics
     /// 3. Hidden Singles.
     /// For each block with a candidate that is only present in one field, the candidate is used to solve that field.
     /// </summary>
-    public static Opportunity HiddenSingles(this GameBoard gb)
+    public static Opportunity? HiddenSingles(this GameBoard gb)
     {
         foreach (Block b in gb.Blocks.Unsolved())
             foreach (int c in b.CandidatesWithCount(1))
@@ -48,19 +48,19 @@ public static class HiddenTactics
     /// For each block, checks each par of two candidates with exactly two occurrences each,
     /// and if they are in the same two fields, then the other candidates in those fields are eliminated.
     /// </summary>
-    public static Opportunity HiddenPairs(this GameBoard gb) => gb.HiddenX(2);
+    public static Opportunity? HiddenPairs(this GameBoard gb) => gb.HiddenX(2);
 
     /// <summary>
     /// 7. Hidden Triples.
     /// For each block, checks each set of three candidates with a maximum of three occurrences each,
     /// and if they are in the same three fields, then the other candidates in those fields are eliminated.
     /// </summary>
-    public static Opportunity HiddenTriples(this GameBoard gb) => gb.HiddenX(3);
+    public static Opportunity? HiddenTriples(this GameBoard gb) => gb.HiddenX(3);
 
     /// <summary>
     /// 9. Hidden Quads.
     /// For each block, checks each set of four candidates with a maximum of four occurrences each,
     /// and if they are in the same four fields, then the other candidates in those fields are eliminated.
     /// </summary>
-    public static Opportunity HiddenQuads(this GameBoard gb) => gb.HiddenX(4);
+    public static Opportunity? HiddenQuads(this GameBoard gb) => gb.HiddenX(4);
 }

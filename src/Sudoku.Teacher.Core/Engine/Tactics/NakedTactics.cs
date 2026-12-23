@@ -12,7 +12,7 @@ public static class NakedTactics
     /// This tactic goes trough each block and finds X fields with some of the same X candidates, and only them.
     /// Then the other fields of the block gets the X candidates eliminated.
     /// </summary>
-    public static Opportunity NakedX(this GameBoard gb, int size)
+    public static Opportunity? NakedX(this GameBoard gb, int size)
     {
         foreach (Block b in gb.Blocks.Unsolved())
             foreach (Field[] fields in b.Fields.Unsolved().WithMaxCandidateCount(size).Combinations(size).WithMaxSharedCandidatesCount(size))
@@ -28,7 +28,7 @@ public static class NakedTactics
     /// 2. NakedSingles.
     /// Solves each field with only one possible value (candidate).
     /// </summary>
-    public static Opportunity NakedSingles(this GameBoard gb) =>
+    public static Opportunity? NakedSingles(this GameBoard gb) =>
         gb.Fields.Unsolved().WithCandidateCount(1).Select(f =>
             new SolveField(f, f.Candidates[0], new FieldCandidateColoring(f, f.Candidates[0], 1))).FirstOrDefault();
 
@@ -37,19 +37,19 @@ public static class NakedTactics
     /// Goes through each block and finds two fields with the same two candidates, and only them.
     /// Then the other fields of the block gets the two candidates eliminated.
     /// </summary>
-    public static Opportunity NakedPairs(this GameBoard gb) => gb.NakedX(2);
+    public static Opportunity? NakedPairs(this GameBoard gb) => gb.NakedX(2);
 
     /// <summary>
     /// 6. Naked Triples.
     /// Goes through each block and finds three fields with some of the same three candidates, and only them.
     /// Then the other fields of the block gets the three candidates eliminated.
     /// </summary>
-    public static Opportunity NakedTriples(this GameBoard gb) => gb.NakedX(3);
+    public static Opportunity? NakedTriples(this GameBoard gb) => gb.NakedX(3);
 
     /// <summary>
     /// 8. Naked Quads.
     /// Goes through each block and finds four fields with some of the same four candidates, and only them.
     /// Then the other fields of the block gets the four candidates eliminated.
     /// </summary>
-    public static Opportunity NakedQuads(this GameBoard gb) => gb.NakedX(4);
+    public static Opportunity? NakedQuads(this GameBoard gb) => gb.NakedX(4);
 }

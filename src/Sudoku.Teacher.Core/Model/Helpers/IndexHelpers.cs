@@ -2,10 +2,6 @@
 
 public static class IndexHelpers
 {
-    //public Block Block(Type t, int x) => t == typeof(Row) ? Row(x) : t == typeof(Column) ? Column(x) : t == typeof(Box) ? Box(x) : null;
-    //public static Line Line(this List<Line> lines, bool isRow, int i) => isRow ? lines.Row(i) : lines.Column(i);
-    //public static Line Line(this List<Line> lines, bool isRow, int i) => isRow ? lines.Row(i) : lines.Column(i);
-
     public static Row Get(this List<Row> rows, int x) => rows[x];
     public static Column Get(this List<Column> columns, int y) => columns[y];
     public static Box Get(this List<Box> boxes, int x, int y) => boxes[x + y * 3];

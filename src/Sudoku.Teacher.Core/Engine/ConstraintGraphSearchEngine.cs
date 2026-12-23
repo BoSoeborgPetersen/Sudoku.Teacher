@@ -144,7 +144,7 @@ public class ConstraintGraphSearchEngine
             return false;
         }
 
-        List<(int X, int Y, int Candidate)> placements = NextPlacements();
+        List<(int X, int Y, int Candidate)>? placements = NextPlacements();
 
         // No unsolved fields left, so this is a solution.
         if (placements is null)
@@ -173,9 +173,9 @@ public class ConstraintGraphSearchEngine
     /// Looking at both is what keeps the search short for a sudoku without a solution.
     /// <returns>the placements (none if the state can not lead to a solution), or null if there are no unsolved fields.</returns>
     /// </summary>
-    private List<(int X, int Y, int Candidate)> NextPlacements()
+    private List<(int X, int Y, int Candidate)>? NextPlacements()
     {
-        List<(int, int, int)> next = null;
+        List<(int, int, int)>? next = null;
 
         for (int x = 0; x < 9; x++)
             for (int y = 0; y < 9; y++)

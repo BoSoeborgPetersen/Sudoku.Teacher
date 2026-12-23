@@ -19,7 +19,7 @@ public class TacticEngine
     public bool DidLastTacticColor { get; private set; }
     private int TacticCounter;
     public int TacticCount => TacticCounter;
-    public List<int> TacticsCount { get; private set; }
+    public List<int> TacticsCount { get; private set; } = Repeat(0, 19).ToList();
     public List<string> TacticsName { get; } = ["Oprydning", "Blottet enkel", "Skjult enkel", "Blottet par", "Skjult par", "Blottet tripling", "Skjult tripling", "Blottet firling", "Skjult firling", "Linje tager boks", "Boks tager linje", "X-vinge", "Sværdfisk", "Vandmand", "Simpel farvning", "Multi farvning", "XY-vinge", "XYZ-vinge", "WXYZ-vinge"];
     public int NumberOfTactics { get; } = 19;
 
@@ -31,7 +31,6 @@ public class TacticEngine
 
     public TacticEngine(ValidateEngine _validateEngine)
     {
-        ResetTacticsCount();
         validateEngine = _validateEngine;
     }
 
@@ -40,9 +39,9 @@ public class TacticEngine
     /// <summary>
     /// Goes back to the state before the last applied tactic (or manual change), and returns the GameBoard from then, or null if there is none.
     /// </summary>
-    public GameBoard LastGameBoard()
+    public GameBoard? LastGameBoard()
     {
-        if (!log.TryPop(out State state)) return null;
+        if (!log.TryPop(out State? state)) return null;
 
         TacticsCount = state.TacticsCount;
         TacticCounter = state.TacticCounter;
@@ -74,7 +73,7 @@ public class TacticEngine
     private static void ClearColors(GameBoard gameBoard) =>
         gameBoard.Fields.ForEach(f => { f.Color = 0; f.CandidateColors = Repeat(0, 9).ToList(); });
 
-    public Opportunity Calc(GameBoard board, int tacticNumber) =>
+    public Opportunity? Calc(GameBoard board, int tacticNumber) =>
         tacticNumber == 1 ? board.CleanUnits() :
         tacticNumber == 2 ? board.NakedSingles() :
         tacticNumber == 3 ? board.HiddenSingles() :
@@ -117,7 +116,7 @@ public class TacticEngine
         return opportunity;
     }
 
-    public Opportunity Execute(Opportunity opportunity)
+    public Opportunity? Execute(Opportunity? opportunity)
     {
         if (opportunity is RemoveSectionsCandidate rsc) rsc.Sections.ToList().ForEach(s => s.RemoveCandidate(rsc.Candidate));
         else if (opportunity is RemoveCandidates rcs) rcs.Candidates.ToList().ForEach(c => c.Field.RemoveCandidate(c.Value));

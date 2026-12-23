@@ -2,8 +2,8 @@
 
 public abstract record Area(GameBoard GameBoard, int Position, List<Field> Fields)
 {
-    public Area Before { get; set; }
-    public Area After { get; set; }
+    public Area Before { get; set; } = null!; // Set by the GameBoard.
+    public Area After { get; set; } = null!; // Set by the GameBoard.
     public Area[] Neighbors => [Before, After];
 
     public bool Solved => Fields.All(x => x.Solved);

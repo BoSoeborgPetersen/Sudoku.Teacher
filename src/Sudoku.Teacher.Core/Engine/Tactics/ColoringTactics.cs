@@ -48,7 +48,7 @@ public static class ColoringTactics
 
     private static int OppositeColor(int color) => color % 2 + 1;
 
-    private static Opportunity InconsistentChain(List<List<Field>> chains, int c, Dictionary<Field, int> colors)
+    private static Opportunity? InconsistentChain(List<List<Field>> chains, int c, Dictionary<Field, int> colors)
     {
         foreach (List<Field> c1 in chains)
             foreach (Field f1 in c1)
@@ -63,7 +63,7 @@ public static class ColoringTactics
         return null;
     }
 
-    private static Opportunity ChainExcludes(GameBoard gb, List<List<Field>> chains, int c, Dictionary<Field, int> colors)
+    private static Opportunity? ChainExcludes(GameBoard gb, List<List<Field>> chains, int c, Dictionary<Field, int> colors)
     {
         foreach (List<Field> c1 in chains)
             foreach (Field f1 in c1)
@@ -83,7 +83,7 @@ public static class ColoringTactics
     /// 15. Simple Coloring.
     /// This tactic gets the chains build, by the getChains method, and then haves them solved by the solveChains method.
     /// </summary>
-    public static Opportunity SimpleColoring(this GameBoard gb)
+    public static Opportunity? SimpleColoring(this GameBoard gb)
     {
         foreach (int c in Range(1, 9))
         {
@@ -96,7 +96,7 @@ public static class ColoringTactics
         return null;
     }
 
-    private static Opportunity InconsistentChains(GameBoard gb)
+    private static Opportunity? InconsistentChains(GameBoard gb)
     {
         foreach (int c in Range(1, 9))
         {
@@ -124,7 +124,7 @@ public static class ColoringTactics
         return null;
     }
 
-    private static Opportunity ChainsExclude(GameBoard gb)
+    private static Opportunity? ChainsExclude(GameBoard gb)
     {
         foreach (int c in Range(1, 9))
         {
@@ -166,7 +166,7 @@ public static class ColoringTactics
     /// then it fields all fields on the GameBoard sharing a block with both the fields and either colors or removes the candidate from these fields.
     /// Finally if the tactic is set to coloring the fields in the two chains and the ones found by rule 2 and the candidate in them gets colored.
     /// </summary>
-    public static Opportunity MultiColoring(this GameBoard gb)
+    public static Opportunity? MultiColoring(this GameBoard gb)
     {
         return InconsistentChains(gb) ?? ChainsExclude(gb);
     }

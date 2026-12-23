@@ -13,7 +13,7 @@ public static class WingTactics
     /// Also the first and second field must have a weak link, the first and third field must have a weak link and the second and third must not have a weak link.
     /// Then all fields having a weak link with field two and three, can have the candidate a removed.
     /// </summary>
-    public static Opportunity XY_Wing(this GameBoard gb)
+    public static Opportunity? XY_Wing(this GameBoard gb)
     {
         foreach (Field f1 in gb.Fields.Unsolved().Where(x => x.CandidateCount == 2))
             foreach (Field f2 in gb.Fields.Unsolved().Except(f1).WithCandidateCount(2).Where(x => x.HasCandidateCount(f1.Candidates, 1) && f1.SameBlock(x)))
@@ -33,7 +33,7 @@ public static class WingTactics
     /// Also the first and second field must have a weak link, the first and third field must have a weak link and the second and third must not have a weak link.
     /// Then all fields having a weak link with field one, two and three, can have the candidate a removed.
     /// </summary>
-    public static Opportunity XYZ_Wing(this GameBoard gb)
+    public static Opportunity? XYZ_Wing(this GameBoard gb)
     {
         foreach (Field f1 in gb.Fields.Unsolved().WithCandidateCount(3))
             foreach (Field f2 in gb.Fields.Unsolved().Except(f1).WithCandidateCount(2).Where(x => x.HasCandidateCount(f1.Candidates, 2) && f1.SameBlock(x)))
@@ -53,7 +53,7 @@ public static class WingTactics
     /// Also the first and second, the first and third, the first and fourth, and the second and third fields must have a weak link, while the second and fourth and the third and fourth fields must not have a weak link.
     /// Then all fields having a weak link with field one, two, three and four, can have the candidate a removed.
     /// </summary>
-    public static Opportunity WXYZ_Wing(this GameBoard gb)
+    public static Opportunity? WXYZ_Wing(this GameBoard gb)
     {
         foreach (Field f1 in gb.Fields.Unsolved().WithCandidateCount(4))
             foreach (Field f2 in gb.Fields.Unsolved().Except(f1).WithCandidateCount(2).Where(x => x.HasCandidateCount(f1.Candidates, 2) && f1.SameBlock(x)))
