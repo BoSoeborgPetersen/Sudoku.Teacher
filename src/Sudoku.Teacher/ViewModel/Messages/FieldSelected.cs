@@ -1,3 +1,8 @@
-﻿namespace Sudoku.Teacher.ViewModel.Messages;
+using Windows.Foundation;
 
-public class FieldSelected(FieldVM field, int Width, int Height) : ValueChangedMessage<(FieldVM, int, int)>((field, Width, Height)) { }
+namespace Sudoku.Teacher.ViewModel.Messages;
+
+/// <summary>
+/// The user has selected a field, with the given position and size in the window.
+/// </summary>
+public class FieldSelected(FieldVM field, Rect bounds) : ValueChangedMessage<(FieldVM Field, Rect Bounds)>((field, bounds)) { }

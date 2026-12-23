@@ -2,10 +2,11 @@ namespace Sudoku.Teacher.View;
 
 public sealed partial class MainWindow : Window
 {
-    public MainVM VM { get; set; }
+    public MainVM VM { get; }
 
-    public MainWindow()
+    public MainWindow(MainVM vm)
     {
+        VM = vm;
         InitializeComponent();
     }
 }

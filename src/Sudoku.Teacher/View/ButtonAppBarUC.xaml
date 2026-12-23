@@ -7,8 +7,8 @@
         <Button Click="{x:Bind VM.Reset}" Content="Reset"/>
         <Button Click="{x:Bind VM.Solve}" Content="Solve"/>
         <Button Click="{x:Bind VM.New}" Content="New"/>
-        <Button Click="{x:Bind VM.Load}" Content="Load"/>
-        <Button Click="{x:Bind VM.Save}" Content="Save"/>
-        <TextBlock Text="{x:Bind VM.CurrentTacticName, Mode=OneWay}"/>
+        <Button Command="{x:Bind VM.LoadCommand}" Content="Load"/>
+        <Button Command="{x:Bind VM.SaveCommand}" Content="Save"/>
+        <TextBlock Text="{x:Bind VM.CurrentTacticName, Mode=OneWay}" VerticalAlignment="Center"/>
     </StackPanel>
 </UserControl>

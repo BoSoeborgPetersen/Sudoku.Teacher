@@ -15,7 +15,7 @@ public static class ClaimTactics
     public static Opportunity LineClaimsBox(this GameBoard gb)
     {
         foreach (Line l1 in gb.Lines.Unsolved())
-            foreach (int c1 in Range(0, 9).Where(c => !l1.HasFinal(c)))
+            foreach (int c1 in Range(1, 9).Where(c => !l1.HasFinal(c)))
                 foreach (Section s1 in l1.Sections.WithCandidate(c1).Where(s => l1.Sections.Except(s).All(s2 => !s2.HasCandidate(c1))))
                     if (s1.Neighbors.Cast<Section>().ToArray() is Section[] neightbors && neightbors.Any(n => n.HasCandidate(c1)))
                         return new RemoveSectionsCandidate(neightbors, c1,
@@ -32,7 +32,7 @@ public static class ClaimTactics
     public static Opportunity BoxClaimsLine(this GameBoard gb)
     {
         foreach (Box b1 in gb.Boxes.Unsolved())
-            foreach (int c1 in Range(0, 9).Where(c => !b1.HasFinal(c)))
+            foreach (int c1 in Range(1, 9).Where(c => !b1.HasFinal(c)))
                 foreach (Section s1 in b1.Sections.WithCandidate(c1).Where(s => Areas(s.Before, s.After).All(s2 => !s2.HasCandidate(c1))))
                     if (s1.Line.Sections.Except(s1) is IEnumerable<Section> sections && sections.Any(s2 => s2.HasCandidate(c1)))
                         return new RemoveSectionsCandidate(sections.ToArray(), c1,

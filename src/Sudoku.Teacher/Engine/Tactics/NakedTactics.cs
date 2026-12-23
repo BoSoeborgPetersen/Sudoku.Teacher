@@ -15,7 +15,7 @@ public static class NakedTactics
     public static Opportunity NakedX(this GameBoard gb, int size)
     {
         foreach (Block b in gb.Blocks.Unsolved())
-            foreach (Field[] fields in b.Fields.Unsolved().WithMaxCandidateCount(size).CartesianProductOfLength(size).WithMaxSharedCandidatesCount(size))
+            foreach (Field[] fields in b.Fields.Unsolved().WithMaxCandidateCount(size).Combinations(size).WithMaxSharedCandidatesCount(size))
                 if (b.Fields.Unsolved().Except2(fields).WithAnyCandidates(SharedCandidates(fields)).ToArray() is var fields2 && fields2.Any())
                     return new RemoveFieldsCandidates(fields2, SharedCandidates(fields),
                         new BlockColoring(b, 1),

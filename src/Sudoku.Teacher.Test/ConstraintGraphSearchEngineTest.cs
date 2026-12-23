@@ -92,13 +92,11 @@ public class ConstraintGraphSearchEngineTest
     public void TestCFindMultipleSolutions()
     {
         ConstraintGraphSearchEngine t;
-        //positive search for one, find one solution
         sudoku[0, 0].Final = 0;
-        sudoku[3, 6].Final = 0;//sudokuen har nu 19 l�sninger!
+        sudoku[3, 6].Final = 0;//sudokuen har nu 19 løsninger!
         t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
-        //find 10 l�sninger.
+        //find 10 løsninger.
         Assert.AreEqual(10, t.SolutionsCount);
-        //System.out.println(t.SolutionsCount);
     }
 
     /**
@@ -165,5 +163,23 @@ public class ConstraintGraphSearchEngineTest
         t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
         s = t.Solution;
         Assert.AreEqual(4, s[0, 0]);
+    }
+
+    /**
+     * Tests, that the search quickly finds out that a sudoku has no solution, also when it does not break the rules.
+     */
+    [TestMethod]
+    [DataRow(".....5.8....6.1.43..........1.5........1.6...3.......553.....61........4.........")]
+    [DataRow("..9.287..8.6..4..5..3.....46.........2.71345.........23.....5..9..4..8.7..125.3..")]
+    public void TestNoSolution(string numbers)
+    {
+        GameBoard gameBoard = new();
+        for (int i = 0; i < 81; i++) if (numbers[i] != '.') gameBoard.Fields[i].SetSolved(numbers[i] - '0');
+
+        ConstraintGraphSearchEngine t = new(gameBoard, true, false, 1, 100000);
+
+        Assert.IsTrue(new ValidateEngine().ValidateGameBoard(gameBoard));
+        Assert.IsTrue(t.HasEndedCalculation);
+        Assert.AreEqual(0, t.SolutionsCount);
     }
 }

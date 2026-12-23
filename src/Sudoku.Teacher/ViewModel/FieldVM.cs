@@ -1,35 +1,34 @@
-﻿namespace Sudoku.Teacher.ViewModel;
+using Windows.Foundation;
 
-public partial class FieldVM(MainVM mainVM, Field field) : ObservableObject
+namespace Sudoku.Teacher.ViewModel;
+
+public class FieldVM(MainVM mainVM, Field field) : ObservableObject
 {
-    public MainVM MainVM { get; set; } = mainVM;
+    public MainVM MainVM { get; } = mainVM;
+    public Field Field { get; } = field;
     public int X => Field.X;
     public int Y => Field.Y;
-    private double width;
-    //public double Width(double d) => width = d;
-    //public double Width { set { width = value; } }
-    //public double Width { get; set; }
-    private double height;
-    //public double Height(double h) => height = h;
-    //public double Height { set { height = value; } }
-    //public double Height { get; set; }
-    public void SizeChanged(object _, SizeChangedEventArgs args) { width = args.NewSize.Width; height = args.NewSize.Height; }
-    public Field Field { get; set; } = field;
-    //public List<Field> Fields => Box.Fields;
-    public SolidColorBrush Color => new(Field.Color == 0 ? Colors.White : Field.Color == 1 ? Colors.DarkOrange : Field.Color == 2 ? Colors.DarkGreen : Field.Color == 3 ? Colors.DarkBlue : Field.Color == 4 ? Colors.Beige : Colors.Black);
-    //public string Final => Field.Final == 0 ? "" : Field.Final.ToString();
-    public string Final { get { return Field.Final == 0 ? "" : Field.Final.ToString(); } set { Field.Final = int.TryParse(value, out var variable) ? variable : 0; } }
+    public SolidColorBrush Color => new(Field.Color switch
+    {
+        0 => Colors.White,
+        1 => Colors.DarkOrange,
+        2 => Colors.DarkGreen,
+        3 => Colors.DarkBlue,
+        4 => Colors.Beige,
+        _ => Colors.Black
+    });
+    public string Final
+    {
+        get => Field.Solved ? Field.Final.ToString() : "";
+        set
+        {
+            Field.Final = int.TryParse(value, out var number) && number is >= 1 and <= 9 ? number : 0;
+            // Also removes text that is not a number between 1 and 9 from the view.
+            OnPropertyChanged();
+        }
+    }
     public bool Unsolved => !Field.Solved;
-    //public List<int> Candidates => Field.Candidates;
-    //public List<int> Candidates => Enumerable.Range(1, 9).Select(i => Field.HasCandidate(i) ? i : 0).ToList();
-    public List<bool> HasCandidates => Enumerable.Range(1, 9).Select(i => Field.HasCandidate(i)).ToList();
-    //public List<CandidateVM> Candidates => Enumerable.Range(1, 9).Select(i => new CandidateVM(Field.HasCandidate(i) ? i.ToString() : "")).ToList();
-    public List<CandidateVM> Candidates => Enumerable.Range(1, 9).Select(i => Field.HasCandidate(i) ? i.ToString() : "").Zip(CandidateColors, (n, c) => new CandidateVM(n, c)).ToList();
-    public List<int> CandidateColors => Field.CandidateColors;
-    //public void RemoveCandidate(int v) { if (1 <= v && v <= 9) { Candidates[v - 1] = 0; OnPropertyChanged(nameof(Candidates)); } else throw new ArgumentException(); }
-    public void SetSolved(int v) => Field.SetSolved(v);
-    //public void Selected() => MainVM.FieldSelected(this, 0, 0, 0, 0);
-    public void Selected() => WeakReferenceMessenger.Default.Send(new FieldSelected(this, (int)width, (int)height));
+    public List<CandidateVM> Candidates => Enumerable.Range(1, 9).Select(n => new CandidateVM(Field, n)).ToList();
 
-    public void NPC() => OnPropertyChanged(nameof(Final));
+    public void Select(Rect bounds) => WeakReferenceMessenger.Default.Send(new FieldSelected(this, bounds));
 }

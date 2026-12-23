@@ -1,4 +1,5 @@
 using Sudoku.Teacher.ViewModel;
+using Sudoku.Teacher.ViewModel.Messages;
 
 namespace Sudoku.Teacher.Test;
 
@@ -42,7 +43,7 @@ public class MainViewModelTest : TestMethods
         for (int i = 0; i < data.GetLength(0); i++)
             gameBoard.Rows[data[i, 0]].Fields[data[i, 1]].SetSolved(data[i, 2]);
 
-        mainVM.LoadStream(File.OpenRead("Data/LoadTest1.sud"));
+        Load("Data/LoadTest1.sud");
 
         for (int y = 0; y < 9; y++)
             for (int x = 0; x < 9; x++)
@@ -63,10 +64,14 @@ public class MainViewModelTest : TestMethods
         for (int i = 0; i < data.GetLength(0); i++)
             gameBoard.Rows[data[i, 0]].Fields[data[i, 1]].SetSolved(data[i, 2]);
 
+        mainVM.Reset();
         foreach (Field field in gameBoard.Fields)
-            mainVM.RequestChange(field);
+            Assert.IsTrue(mainVM.RequestChange(field));
 
-        mainVM.SaveStream(File.OpenWrite("Data/temp.sud"));
+        using (Stream stream = File.OpenWrite("Data/temp.sud")) mainVM.SaveStream(stream);
+
+        mainVM = new MainVM();
+        Load("Data/temp.sud");
 
         for (int y = 0; y < 9; y++)
             for (int x = 0; x < 9; x++)
@@ -81,7 +86,7 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void ValidateSudoku1()
     {
-        mainVM.LoadStream(File.OpenRead("Data/ValidateFinishedTest1.sud"));
+        Load("Data/ValidateFinishedTest1.sud");
 
         Assert.IsTrue(mainVM.ValidateSudoku());
     }
@@ -94,9 +99,9 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void ValidateSudoku2()
     {
-        mainVM.LoadStream(File.OpenRead("Data/ValidateFinishedTest2.sud"));
+        Load("Data/ValidateFinishedTest2.sud");
 
-        Assert.IsTrue(mainVM.ValidateSudoku());
+        Assert.IsFalse(mainVM.ValidateSudoku());
     }
 
     /**
@@ -107,7 +112,7 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void ValidateSudoku3()
     {
-        mainVM.LoadStream(File.OpenRead("Data/ValidateFinishedTest3.sud"));
+        Load("Data/ValidateFinishedTest3.sud");
 
         Assert.IsTrue(mainVM.ValidateSudoku());
     }
@@ -120,9 +125,9 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void ValidateSudoku4()
     {
-        mainVM.LoadStream(File.OpenRead("Data/ValidateFinishedTest4.sud"));
+        Load("Data/ValidateFinishedTest4.sud");
 
-        Assert.IsTrue(mainVM.ValidateSudoku());
+        Assert.IsFalse(mainVM.ValidateSudoku());
     }
 
     /**
@@ -139,6 +144,7 @@ public class MainViewModelTest : TestMethods
         for (int i = 0; i < data.GetLength(0); i++)
             gameBoard.Rows[data[i, 0]].Fields[data[i, 1]].SetSolved(data[i, 2]);
 
+        mainVM.Reset();
         foreach (Field field in gameBoard.Fields)
             Assert.IsTrue(mainVM.RequestChange(field));
 
@@ -154,7 +160,7 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void ApplyTactic()
     {
-        mainVM.LoadStream(File.OpenRead("Data/Test14.2.before.sud"));
+        Load("Data/Test14.2.before.sud");
 
         ValidateEngine validateEngine = new();
         TacticEngine tacticEngine = new(validateEngine);
@@ -176,7 +182,7 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void RevertTactic()
     {
-        mainVM.LoadStream(File.OpenRead("Data/Test14.2.before.sud"));
+        Load("Data/Test14.2.before.sud");
 
         ValidateEngine validateEngine = new();
         TacticEngine tacticEngine = new(validateEngine);
@@ -203,27 +209,27 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void IsGameBoardFinished()
     {
-        mainVM.LoadStream(File.OpenRead("Data/IsFinishedTest1.sud"));
+        Load("Data/IsFinishedTest1.sud");
 
         Assert.IsTrue(mainVM.IsGameBoardFinished());
 
-        mainVM.LoadStream(File.OpenRead("Data/IsFinishedTest2.sud"));
+        Load("Data/IsFinishedTest2.sud");
 
         Assert.IsFalse(mainVM.IsGameBoardFinished());
 
-        mainVM.LoadStream(File.OpenRead("Data/IsFinishedTest3.sud"));
+        Load("Data/IsFinishedTest3.sud");
 
         Assert.IsTrue(mainVM.IsGameBoardFinished());
 
-        mainVM.LoadStream(File.OpenRead("Data/IsFinishedTest4.sud"));
+        Load("Data/IsFinishedTest4.sud");
 
         Assert.IsFalse(mainVM.IsGameBoardFinished());
 
-        mainVM.LoadStream(File.OpenRead("Data/IsFinishedTest5.sud"));
+        Load("Data/IsFinishedTest5.sud");
 
         Assert.IsFalse(mainVM.IsGameBoardFinished());
 
-        mainVM.LoadStream(File.OpenRead("Data/IsFinishedTest6.sud"));
+        Load("Data/IsFinishedTest6.sud");
 
         Assert.IsFalse(mainVM.IsGameBoardFinished());
     }
@@ -234,7 +240,7 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void SolveGameBoard()
     {
-        mainVM.LoadStream(File.OpenRead("Data/Test11.2.before.sud"));
+        Load("Data/Test11.2.before.sud");
         Assert.IsTrue(mainVM.Solve());
 
         Assert.IsTrue(mainVM.IsGameBoardFinished());
@@ -261,7 +267,7 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void GetTacticCount_GetCurrentTacticName()
     {
-        mainVM.LoadStream(File.OpenRead("Data/Test7.2.before.sud"));
+        Load("Data/Test7.2.before.sud");
 
         ValidateEngine validateEngine = new();
         TacticEngine tacticEngine = new(validateEngine);
@@ -269,8 +275,8 @@ public class MainViewModelTest : TestMethods
 
         while (!mainVM.IsGameBoardFinished())
         {
-            Assert.AreEqual(tacticEngine.TacticCount, mainVM.TacticCount);
-            Assert.AreEqual(tacticEngine.TacticName(tacticEngine.TacticCount), mainVM.CurrentTacticName);
+            Assert.AreEqual(tacticEngine.LastTacticNumber, mainVM.TacticCount);
+            Assert.AreEqual(tacticEngine.CurrentTacticName, mainVM.CurrentTacticName);
             mainVM.ApplyTactic();
             tacticEngine.ApplyTactic(gameBoard);
         }
@@ -283,7 +289,7 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void GetSolvedTacticsCount()
     {
-        mainVM.LoadStream(File.OpenRead("Data/Test4.2.before.sud"));
+        Load("Data/Test4.2.before.sud");
 
         var testCount = mainVM.SolvedTacticsCount();
 
@@ -301,7 +307,7 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void GetTacticsCount()
     {
-        mainVM.LoadStream(File.OpenRead("Data/Test6.2.before.sud"));
+        Load("Data/Test6.2.before.sud");
 
         while (mainVM.ApplyTactic()) { }
 
@@ -335,15 +341,12 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void GetDifficultyRating()
     {
-        mainVM.LoadStream(File.OpenRead("Data/Test13.2.before.sud"));
+        Load("Data/Test13.2.before.sud");
 
         var tacticsCount = mainVM.SolvedTacticsCount();
 
         var tacticsRating = mainVM.TacticsDifficulty();
 
-        //int rating = 0;
-        //for (int i = 0; i < tacticsCount.Count; i++)
-        //    rating += tacticsCount[i] * tacticsRating[i];
         int rating = Enumerable.Range(0, tacticsCount.Count).Sum(i => tacticsCount[i] * tacticsRating[i]);
 
         Assert.AreEqual(rating, mainVM.DifficultyRating());
@@ -359,6 +362,7 @@ public class MainViewModelTest : TestMethods
         GameBoard gameBoard = new();
         var emptyArray = Enumerable.Repeat(0, 19).ToArray();
 
+        mainVM.Reset();
         for (int y = 0; y < 9; y++)
             for (int x = 0; x < 9; x++)
                 FieldsAreEqual(mainVM.Field(x, y), gameBoard.Field(x, y));
@@ -366,13 +370,13 @@ public class MainViewModelTest : TestMethods
         Assert.AreEqual(0, mainVM.TacticCount);
         Assert.IsFalse(mainVM.RevertTactic());
 
-        mainVM.LoadStream(File.OpenRead("Data/Test5.2.before.sud"));
+        Load("Data/Test5.2.before.sud");
         Assert.IsTrue(mainVM.Solve());
 
         for (int y = 0; y < 9; y++)
             for (int x = 0; x < 9; x++)
                 FieldsAreNotEqual(mainVM.Field(x, y), gameBoard.Field(x, y));
-        CollectionAssert.AreEqual(mainVM.TacticsCount, emptyArray);
+        CollectionAssert.AreNotEqual(mainVM.TacticsCount, emptyArray);
         Assert.IsFalse(mainVM.TacticCount == 0);
         Assert.IsTrue(mainVM.RevertTactic());
 
@@ -384,5 +388,217 @@ public class MainViewModelTest : TestMethods
         CollectionAssert.AreEqual(mainVM.TacticsCount, emptyArray);
         Assert.AreEqual(0, mainVM.TacticCount);
         Assert.IsFalse(mainVM.RevertTactic());
+    }
+
+    /**
+     * Tests that saving to a file removes the old content of the file, also when the old content is longer than the new.
+     */
+    [TestMethod]
+    public void Save_ReplacesTheOldContent()
+    {
+        using MemoryStream stream = new();
+        stream.Write(new byte[100000]);
+        stream.Position = 0;
+
+        mainVM.SaveStream(stream);
+
+        stream.Position = 0;
+        mainVM.LoadStream(stream);
+        Assert.IsTrue(mainVM.Solve());
+    }
+
+    /**
+     * Tests that the current Sudoku is kept, when a file without a valid Sudoku is loaded.
+     */
+    [TestMethod]
+    [DataRow("")]
+    [DataRow("not a sudoku")]
+    [DataRow("null")]
+    [DataRow("[]")]
+    [DataRow("[null]")]
+    public void Load_InvalidFileKeepsTheSudoku(string content)
+    {
+        GameBoard gameBoard = mainVM.GameBoardVM.GameBoard;
+
+        using MemoryStream stream = new(System.Text.Encoding.UTF8.GetBytes(content));
+        try
+        {
+            mainVM.LoadStream(stream);
+            Assert.Fail("The file should not be accepted.");
+        }
+        catch (Exception e) when (e is JsonException or InvalidDataException) { }
+
+        Assert.AreSame(gameBoard, mainVM.GameBoardVM.GameBoard);
+    }
+
+    /**
+     * Tests that the user is told about a file that can not be opened, instead of throwing an exception, and that the current Sudoku is kept.
+     */
+    [TestMethod]
+    [DataRow("not a sudoku")]
+    [DataRow("[]")]
+    [DataRow(null)]
+    public void LoadFile_Error(string content)
+    {
+        string path = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        if (content is not null) File.WriteAllText(path, content);
+        GameBoard gameBoard = mainVM.GameBoardVM.GameBoard;
+
+        mainVM.LoadFile(path);
+
+        File.Delete(path);
+        Assert.AreSame(gameBoard, mainVM.GameBoardVM.GameBoard);
+        Assert.StartsWith("The Sudoku file could not be opened", mainVM.ConsoleTexts[0].Text);
+    }
+
+    /**
+     * Tests that a Sudoku can be saved to a file and opened again, and that the user is told if it can not be saved.
+     */
+    [TestMethod]
+    public void SaveFile()
+    {
+        string path = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        GameBoard gameBoard = mainVM.GameBoardVM.GameBoard;
+
+        mainVM.SaveFile(path);
+        mainVM.Reset();
+        mainVM.LoadFile(path);
+        File.Delete(path);
+
+        GameBoardsAreEqual(gameBoard, mainVM.GameBoardVM.GameBoard);
+
+        mainVM.SaveFile(Path.Combine(path, "missing folder", "file.sud"));
+        Assert.StartsWith("The Sudoku file could not be saved", mainVM.ConsoleTexts[0].Text);
+    }
+
+    /**
+     * Tests that a file with 81 fields is not accepted, when a field is missing and another is there twice, or has an illegal number.
+     */
+    [TestMethod]
+    [DataRow(0, 0, 5)]
+    [DataRow(1, 0, 10)]
+    [DataRow(9, 0, 5)]
+    public void Load_InvalidField(int x, int y, int final)
+    {
+        List<Field> fields = new GameBoard().Fields;
+        fields[1] = new Field(null, x, y) { Final = final };
+
+        using MemoryStream stream = new(JsonSerializer.SerializeToUtf8Bytes(fields));
+        try
+        {
+            mainVM.LoadStream(stream);
+            Assert.Fail("The file should not be accepted.");
+        }
+        catch (InvalidDataException) { }
+    }
+
+    /**
+     * Tests that a Sudoku entered by the user replaces the current, and that nothing is left from solving the old one.
+     */
+    [TestMethod]
+    public void SaveNew()
+    {
+        Assert.IsTrue(mainVM.Solve());
+
+        mainVM.New();
+        Assert.IsTrue(mainVM.ShowEnterNewGameBoard);
+        mainVM.NewGameBoard.Fields[0].Final = "5";
+        mainVM.SaveNew();
+
+        Assert.IsFalse(mainVM.ShowEnterNewGameBoard);
+        Assert.AreEqual(5, mainVM.Field(0, 0).Final);
+        Assert.AreEqual(80, mainVM.GameBoardVM.GameBoard.UnsolvedFields.Count());
+        Assert.AreEqual(0, mainVM.TacticCount);
+        Assert.IsTrue(mainVM.CanApplyTactic);
+        Assert.IsFalse(mainVM.CanRevertTactic);
+        Assert.IsFalse(mainVM.NewGameBoard.GameBoard.Field(0, 0).Solved);
+    }
+
+    /**
+     * Tests that a Sudoku that breaks the rules is not accepted, and that the user can correct it.
+     */
+    [TestMethod]
+    public void SaveNew_Invalid()
+    {
+        GameBoard gameBoard = mainVM.GameBoardVM.GameBoard;
+
+        mainVM.New();
+        mainVM.NewGameBoard.Fields[0].Final = "5";
+        mainVM.NewGameBoard.Fields[1].Final = "5";
+        mainVM.SaveNew();
+
+        Assert.IsTrue(mainVM.ShowEnterNewGameBoard);
+        Assert.AreSame(gameBoard, mainVM.GameBoardVM.GameBoard);
+    }
+
+    /**
+     * Tests that only the numbers from 1 to 9 can be entered in a field.
+     */
+    [TestMethod]
+    [DataRow("7", 7)]
+    [DataRow("0", 0)]
+    [DataRow("10", 0)]
+    [DataRow("-1", 0)]
+    [DataRow("a", 0)]
+    [DataRow("", 0)]
+    public void EnterField(string text, int expected)
+    {
+        FieldVM field = mainVM.NewGameBoard.Fields[0];
+        field.Final = text;
+
+        Assert.AreEqual(expected, field.Field.Final);
+        Assert.AreEqual(expected == 0 ? "" : text, field.Final);
+    }
+
+    /**
+     * Tests that the user can solve a field by selecting a candidate, that it is denied if it is wrong, and that it can be reverted.
+     */
+    [TestMethod]
+    public void SelectCandidate()
+    {
+        GameBoard solution = mainVM.GameBoardVM.GameBoard.Copy;
+        TacticEngine tacticEngine = new(new ValidateEngine());
+        while (tacticEngine.ApplyTactic(solution)) ;
+        Assert.IsTrue(solution.Solved);
+
+        Field field = mainVM.Field(1, 0);
+        int right = solution.Field(1, 0).Final;
+
+        mainVM.Receive(new CandidateSelected(field, right % 9 + 1));
+        Assert.IsFalse(field.Solved);
+        Assert.IsFalse(mainVM.CanRevertTactic);
+
+        mainVM.Receive(new CandidateSelected(field, right));
+        Assert.AreEqual(right, field.Final);
+        Assert.IsTrue(mainVM.CanRevertTactic);
+
+        Assert.IsTrue(mainVM.RevertTactic());
+        Assert.IsFalse(mainVM.Field(1, 0).Solved);
+        Assert.AreEqual(9, mainVM.Field(1, 0).Candidates.Count);
+    }
+
+    /**
+     * Tests that the enlarged field stays inside the GameBoard.
+     */
+    [TestMethod]
+    [DataRow(0, 0, 100, 100)]
+    [DataRow(4, 4, 60, 70)]
+    [DataRow(8, 8, 20, 40)]
+    public void ZoomField(int x, int y, double expectedX, double expectedY)
+    {
+        ZoomFieldVM zoomField = new();
+        zoomField.FieldSelected(new FieldVM(mainVM, mainVM.Field(x, y)), new(100, 100, 40, 30));
+
+        Assert.IsTrue(zoomField.ShowCurrentField);
+        Assert.AreEqual(expectedX, zoomField.CurrentFieldX);
+        Assert.AreEqual(expectedY, zoomField.CurrentFieldY);
+        Assert.AreEqual(120, zoomField.CurrentFieldWidth);
+        Assert.AreEqual(90, zoomField.CurrentFieldHeight);
+    }
+
+    private void Load(string path)
+    {
+        using Stream stream = File.OpenRead(path);
+        mainVM.LoadStream(stream);
     }
 }
