@@ -1,282 +1,266 @@
 namespace Sudoku.Teacher.ViewModel;
 
-public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescription>
+public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescription>, IRecipient<CandidateSelected>
 {
-    public TacticDescriptionVM TacticDescriptionVM { get; set; } = new();
-    // --------------------------------
+    // The Sudoku shown when the application starts.
+    private static readonly int[] StartSudoku =
+    [
+        4, 0, 6, 0, 2, 0, 1, 0, 5,
+        0, 0, 7, 3, 0, 6, 9, 0, 0,
+        0, 0, 0, 1, 0, 8, 0, 0, 0,
+        5, 0, 0, 0, 0, 0, 0, 0, 8,
+        0, 9, 0, 5, 3, 1, 0, 4, 0,
+        6, 0, 0, 0, 0, 0, 0, 0, 1,
+        0, 0, 0, 4, 0, 2, 0, 0, 0,
+        0, 0, 4, 6, 0, 3, 8, 0, 0,
+        8, 0, 3, 0, 7, 0, 6, 0, 4
+    ];
+    private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
 
-    private const string DataFolderName = "SudokuXXX";
+    public TacticDescriptionVM TacticDescriptionVM { get; } = new();
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(TacticCountIndex))]
-    [NotifyPropertyChangedFor(nameof(TacticsCount))]
-    [NotifyPropertyChangedFor(nameof(TacticsIsCurrent))]
     private GameBoardVM gameBoardVM;
-    public ObservableCollection<StringVM> ConsoleTexts { get; } = [];
-    [ObservableProperty]
-    private int consoleIndex;
-
-    //public List<TacticVM> Tactics => TacticEngine.TacticsName.Zip(TacticEngine.TacticsCount, (n, c) => new TacticVM() { Name = n, Count = c }).ToList();
-    //public List<TacticVM> Tactics => Enumerable.Range(1, TacticsCount.Count).Zip(TacticEngine.TacticsCount, (n, c) => new TacticVM() { Number = n, Name = TacticsName[n - 1], Count = c }).ToList();
-    public List<TacticVM> Tactics => Enumerable.Range(1, TacticsCount.Count).Zip(TacticEngine.TacticsCount, (n, c) => new TacticVM() { Number = n, Name = TacticsName[n - 1], Count = c, Selected = n == TacticEngine.LastTacticNumber }).ToList();
-    public List<string> TacticsName => TacticEngine.TacticsName;
-    public List<int> TacticsCount => TacticEngine.TacticsCount;
-    public List<bool> TacticsIsCurrent => Enumerable.Range(1, TacticEngine.NumberOfTactics).Select(x => x == TacticEngine.LastTacticNumber).ToList();
-
-    public int TacticCount => TacticEngine.LastTacticNumber;
-    public int TacticCountIndex => TacticEngine.LastTacticNumber == 0 ? 19 : TacticEngine.LastTacticNumber - 1;
-
-    private TacticEngine TacticEngine;
-    private ValidateEngine ValidateEngine;
-    private RateDifficultyEngine RateDifficultyEngine;
 
     [ObservableProperty]
     private GameBoardVM newGameBoard;
 
     [ObservableProperty]
-    private ZoomFieldVM zoomField;
-
-    [ObservableProperty]
     private bool showEnterNewGameBoard;
 
-    //[ObservableProperty]
-    //private bool showTacticDescription;
+    [ObservableProperty]
+    private int consoleIndex;
+
+    public ObservableCollection<StringVM> ConsoleTexts { get; } = [];
+    public ZoomFieldVM ZoomField { get; } = new();
+
+    public List<TacticVM> Tactics => Enumerable.Range(1, TacticEngine.NumberOfTactics)
+        .Select(n => new TacticVM { Number = n, Name = TacticEngine.TacticName(n), Count = TacticsCount[n - 1], Selected = n == TacticEngine.LastTacticNumber }).ToList();
+    public List<int> TacticsCount => TacticEngine.TacticsCount;
+    public int TacticCount => TacticEngine.LastTacticNumber;
     public string CurrentTacticName => TacticEngine.CurrentTacticName;
-    //[ObservableProperty]
-    //private string currentTacticDescription;
-    //[ObservableProperty]
-    //private string currentTacticImagePath;
+    public bool CanApplyTactic => TacticEngine.HasApplicableTactic;
+    public bool CanRevertTactic => TacticEngine.HasLastGameBoard();
+
+    private readonly ValidateEngine ValidateEngine = new();
+    private readonly RateDifficultyEngine RateDifficultyEngine = new();
+    private TacticEngine TacticEngine;
 
     public MainVM()
     {
         NewGameBoard = new(this);
-        ZoomField = new();
 
-        GameBoardVM = new(this);
-        ValidateEngine = new();
-        TacticEngine = new(ValidateEngine);
-        RateDifficultyEngine = new();
+        GameBoardVM gameBoard = new(this);
+        for (int i = 0; i < StartSudoku.Length; i++) if (StartSudoku[i] != 0) gameBoard.GameBoard.Fields[i].SetSolved(StartSudoku[i]);
+        Start(gameBoard);
 
-        int[] data = [4, 0, 6, 0, 2, 0, 1, 0, 5, 0, 0, 7, 3, 0, 6, 9, 0, 0, 0, 0, 0, 1, 0, 8, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 8, 0, 9, 0, 5, 3, 1, 0, 4, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 2, 0, 0, 0, 0, 0, 4, 6, 0, 3, 8, 0, 0, 8, 0, 3, 0, 7, 0, 6, 0, 4];
-        for (int i = 0; i < 9; i++) for (int j = 0; j < 9; j++) if (data[i * 9 + j] != 0) GameBoardVM.GameBoard.Fields.Get(j, i).SetSolved(data[i * 9 + j]);
-
-        //MigrateSaveFiles();
         IsActive = true;
     }
 
-    private void MigrateSaveFiles()
+    /// <summary>
+    /// Shows a GameBoard, and starts over with solving it.
+    /// </summary>
+    private void Start(GameBoardVM gameBoard)
     {
-        foreach (string path in Directory.GetFiles("C:\\git\\Sudoku.Teacher\\src\\Sudoku.Teacher\\Data"))
-            MigrateSaveFile(path);
+        TacticEngine = new(ValidateEngine);
+        GameBoardVM = gameBoard;
+        ZoomField.FieldDeselected();
+        NPC_GameBoard();
     }
 
-    private void MigrateSaveFile(string path)
-    {
-        LoadStream(File.OpenRead(path));
-        SaveStream(File.OpenWrite(path + ".json"));
-    }
-
-    //private GameBoard gb;
+    /// <summary>
+    /// Has to be called when the GameBoard or the state of the TacticEngine has changed, because they do not notify about it themselves.
+    /// </summary>
     private void NPC_GameBoard()
     {
         OnPropertyChanged(nameof(GameBoardVM));
-        //GameBoardVM gb = GameBoardVM;
-        //GameBoardVM = null;
-        //GameBoardVM = gb;
-        //OnPropertyChanged(nameof(GameBoardVM));
-
-        //if (GameBoardVM.GameBoard != null) GameBoardVM.GameBoard = null;
-        //else GameBoardVM.GameBoard = 
-
-        //GameBoardVM.Fields.ForEach(f => f.Final = "3");
-        //GameBoardVM.Fields.ForEach(f => f.NPC());
-        //GameBoardVM = new GameBoardVM(this);
-        //GameBoardVM.GameBoard.Fields[new Random().Next(0, 81)].SetSolved(2);
         OnPropertyChanged(nameof(Tactics));
+        OnPropertyChanged(nameof(TacticsCount));
+        OnPropertyChanged(nameof(TacticCount));
+        OnPropertyChanged(nameof(CurrentTacticName));
+        OnPropertyChanged(nameof(CanApplyTactic));
+        OnPropertyChanged(nameof(CanRevertTactic));
     }
 
-    public bool CanApplyTactic => TacticEngine.HasApplicableTactic;
+    /// <summary>
+    /// Writes to the console, where the newest text is at the top.
+    /// </summary>
+    private void Log(string text)
+    {
+        ConsoleTexts.Insert(0, new(text));
+        ConsoleIndex = 0;
+        // The selection of the list has moved with the text that was at the top before.
+        OnPropertyChanged(nameof(ConsoleIndex));
+    }
 
     public bool ApplyTactic()
     {
-        if (TacticEngine.HasApplicableTactic)
+        if (!TacticEngine.HasApplicableTactic) return false;
+
+        var success = TacticEngine.ApplyTactic(GameBoardVM.GameBoard);
+        ZoomField.FieldDeselected();
+        NPC_GameBoard();
+
+        Log("----------------------------------");
+        if (success)
         {
-            var success = TacticEngine.ApplyTactic(GameBoardVM.GameBoard);
-            NPC_GameBoard();
-
-            ConsoleTexts.Insert(0, new("----------------------------------"));
-            if (!string.IsNullOrWhiteSpace(TacticEngine.LastTacticDescription)) ConsoleTexts.Insert(0, new(TacticEngine.LastTacticDescription));
-            ConsoleTexts.Insert(0, new("Tactic " + TacticEngine.CurrentTacticName + " was " + (TacticEngine.DidLastTacticColor ? "colored" : "applied")));
-            ConsoleIndex = 0;
-
-            return success;
-
-            //string description = "";
-
-            ////print information to the consol.
-            //if (oneColor == 1)
-            //{
-            //    Consol.pp(
-            //            "The candidates " + oneList.toString() + " is the solution to the field ("
-            //            + (xpos + 1) + "," + ((char)(ypos + 65)) + ").");
-            //}
-            //if (oneColor == 2)
-            //{
-            //    Consol.pp(
-            //            "The candidates " + oneList.toString() + " can be removed from field ("
-            //            + (xpos + 1) + "," + ((char)(ypos + 65)) + ").");
-            //}
-            //if (oneColor == 3)
-            //{
-            //    Consol.pp(
-            //            "The candidates " + oneList.toString() + " from field (" + (xpos + 1)
-            //            + "," + ((char)(ypos + 65)) + ") helps in tactic.");
-            //}
+            if (!string.IsNullOrWhiteSpace(TacticEngine.LastTacticDescription)) Log(TacticEngine.LastTacticDescription);
+            Log($"Tactic {TacticEngine.CurrentTacticName} was {(TacticEngine.DidLastTacticColor ? "colored" : "applied")}");
         }
+        else LogResult();
 
-        return false;
+        return success;
     }
-
-    public bool CanRevertTactic => true; // TacticEngine.HasLastGameBoard();
 
     public bool RevertTactic()
     {
-        GameBoard gameBoard = TacticEngine.LastGameBoard();
-        if (gameBoard != null)
-        {
-            GameBoardVM.GameBoard = gameBoard;
-            NPC_GameBoard();
+        // The name is not the name of a tactic, if no more tactics could be applied.
+        string tacticName = TacticEngine.LastTacticNumber > TacticEngine.NumberOfTactics ? "" : $"{TacticEngine.CurrentTacticName} ";
+        bool didColor = TacticEngine.DidLastTacticColor;
+        bool isManualChange = TacticEngine.LastTacticNumber == 0;
 
-            ConsoleTexts.Add(new("Tactic " + TacticEngine.CurrentTacticName + " was " + (TacticEngine.DidLastTacticColor ? "uncolored" : "reverted")));
-        }
-        return gameBoard != null;
+        GameBoard gameBoard = TacticEngine.LastGameBoard();
+        if (gameBoard == null) return false;
+
+        GameBoardVM.GameBoard = gameBoard;
+        ZoomField.FieldDeselected();
+        NPC_GameBoard();
+
+        Log(isManualChange ? "The change was reverted" : $"Tactic {tacticName}was {(didColor ? "uncolored" : "reverted")}");
+        return true;
     }
 
     public void Reset()
     {
-        GameBoardVM = new GameBoardVM(this);
-        ValidateEngine = new ValidateEngine();
-        TacticEngine = new TacticEngine(ValidateEngine);
-        RateDifficultyEngine = new RateDifficultyEngine();
-        NPC_GameBoard();
-
-        ConsoleTexts.Add(new("The Sudoku was reset"));
+        Start(new(this));
+        Log("The Sudoku was reset");
     }
 
     public bool Solve()
     {
         while (TacticEngine.HasApplicableTactic) TacticEngine.ApplyTactic(GameBoardVM.GameBoard);
-        var success = ValidateEngine.ValidateFinishedGameBoard(GameBoardVM.GameBoard);
+        ZoomField.FieldDeselected();
         NPC_GameBoard();
+        LogResult();
 
-        if (success)
-            ConsoleTexts.Add(new("The Sudoku was solved"));
-
-        return success;
+        return IsGameBoardFinished();
     }
+
+    private void LogResult() => Log(
+        IsGameBoardFinished() ? "The Sudoku was solved" :
+        ValidateSudoku() ? "The Sudoku could not be solved with the known tactics" :
+        "The Sudoku can not be solved, because it breaks the rules");
 
     public void New() => ShowEnterNewGameBoard = true;
 
-    public async Task Load()
+    [RelayCommand]
+    private async Task Load()
     {
         var picker = new FileOpenPicker() { SuggestedStartLocation = PickerLocationId.DocumentsLibrary, FileTypeFilter = { ".sud" } };
-        //InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.Window));
+        InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.Window));
 
-        var file = await picker.PickSingleFileAsync(); // TODO: Debug
+        StorageFile file = await picker.PickSingleFileAsync();
+        if (file == null) return;
 
-        if (file != null)
+        try
         {
             await using Stream stream = await file.OpenStreamForReadAsync();
             LoadStream(stream);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
+        {
+            Log($"The Sudoku file could not be opened: {e.Message}");
         }
     }
 
     public void LoadStream(Stream stream)
     {
-        Reset();
-
+        // Read the whole file, before the current Sudoku is replaced, so it is kept if the file is not valid.
         var fields = JsonSerializer.Deserialize<List<Field>>(stream);
-        fields.ForEach(f => GameBoardVM.GameBoard.Field(f.X, f.Y).Overwrite(f));
+        if (fields is null || fields.Count != 81 || !fields.All(IsValid) || fields.DistinctBy(f => f.ArrayPosition).Count() != 81)
+            throw new InvalidDataException("The file does not contain a Sudoku.");
 
-        //NPC("GameBoard");
-        NPC_GameBoard();
+        GameBoardVM gameBoard = new(this);
+        fields.ForEach(f => gameBoard.GameBoard.Field(f.X, f.Y).Overwrite(f));
+        Start(gameBoard);
 
-        ConsoleTexts.Add(new("Sudoku file was opened"));
+        Log("The Sudoku file was opened");
+
+        static bool IsValid(Field f) => f is { X: >= 0 and < 9, Y: >= 0 and < 9, Final: >= 0 and <= 9, CandidateColors.Count: 9, Candidates: not null } && f.Candidates.All(c => c is >= 0 and <= 9);
     }
 
-    public async Task Save()
+    [RelayCommand]
+    private async Task Save()
     {
         FileSavePicker picker = new() { SuggestedStartLocation = PickerLocationId.DocumentsLibrary };
-        picker.FileTypeChoices.Add("Sudoku fil", [".json"]);
-        //InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.Window));
-        StorageFile file = await picker.PickSaveFileAsync();
+        picker.FileTypeChoices.Add("Sudoku file", [".sud"]);
+        InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.Window));
 
-        if (file != null)
+        StorageFile file = await picker.PickSaveFileAsync();
+        if (file == null) return;
+
+        try
         {
             await using Stream stream = await file.OpenStreamForWriteAsync();
             SaveStream(stream);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            Log($"The Sudoku file could not be saved: {e.Message}");
         }
     }
 
     public void SaveStream(Stream stream)
     {
-        JsonSerializer.Serialize(stream, GameBoardVM.GameBoard.Fields, new JsonSerializerOptions { WriteIndented = true });
+        // Remove the old content, or the end of it would be left, when it is longer than the new.
+        if (stream.CanSeek) stream.SetLength(0);
+        JsonSerializer.Serialize(stream, GameBoardVM.GameBoard.Fields, JsonOptions);
 
-        ConsoleTexts.Add(new("Sudokuen blev gemt"));
+        Log("The Sudoku file was saved");
     }
 
     public void ClearConsole() => ConsoleTexts.Clear();
 
-    public void Receive(ShowTacticDescription message)
+    public void Receive(ShowTacticDescription message) => TacticDescriptionVM.Open(message.Value, TacticEngine.TacticName(message.Value));
+
+    /// <summary>
+    /// Solves a field with the candidate selected by the user, if the Sudoku still has a solution.
+    /// </summary>
+    public void Receive(CandidateSelected message)
     {
-        TacticDescriptionVM.Open(message.Value, TacticEngine.TacticName(message.Value));
+        (Field field, int candidate) = message.Value;
+        ZoomField.FieldDeselected();
+
+        Field change = new(null, field.X, field.Y);
+        change.SetSolved(candidate);
+        bool success = RequestChange(change);
+        NPC_GameBoard();
+
+        Log($"The field {field.NumberX}{field.LetterY} {(success ? "was solved with" : "can not be")} {candidate}");
     }
-
-    //public void ShowTacticDescription(object sender)
-    //{
-    //    //int tacticNumber = int.Parse(((RotatedTextUC)sender).Name);
-
-    //    //TacticDescriptionVM.Open(tacticNumber, TacticEngine.TacticName(tacticNumber));
-    //}
-
-    //public void CloseTacticDescription() => ShowTacticDescription = false;
 
     public void SaveNew()
     {
-        foreach (Field f in NewGameBoard.GameBoard.Fields.Where(x => x.Final != 0)) f.SetSolved(f.Final);
-        GameBoardVM = NewGameBoard;
-        NPC_GameBoard();
+        if (!ValidateEngine.ValidateGameBoard(NewGameBoard.GameBoard))
+        {
+            Log("The new Sudoku breaks the rules, because a number is used more than once in a row, column or box");
+            return;
+        }
+
+        foreach (Field f in NewGameBoard.GameBoard.Fields.Where(x => x.Solved)) f.SetSolved(f.Final);
+        Start(NewGameBoard);
         NewGameBoard = new GameBoardVM(this);
         ShowEnterNewGameBoard = false;
     }
 
     public void CloseNew() => ShowEnterNewGameBoard = false;
 
-    public void ApplyChange(FieldVM _field)
-    {
-        //NPC_GameBoard();
-        NPC_Field(_field);
-        // TODO: Implement validate.
-    }
-
-    public void NPC_Field(FieldVM _field)
-    {
-        //_field.OnPropertyChanged("Final");
-        //_field.OnPropertyChanged("Solved");
-    }
-
-    private void ApplyChange(GameBoard gameBoard, Field field)
+    private static void ApplyChange(GameBoard gameBoard, Field field)
     {
         Field changeField = gameBoard.Field(field.X, field.Y);
-
+        changeField.Candidates = [.. field.Candidates];
+        changeField.Final = 0;
         if (field.Solved) changeField.SetSolved(field.Final);
-        else
-        {
-            //changeField.Solved = false;
-            changeField.Final = 0;
-            //for (int i = 1; i <= 9; i++) changeField.SetCandidateValue(i, field.HasCandidate(i));
-            changeField.KeepCandidates(field.Candidates);
-        }
     }
 
     private bool ValidateChange(GameBoard gameBoard, Field changedField)
@@ -287,44 +271,30 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         return ValidateEngine.ValidateGameBoardWithChange(copyGameBoard);
     }
 
-    public int DifficultyRating()
+    public bool RequestChange(Field field)
     {
-        GameBoard copyGameBoard = GameBoardVM.GameBoard.Copy;
-        ValidateEngine validateEngine = new();
-        TacticEngine tacticEngine = new(validateEngine);
-        while (tacticEngine.HasApplicableTactic) tacticEngine.ApplyTactic(copyGameBoard);
-        return RateDifficultyEngine.DifficultyRating(tacticEngine.TacticsCount);
+        if (!ValidateChange(GameBoardVM.GameBoard, field)) return false;
+
+        TacticEngine.PrepareManualChange(GameBoardVM.GameBoard);
+        ApplyChange(GameBoardVM.GameBoard, field);
+        return true;
     }
+
+    public int DifficultyRating() => RateDifficultyEngine.DifficultyRating(SolvedTacticsCount());
 
     public List<int> TacticsDifficulty() => RateDifficultyEngine.TacticsDifficulty;
 
     public List<int> SolvedTacticsCount()
     {
         GameBoard gameBoard = GameBoardVM.GameBoard.Copy;
-        ValidateEngine validateEngine = new();
-        TacticEngine tacticEngine = new(validateEngine);
+        TacticEngine tacticEngine = new(ValidateEngine);
         while (tacticEngine.HasApplicableTactic) tacticEngine.ApplyTactic(gameBoard);
         return tacticEngine.TacticsCount;
     }
 
-    //public string CurrentTacticName()
-    //{
-    //    return TacticEngine.CurrentTacticName;
-    //}
-
     public string TacticName(int number) => TacticEngine.TacticName(number);
 
     public bool IsGameBoardFinished() => ValidateEngine.ValidateFinishedGameBoard(GameBoardVM.GameBoard);
-
-    public bool RequestChange(Field field)
-    {
-        if (ValidateChange(GameBoardVM.GameBoard, field))
-        {
-            ApplyChange(GameBoardVM.GameBoard, field);
-            return true;
-        }
-        return false;
-    }
 
     public Field Field(int x, int y) => GameBoardVM.GameBoard.Field(x, y);
 

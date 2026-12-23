@@ -18,7 +18,7 @@ public static class GridTactics
     public static Opportunity GridX(this GameBoard gb, int size)
     {
         foreach (int c in Range(1, 9))
-            foreach (var lines in gb.Lines.Unsolved().WithCandidate(c).CartesianProductOfLength(size).Where(set => set.SameType() && set.All(l => l.CandidatesCount()[c] <= size)).Select(set => set.Cast<Line>().ToArray()))
+            foreach (var lines in gb.Lines.Unsolved().WithCandidate(c).Combinations(size).Where(set => set.SameType() && set.All(l => l.CandidatesCount()[c] <= size)).Select(set => set.Cast<Line>().ToArray()))
                 if (OppositeLines(gb, lines, c) is var oppositeLines && oppositeLines.Length == size)
                     if (oppositeLines.Unsolved().SelectMany(ol => ol.Fields.Unsolved().WithCandidate(c).Where(f => lines.All(l => !l.Fields.Contains(f)))) is IEnumerable<Field> fields && fields.Any())
                         return new RemoveFieldsCandidate(fields.ToArray(), c, new AreasColoring(oppositeLines, 2),

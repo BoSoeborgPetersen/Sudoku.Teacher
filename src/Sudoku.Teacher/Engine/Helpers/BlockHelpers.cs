@@ -9,7 +9,7 @@ public static class BlockHelpers
     //public static IEnumerable<(int, int)> CandidatesCount(this Block block) => 
     //    block.Fields.Unsolved().SelectMany(f => f.Candidates).GroupBy(c => c).Select(g => (g.Key, g.Count()));
     public static IEnumerable<int> CandidatesWithCount(this Block block, int n) =>
-        block.Fields.Unsolved().SelectMany(f => f.Candidates).GroupBy(c => c).Where(g => g.Count() == n).Select(g => g.Key);
+        block.Fields.Unsolved().SelectMany(f => f.Candidates).GroupBy(c => c).Where(g => g.Count() == n).Select(g => g.Key).Order();
     public static IEnumerable<Block> WithCandidateCount(this IEnumerable<Block> blocks, int c, int n) =>
         blocks.Where(b => b.HasCandidateCount(c, n));
     public static bool HasCandidateCount(this Block block, int c, int n) =>

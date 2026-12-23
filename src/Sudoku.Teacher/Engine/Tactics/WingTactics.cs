@@ -58,7 +58,7 @@ public static class WingTactics
         foreach (Field f1 in gb.Fields.Unsolved().WithCandidateCount(4))
             foreach (Field f2 in gb.Fields.Unsolved().Except(f1).WithCandidateCount(2).Where(x => x.HasCandidateCount(f1.Candidates, 2) && f1.SameBlock(x)))
                 foreach (Field f3 in gb.Fields.Unsolved().Except(f1, f2).WithCandidateCount(2).Where(x => x.HasCandidateCount(f1.Candidates, 2) && f1.SameBlock(x) && f2.SameBlock(x) && x.HasCandidateCount(f2.Candidates, 1)))
-                    foreach (Field f4 in gb.Fields.Unsolved().Except(f1, f2, f3).WithCandidateCount(2).Where(x => x != f1 && x != f2 && x != f3 && x.SameBlock(f1) && !x.SameBlock(f2) && !x.SameBlock(f3) && x.CandidateCount == 2 && x.HasCandidateCount(f1.Candidates, 2) && x.HasCandidateCount(f2.Candidates.Intersect(f3.Candidates).ToList(), 1)))
+                    foreach (Field f4 in gb.Fields.Unsolved().Except(f1, f2, f3).WithCandidateCount(2).Where(x => x.SameBlock(f1) && !x.SameBlock(f2) && !x.SameBlock(f3) && x.HasCandidateCount(f1.Candidates, 2) && x.HasCandidateCount(f2.Candidates.Intersect(f3.Candidates).ToList(), 1) && f2.Candidates.Union(f3.Candidates).Union(x.Candidates).Count() == 4))
                         foreach (Field f5 in gb.Fields.Unsolved().Except(f1, f2, f3, f4).Where(x => x.SameBlock(f1) && x.SameBlock(f2) && x.SameBlock(f3) && x.SameBlock(f4) && x.HasCandidateCount(f2.Candidates.Intersect(f3.Candidates).ToList(), 1)))
                             return new RemoveFieldsCandidates([f5], f2.Candidates.Intersect(f3.Candidates),
                                 new FieldColoring(f1, 1), new FieldColoring(f2, 2), new FieldColoring(f3, 2), new FieldColoring(f4, 2),
@@ -66,8 +66,5 @@ public static class WingTactics
                                 new FieldCandidatesColoring(f3, f3.Candidates, 3), new FieldCandidatesColoring(f4, f4.Candidates, 3),
                                 new FieldCandidatesColoring(f5, f2.Candidates.Intersect(f3.Candidates), 2));
         return null;
-
-        //foreach (Field[] fields in gb.Fields.Unsolved().CartesianProductOfLength(5).WithSameBlock())
-        //    if (fields[0].HasCandidateCount(4) )
     }
 }

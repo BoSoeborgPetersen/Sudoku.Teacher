@@ -3,11 +3,11 @@
     xmlns:c="using:CommunityToolkit.WinUI.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:Sudoku.Teacher.ViewModel">
-    <Grid BorderBrush="White" BorderThickness="2" PointerReleased="{x:Bind VM.Selected, Mode=OneWay}" SizeChanged="{x:Bind VM.SizeChanged}">
+    <Grid BorderBrush="White" BorderThickness="2" PointerReleased="Field_PointerReleased">
         <Border Background="{x:Bind VM.Color, Mode=OneWay}">
             <TextBlock Text="{x:Bind VM.Final, Mode=OneWay}" Foreground="Black" FontSize="40" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center"/>
         </Border>
-        <ItemsControl ItemsSource="{x:Bind VM.Candidates, Mode=OneWay}" Visibility="{x:Bind VM.Unsolved, Mode=OneWay}" Background="LightBlue">
+        <ItemsControl ItemsSource="{x:Bind VM.Candidates, Mode=OneWay}" Visibility="{x:Bind VM.Unsolved, Mode=OneWay}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:CandidateVM">
                     <Border Background="{x:Bind Color, Mode=OneWay}">

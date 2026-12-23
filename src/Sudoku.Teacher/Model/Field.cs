@@ -24,7 +24,7 @@ public class Field // Change X, Y to derived with Position.
     public List<int> CandidateColors { get; set; }
 
     [JsonIgnore]
-    public List<Block> Blocks => GameBoard.Rows.Where(x => x.Position == Y).Cast<Block>().Concat(GameBoard.Columns.Where(x => x.Position == X).Cast<Block>().Concat(GameBoard.Boxes.Where(x => x.Position == (X + Y * 3))).Cast<Block>()).ToList();
+    public List<Block> Blocks => [GameBoard.Row(Y), GameBoard.Column(X), GameBoard.Box(X / 3, Y / 3)];
     [JsonIgnore]
     public int ArrayPosition => X + Y * 9;
     [JsonIgnore]
@@ -42,8 +42,12 @@ public class Field // Change X, Y to derived with Position.
     public bool HasAtLeastCandidateCount(List<int> values, int c) => c <= values.Count(v => HasCandidate(v));
     public bool HasAtLeastReversedCandidateCount(List<int> values, int c) =>
         Enumerable.Range(1, 9).Count(x => !values.Contains(x) && HasCandidate(x)) >= c;
-    public void AddCandidate(int c) => Candidates.Add(c);
-    //public void RemoveCandidate(int v) { if (1 <= v && v <= 9) { Candidates[v - 1] = 0; OnPropertyChanged(nameof(Candidates)); } else throw new ArgumentException(); }
+    public void AddCandidate(int c)
+    {
+        // The candidates are kept sorted and without duplicates, because they are compared with 'SequenceEqual'.
+        int index = Candidates.BinarySearch(c);
+        if (index < 0) Candidates.Insert(~index, c);
+    }
     public void RemoveCandidate(int c) => Candidates.Remove(c);
     public void RemoveCandidates(List<int> candidates) => candidates.ForEach(c => Candidates.Remove(c));
     public void KeepCandidates(List<int> candidates) { for (int v = 1; v <= 9; v++) if (!candidates.Contains(v)) RemoveCandidate(v); }

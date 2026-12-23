@@ -10,7 +10,7 @@ public static class HiddenTactics
 {
     private static IEnumerable<IEnumerable<int>> CandidateCountSets(Block b, int count) =>
         b.CandidatesCount().CountInRange(2, count).ToArray() is var cands && cands.Length >= count ?
-            cands.CartesianProductOfLength(count) : Repeat(Empty<int>(), 1);
+            cands.Combinations(count) : Repeat(Empty<int>(), 1);
 
     private static bool CheckFieldsWithCandidatesCountAndAnyOtherCandidates(IEnumerable<Field> fields, IEnumerable<int> candidates, int count) =>
         fields.WithAtLeastCandidateCount(candidates, 1).ToArray() is var fs && fs.Length == count && fs.WithAtLeastOtherCandidateCount(candidates, 1).Any();

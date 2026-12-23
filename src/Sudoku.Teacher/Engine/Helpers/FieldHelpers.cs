@@ -3,7 +3,7 @@
 public static class FieldHelpers
 {
     public static Field[] Fields(params Field[] fields) => fields;
-    public static IEnumerable<int> SharedCandidates(Field[] fields) => fields.SelectMany(f => f.Candidates);
+    public static IEnumerable<int> SharedCandidates(Field[] fields) => fields.SelectMany(f => f.Candidates).Distinct();
     public static IEnumerable<Field> WithColor(this IEnumerable<Field> fields, int color) => fields.Where(f => f.Color == color);
     public static IEnumerable<Field> Solved(this IEnumerable<Field> fields) => fields.Where(f => f.Solved);
     public static IEnumerable<Field> Unsolved(this IEnumerable<Field> fields) => fields.Where(f => !f.Solved);

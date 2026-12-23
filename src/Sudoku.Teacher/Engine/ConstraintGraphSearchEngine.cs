@@ -4,9 +4,9 @@ public class ConstraintGraphSearchEngine
 {
     private bool hasEndedCalculation = true;
     private bool useposVals = true;
-    private bool printOut = true;
     private int maxcount;
-    private readonly int[,] solution = new int[9, 9];
+    private readonly int[,] current = new int[9, 9]; // The search state.
+    private readonly int[,] solution = new int[9, 9]; // The last solution found.
     private readonly int[,] sudokuStart = new int[9, 9];
     private readonly bool[,,] candidateList = new bool[9, 9, 10];//bool[0]=true -> is solved
 
@@ -35,7 +35,7 @@ public class ConstraintGraphSearchEngine
 
     /// <summary>
     /// <param name="sudoku">a integer 2d array, containing the sudoku to be solved.</param>
-    /// <param name="printout">print info in the terminal while calculating</param>
+    /// <param name="printout">not used, kept for compatibility.</param>
     /// <param name="countnumber">the algorithm will stop when maxcount solutions found.</param>
     /// <param name="maxsteps">how long (many states) may the algorithm run before terminate</param>
     /// </summary>
@@ -56,7 +56,7 @@ public class ConstraintGraphSearchEngine
     /// <summary>
     /// <param name="gb">a GameBoard object, containing the sudoku to be solved.</param>
     /// <param name="useposvalues">set to false to ignore candidate-lists </param>
-    /// <param name="printout">print info in the terminal while calculating</param>
+    /// <param name="printout">not used, kept for compatibility.</param>
     /// <param name="maxcount">the algorithm will stop when maxcount solutions found.</param>
     /// <param name="maxsteps"></param>
     /// </summary>
@@ -71,7 +71,7 @@ public class ConstraintGraphSearchEngine
     /// <summary>
     /// <param name="felter">a 9x9 grid of Field-objects creating the sudoku to be solved.</param>
     /// <param name="useposvalues">set to false to ignore candidate-lists.</param>
-    /// <param name="printout">print info in the terminal while calculating.</param>
+    /// <param name="printout">not used, kept for compatibility.</param>
     /// <param name="maxcount">the algorithm will stop when maxcount solutions found.</param>
     /// </summary>
     public ConstraintGraphSearchEngine(Field[,] felter, bool useposvalues, bool printout, int maxcount, long maxsteps)
@@ -85,7 +85,7 @@ public class ConstraintGraphSearchEngine
     /// then the search is done
     /// <param name="felter">an array of Field-objects, representing the sudoku.</param>
     /// <param name="useposvalues">false: the search ignores candidate-lists in search.</param>
-    /// <param name="printout">print out information to the standard out, as searching.</param>
+    /// <param name="printout">not used, kept for compatibility.</param>
     /// <param name="maxcount"></param>
     /// </summary>
     private void Run(Field[,] felter, bool useposvalues, bool printout, int maxcount)
@@ -93,7 +93,6 @@ public class ConstraintGraphSearchEngine
         //initialize fields:
         this.maxcount = maxcount;
         useposVals = useposvalues;
-        this.printOut = printout;
         //set up sudoku structure...
         Field field;
         for (int x = 0; x < 9; x++)
@@ -111,133 +110,66 @@ public class ConstraintGraphSearchEngine
                 }
             }
 
-        for (int i = 0; i < 9; i++) for (int ii = 0; ii < 9; ii++) solution[i, ii] = sudokuStart[i, ii];
+        Array.Copy(sudokuStart, current, current.Length);
+        Array.Copy(sudokuStart, solution, solution.Length);
 
-        //if(printOut) Console.WriteLine("wil solve this sudoku:");
-        //if(printOut) PrintSolution(sudokuStart);
-        //if(printOut) Console.WriteLine("* * * *");
-        //use system timer, to indicate runtime of algorithm
-        long starttime = DateTime.Now.Millisecond * 1000;
-        ////calling the recursive solve()-method for the field (0,0) to begin the search
-        //if(solve(0,0)){
-        //if(printOut) Console.WriteLine("solution found");
-        //if(printOut) PrintSolution(solution);
-        //if(printOut) Console.WriteLine(">evaluated " + statesExpanded + " states in search-graph");
-        //if(printOut) Console.WriteLine(">backtraced " + backTraceSteps + " times");
-        //}
-        //else{
-        //if(printOut) Console.WriteLine("no solution !!!!");
-        //}
-        long endtime = DateTime.Now.Millisecond * 1000 - starttime;
-        //if(printOut) Console.WriteLine(">calculated in " + endtime + " ns = " + (endtime / 1000000) + " ms");
-
-        //do some functional validate tests on the result... 
-        //bool validate = true;
-        //if(printOut) Console.Write("validate: ");
-        //List<int> antalTal = new List<int>();
-        List<int> antalTal = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-        for (int x = 0; x < 9; x++)
-        {
-            for (int y = 0; y < 9; y++)
-            {
-                //if(sudokuStart[x, y] != 0){
-                //    if(solution[x, y] != sudokuStart[x, y]){
-                //        if(printOut) Console.WriteLine("error in algorithm at (x,y)=(" + x + "," + y + ") saw:" + solution[x, y] + " suspected:" + sudokuStart[x, y]);
-                //    }
-                //}
-                antalTal[solution[x, y]]++;
-            }
-        }
-
-        //for(int ii = 1; ii < 10; ii++) if(antalTal[ii] != 9) validate = false;
-        //for(int i = 0; i < 10; i++) if(printOut) Console.Write(" " + antalTal[i]);
-
-        //if(printOut) Console.WriteLine();
-        //if(!useposVals) if(printOut) Console.WriteLine("CALCULATED WITHOUT CONCERNING POSIBLE VALUES/CANDIDATES");
-
-        //if(validate==false ){
-        //    if(printOut) Console.WriteLine("validate Failure");
-        //    //validate failed, set solutions to -1 to indicate this
-        //}
-        //else if(printOut) Console.WriteLine("validate complete");
-
-        //if(printOut){
-        //Console.WriteLine("id:9,7,2=" + candidateList[8, 7, 2]);
-        //Console.WriteLine("solutions found/wanted: " + solutionCount + "/" + maxcount);
-        //}
+        Solve();
     }
 
     /// <summary>
-    /// This method searches recursively though the sudoku.
+    /// This method searches recursively though the sudoku, by trying the possible numbers for the unsolved field with the fewest of them.
     /// A recursive call returns, when a state is met, not leading to
     /// a solution, or the max-amount of allowed steps are met.
-    /// <param name="xpos">the current xpos on the sudoku-board to be searched.</param>
-    /// <param name="ypos">the current ypos on the sudoku-board to be searched.</param>
-    /// <returns>bool - true, if a solution is found in allowed steps.</returns>
+    /// <returns>bool - true, if the wanted number of solutions is found in allowed steps.</returns>
     /// </summary>
-    private bool Solve(int xpos, int ypos)
+    private bool Solve()
     {
-        //see if max-statestep are met:
-        if (statesExpanded > this.maxsteps)
+        // See if the maximum number of steps are met.
+        if (statesExpanded > maxsteps)
         {
-            //if(printOut) Trace.WriteLine("terminate maxstep reached"+statesExpanded);
             hasEndedCalculation = false;
             return false;
         }
-        for (int candidate = 1; candidate <= 9; candidate++)
+
+        (int xpos, int ypos, List<int> candidates) = NextField();
+
+        // No unsolved fields left, so this is a solution.
+        if (candidates is null)
+        {
+            solutionCount++;
+            Array.Copy(current, solution, solution.Length);
+            return solutionCount >= maxcount;
+        }
+
+        foreach (int candidate in candidates)
         {
             statesExpanded++;
-            if (CanBeThis(xpos, ypos, candidate))
-            {
-                SetSolved(xpos, ypos, candidate);
-                int nextx = xpos + 1;
-                int nexty = ypos;
-                if (nextx > 8) { nexty++; nextx = 0; }
-                if (nexty > 8)
-                {
-                    //	solved al way down to last field ;)
-                    solutionCount++;
-                    //if(printOut) Console.WriteLine("solution nr. "+solutionCount);
-                    if (solutionCount < maxcount)
-                    {
-                        //if(printOut) PrintSolution(solution);
-                        return false;
-                    }
-                    return true;
-                }
-                if (Solve(nextx, nexty))
-                {
-                    //hurra solution found:)
-                    return true;
-                }
-                else
-                {
-                    //solution not found, error here, backtraced to here.
-                    //reverts the changes done by this step (backtracking)
-                    SetSolved(xpos, ypos, sudokuStart[xpos, ypos]);
-                }
-            }
+            current[xpos, ypos] = candidate;
+            if (Solve()) return true;
         }
+
+        // Revert the change done by this step (backtracking).
+        current[xpos, ypos] = 0;
         backTraceSteps++;
         return false;
     }
 
     /// <summary>
-    /// This method is a auxillary-method to the solve-method
-    /// <param name="x">current xposition in the sudoku</param>
-    /// <param name="y">current yposition in the sudoku</param>
-    /// <param name="val">the value, the position (x,y) should be set to.</param>
+    /// Finds the unsolved field with the fewest possible numbers, where the candidates is null, if there are no unsolved fields.
     /// </summary>
-    private void SetSolved(int x, int y, int val)
+    private (int X, int Y, List<int> Candidates) NextField()
     {
-        int startval = sudokuStart[x, y];
-        if (startval == 0 || startval == val)
-            solution[x, y] = val;
-        //else{
-        //if(printOut){
-        //Console.WriteLine("in (x,y)" + x + " " + y + " tried to insert +" + val + " but " + startval + " is given> algorithm error");
-        //}
-        //}
+        (int X, int Y, List<int> Candidates) next = (0, 0, null);
+        for (int x = 0; x < 9; x++)
+            for (int y = 0; y < 9; y++)
+            {
+                if (current[x, y] != 0) continue;
+
+                List<int> candidates = Enumerable.Range(1, 9).Where(c => CanBeThis(x, y, c)).ToList();
+                if (next.Candidates is null || candidates.Count < next.Candidates.Count) next = (x, y, candidates);
+                if (candidates.Count == 0) return next;
+            }
+        return next;
     }
 
     /// <summary>
@@ -251,33 +183,22 @@ public class ConstraintGraphSearchEngine
     /// </summary>
     private bool CanBeThis(int x, int y, int candidate)
     {
-        if (sudokuStart[x, y] == candidate)
-        {
-            return true;
-        }
-        else if (sudokuStart[x, y] != 0)
+        if (useposVals && !candidateList[x, y, candidate])
         {
             return false;
-        }
-        else if (useposVals)
-        {
-            if (!candidateList[x, y, candidate])
-            {
-                return false;
-            }
         }
         //if we have not yet returned, the number is possible and must be tested against
         //sudoku-rules!!!!
         for (int i = 0; i < 9; i++)
         {//yline & xline
-            if (solution[x, i] == candidate && i != y)
+            if (current[x, i] == candidate && i != y)
             {
                 return false;
             }
         }
         for (int i = 0; i < 9; i++)
         {//yline & xline
-            if (solution[i, y] == candidate && i != x)
+            if (current[i, y] == candidate && i != x)
             {
                 return false;
             }
@@ -289,21 +210,10 @@ public class ConstraintGraphSearchEngine
         {
             for (int i2 = ybox * 3; i2 < ybox * 3 + 3; i2++)
             {
-                if (solution[i, i2] == candidate && i != x && i2 != y) return false;
+                if (current[i, i2] == candidate && i != x && i2 != y) return false;
             }
         }
 
         return true;
     }
-
-    ///// <summary>
-    ///// This method writes the content of a sudoku to the standard out.
-    ///// <param name="sud">the sudoku as an array of integers.</param>
-    ///// </summary>
-    //private void PrintSolution(int[, ] sud){
-    //    for(int x = 0; x < 9; x++){
-    //        for(int y = 0; y < 9; y++) Console.Write(" " + sud[y, x]);
-    //        Console.WriteLine("");
-    //    }
-    //}	
 }

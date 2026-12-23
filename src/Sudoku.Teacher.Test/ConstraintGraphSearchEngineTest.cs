@@ -92,13 +92,11 @@ public class ConstraintGraphSearchEngineTest
     public void TestCFindMultipleSolutions()
     {
         ConstraintGraphSearchEngine t;
-        //positive search for one, find one solution
         sudoku[0, 0].Final = 0;
-        sudoku[3, 6].Final = 0;//sudokuen har nu 19 l�sninger!
+        sudoku[3, 6].Final = 0;//sudokuen har nu 19 løsninger!
         t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
-        //find 10 l�sninger.
+        //find 10 løsninger.
         Assert.AreEqual(10, t.SolutionsCount);
-        //System.out.println(t.SolutionsCount);
     }
 
     /**
