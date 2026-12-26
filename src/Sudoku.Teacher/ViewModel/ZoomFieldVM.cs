@@ -7,7 +7,7 @@ public partial class ZoomFieldVM : ObservableRecipient, IRecipient<FieldSelected
     [ObservableProperty]
     public partial bool ShowCurrentField { get; set; }
     [ObservableProperty]
-    public partial FieldVM CurrentField { get; set; }
+    public partial FieldVM? CurrentField { get; set; }
     [ObservableProperty]
     public partial double CurrentFieldX { get; set; }
     [ObservableProperty]
@@ -40,7 +40,7 @@ public partial class ZoomFieldVM : ObservableRecipient, IRecipient<FieldSelected
 
     public void Receive(FieldSelected message)
     {
-        if (CurrentField == null) FieldSelected(message.Value.Field, message.Value.Bounds);
+        if (CurrentField is null) FieldSelected(message.Value.Field, message.Value.Bounds);
         else FieldDeselected();
     }
 }

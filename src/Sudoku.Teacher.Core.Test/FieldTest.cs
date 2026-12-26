@@ -13,32 +13,15 @@ public class FieldTest
     private readonly GameBoard gameBoard = new();
 
     //Variable for holding the field to be tested.
-    private Field field;
+    private readonly Field field;
+
+    public FieldTest() => field = new Field(gameBoard, x, y);
 
     //Constant for holding the first number, used by the tests.
     private readonly int final2 = 4;//0-8.
 
     //Constant for holding the second number, used by the tests.
     private readonly int final1 = 2;//0-8.
-
-    /**
-	 * Creates the field with the x and y position.
-	 */
-    [TestInitialize]
-    public void SetUp()
-    {
-        field = new Field(gameBoard, x, y);
-    }
-
-    /**
-	 * Sets the variables holding the test field and test possible values (candidates) to null,
-	 * to make sure the same field and possible values (candidates) are not used in different tests.
-	 */
-    [TestCleanup]
-    public void TearDown()
-    {
-        field = null;
-    }
 
     /**
 	 * It is tested that the field is initialized correctly.

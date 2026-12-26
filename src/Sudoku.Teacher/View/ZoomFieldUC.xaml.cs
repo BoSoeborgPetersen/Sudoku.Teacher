@@ -4,7 +4,7 @@ namespace Sudoku.Teacher.View;
 
 public sealed partial class ZoomFieldUC : UserControl
 {
-    public ZoomFieldVM VM { get; set; }
+    public ZoomFieldVM VM { get; set; } = null!; // Set by the MainWindow.
 
     public ZoomFieldUC()
     {

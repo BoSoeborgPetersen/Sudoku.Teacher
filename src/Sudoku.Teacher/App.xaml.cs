@@ -2,21 +2,16 @@ namespace Sudoku.Teacher;
 
 public partial class App : Application
 {
-    public static Window Window { get; private set; }
+    public static Window Window { get; private set; } = null!; // Set when the application is launched.
 
     public App()
     {
         InitializeComponent();
-        Ioc.Default.ConfigureServices(
-            new ServiceCollection()
-                .AddSingleton<MainWindow>()
-                .AddSingleton<MainVM>()
-                .BuildServiceProvider());
     }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        Window = Ioc.Default.GetRequiredService<MainWindow>();
+        Window = new MainWindow(new MainVM());
         Window.Activate();
     }
 }

@@ -138,7 +138,9 @@ public class TacticSoundnessTest : TestMethods
         GameBoard gameBoard = new();
         gameBoard.Field(2, 1).KeepCandidates([7]);
 
-        Assert.AreEqual("The candidate 7 is the solution to the field 3B", TacticEngine.Describe(gameBoard.NakedSingles()));
+        Opportunity? opportunity = gameBoard.NakedSingles();
+        Assert.IsNotNull(opportunity);
+        Assert.AreEqual("The candidate 7 is the solution to the field 3B", TacticEngine.Describe(opportunity));
     }
 
     /**

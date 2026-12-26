@@ -29,8 +29,7 @@ public class BlockTest
     /**
      * The box, row and column are created with the correct fields and sections, which also holds the fields.
      */
-    [TestInitialize]
-    public void SetUp()
+    public BlockTest()
     {
         boxFields = Enumerable.Range(0, 9).Select(i => new Field(gameboard, (boxX * 3) + (i % 3), (boxY * 3) + (9 * (i / 3)))).ToList();
         rowFields = Enumerable.Range(0, 9).Select(i => new Field(gameboard, i, rowPosition)).ToList();

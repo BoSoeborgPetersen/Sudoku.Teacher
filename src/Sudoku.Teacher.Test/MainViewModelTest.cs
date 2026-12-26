@@ -10,25 +10,7 @@ namespace Sudoku.Teacher.Test;
 public class MainViewModelTest : TestMethods
 {
     //Variable for holding the RateDifficultyEngine to be tested.
-    private MainVM mainVM;
-
-    /**
-     * Creates a new instance of the Controller class and sets the variable to it, before each test is run.
-     */
-    [TestInitialize]
-    public void SetUp()
-    {
-        mainVM = new MainVM();
-    }
-
-    /**
-     * Sets the variable for holding the Controller to null, after each class, to make sure the same Controller is not used in two tests.
-     */
-    [TestCleanup]
-    public void TearDown()
-    {
-        mainVM = null;
-    }
+    private MainVM mainVM = new();
 
     /**
      * Tests that the controllers load method works by creating a GameBoard, filling it, and then having the load method load the same GameBoard from file and comparing them.
@@ -196,10 +178,11 @@ public class MainViewModelTest : TestMethods
 
         while (mainVM.RevertTactic())
         {
-            gameBoard = tacticEngine.LastGameBoard();
+            GameBoard? lastGameBoard = tacticEngine.LastGameBoard();
+            Assert.IsNotNull(lastGameBoard);
             for (int y = 0; y < 9; y++)
                 for (int x = 0; x < 9; x++)
-                    FieldsAreEqual(mainVM.Field(x, y), gameBoard.Field(x, y));
+                    FieldsAreEqual(mainVM.Field(x, y), lastGameBoard.Field(x, y));
         }
     }
 
@@ -438,7 +421,7 @@ public class MainViewModelTest : TestMethods
     [DataRow("not a sudoku")]
     [DataRow("[]")]
     [DataRow(null)]
-    public void LoadFile_Error(string content)
+    public void LoadFile_Error(string? content)
     {
         string path = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
         if (content is not null) File.WriteAllText(path, content);
