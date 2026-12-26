@@ -70,7 +70,7 @@ public class ConstraintGraphSearchEngineTest
     public void TestPossitiveFindSolution()
     {
         //positive search for one, find one solution 
-        ConstraintGraphSearchEngine t = new(sudoku, true, false, 1, MAXSTEPS);
+        ConstraintGraphSearchEngine t = new(sudoku.Cast<Field>(), 1, MAXSTEPS);
         Assert.AreEqual(1, t.SolutionsCount);
     }
 
@@ -81,7 +81,7 @@ public class ConstraintGraphSearchEngineTest
     public void TestFindOnlyOneSolution()
     {
         //search for two, find the only one 
-        ConstraintGraphSearchEngine t = new ConstraintGraphSearchEngine(sudoku, true, false, 2, MAXSTEPS);
+        ConstraintGraphSearchEngine t = new ConstraintGraphSearchEngine(sudoku.Cast<Field>(), 2, MAXSTEPS);
         Assert.AreEqual(1, t.SolutionsCount);
     }
 
@@ -94,7 +94,7 @@ public class ConstraintGraphSearchEngineTest
         ConstraintGraphSearchEngine t;
         sudoku[0, 0].Final = 0;
         sudoku[3, 6].Final = 0;//sudokuen har nu 19 løsninger!
-        t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
+        t = new ConstraintGraphSearchEngine(sudoku.Cast<Field>(), 10, MAXSTEPS);
         //find 10 løsninger.
         Assert.AreEqual(10, t.SolutionsCount);
     }
@@ -116,51 +116,51 @@ public class ConstraintGraphSearchEngineTest
         ConstraintGraphSearchEngine t;
 
         //remove one possible candidate at a time from [0,0]
-        t = new ConstraintGraphSearchEngine(sudoku, true, false, 1, MAXSTEPS);
+        t = new ConstraintGraphSearchEngine(sudoku.Cast<Field>(), 1, MAXSTEPS);
         int[,] s = t.Solution;
         Assert.AreEqual(1, s[0, 0]);
         sudoku[0, 0].RemoveCandidate(1);
-        t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
+        t = new ConstraintGraphSearchEngine(sudoku.Cast<Field>(), 10, MAXSTEPS);
         s = t.Solution;
         Assert.AreEqual(2, s[0, 0]);
         sudoku[0, 0].RemoveCandidate(2);
-        t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
+        t = new ConstraintGraphSearchEngine(sudoku.Cast<Field>(), 10, MAXSTEPS);
         s = t.Solution;
         Assert.AreEqual(3, s[0, 0]);
         sudoku[0, 0].RemoveCandidate(3);
-        t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
+        t = new ConstraintGraphSearchEngine(sudoku.Cast<Field>(), 10, MAXSTEPS);
         s = t.Solution;
         Assert.AreEqual(4, s[0, 0]);
         sudoku[0, 0].RemoveCandidate(4);
-        t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
+        t = new ConstraintGraphSearchEngine(sudoku.Cast<Field>(), 10, MAXSTEPS);
         s = t.Solution;
         Assert.AreEqual(5, s[0, 0]);
         sudoku[0, 0].RemoveCandidate(5);
-        t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
+        t = new ConstraintGraphSearchEngine(sudoku.Cast<Field>(), 10, MAXSTEPS);
         s = t.Solution;
         Assert.AreEqual(6, s[0, 0]);
         sudoku[0, 0].RemoveCandidate(6);
-        t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
+        t = new ConstraintGraphSearchEngine(sudoku.Cast<Field>(), 10, MAXSTEPS);
         s = t.Solution;
         Assert.AreEqual(7, s[0, 0]);
         sudoku[0, 0].RemoveCandidate(7);
-        t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
+        t = new ConstraintGraphSearchEngine(sudoku.Cast<Field>(), 10, MAXSTEPS);
         s = t.Solution;
         Assert.AreEqual(8, s[0, 0]);
         sudoku[0, 0].RemoveCandidate(8);
-        t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
+        t = new ConstraintGraphSearchEngine(sudoku.Cast<Field>(), 10, MAXSTEPS);
         s = t.Solution;
         Assert.AreEqual(9, s[0, 0]);
 
         //candidatelist is empty, no solution
         sudoku[0, 0].RemoveCandidate(9);
-        t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
+        t = new ConstraintGraphSearchEngine(sudoku.Cast<Field>(), 10, MAXSTEPS);
         s = t.Solution;
         Assert.AreEqual(0, t.SolutionsCount);
 
         //open up for candidate 4:
-        sudoku[0, 0].AddCandidate(4);
-        t = new ConstraintGraphSearchEngine(sudoku, true, false, 10, MAXSTEPS);
+        sudoku[0, 0].Candidates.Add(4);
+        t = new ConstraintGraphSearchEngine(sudoku.Cast<Field>(), 10, MAXSTEPS);
         s = t.Solution;
         Assert.AreEqual(4, s[0, 0]);
     }
@@ -176,7 +176,7 @@ public class ConstraintGraphSearchEngineTest
         GameBoard gameBoard = new();
         for (int i = 0; i < 81; i++) if (numbers[i] != '.') gameBoard.Fields[i].SetSolved(numbers[i] - '0');
 
-        ConstraintGraphSearchEngine t = new(gameBoard, true, false, 1, 100000);
+        ConstraintGraphSearchEngine t = new(gameBoard.Fields, 1, 100000);
 
         Assert.IsTrue(new ValidateEngine().ValidateGameBoard(gameBoard));
         Assert.IsTrue(t.HasEndedCalculation);

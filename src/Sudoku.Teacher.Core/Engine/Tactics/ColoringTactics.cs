@@ -1,173 +1,131 @@
-﻿using Sudoku.Teacher.Engine.Helpers;
-using Sudoku.Teacher.Model.Explain;
-using Sudoku.Teacher.Model.Result;
-using static Sudoku.Teacher.Engine.Helpers.FieldHelpers;
 using static System.Linq.Enumerable;
-using Fields = System.Collections.Generic.IEnumerable<Sudoku.Teacher.Model.Field>;
 
 namespace Sudoku.Teacher.Engine.Tactics;
 
+/// <summary>
+/// Two fields have a strong link, when they are the only ones in a block that can be a number, so exactly one of them is that number.
+/// Fields connected through strong links make up a chain, where they are colored with 1 and 2 in turn. Then all the fields with the one color
+/// are the number, and none of those with the other color.
+/// </summary>
 public static class ColoringTactics
 {
-    // Maybe Call 'EitherOr'.
-    private static bool HasStrongLink(GameBoard gb, Field f1, Field f2, int c) =>
-        !f1.Solved && f1.HasCandidate(c) && !f2.Solved && f2.HasCandidate(c) && gb.Blocks.With(f1, f2).WithCandidateCount(c, 2).Any();
-
-    /// <summary>
-    /// Finds the chains for a candidate, i.e. the groups of (at least two) fields that are connected through strong links.
-    /// </summary>
-    private static List<List<Field>> Chains(GameBoard gb, int c)
+    private record Link(Field Field, int Color)
     {
-        List<List<Field>> chains = [];
-        HashSet<Field> visited = [];
-        foreach (Field f1 in gb.Fields.Unsolved().WithCandidate(c))
-        {
-            if (!visited.Add(f1)) continue;
-
-            List<Field> chain = [f1];
-            for (int i = 0; i < chain.Count; i++)
-                chain.AddRange(gb.Fields.Where(f => !visited.Contains(f) && HasStrongLink(gb, chain[i], f, c)).ToList().Where(visited.Add));
-
-            if (chain.Count > 1) chains.Add(chain);
-        }
-        return chains;
-    }
-
-    /// <summary>
-    /// Colors the fields of each chain with alternating colors (1 and 2), so two fields with a strong link always have different colors.
-    /// The fields of a chain are ordered, so each field (except the first) comes after a field that it has a strong link to.
-    /// </summary>
-    private static Dictionary<Field, int> ColorChains(GameBoard gb, List<List<Field>> chains, int c)
-    {
-        Dictionary<Field, int> colors = gb.Fields.ToDictionary(f => f, _ => 0);
-        foreach (var chain in chains)
-            foreach (Field f1 in chain)
-                colors[f1] = chain.Where(f => colors[f] != 0 && HasStrongLink(gb, f1, f, c)).Select(f => OppositeColor(colors[f])).FirstOrDefault(1);
-        return colors;
-    }
-
-    private static int OppositeColor(int color) => color % 2 + 1;
-
-    private static Opportunity? InconsistentChain(List<List<Field>> chains, int c, Dictionary<Field, int> colors)
-    {
-        foreach (List<Field> c1 in chains)
-            foreach (Field f1 in c1)
-                foreach (Field f2 in c1)
-                    if (f2.ArrayPosition > f1.ArrayPosition && colors[f1] == colors[f2] && f1.SameBlock(f2))
-                        if (c1.Where(f => colors[f] == colors[f1]).ToArray() is var f3s && f3s.Any())
-                            return new RemoveFieldsCandidate(f3s, c,
-                                new FieldsColoring(c1.Where(f => colors[f] == 1).ToArray(), 1),
-                                new FieldsColoring(c1.Where(f => colors[f] == 2).ToArray(), 2),
-                                new FieldsCandidateColoring(f3s, c, 2),
-                                new FieldsCandidateColoring(c1.Where(f => colors[f] == OppositeColor(colors[f1])).ToArray(), c, 3));
-        return null;
-    }
-
-    private static Opportunity? ChainExcludes(GameBoard gb, List<List<Field>> chains, int c, Dictionary<Field, int> colors)
-    {
-        foreach (List<Field> c1 in chains)
-            foreach (Field f1 in c1)
-                foreach (Field f2 in c1)
-                    if (f2.ArrayPosition > f1.ArrayPosition && colors[f1] == OppositeColor(colors[f2]))
-                        if (gb.Fields.Unsolved().WithCandidate(c).Where(f => f1.SameBlock(f) && f2.SameBlock(f) && !c1.Contains(f)).ToArray() is var f3s && f3s.Any())
-                            return new RemoveFieldsCandidate(f3s, c,
-                                new FieldsColoring(f3s, 3),
-                                new FieldsColoring(c1.Where(f => colors[f] == 1).ToArray(), 1),
-                                new FieldsColoring(c1.Where(f => colors[f] == 2).ToArray(), 2),
-                                new FieldsCandidateColoring(f3s, c, 2),
-                                new FieldsCandidateColoring([.. c1], c, 3));
-        return null;
+        public bool Sees(Link other) => Field.SameBlock(other.Field);
     }
 
     /// <summary>
     /// 15. Simple Coloring.
-    /// This tactic gets the chains build, by the getChains method, and then haves them solved by the solveChains method.
+    /// Finds a chain that either has a color with two fields in the same block, so that color is wrong,
+    /// or has both colors in the blocks of another field, so that field can not be the number.
     /// </summary>
-    public static Opportunity? SimpleColoring(this GameBoard gb)
-    {
-        foreach (int c in Range(1, 9))
-        {
-            var chains = Chains(gb, c);
-            var colors = ColorChains(gb, chains, c);
-
-            if ((InconsistentChain(chains, c, colors) ?? ChainExcludes(gb, chains, c, colors)) is Opportunity opportunity)
-                return opportunity;
-        }
-        return null;
-    }
-
-    private static Opportunity? InconsistentChains(GameBoard gb)
-    {
-        foreach (int c in Range(1, 9))
-        {
-            var chains = Chains(gb, c);
-            var colors = ColorChains(gb, chains, c);
-            // Inconsistent chains are handled by Simple Coloring, and their colors can not be trusted.
-            if (InconsistentChain(chains, c, colors) is null)
-                foreach (var c1 in chains)
-                    foreach (var c2 in chains.Except(c1))
-                        foreach (var f1 in c1)
-                            foreach (var f2 in c1.Except(f1))
-                                foreach (var f3 in c2.SameBlock(f1))
-                                    foreach (var f4 in c2.Except(f3).SameBlock(f2))
-                                        if (colors[f1] != colors[f2] && colors[f3] == colors[f4])
-                                            if (c2.Where(f => colors[f] == colors[f3]).ToArray() is var f5s && f5s.Any())
-                                                return new RemoveFieldsCandidate(f5s, c,
-                                                    new FieldsColoring(c1.Where(f => colors[f] == 1).ToArray(), 1),
-                                                    new FieldsColoring(c1.Where(f => colors[f] == 2).ToArray(), 2),
-                                                    new FieldsColoring(f5s, 3),
-                                                    new FieldsColoring(c2.Where(f => !f5s.Contains(f)).ToArray(), 4),
-                                                    new FieldsCandidateColoring([.. c1], c, 3),
-                                                    new FieldsCandidateColoring(f5s, c, 2),
-                                                    new FieldsCandidateColoring(c2.Where(f => !f5s.Contains(f)).ToArray(), c, 3));
-        }
-        return null;
-    }
-
-    private static Opportunity? ChainsExclude(GameBoard gb)
-    {
-        foreach (int c in Range(1, 9))
-        {
-            var chains = Chains(gb, c);
-            var colors = ColorChains(gb, chains, c);
-            // Inconsistent chains are handled by Simple Coloring, and their colors can not be trusted.
-            if (InconsistentChain(chains, c, colors) is null)
-                foreach (var c1 in chains)
-                    foreach (var c2 in chains.Except(c1))
-                        foreach (var f1 in c1)
-                            foreach (var f2 in c1.Except(f1))
-                                foreach (var f3 in c2.SameBlock(f1))
-                                    foreach (var f4 in c2.Except(f3))
-                                        // 'f1' and 'f3' can not both be true, so at least one of the opposite colors ('f2' or 'f4') is true.
-                                        if (colors[f1] != colors[f2] && colors[f3] != colors[f4])
-                                            if (gb.Fields.Unsolved().WithCandidate(c).SameBlock(f2).SameBlock(f4).Where(f => !c1.Contains(f) && !c2.Contains(f)).ToArray() is var f5s && f5s.Any())
-                                                return new RemoveFieldsCandidate(f5s, c,
-                                                    new FieldsColoring(c1.Where(f => colors[f] == 1).ToArray(), 1),
-                                                    new FieldsColoring(c1.Where(f => colors[f] == 2).ToArray(), 2),
-                                                    new FieldsColoring(c2.Where(f => colors[f] == 1).ToArray(), colors[f1] == colors[f3] ? 3 : 4),
-                                                    new FieldsColoring(c2.Where(f => colors[f] == 2).ToArray(), colors[f1] == colors[f3] ? 4 : 3),
-                                                    new FieldsCandidateColoring(f5s, c, 2),
-                                                    new FieldsCandidateColoring([.. c1], c, 3),
-                                                    new FieldsCandidateColoring([.. c2], c, 3));
-        }
-        return null;
-    }
+    public static Opportunity? SimpleColoring(this GameBoard gb) =>
+        Range(1, 9).Select(c => gb.Chains(c) is var chains ? WrongColor(c, chains) ?? gb.SeesBothColors(c, chains) : null).FirstOrDefault(o => o is not null);
 
     /// <summary>
     /// 16. Multi Coloring.
-    /// This tactic gets the chains build for the given candidate, by the getChains method, and makes sure they can not be solved by the solveChains method.
-    /// Then it  goes though each pair of chains and tries to use rule 1 by doing the following. If it finds a pair of fields with one from the one chain,
-    /// and one from the other chain that shares the same block, and then finds two fields with one from the one chain and one from the other chain,
-    /// with the opposite combination of colors as before, meaning that if the first two fields has the same color, the other two fields must have different color,
-    /// and the other way around, then it colors or removes the fields from the chain, where the fields in each of the combinations have the same color,
-    /// and with the color that those fields have.
-    /// If the use of rule 1 does not give result, it tries rule 2, which requires that rule 1 found af pair of fields, with one from each chain that had the same color
-    /// and finds a pair of fields with one in each chain, that has the same color, but a different color then the two fields found by rule 1,
-    /// then it fields all fields on the GameBoard sharing a block with both the fields and either colors or removes the candidate from these fields.
-    /// Finally if the tactic is set to coloring the fields in the two chains and the ones found by rule 2 and the candidate in them gets colored.
+    /// Finds two chains, where either both colors of the first have a field in the same block as one of the colors in the second, so that color is wrong,
+    /// or where a color from each share a block, so at least one of the opposite colors is right, and fields that see both of those can not be the number.
     /// </summary>
     public static Opportunity? MultiColoring(this GameBoard gb)
     {
-        return InconsistentChains(gb) ?? ChainsExclude(gb);
+        // Chains with a wrong color are handled by Simple Coloring, and their colors can not be trusted.
+        var candidates = Range(1, 9).Select(c => (Candidate: c, Chains: gb.Chains(c))).Where(x => WrongColor(x.Candidate, x.Chains) is null).ToList();
+
+        return candidates.Select(x => WrongColorInSecond(x.Candidate, x.Chains)).FirstOrDefault(o => o is not null)
+            ?? candidates.Select(x => gb.SeesOppositeColors(x.Candidate, x.Chains)).FirstOrDefault(o => o is not null);
     }
+
+    private static List<List<Link>> Chains(this GameBoard gb, int c)
+    {
+        ILookup<Field, Field> strongLinks = gb.Blocks.Select(b => b.Fields.WithCandidate(c).ToArray()).Where(fields => fields.Length == 2)
+            .SelectMany(fields => (Field[][])[fields, [fields[1], fields[0]]]).ToLookup(link => link[0], link => link[1]);
+
+        List<List<Link>> chains = [];
+        HashSet<Field> visited = [];
+        foreach (Field first in gb.Fields.Where(f => strongLinks.Contains(f) && visited.Add(f)))
+        {
+            List<Link> chain = [new(first, 1)];
+            for (int i = 0; i < chain.Count; i++)
+                chain.AddRange(strongLinks[chain[i].Field].OrderBy(f => f.ArrayPosition).Where(visited.Add).Select(f => new Link(f, Opposite(chain[i].Color))));
+            chains.Add(chain);
+        }
+        return chains;
+    }
+
+    private static Opportunity? WrongColor(int c, List<List<Link>> chains) =>
+        (from chain in chains
+         from l1 in chain
+         from l2 in chain
+         where l1.Color == l2.Color && l1.Field.ArrayPosition < l2.Field.ArrayPosition && l1.Sees(l2)
+         select new RemoveCandidates(WithColor(chain, l1.Color), [c],
+         [
+             .. Colors(chain),
+             new CandidateColoring(WithColor(chain, l1.Color), [c], Role.Removed),
+             new CandidateColoring(WithColor(chain, Opposite(l1.Color)), [c], Role.Reason)
+         ])).FirstOrDefault();
+
+    private static Opportunity? SeesBothColors(this GameBoard gb, int c, List<List<Link>> chains) =>
+        (from chain in chains
+         from l1 in chain
+         from l2 in chain
+         where l1.Color != l2.Color && l1.Field.ArrayPosition < l2.Field.ArrayPosition
+         let fields = gb.Fields.WithCandidate(c).SeenBy([l1.Field, l2.Field]).Except(Fields(chain)).ToArray()
+         where fields.Length > 0
+         select new RemoveCandidates(fields, [c],
+         [
+             new FieldColoring(fields, 3),
+             .. Colors(chain),
+             new CandidateColoring(fields, [c], Role.Removed),
+             new CandidateColoring(Fields(chain), [c], Role.Reason)
+         ])).FirstOrDefault();
+
+    private static Opportunity? WrongColorInSecond(int c, List<List<Link>> chains) =>
+        (from chain1 in chains
+         from chain2 in chains
+         where chain1 != chain2
+         from l1 in chain1
+         from l2 in chain1
+         where l1.Color != l2.Color
+         from l3 in chain2
+         where l3.Sees(l1)
+         from l4 in chain2
+         where l4 != l3 && l4.Color == l3.Color && l4.Sees(l2)
+         let right = WithColor(chain2, Opposite(l3.Color))
+         let wrong = WithColor(chain2, l3.Color)
+         select new RemoveCandidates(wrong, [c],
+         [
+             .. Colors(chain1),
+             new FieldColoring(wrong, 3),
+             new FieldColoring(right, 4),
+             new CandidateColoring([.. Fields(chain1), .. right], [c], Role.Reason),
+             new CandidateColoring(wrong, [c], Role.Removed)
+         ])).FirstOrDefault();
+
+    private static Opportunity? SeesOppositeColors(this GameBoard gb, int c, List<List<Link>> chains) =>
+        (from chain1 in chains
+         from chain2 in chains
+         where chain1 != chain2
+         from l1 in chain1
+         from l2 in chain1
+         where l1.Color != l2.Color
+         from l3 in chain2
+         where l3.Sees(l1)
+         from l4 in chain2
+         where l4.Color != l3.Color
+         let fields = gb.Fields.WithCandidate(c).SeenBy([l2.Field, l4.Field]).Except(Fields(chain1)).Except(Fields(chain2)).ToArray()
+         where fields.Length > 0
+         select new RemoveCandidates(fields, [c],
+         [
+             .. Colors(chain1),
+             new FieldColoring(WithColor(chain2, l3.Color), l1.Color + 2),
+             new FieldColoring(WithColor(chain2, l4.Color), l2.Color + 2),
+             new CandidateColoring(fields, [c], Role.Removed),
+             new CandidateColoring([.. Fields(chain1), .. Fields(chain2)], [c], Role.Reason)
+         ])).FirstOrDefault();
+
+    private static int Opposite(int color) => 3 - color;
+    private static IEnumerable<Field> Fields(List<Link> chain) => chain.Select(l => l.Field);
+    private static Field[] WithColor(List<Link> chain, int color) => [.. chain.Where(l => l.Color == color).Select(l => l.Field)];
+    private static Coloring[] Colors(List<Link> chain) => [new FieldColoring(WithColor(chain, 1), 1), new FieldColoring(WithColor(chain, 2), 2)];
 }

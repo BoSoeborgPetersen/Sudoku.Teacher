@@ -1,38 +1,26 @@
-using Sudoku.Teacher.Engine.Tactics;
-using Sudoku.Teacher.Model.Explain;
-using Sudoku.Teacher.Model.Result;
-using static System.Linq.Enumerable;
-
 namespace Sudoku.Teacher.Engine;
 
-public class TacticEngine
+public class TacticEngine(ValidateEngine validateEngine)
 {
-    private readonly ValidateEngine validateEngine;
-    private bool justColor = true;
-    private readonly Stack<State> log = new();
+    /// <param name="TacticsCount">How many times each tactic has been executed.</param>
+    /// <param name="TacticCount">The number of the tactic to try next, which is one more than the last tactic when there are no more to try.</param>
+    private record State(List<int> TacticsCount, int TacticCount = 0, int LastTacticNumber = 0, string LastTacticDescription = "", bool DidLastTacticColor = false);
 
-    // The state of the GameBoard and the engine, before a tactic (or a manual change) was applied.
-    private record State(GameBoard GameBoard, List<int> TacticsCount, int TacticCounter, bool JustColor, int LastTacticNumber, string LastTacticDescription, bool DidLastTacticColor);
+    private State state = new([.. new int[Tactic.All.Length]]);
 
-    public int LastTacticNumber { get; private set; }
-    public string LastTacticDescription { get; private set; } = "";
-    public bool DidLastTacticColor { get; private set; }
-    private int TacticCounter;
-    public int TacticCount => TacticCounter;
-    public List<int> TacticsCount { get; private set; } = Repeat(0, 19).ToList();
-    public List<string> TacticsName { get; } = ["Oprydning", "Blottet enkel", "Skjult enkel", "Blottet par", "Skjult par", "Blottet tripling", "Skjult tripling", "Blottet firling", "Skjult firling", "Linje tager boks", "Boks tager linje", "X-vinge", "Sværdfisk", "Vandmand", "Simpel farvning", "Multi farvning", "XY-vinge", "XYZ-vinge", "WXYZ-vinge"];
-    public int NumberOfTactics { get; } = 19;
+    // The GameBoard and the state, before each tactic (or manual change) was applied.
+    private readonly Stack<(GameBoard GameBoard, State State)> log = new();
 
-    public bool HasApplicableTactic => TacticCounter < (NumberOfTactics + 1);
+    public List<int> TacticsCount => state.TacticsCount;
+    public int TacticCount => state.TacticCount;
+    public int LastTacticNumber => state.LastTacticNumber;
+    public string LastTacticDescription => state.LastTacticDescription;
+    public bool DidLastTacticColor => state.DidLastTacticColor;
+
+    public int NumberOfTactics => Tactic.All.Length;
+    public bool HasApplicableTactic => TacticCount <= NumberOfTactics;
     public string CurrentTacticName => TacticName(LastTacticNumber);
-
-    public void ResetTacticsCount() => TacticsCount = Repeat(0, 19).ToList();
-    public string TacticName(int number) => number == 0 ? "" : number == (NumberOfTactics + 1) ? "STUCK!!!" : TacticsName[number - 1];
-
-    public TacticEngine(ValidateEngine _validateEngine)
-    {
-        validateEngine = _validateEngine;
-    }
+    public string TacticName(int number) => number == 0 ? "" : number > NumberOfTactics ? "STUCK!!!" : Tactic.All[number - 1].Name;
 
     public bool HasLastGameBoard() => log.Count > 0;
 
@@ -41,15 +29,10 @@ public class TacticEngine
     /// </summary>
     public GameBoard? LastGameBoard()
     {
-        if (!log.TryPop(out State? state)) return null;
+        if (!log.TryPop(out var last)) return null;
 
-        TacticsCount = state.TacticsCount;
-        TacticCounter = state.TacticCounter;
-        justColor = state.JustColor;
-        LastTacticNumber = state.LastTacticNumber;
-        LastTacticDescription = state.LastTacticDescription;
-        DidLastTacticColor = state.DidLastTacticColor;
-        return state.GameBoard;
+        state = last.State;
+        return last.GameBoard;
     }
 
     /// <summary>
@@ -58,73 +41,73 @@ public class TacticEngine
     /// </summary>
     public void PrepareManualChange(GameBoard gameBoard)
     {
-        log.Push(CurrentState(gameBoard));
+        log.Push((gameBoard.Copy, state));
         ClearColors(gameBoard);
-        TacticCounter = 0;
-        justColor = true;
-        LastTacticNumber = 0;
-        LastTacticDescription = "";
-        DidLastTacticColor = false;
+        state = new(TacticsCount);
     }
 
-    private State CurrentState(GameBoard gameBoard) =>
-        new(gameBoard.Copy, [.. TacticsCount], TacticCounter, justColor, LastTacticNumber, LastTacticDescription, DidLastTacticColor);
+    /// <summary>
+    /// Applies the first tactic that gives a result, where all tactics except the first are applied in two steps:
+    /// First the fields and candidates involved are colored, and then the tactic is executed.
+    /// Returns false, if there are no more applicable tactics, or if the GameBoard can not be solved, because it breaks the rules.
+    /// </summary>
+    public bool ApplyTactic(GameBoard gameBoard)
+    {
+        State before = state;
 
-    private static void ClearColors(GameBoard gameBoard) =>
-        gameBoard.Fields.ForEach(f => { f.Color = 0; f.CandidateColors = Repeat(0, 9).ToList(); });
+        for (; HasApplicableTactic; state = state with { TacticCount = TacticCount + 1 })
+        {
+            if (Calc(gameBoard, TacticCount) is not { } opportunity) continue;
 
-    public Opportunity? Calc(GameBoard board, int tacticNumber) =>
-        tacticNumber == 1 ? board.CleanUnits() :
-        tacticNumber == 2 ? board.NakedSingles() :
-        tacticNumber == 3 ? board.HiddenSingles() :
-        tacticNumber == 4 ? board.NakedPairs() :
-        tacticNumber == 5 ? board.HiddenPairs() :
-        tacticNumber == 6 ? board.NakedTriples() :
-        tacticNumber == 7 ? board.HiddenTriples() :
-        tacticNumber == 8 ? board.NakedQuads() :
-        tacticNumber == 9 ? board.HiddenQuads() :
-        tacticNumber == 10 ? board.LineClaimsBox() :
-        tacticNumber == 11 ? board.BoxClaimsLine() :
-        tacticNumber == 12 ? board.X_Wing() :
-        tacticNumber == 13 ? board.Sword_Fish() :
-        tacticNumber == 14 ? board.Jelly_Fish() :
-        tacticNumber == 15 ? board.SimpleColoring() :
-        tacticNumber == 16 ? board.MultiColoring() :
-        tacticNumber == 17 ? board.XY_Wing() :
-        tacticNumber == 18 ? board.XYZ_Wing() :
-        tacticNumber == 19 ? board.WXYZ_Wing() :
-        null;
+            GameBoard copy = gameBoard.Copy;
+            bool color = TacticCount != 1 && !DidLastTacticColor;
+            string description = Describe(opportunity);
+
+            ClearColors(gameBoard);
+            if (color) Color(opportunity);
+            else Execute(opportunity);
+
+            // The GameBoard breaks the rules, so nothing can be concluded from it.
+            if (!color && !validateEngine.ValidateGameBoard(gameBoard))
+            {
+                gameBoard.Overwrite(copy);
+                state = state with { TacticCount = NumberOfTactics + 1 };
+                break;
+            }
+
+            log.Push((copy, before));
+            state = new(
+                color ? TacticsCount : [.. TacticsCount.Select((count, i) => i == TacticCount - 1 ? count + 1 : count)],
+                color || TacticCount == 1 ? TacticCount : 0,
+                TacticCount, description, color);
+            return true;
+        }
+
+        state = state with { LastTacticNumber = gameBoard.Solved ? LastTacticNumber : NumberOfTactics + 1, LastTacticDescription = "", DidLastTacticColor = false };
+        return false;
+    }
+
+    public Opportunity? Calc(GameBoard gameBoard, int tacticNumber) =>
+        tacticNumber >= 1 && tacticNumber <= NumberOfTactics ? Tactic.All[tacticNumber - 1].Find(gameBoard) : null;
 
     public Opportunity Color(Opportunity opportunity)
     {
-        foreach (var coloring in opportunity.Colorings)
-        {
-            if (coloring is AreaCandidateColoring cca) cca.Area.SetCandidateColor(cca.Candidate, cca.Color);
-            else if (coloring is AreasCandidateColoring ccas) ccas.Areas.ToList().ForEach(a => a.SetCandidateColor(ccas.Candidate, ccas.Color));
-            else if (coloring is FieldCandidateColoring cc) cc.Field.SetCandidateColor(cc.Candidate, cc.Color);
-            else if (coloring is FieldsCandidateColoring ccs) ccs.Fields.ToList().ForEach(f => f.SetCandidateColor(ccs.Candidate, ccs.Color));
-            else if (coloring is FieldCandidatesColoring csc) csc.Field.SetCandidatesColor(csc.Candidates.ToList(), csc.Color);
-            else if (coloring is FieldsCandidatesColoring csc2) csc2.Fields.ToList().ForEach(f => f.SetCandidatesColor(csc2.Candidates.ToList(), csc2.Color));
-            else if (coloring is KeepFieldCandidatesColoring rcc) rcc.Field.SetReversedCandidatesColor(rcc.Candidates.ToList(), rcc.Color);
-            else if (coloring is KeepFieldsCandidatesColoring rcc2) rcc2.Fields.ToList().ForEach(f => f.SetReversedCandidatesColor(rcc2.Candidates.ToList(), rcc2.Color));
-            else if (coloring is BlockColoring bc) bc.Block.SetColor(bc.Color);
-            else if (coloring is AreaColoring ac) ac.Area.SetColor(ac.Color);
-            else if (coloring is AreasColoring acs) acs.Areas.ToList().ForEach(a => a.SetColor(acs.Color));
-            else if (coloring is FieldColoring fc) fc.Field.Color = fc.Color;
-            else if (coloring is FieldsColoring fcs) fcs.Fields.ToList().ForEach(f => f.Color = fcs.Color);
-        }
+        foreach (Coloring coloring in opportunity.Colorings)
+            foreach (Field f in coloring.Fields)
+                if (coloring is CandidateColoring c) f.SetCandidatesColor(c.Candidates, (int)c.Role);
+                else if (coloring is FieldColoring { Color: var color }) f.Color = color;
         return opportunity;
     }
 
     public Opportunity? Execute(Opportunity? opportunity)
     {
-        if (opportunity is RemoveSectionsCandidate rsc) rsc.Sections.ToList().ForEach(s => s.RemoveCandidate(rsc.Candidate));
-        else if (opportunity is RemoveCandidates rcs) rcs.Candidates.ToList().ForEach(c => c.Field.RemoveCandidate(c.Value));
-        else if (opportunity is RemoveFieldCandidate rcf) rcf.Field.RemoveCandidate(rcf.Candidate);
-        else if (opportunity is RemoveFieldsCandidate rcfs) rcfs.Fields.ToList().ForEach(f => f.RemoveCandidate(rcfs.Candidate));
-        else if (opportunity is RemoveFieldsCandidates rcsfs) rcsfs.Fields.ToList().ForEach(f => f.RemoveCandidates(rcsfs.Candidates.ToList()));
-        else if (opportunity is KeepFieldsCandidates kcs) kcs.Fields.ToList().ForEach(f => f.KeepCandidates(kcs.Candidates.ToList()));
-        else if (opportunity is SolveField sf) sf.Field.SetSolved(sf.Final);
+        switch (opportunity)
+        {
+            case SolveField o: o.Field.SetSolved(o.Final); break;
+            case KeepCandidates o: foreach (Field f in o.Fields) f.KeepCandidates(o.Candidates); break;
+            case RemoveCandidates o: foreach (Field f in o.Fields) f.RemoveCandidates(o.Candidates); break;
+            case CleanFields o: foreach ((Field f, int c) in o.Candidates) f.RemoveCandidate(c); break;
+        }
         return opportunity;
     }
 
@@ -137,79 +120,20 @@ public class TacticEngine
         return opportunity switch
         {
             SolveField o => $"The candidate {o.Final} is the solution to the field {Name(o.Field)}",
-            KeepFieldsCandidates o => $"Only the {Candidates(o.Candidates)} are possible in the {Fields(o.Fields)}, so the others can be removed",
-            RemoveFieldCandidate o => Remove([o.Candidate], [o.Field]),
-            RemoveFieldsCandidate o => Remove([o.Candidate], o.Fields),
-            RemoveFieldsCandidates o => Remove(o.Candidates, o.Fields),
-            RemoveSectionsCandidate o => Remove([o.Candidate], o.Sections.SelectMany(s => s.Fields).Where(f => !f.Solved && f.HasCandidate(o.Candidate))),
-            RemoveCandidates => "The numbers of the solved fields were removed as candidates from their rows, columns and boxes",
+            KeepCandidates o => $"Only the {Candidates(o.Candidates)} are possible in the {Fields(o.Fields)}, so the others can be removed",
+            RemoveCandidates o => $"The {Candidates(o.Candidates)} can be removed from the {Fields(o.Fields)}",
+            CleanFields => "The numbers of the solved fields were removed as candidates from their rows, columns and boxes",
             _ => ""
         };
 
-        static string Remove(IEnumerable<int> candidates, IEnumerable<Field> fields) => $"The {Candidates(candidates)} can be removed from the {Fields(fields)}";
-        static string Candidates(IEnumerable<int> candidates) => List("candidate", candidates.Distinct().Order().Select(c => c.ToString()));
-        static string Fields(IEnumerable<Field> fields) => List("field", fields.Distinct().OrderBy(f => f.ArrayPosition).Select(Name));
+        static string Candidates(int[] candidates) => List("candidate", candidates.Order().Select(c => $"{c}"));
+        static string Fields(Field[] fields) => List("field", fields.OrderBy(f => f.ArrayPosition).Select(Name));
         static string List(string noun, IEnumerable<string> items) => $"{noun}{(items.Skip(1).Any() ? "s" : "")} {string.Join(", ", items)}";
         static string Name(Field f) => $"{f.NumberX}{f.LetterY}";
     }
 
-    /// <summary>
-    /// Applies the first tactic that gives a result, where all tactics except the first are applied in two steps:
-    /// First the fields and candidates involved are colored, and then the tactic is executed.
-    /// Returns false, if there are no more applicable tactics, or if the GameBoard can not be solved, because it breaks the rules.
-    /// </summary>
-    public bool ApplyTactic(GameBoard gameBoard)
+    private static void ClearColors(GameBoard gameBoard)
     {
-        State state = CurrentState(gameBoard);
-
-        while (HasApplicableTactic)
-        {
-            GameBoard copyGameBoard = gameBoard.Copy;
-            var opportunity = Calc(copyGameBoard, TacticCounter);
-
-            // The colors are always shown before the execution, except for the first tactic.
-            if (TacticCounter == 1) justColor = true;
-
-            if (opportunity is null)
-            {
-                TacticCounter++;
-                continue;
-            }
-
-            bool color = justColor && TacticCounter != 1;
-            string description = Describe(opportunity);
-
-            ClearColors(copyGameBoard);
-            if (color) Color(opportunity);
-            else Execute(opportunity);
-
-            // The GameBoard breaks the rules, so nothing can be concluded from it.
-            if (!color && !validateEngine.ValidateGameBoard(copyGameBoard))
-            {
-                TacticCounter = NumberOfTactics + 1;
-                break;
-            }
-
-            gameBoard.Overwrite(copyGameBoard);
-            log.Push(state);
-
-            LastTacticNumber = TacticCounter;
-            LastTacticDescription = description;
-            DidLastTacticColor = color;
-
-            if (!color)
-            {
-                TacticsCount[TacticCounter - 1]++;
-                if (TacticCounter != 1) TacticCounter = 0;
-            }
-            justColor = !color;
-
-            return true;
-        }
-
-        if (!gameBoard.Solved) LastTacticNumber = NumberOfTactics + 1;
-        LastTacticDescription = "";
-        DidLastTacticColor = false;
-        return false;
+        foreach (Field f in gameBoard.Fields) (f.Color, f.CandidateColors) = (0, [.. new int[9]]);
     }
 }

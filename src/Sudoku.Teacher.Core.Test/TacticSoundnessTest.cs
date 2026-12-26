@@ -18,7 +18,7 @@ public class TacticSoundnessTest : TestMethods
     public void TacticsKeepTheSolution(string path)
     {
         GameBoard gameBoard = LoadSudoku(path);
-        ConstraintGraphSearchEngine search = new(gameBoard, true, false, 2, 100000000);
+        ConstraintGraphSearchEngine search = new(gameBoard.Fields, 2, 100000000);
         Assert.AreEqual(1, search.SolutionsCount, "The Sudoku should have exactly one solution.");
 
         do

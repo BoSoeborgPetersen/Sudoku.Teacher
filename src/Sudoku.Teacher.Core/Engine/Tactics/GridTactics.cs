@@ -1,47 +1,34 @@
-﻿using Sudoku.Teacher.Engine.Helpers;
-using Sudoku.Teacher.Model.Explain;
-using Sudoku.Teacher.Model.Result;
 using static System.Linq.Enumerable;
 
 namespace Sudoku.Teacher.Engine.Tactics;
 
 public static class GridTactics
 {
-    private static Line OppositeLine(GameBoard gb, Line l, Field f) => gb.Lines.Except(l).Single(l1 => l1.Fields.Contains(f));
-    private static Line[] OppositeLines(GameBoard gb, Line[] lines, int c) =>
-        lines.SelectMany(l => l.Fields.Unsolved().WithCandidate(c).Select(f => OppositeLine(gb, l, f))).DistinctBy(l => l.Position).ToArray();
-
-    /// <summary>
-    /// GridX. This tactic goes trough the lines and finds X with the same candidate only possible in maximum X fields of each line.
-    /// Then the candidate is remove from the opposite lines found with the getOppositeLines method, if they contain the candidate.
-    /// </summary>
-    public static Opportunity? GridX(this GameBoard gb, int size)
-    {
-        foreach (int c in Range(1, 9))
-            foreach (var lines in gb.Lines.Unsolved().WithCandidate(c).Combinations(size).Where(set => set.SameType() && set.All(l => l.CandidatesCount()[c] <= size)).Select(set => set.Cast<Line>().ToArray()))
-                if (OppositeLines(gb, lines, c) is var oppositeLines && oppositeLines.Length == size)
-                    if (oppositeLines.Unsolved().SelectMany(ol => ol.Fields.Unsolved().WithCandidate(c).Where(f => lines.All(l => !l.Fields.Contains(f)))) is IEnumerable<Field> fields && fields.Any())
-                        return new RemoveFieldsCandidate(fields.ToArray(), c, new AreasColoring(oppositeLines, 2),
-                            new AreasColoring(lines, 1), new AreasCandidateColoring(lines, c, 3),
-                            new FieldsCandidateColoring(fields.ToArray(), c, 2));
-        return null;
-    }
-
-    /// <summary>
-    /// 12. X-Wing (Grid 2 x 2). This tactic goes trough the lines and finds two with the same candidate only possible in exactly two fields of each line.
-    /// Then the candidate is remove from the opposite lines found with the getOppositeLines method, if they contain the candidate.
-    /// </summary>
+    /// <summary>12. X-Wing (2 x 2).</summary>
     public static Opportunity? X_Wing(this GameBoard gb) => gb.GridX(2);
 
-    /// <summary>
-    /// 13. Sword-Fish (Grid 3 x 3). This tactic goes trough the lines and finds three with the same candidate only possible in maximum three fields of each line.
-    /// Then the candidate is remove from the opposite lines found with the getOppositeLines method, if they contain the candidate.
-    /// </summary>
+    /// <summary>13. Sword-Fish (3 x 3).</summary>
     public static Opportunity? Sword_Fish(this GameBoard gb) => gb.GridX(3);
 
-    /// <summary>
-    /// 14. Jelly-Fish (Grid 4 x 4). This tactic goes trough the lines and finds four with the same candidate only possible in maximum four fields of each line.
-    /// Then the candidate is remove from the opposite lines found with the getOppositeLines method, if they contain the candidate.
-    /// </summary>
+    /// <summary>14. Jelly-Fish (4 x 4).</summary>
     public static Opportunity? Jelly_Fish(this GameBoard gb) => gb.GridX(4);
+
+    /// <summary>
+    /// Finds X rows where a candidate is only possible in the same X columns (or the other way around).
+    /// Each of the rows will use the number in its own column, so the candidate can be removed from the rest of the columns.
+    /// </summary>
+    private static Opportunity? GridX(this GameBoard gb, int size)
+    {
+        foreach (int c in Range(1, 9))
+            foreach (bool isRow in (bool[])[true, false])
+                foreach (Line[] lines in gb.Lines.Where(l => l is Row == isRow && l.Fields.WithCandidate(c).Count() is var n && n > 0 && n <= size).Combinations(size))
+                    if (lines.Fields.WithCandidate(c).Select(f => gb.Line(!isRow, f.Position(isRow))).Distinct().ToArray() is var crossing && crossing.Length == size
+                        && crossing.Fields.WithCandidate(c).Except(lines.Fields).ToArray() is { Length: > 0 } fields)
+                        return new RemoveCandidates(fields, [c],
+                            new FieldColoring(crossing.Fields, 2),
+                            new FieldColoring(lines.Fields, 1),
+                            new CandidateColoring(lines.Fields.WithCandidate(c), [c], Role.Reason),
+                            new CandidateColoring(fields, [c], Role.Removed));
+        return null;
+    }
 }

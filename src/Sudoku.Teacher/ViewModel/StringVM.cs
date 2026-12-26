@@ -2,5 +2,5 @@
 
 public class StringVM(string text)
 {
-    public string Text { get; set; } = text;
+    public string Text => text;
 }

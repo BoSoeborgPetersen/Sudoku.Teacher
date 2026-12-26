@@ -1,0 +1,8 @@
+root = true
+
+[*.cs]
+# Short statements are written without braces, and parentheses are only used when they are needed.
+dotnet_diagnostic.RCS1001.severity = none
+dotnet_diagnostic.RCS1003.severity = none
+dotnet_diagnostic.RCS1123.severity = none
+dotnet_diagnostic.CA1860.severity = none

@@ -18,81 +18,35 @@ public class TestMethods
         return GameBoard;
     }
 
-    /**
-	 * Counts the number of times each tactic is used to solve the GameBoard.
-	 * @param countGameBoard, the GameBoard for which the number of times the tactics are used is returned.
-	 * @return var, list with the number of times each tactic is used to solve the GameBoard.
-	 */
+    // The tactics in the order they have to be tried. It is not taken from the engine, so the order there is tested too.
+    private static readonly Func<GameBoard, Opportunity>[] tactics =
+    [
+        CleanTactics.CleanUnits, NakedTactics.NakedSingles, HiddenTactics.HiddenSingles, NakedTactics.NakedPairs, HiddenTactics.HiddenPairs,
+        NakedTactics.NakedTriples, HiddenTactics.HiddenTriples, NakedTactics.NakedQuads, HiddenTactics.HiddenQuads, ClaimTactics.LineClaimsBox,
+        ClaimTactics.BoxClaimsLine, GridTactics.X_Wing, GridTactics.Sword_Fish, GridTactics.Jelly_Fish, ColoringTactics.SimpleColoring,
+        ColoringTactics.MultiColoring, WingTactics.XY_Wing, WingTactics.XYZ_Wing, WingTactics.WXYZ_Wing
+    ];
+
+    /// <summary>
+    /// Counts the number of times each tactic is used to solve the GameBoard.
+    /// </summary>
     protected int[] CountSolution(GameBoard gameBoard)
     {
-        TacticEngine tacticEngine = new(new());
-        bool result;
-        var count = Enumerable.Repeat(0, 19).ToArray();
-        GameBoard gameBoardCopy = gameBoard.Copy;
-        do
-        {
-            result = false;
-            if (!result && tacticEngine.Execute(gameBoardCopy.CleanUnits()) is not null) { count[0]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.NakedSingles()) is not null) { count[1]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenSingles()) is not null) { count[2]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.NakedPairs()) is not null) { count[3]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenPairs()) is not null) { count[4]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.NakedTriples()) is not null) { count[5]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenTriples()) is not null) { count[6]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.NakedQuads()) is not null) { count[7]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenQuads()) is not null) { count[8]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.LineClaimsBox()) is not null) { count[9]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.BoxClaimsLine()) is not null) { count[10]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.X_Wing()) is not null) { count[11]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.Sword_Fish()) is not null) { count[12]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.Jelly_Fish()) is not null) { count[13]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.SimpleColoring()) is not null) { count[14]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.MultiColoring()) is not null) { count[15]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.XY_Wing()) is not null) { count[16]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.XYZ_Wing()) is not null) { count[17]++; result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.WXYZ_Wing()) is not null) { count[18]++; result = true; }
-        }
-        while (result);
-        gameBoardCopy.Overwrite(gameBoardCopy);
-        return count;
+        List<int> trace = TraceSolution(gameBoard);
+        return [.. Enumerable.Range(1, tactics.Length).Select(number => trace.Count(t => t == number))];
     }
 
-    /**
-     * Creates a list with the number for each tactic used to solve the GameBoard, in the order they are used.
-     * @param countGameBoard, GameBoard from which the list is created
-     * @return List<int>, the list created is returned.
-     */
+    /// <summary>
+    /// Finds the number of each tactic used to solve the GameBoard, in the order they are used, and ending with 20.
+    /// </summary>
     protected List<int> TraceSolution(GameBoard gameBoard)
     {
         TacticEngine tacticEngine = new(new());
-        bool result;
+        GameBoard copy = gameBoard.Copy;
         List<int> trace = [];
-        GameBoard gameBoardCopy = gameBoard.Copy;
-        while (true)
-        {
-            result = false;
-            if (!result && tacticEngine.Execute(gameBoardCopy.CleanUnits()) is not null) { trace.Add(1); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.NakedSingles()) is not null) { trace.Add(2); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenSingles()) is not null) { trace.Add(3); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.NakedPairs()) is not null) { trace.Add(4); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenPairs()) is not null) { trace.Add(5); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.NakedTriples()) is not null) { trace.Add(6); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenTriples()) is not null) { trace.Add(7); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.NakedQuads()) is not null) { trace.Add(8); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.HiddenQuads()) is not null) { trace.Add(9); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.LineClaimsBox()) is not null) { trace.Add(10); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.BoxClaimsLine()) is not null) { trace.Add(11); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.X_Wing()) is not null) { trace.Add(12); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.Sword_Fish()) is not null) { trace.Add(13); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.Jelly_Fish()) is not null) { trace.Add(14); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.SimpleColoring()) is not null) { trace.Add(15); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.MultiColoring()) is not null) { trace.Add(16); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.XY_Wing()) is not null) { trace.Add(17); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.XYZ_Wing()) is not null) { trace.Add(18); result = true; }
-            if (!result && tacticEngine.Execute(gameBoardCopy.WXYZ_Wing()) is not null) { trace.Add(19); result = true; }
-            if (!result) { trace.Add(20); break; }
-        }
-        gameBoardCopy.Overwrite(gameBoardCopy);
+        do trace.Add(Array.FindIndex(tactics, tactic => tacticEngine.Execute(tactic(copy)) is not null) + 1);
+        while (trace[^1] != 0);
+        trace[^1] = tactics.Length + 1;
         return trace;
     }
 

@@ -1,70 +1,74 @@
-﻿using Sudoku.Teacher.Engine.Helpers;
-using Sudoku.Teacher.Model.Explain;
-using Sudoku.Teacher.Model.Result;
-using static Sudoku.Teacher.Engine.Helpers.FieldHelpers;
-
 namespace Sudoku.Teacher.Engine.Tactics;
 
+/// <summary>
+/// A wing has a pivot, and some pincers that share a block with it, and have two candidates each.
+/// Whatever number the pivot is, one of them has to be the candidate that the pincers have in common,
+/// so that candidate can be removed from the fields that share a block with all of those that can be it.
+/// </summary>
 public static class WingTactics
 {
     /// <summary>
     /// 17. XY-Wing.
-    /// This tactic goes trough the fields and finds three fields, the first with the candidates (x,y), the second with (x,a), and the third with (y,a).
-    /// Also the first and second field must have a weak link, the first and third field must have a weak link and the second and third must not have a weak link.
-    /// Then all fields having a weak link with field two and three, can have the candidate a removed.
+    /// The pivot has the candidates (x,y), and the pincers have (x,a) and (y,a).
     /// </summary>
     public static Opportunity? XY_Wing(this GameBoard gb)
     {
-        foreach (Field f1 in gb.Fields.Unsolved().Where(x => x.CandidateCount == 2))
-            foreach (Field f2 in gb.Fields.Unsolved().Except(f1).WithCandidateCount(2).Where(x => x.HasCandidateCount(f1.Candidates, 1) && f1.SameBlock(x)))
-                foreach (Field f3 in gb.Fields.Unsolved().Except(f1, f2).Where(x => x.CandidateCount == 2 && x.HasCandidateCount(f1.Candidates, 1) && x.HasCandidateCount(f2.Candidates, 1) && f1.SameBlock(x) && !f2.SameBlock(x) && f1.Candidates.Union(f2.Candidates).Union(x.Candidates).Count() == 3))
-                    if (gb.Fields.Unsolved().Except(f1, f2, f3).Where(x => x.SameBlock(f2) && x.SameBlock(f3) && x.HasCandidateCount(f2.Candidates.Intersect(f3.Candidates).ToList(), 1)).ToArray() is Field[] f4s && f4s.Any())
-                        return new RemoveFieldsCandidates(f4s, f2.Candidates.Intersect(f3.Candidates),
-                            new FieldColoring(f1, 1), new FieldColoring(f2, 3), new FieldColoring(f3, 3), new FieldsColoring(f4s, 2),
-                            new FieldCandidatesColoring(f1, f1.Candidates, 3), new FieldCandidatesColoring(f2, f2.Candidates, 3),
-                            new FieldCandidatesColoring(f3, f3.Candidates, 3),
-                            new FieldsCandidatesColoring(f4s, f2.Candidates.Intersect(f3.Candidates), 2));
+        foreach ((Field pivot, Field p1, Field p2, int a) in gb.Wings(pivotCandidates: 2))
+            if (gb.Fields.WithCandidate(a).SeenBy([p1, p2]).ToArray() is { Length: > 0 } fields)
+                return Remove(a, fields, pivot, [p1, p2], pincerColor: 3, color: 2);
         return null;
     }
 
     /// <summary>
     /// 18. XYZ-Wing.
-    /// This tactic goes trough the fields and finds three fields, the first with the candidates (x,y,a), the second with (x,a), and the third with (y,a).
-    /// Also the first and second field must have a weak link, the first and third field must have a weak link and the second and third must not have a weak link.
-    /// Then all fields having a weak link with field one, two and three, can have the candidate a removed.
+    /// The pivot has the candidates (x,y,a), and the pincers have (x,a) and (y,a).
     /// </summary>
     public static Opportunity? XYZ_Wing(this GameBoard gb)
     {
-        foreach (Field f1 in gb.Fields.Unsolved().WithCandidateCount(3))
-            foreach (Field f2 in gb.Fields.Unsolved().Except(f1).WithCandidateCount(2).Where(x => x.HasCandidateCount(f1.Candidates, 2) && f1.SameBlock(x)))
-                foreach (Field f3 in gb.Fields.Unsolved().Except(f1, f2).Where(x => x.CandidateCount == 2 && x.HasCandidateCount(f1.Candidates, 2) && f1.SameBlock(x) && !f2.SameBlock(x) && x.HasCandidateCount(f2.Candidates, 1)))
-                    foreach (Field f4 in gb.Fields.Unsolved().Except(f1, f2, f3).Where(x => x.SameBlock(f1) && x.SameBlock(f2) && x.SameBlock(f3) && x.HasCandidateCount(f2.Candidates.Intersect(f3.Candidates).ToList(), 1)))
-                        return new RemoveFieldsCandidates([f4], f2.Candidates.Intersect(f3.Candidates),
-                            new FieldColoring(f1, 1), new FieldsColoring(Fields(f2, f3), 2), new FieldColoring(f4, 3),
-                            new FieldCandidatesColoring(f1, f1.Candidates, 3), new FieldCandidatesColoring(f2, f2.Candidates, 3),
-                            new FieldCandidatesColoring(f3, f3.Candidates, 3),
-                            new FieldCandidatesColoring(f4, f2.Candidates.Intersect(f3.Candidates), 2));
+        foreach ((Field pivot, Field p1, Field p2, int a) in gb.Wings(pivotCandidates: 3))
+            if (gb.Fields.WithCandidate(a).SeenBy([pivot, p1, p2]).FirstOrDefault() is { } field)
+                return Remove(a, [field], pivot, [p1, p2], pincerColor: 2, color: 3);
         return null;
     }
 
     /// <summary>
     /// 19. WXYZ-Wing.
-    /// This tactic goes trough the fields and finds four fields, the first with the candidates (x,y,z,a), the second with (x,a), the third with (y,a) and the fourth with (z,a).
-    /// Also the first and second, the first and third, the first and fourth, and the second and third fields must have a weak link, while the second and fourth and the third and fourth fields must not have a weak link.
-    /// Then all fields having a weak link with field one, two, three and four, can have the candidate a removed.
+    /// The pivot has the candidates (x,y,z,a), and the pincers have (x,a), (y,a) and (z,a), where only the first two share a block.
     /// </summary>
     public static Opportunity? WXYZ_Wing(this GameBoard gb)
     {
-        foreach (Field f1 in gb.Fields.Unsolved().WithCandidateCount(4))
-            foreach (Field f2 in gb.Fields.Unsolved().Except(f1).WithCandidateCount(2).Where(x => x.HasCandidateCount(f1.Candidates, 2) && f1.SameBlock(x)))
-                foreach (Field f3 in gb.Fields.Unsolved().Except(f1, f2).WithCandidateCount(2).Where(x => x.HasCandidateCount(f1.Candidates, 2) && f1.SameBlock(x) && f2.SameBlock(x) && x.HasCandidateCount(f2.Candidates, 1)))
-                    foreach (Field f4 in gb.Fields.Unsolved().Except(f1, f2, f3).WithCandidateCount(2).Where(x => x.SameBlock(f1) && !x.SameBlock(f2) && !x.SameBlock(f3) && x.HasCandidateCount(f1.Candidates, 2) && x.HasCandidateCount(f2.Candidates.Intersect(f3.Candidates).ToList(), 1) && f2.Candidates.Union(f3.Candidates).Union(x.Candidates).Count() == 4))
-                        foreach (Field f5 in gb.Fields.Unsolved().Except(f1, f2, f3, f4).Where(x => x.SameBlock(f1) && x.SameBlock(f2) && x.SameBlock(f3) && x.SameBlock(f4) && x.HasCandidateCount(f2.Candidates.Intersect(f3.Candidates).ToList(), 1)))
-                            return new RemoveFieldsCandidates([f5], f2.Candidates.Intersect(f3.Candidates),
-                                new FieldColoring(f1, 1), new FieldColoring(f2, 2), new FieldColoring(f3, 2), new FieldColoring(f4, 2),
-                                new FieldColoring(f5, 3), new FieldCandidatesColoring(f1, f1.Candidates, 3), new FieldCandidatesColoring(f2, f2.Candidates, 3),
-                                new FieldCandidatesColoring(f3, f3.Candidates, 3), new FieldCandidatesColoring(f4, f4.Candidates, 3),
-                                new FieldCandidatesColoring(f5, f2.Candidates.Intersect(f3.Candidates), 2));
+        foreach (Field pivot in gb.UnsolvedFields.Where(f => f.CandidateCount == 4))
+            if (gb.Pincers(pivot, shared: 2) is var pincers)
+                foreach (Field p1 in pincers)
+                    foreach (Field p2 in pincers.Where(p => p.SameBlock(p1) && p.HasCandidateCount(p1.Candidates, 1)))
+                        if (Shared(p1, p2) is var a)
+                            foreach (Field p3 in pincers.Where(p => !p.SameBlock(p1) && !p.SameBlock(p2) && p.HasCandidate(a) && HaveCandidates(4, p1, p2, p)))
+                                if (gb.Fields.WithCandidate(a).SeenBy([pivot, p1, p2, p3]).FirstOrDefault() is { } field)
+                                    return Remove(a, [field], pivot, [p1, p2, p3], pincerColor: 2, color: 3);
         return null;
     }
+
+    private static IEnumerable<(Field Pivot, Field Pincer1, Field Pincer2, int Shared)> Wings(this GameBoard gb, int pivotCandidates) =>
+        from pivot in gb.UnsolvedFields
+        where pivot.CandidateCount == pivotCandidates
+        let pincers = gb.Pincers(pivot, shared: pivotCandidates - 1)
+        from p1 in pincers
+        from p2 in pincers
+        where !p1.SameBlock(p2) && p2.HasCandidateCount(p1.Candidates, 1) && HaveCandidates(3, pivot, p1, p2)
+        select (pivot, p1, p2, Shared(p1, p2));
+
+    private static Field[] Pincers(this GameBoard gb, Field pivot, int shared) =>
+        [.. gb.UnsolvedFields.SeenBy([pivot]).Where(f => f.CandidateCount == 2 && f.HasCandidateCount(pivot.Candidates, shared))];
+
+    private static int Shared(Field f1, Field f2) => f1.Candidates.Find(f2.HasCandidate);
+
+    private static bool HaveCandidates(int count, params Field[] fields) => fields.AllCandidates.Count() == count;
+
+    private static RemoveCandidates Remove(int candidate, Field[] fields, Field pivot, Field[] pincers, int pincerColor, int color) =>
+        new(fields, [candidate],
+            new FieldColoring([pivot], 1),
+            new FieldColoring(pincers, pincerColor),
+            new FieldColoring(fields, color),
+            new CandidateColoring([pivot, .. pincers], Enumerable.Range(1, 9), Role.Reason),
+            new CandidateColoring(fields, [candidate], Role.Removed));
 }

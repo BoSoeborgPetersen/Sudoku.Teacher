@@ -27,13 +27,11 @@
 		<Using Include="Microsoft.UI.Xaml.Input" />
 		<Using Include="Microsoft.UI.Xaml.Media" />
 		<Using Include="Sudoku.Teacher.Model" />
-		<Using Include="Sudoku.Teacher.Model.Helpers" />
 		<Using Include="Sudoku.Teacher.Engine" />
 		<Using Include="Sudoku.Teacher.ViewModel" />
 		<Using Include="Sudoku.Teacher.ViewModel.Messages" />
 		<Using Include="Sudoku.Teacher.View" />
 		<Using Include="System.Collections.ObjectModel" />
-		<Using Include="System.Diagnostics.CodeAnalysis" />
 		<Using Include="System.Text.Json" />
 		<Using Include="System.Text.Json.Serialization" />
 		<Using Include="Microsoft.Windows.Storage.Pickers" />

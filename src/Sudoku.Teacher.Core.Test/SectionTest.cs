@@ -6,6 +6,8 @@ namespace Sudoku.Teacher.Test;
 [TestClass]
 public class SectionTest
 {
+    private readonly TacticEngine engine = new(new());
+
     //Variable for holding the horizontal section to be tested.
     private SectionH sectionH;
 
@@ -194,7 +196,7 @@ public class SectionTest
     {
         Assert.IsTrue(sectionH.HasCandidate(5));
 
-        sectionH.RemoveCandidate(5);
+        engine.Execute(new RemoveCandidates([.. sectionH.Fields], [5]));
 
         Assert.IsFalse(sectionH.HasCandidate(5));
     }
@@ -207,7 +209,7 @@ public class SectionTest
     {
         Assert.IsTrue(sectionV.HasCandidate(5));
 
-        sectionV.RemoveCandidate(5);
+        engine.Execute(new RemoveCandidates([.. sectionV.Fields], [5]));
 
         Assert.IsFalse(sectionV.HasCandidate(5));
     }
@@ -221,7 +223,7 @@ public class SectionTest
         for (int i = 0; i < 3; i++)
             Assert.AreNotEqual(2, sectionH.Fields[i].Color);
 
-        sectionH.SetColor(2);
+        engine.Color(new RemoveCandidates([], [], new FieldColoring(sectionH.Fields, 2)));
 
         for (int i = 0; i < 3; i++)
             Assert.AreEqual(2, sectionH.Fields[i].Color);
@@ -236,7 +238,7 @@ public class SectionTest
         for (int i = 0; i < 3; i++)
             Assert.AreNotEqual(2, sectionV.Fields[i].Color);
 
-        sectionV.SetColor(2);
+        engine.Color(new RemoveCandidates([], [], new FieldColoring(sectionV.Fields, 2)));
 
         for (int i = 0; i < 3; i++)
             Assert.AreEqual(2, sectionV.Fields[i].Color);
@@ -251,16 +253,16 @@ public class SectionTest
         for (int i = 0; i < 3; i++)
             Assert.AreNotEqual(1, sectionH.Fields[i].CandidateColor(3));
 
-        sectionH.SetCandidateColor(3, 1);
+        engine.Color(new RemoveCandidates([], [], new CandidateColoring(sectionH.Fields, [3], Role.Solution)));
 
         for (int i = 0; i < 3; i++)
             Assert.AreEqual(1, sectionH.Fields[i].CandidateColor(3));
 
-        sectionH.SetCandidateColor(3, 0);
+        foreach (Field f in sectionH.Fields) f.SetCandidateColor(3, 0);
 
         sectionH.Fields[1].SetSolved(4);
 
-        sectionH.SetCandidateColor(3, 1);
+        engine.Color(new RemoveCandidates([], [], new CandidateColoring(sectionH.Fields, [3], Role.Solution)));
 
         for (int i = 0; i < 3; i++)
         {
@@ -278,16 +280,16 @@ public class SectionTest
         for (int i = 0; i < 3; i++)
             Assert.AreNotEqual(1, sectionV.Fields[i].CandidateColor(3));
 
-        sectionV.SetCandidateColor(3, 1);
+        engine.Color(new RemoveCandidates([], [], new CandidateColoring(sectionV.Fields, [3], Role.Solution)));
 
         for (int i = 0; i < 3; i++)
             Assert.AreEqual(1, sectionV.Fields[i].CandidateColor(3));
 
-        sectionV.SetCandidateColor(3, 0);
+        foreach (Field f in sectionV.Fields) f.SetCandidateColor(3, 0);
 
         sectionV.Fields[1].SetSolved(4);
 
-        sectionV.SetCandidateColor(3, 1);
+        engine.Color(new RemoveCandidates([], [], new CandidateColoring(sectionV.Fields, [3], Role.Solution)));
 
         for (int i = 0; i < 3; i++)
         {

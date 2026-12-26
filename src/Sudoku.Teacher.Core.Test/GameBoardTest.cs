@@ -237,5 +237,5 @@ public class GameBoardTest : TestMethods
         CheckPositions(fields, s => s.X, 0, 9, 9) && CheckPositions(fields, s => s.Y, 0, 9, 9);
 
     private bool CheckPositions<T>(IEnumerable<T> areas, Func<T, int> selector, int rangeStart, int rangeEnd, int count) =>
-        areas.GroupBy(selector).All(g => g.Key.InRange(rangeStart, rangeEnd) && g.Count() == count);
+        areas.GroupBy(selector).All(g => g.Key >= rangeStart && g.Key < rangeEnd && g.Count() == count);
 }

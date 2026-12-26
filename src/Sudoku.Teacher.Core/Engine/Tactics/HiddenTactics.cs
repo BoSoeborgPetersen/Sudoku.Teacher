@@ -1,66 +1,46 @@
-﻿using Sudoku.Teacher.Engine.Helpers;
-using Sudoku.Teacher.Model.Explain;
-using Sudoku.Teacher.Model.Result;
-using static Sudoku.Teacher.Engine.Helpers.FieldHelpers;
 using static System.Linq.Enumerable;
 
 namespace Sudoku.Teacher.Engine.Tactics;
 
 public static class HiddenTactics
 {
-    private static IEnumerable<IEnumerable<int>> CandidateCountSets(Block b, int count) =>
-        b.CandidatesCount().CountInRange(2, count).ToArray() is var cands && cands.Length >= count ?
-            cands.Combinations(count) : Repeat(Empty<int>(), 1);
-
-    private static bool CheckFieldsWithCandidatesCountAndAnyOtherCandidates(IEnumerable<Field> fields, IEnumerable<int> candidates, int count) =>
-        fields.WithAtLeastCandidateCount(candidates, 1).ToArray() is var fs && fs.Length == count && fs.WithAtLeastOtherCandidateCount(candidates, 1).Any();
-
-    /// <summary>
-    /// HiddenX. This tactic goes trough each block and with help from the BlockCount method, checks each set of X candidates with a maximum of X occurrences each,
-    /// and if they are in the same X fields, then the other candidates in those fields are eliminated.
-    /// </summary>
-    public static Opportunity? HiddenX(this GameBoard gb, int size)
-    {
-        foreach (Block b in gb.Blocks.Unsolved())
-            foreach (var candidates in CandidateCountSets(b, size))
-                if (CheckFieldsWithCandidatesCountAndAnyOtherCandidates(b.Fields.Unsolved(), candidates, size))
-                    if (b.Fields.Unsolved().WithAnyCandidates(candidates).ToArray() is var fields && fields.Any())
-                        return new KeepFieldsCandidates(fields, candidates, new BlockColoring(b, 1),
-                            new FieldsCandidatesColoring(fields, candidates, 3), new KeepFieldsCandidatesColoring(fields, candidates, 2));
-        return null;
-    }
-
     /// <summary>
     /// 3. Hidden Singles.
-    /// For each block with a candidate that is only present in one field, the candidate is used to solve that field.
+    /// Solves a field with a candidate that is not possible in any other field of a block.
     /// </summary>
     public static Opportunity? HiddenSingles(this GameBoard gb)
     {
-        foreach (Block b in gb.Blocks.Unsolved())
-            foreach (int c in b.CandidatesWithCount(1))
-                foreach (Field f in b.Fields.Unsolved().WithCandidate(c))
-                    return new SolveField(f, c, new BlockColoring(b, 1), new FieldCandidateColoring(f, c, 1));
+        foreach (Block block in gb.Blocks)
+            foreach (int c in Range(1, 9))
+                if (block.Fields.WithCandidate(c).Take(2).ToArray() is [var field])
+                    return new SolveField(field, c, new FieldColoring(block.Fields, 1), new CandidateColoring([field], [c], Role.Solution));
         return null;
     }
 
-    /// <summary>
-    /// 5. Hidden Pairs.
-    /// For each block, checks each par of two candidates with exactly two occurrences each,
-    /// and if they are in the same two fields, then the other candidates in those fields are eliminated.
-    /// </summary>
+    /// <summary>5. Hidden Pairs.</summary>
     public static Opportunity? HiddenPairs(this GameBoard gb) => gb.HiddenX(2);
 
-    /// <summary>
-    /// 7. Hidden Triples.
-    /// For each block, checks each set of three candidates with a maximum of three occurrences each,
-    /// and if they are in the same three fields, then the other candidates in those fields are eliminated.
-    /// </summary>
+    /// <summary>7. Hidden Triples.</summary>
     public static Opportunity? HiddenTriples(this GameBoard gb) => gb.HiddenX(3);
 
-    /// <summary>
-    /// 9. Hidden Quads.
-    /// For each block, checks each set of four candidates with a maximum of four occurrences each,
-    /// and if they are in the same four fields, then the other candidates in those fields are eliminated.
-    /// </summary>
+    /// <summary>9. Hidden Quads.</summary>
     public static Opportunity? HiddenQuads(this GameBoard gb) => gb.HiddenX(4);
+
+    /// <summary>
+    /// Finds X candidates that are only possible in the same X fields of a block.
+    /// Those fields will use all of the numbers, so the other candidates can be removed from them.
+    /// </summary>
+    private static Opportunity? HiddenX(this GameBoard gb, int size)
+    {
+        foreach (Block block in gb.Blocks)
+            foreach (int[] candidates in block.Fields.Unsolved.SelectMany(f => f.Candidates).CountBy(c => c)
+                .Where(n => n.Value >= 2 && n.Value <= size).Select(n => n.Key).Combinations(size))
+                if (block.Fields.WithAnyCandidate(candidates).ToArray() is var fields && fields.Length == size
+                    && fields.AllCandidates.Except(candidates).ToArray() is { Length: > 0 } others)
+                    return new KeepCandidates(fields, candidates,
+                        new FieldColoring(block.Fields, 1),
+                        new CandidateColoring(fields, candidates, Role.Reason),
+                        new CandidateColoring(fields, others, Role.Removed));
+        return null;
+    }
 }

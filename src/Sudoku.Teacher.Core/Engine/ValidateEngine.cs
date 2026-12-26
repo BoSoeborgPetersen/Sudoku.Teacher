@@ -2,10 +2,13 @@ namespace Sudoku.Teacher.Engine;
 
 public class ValidateEngine
 {
-    public bool ValidateGameBoard(GameBoard gameBoard) => gameBoard.Blocks.All(x => ValidateBlock(x));
-    public bool ValidateFinishedGameBoard(GameBoard gameBoard) => gameBoard.Blocks.All(x => ValidateBlock(x)) && gameBoard.Fields.All(x => x.Solved);
-    public bool ValidateGameBoardWithChange(GameBoard gameBoard) => gameBoard.Blocks.All(x => ValidateBlock(x)) && CountSolutions(gameBoard) >= 1;
+    /// <summary>No number is used more than once in a row, column or box.</summary>
+    public bool ValidateGameBoard(GameBoard gameBoard) =>
+        gameBoard.Blocks.TrueForAll(b => b.Fields.Where(f => f.Solved).CountBy(f => f.Final).All(n => n.Value == 1));
 
-    private int CountSolutions(GameBoard gameBoard) => new ConstraintGraphSearchEngine(gameBoard, true, false, 1, 900000000000000L).SolutionsCount;
-    private bool ValidateBlock(Block block) => block.Fields.Where(x => x.Solved).All(x => !block.Fields.Any(y => y.Solved && x.Final == y.Final && x.ArrayPosition != y.ArrayPosition));
+    public bool ValidateFinishedGameBoard(GameBoard gameBoard) => gameBoard.Solved && ValidateGameBoard(gameBoard);
+
+    /// <summary>It follows the rules, and has at least one solution.</summary>
+    public bool ValidateGameBoardWithChange(GameBoard gameBoard) =>
+        ValidateGameBoard(gameBoard) && new ConstraintGraphSearchEngine(gameBoard.Fields, maxSolutions: 1).SolutionsCount == 1;
 }

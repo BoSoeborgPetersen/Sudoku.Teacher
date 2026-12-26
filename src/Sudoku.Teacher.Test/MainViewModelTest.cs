@@ -587,7 +587,7 @@ public class MainViewModelTest : TestMethods
     public void ZoomField(int x, int y, double expectedX, double expectedY)
     {
         ZoomFieldVM zoomField = new();
-        zoomField.FieldSelected(new FieldVM(mainVM, mainVM.Field(x, y)), new(100, 100, 40, 30));
+        zoomField.FieldSelected(new FieldVM(mainVM.Field(x, y)), new(100, 100, 40, 30));
 
         Assert.IsTrue(zoomField.ShowCurrentField);
         Assert.AreEqual(expectedX, zoomField.CurrentFieldX);
