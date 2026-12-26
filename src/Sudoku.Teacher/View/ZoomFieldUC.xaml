@@ -4,17 +4,17 @@
     xmlns:c="using:CommunityToolkit.WinUI.Controls"
     xmlns:vm="using:Sudoku.Teacher.ViewModel">
     <Popup IsOpen="{x:Bind VM.ShowCurrentField, Mode=OneWay}" HorizontalOffset="{x:Bind ToLocalX(VM.CurrentFieldX), Mode=OneWay}" VerticalOffset="{x:Bind ToLocalY(VM.CurrentFieldY), Mode=OneWay}" HorizontalAlignment="Left" VerticalAlignment="Top">
-        <Grid x:Name="ZoomField" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="2" CornerRadius="8" PointerExited="ZoomField_PointerExited" Width="{x:Bind VM.CurrentFieldWidth, Mode=OneWay}" Height="{x:Bind VM.CurrentFieldHeight, Mode=OneWay}">
-            <ItemsControl ItemsSource="{x:Bind VM.CurrentField.Candidates, Mode=OneWay}" Margin="4">
+        <Grid x:Name="ZoomField" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="20" PointerExited="ZoomField_PointerExited" Width="{x:Bind VM.CurrentFieldWidth, Mode=OneWay}" Height="{x:Bind VM.CurrentFieldHeight, Mode=OneWay}">
+            <ItemsControl ItemsSource="{x:Bind VM.CurrentField.Candidates, Mode=OneWay}" Margin="8">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:CandidateVM">
                         <!-- The focus stays on the field. -->
-                        <Button AutomationProperties.AutomationId="Candidate" Content="{x:Bind Value}" Click="{x:Bind Select}" IsEnabled="{x:Bind IsPossible}" IsTabStop="False" AllowFocusOnInteraction="False" Padding="0" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                        <Button AutomationProperties.AutomationId="Candidate" Content="{x:Bind Value}" Click="{x:Bind Select}" IsEnabled="{x:Bind IsPossible}" IsTabStop="False" AllowFocusOnInteraction="False" Padding="0" CornerRadius="100" Style="{StaticResource AccentButtonStyle}" FontFamily="{StaticResource NumberFont}" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <c:UniformGrid RowSpacing="4" ColumnSpacing="4"/>
+                        <c:UniformGrid RowSpacing="6" ColumnSpacing="6"/>
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
             </ItemsControl>

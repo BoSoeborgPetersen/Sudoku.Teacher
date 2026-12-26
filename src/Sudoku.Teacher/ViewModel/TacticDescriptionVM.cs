@@ -14,7 +14,9 @@ public partial class TacticDescriptionVM : ObservableObject
     [ObservableProperty]
     public partial string TacticName { get; set; } = "";
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Paragraphs))]
     public partial string Description { get; set; } = "";
+    public List<ParagraphVM> Paragraphs => ParagraphVM.Split(Description);
 
     /// <summary>The Sudoku that the description uses as an example, with the same colors as when the tactic is found.</summary>
     [ObservableProperty]
@@ -52,11 +54,11 @@ public partial class TacticDescriptionVM : ObservableObject
         GameBoardVM example = new();
         foreach (var (text, field) in Read(tacticNumber, rule, "board").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Zip(example.Fields))
         {
-            field.IsGiven = true;
             string[] parts = text.Split(':');
             if (parts.Length == 2) field.Field.Color = int.Parse(parts[0]);
             string content = parts[^1];
-            if (content[0] == '=') field.Field.SetSolved(content[1] - '0');
+            field.IsGiven = content[0] == '=';
+            if (field.IsGiven) field.Field.SetSolved(content[1] - '0');
             else
             {
                 field.Field.KeepCandidates(content.Where(char.IsDigit).Select(c => c - '0'));

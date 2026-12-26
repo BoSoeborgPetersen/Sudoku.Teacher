@@ -21,21 +21,19 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <Border Grid.Column="1" Grid.Row="1" Background="{ThemeResource BoxLineBrush}" CornerRadius="6" Padding="4">
-                <!-- The arrow keys move between the fields, and the tab key moves on to the buttons. -->
-                <ItemsControl x:Name="Boxes" ItemsSource="{x:Bind Board.Boxes, Mode=OneWay}" KeyDown="Boxes_KeyDown">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:BoxVM">
-                            <v:BoxUC VM="{x:Bind}"/>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <c:UniformGrid RowSpacing="4" ColumnSpacing="4"/>
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                </ItemsControl>
-            </Border>
+            <!-- The arrow keys move between the fields, and the tab key moves on to the buttons. -->
+            <ItemsControl x:Name="Boxes" Grid.Column="1" Grid.Row="1" ItemsSource="{x:Bind Board.Boxes, Mode=OneWay}" KeyDown="Boxes_KeyDown">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:BoxVM">
+                        <v:BoxUC VM="{x:Bind}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <c:UniformGrid RowSpacing="8" ColumnSpacing="8"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
         </Grid>
     </Viewbox>
 </UserControl>

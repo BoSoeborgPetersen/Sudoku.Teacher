@@ -5,40 +5,46 @@
     <ResourceDictionary.ThemeDictionaries>
         <!-- The numbers are the colors of the fields in the engine, and 5 is for the other fields with a used candidate. -->
         <ResourceDictionary x:Key="Light">
-            <SolidColorBrush x:Key="BoxLineBrush" Color="#46525C"/>
-            <SolidColorBrush x:Key="LineBrush" Color="#C3CCD4"/>
-            <SolidColorBrush x:Key="Field0Brush" Color="#FFFFFF"/>
-            <SolidColorBrush x:Key="Field1Brush" Color="#FFE59E"/>
-            <SolidColorBrush x:Key="Field2Brush" Color="#BDE8C5"/>
-            <SolidColorBrush x:Key="Field3Brush" Color="#C2D9FC"/>
-            <SolidColorBrush x:Key="Field4Brush" Color="#EAD5BB"/>
-            <SolidColorBrush x:Key="Field5Brush" Color="#E3EDFD"/>
-            <SolidColorBrush x:Key="GivenBrush" Color="#1B1F23"/>
-            <SolidColorBrush x:Key="FoundBrush" Color="#1D5FD1"/>
-            <SolidColorBrush x:Key="CandidateBrush" Color="#59646E"/>
-            <SolidColorBrush x:Key="ConflictBrush" Color="#F8C1C1"/>
-            <SolidColorBrush x:Key="HoverBrush" Color="#14000000"/>
+            <SolidColorBrush x:Key="BoxBrush" Color="#DFE1F3"/>
+            <SolidColorBrush x:Key="Field0Brush" Color="#FAFAFF"/>
+            <SolidColorBrush x:Key="Field1Brush" Color="#B9E9F5"/>
+            <SolidColorBrush x:Key="Field2Brush" Color="#FBCFE3"/>
+            <SolidColorBrush x:Key="Field3Brush" Color="#D3EDA3"/>
+            <SolidColorBrush x:Key="Field4Brush" Color="#D9CCFB"/>
+            <SolidColorBrush x:Key="Field5Brush" Color="#FFF1CC"/>
+            <SolidColorBrush x:Key="GivenFieldBrush" Color="#C9CDEB"/>
+            <SolidColorBrush x:Key="GivenBrush" Color="#1E1B4B"/>
+            <SolidColorBrush x:Key="FoundBrush" Color="#4F46E5"/>
+            <SolidColorBrush x:Key="CandidateBrush" Color="#5B5F7A"/>
+            <SolidColorBrush x:Key="ConflictBrush" Color="#FFC9B0"/>
+            <SolidColorBrush x:Key="HoverBrush" Color="#1A4F46E5"/>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Default">
-            <SolidColorBrush x:Key="BoxLineBrush" Color="#97A3AE"/>
-            <SolidColorBrush x:Key="LineBrush" Color="#4B535B"/>
-            <SolidColorBrush x:Key="Field0Brush" Color="#24282C"/>
-            <SolidColorBrush x:Key="Field1Brush" Color="#66501A"/>
-            <SolidColorBrush x:Key="Field2Brush" Color="#1F5A35"/>
-            <SolidColorBrush x:Key="Field3Brush" Color="#22467F"/>
-            <SolidColorBrush x:Key="Field4Brush" Color="#64503A"/>
-            <SolidColorBrush x:Key="Field5Brush" Color="#2B3A50"/>
-            <SolidColorBrush x:Key="GivenBrush" Color="#F5F7FA"/>
-            <SolidColorBrush x:Key="FoundBrush" Color="#7DB4FF"/>
-            <SolidColorBrush x:Key="CandidateBrush" Color="#B4BEC8"/>
-            <SolidColorBrush x:Key="ConflictBrush" Color="#7A2A2A"/>
-            <SolidColorBrush x:Key="HoverBrush" Color="#1FFFFFFF"/>
+            <SolidColorBrush x:Key="BoxBrush" Color="#1D1F2E"/>
+            <SolidColorBrush x:Key="Field0Brush" Color="#2B2E40"/>
+            <SolidColorBrush x:Key="Field1Brush" Color="#17596A"/>
+            <SolidColorBrush x:Key="Field2Brush" Color="#7A2C55"/>
+            <SolidColorBrush x:Key="Field3Brush" Color="#4A6120"/>
+            <SolidColorBrush x:Key="Field4Brush" Color="#523FA0"/>
+            <SolidColorBrush x:Key="Field5Brush" Color="#4A4229"/>
+            <SolidColorBrush x:Key="GivenFieldBrush" Color="#41465F"/>
+            <SolidColorBrush x:Key="GivenBrush" Color="#F4F4FF"/>
+            <SolidColorBrush x:Key="FoundBrush" Color="#A5B4FC"/>
+            <SolidColorBrush x:Key="CandidateBrush" Color="#B8BCD6"/>
+            <SolidColorBrush x:Key="ConflictBrush" Color="#7A3414"/>
+            <SolidColorBrush x:Key="HoverBrush" Color="#26FFFFFF"/>
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
     <!-- The numbers are the roles of the candidates in the engine: Solution, removed and reason. -->
-    <SolidColorBrush x:Key="Candidate1Brush" Color="#1D5FD1"/>
-    <SolidColorBrush x:Key="Candidate2Brush" Color="#C62828"/>
-    <SolidColorBrush x:Key="Candidate3Brush" Color="#7B3FC4"/>
+    <SolidColorBrush x:Key="Candidate1Brush" Color="#15803D"/>
+    <SolidColorBrush x:Key="Candidate1TextBrush" Color="White"/>
+    <SolidColorBrush x:Key="Candidate2Brush" Color="#C2410C"/>
+    <SolidColorBrush x:Key="Candidate2TextBrush" Color="White"/>
+    <SolidColorBrush x:Key="Candidate3Brush" Color="#FFC53D"/>
+    <SolidColorBrush x:Key="Candidate3TextBrush" Color="#1E1B4B"/>
+
+    <!-- The font of the numbers on the board. -->
+    <FontFamily x:Key="NumberFont">Bahnschrift, Segoe UI</FontFamily>
 
     <ItemsPanelTemplate x:Key="UniformGridSingleRowTemplate">
         <c:UniformGrid Rows="1"/>
@@ -72,6 +78,7 @@
     </Style>
     <Style x:Key="BoardLabel" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource NumberFont}"/>
         <Setter Property="FontSize" Value="17"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>

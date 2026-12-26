@@ -472,7 +472,7 @@ public class AppTest
         {
             Click("OtherRule");
             WaitFor(() => Button("OtherRule").Name == "Show rule 1", "the other rule");
-            WaitFor(() => Name(Descriptions()[0]).Contains("Rule 2"), "the description of the other rule");
+            WaitFor(() => All(ControlType.Text).Any(t => Name(t) == "Rule 2"), "the description of the other rule");
             Screenshot("other rule");
         }
         else Assert.IsEmpty(ById("OtherRule"));

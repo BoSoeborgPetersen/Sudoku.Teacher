@@ -797,6 +797,8 @@ public class MainViewModelTest : TestMethods
             string first = description.Description;
             Assert.Contains("In the example", first);
             Assert.AreEqual(number is 15 or 16, description.HasOtherRule);
+            Assert.AreEqual(number is 15 or 16, description.Paragraphs.Exists(p => p.IsHeading), $"{number}");
+            Assert.AreEqual(1, description.Paragraphs.Count(p => p.IsExample), $"{number}");
             if (!description.HasOtherRule) continue;
 
             Assert.Contains("Rule 1", first);

@@ -2,12 +2,37 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:v="using:Sudoku.Teacher.View"
+    xmlns:vm="using:Sudoku.Teacher.ViewModel"
     SizeChanged="UserControl_SizeChanged">
     <v:DialogUC IsOpen="{x:Bind VM.Show, Mode=OneWay}" Title="{x:Bind VM.TacticName, Mode=OneWay}" CloseId="CloseDescription" CloseClick="{x:Bind VM.Close}" Opened="Dialog_Opened">
         <v:DialogUC.Body>
             <Grid ColumnDefinitions="*, auto" ColumnSpacing="24">
-                <ScrollViewer x:Name="DescriptionView" MaxWidth="440">
-                    <TextBlock AutomationProperties.AutomationId="Description" Text="{x:Bind VM.Description, Mode=OneWay}" Margin="0,0,16,0" FontSize="15" LineHeight="22" TextWrapping="Wrap"/>
+                <ScrollViewer x:Name="DescriptionView" AutomationProperties.AutomationId="Description" AutomationProperties.Name="Description" MaxWidth="460">
+                    <ItemsControl ItemsSource="{x:Bind VM.Paragraphs, Mode=OneWay}" Margin="0,0,16,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="10"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ParagraphVM">
+                                <Grid>
+                                    <TextBlock Text="{x:Bind Text}" Visibility="{x:Bind IsPlain}" LineHeight="21" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{x:Bind Text}" Visibility="{x:Bind IsHeading}" Style="{StaticResource Heading}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Margin="0,6,0,0"/>
+                                    <Grid Visibility="{x:Bind IsBullet}" ColumnDefinitions="auto, *" ColumnSpacing="12" Margin="6,0,0,0">
+                                        <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="3" Width="6" Height="6" VerticalAlignment="Top" Margin="0,8,0,0"/>
+                                        <TextBlock Grid.Column="1" Text="{x:Bind Text}" LineHeight="21" TextWrapping="Wrap"/>
+                                    </Grid>
+                                    <Border Visibility="{x:Bind IsExample}" Background="{ThemeResource BoxBrush}" CornerRadius="12" Padding="16,12" Margin="0,6,0,0">
+                                        <StackPanel Spacing="6">
+                                            <TextBlock Text="Example" Style="{StaticResource Heading}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                                            <TextBlock Text="{x:Bind Text}" LineHeight="21" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                 </ScrollViewer>
                 <StackPanel Grid.Column="1" Spacing="12">
                     <v:GameBoardUC x:Name="Example" AutomationProperties.AutomationId="Example" AutomationProperties.Name="Example" Board="{x:Bind VM.Example, Mode=OneWay}" IsHitTestVisible="False" IsEnabled="False"/>

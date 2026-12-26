@@ -10,7 +10,7 @@
                 <TextBlock Text="Type the numbers, and leave the empty fields blank. The next field is selected by itself, and the arrow keys move around." Style="{StaticResource Secondary}"/>
                 <!-- Made smaller if there is not room for it. -->
                 <Viewbox Grid.Row="1" StretchDirection="DownOnly">
-                    <Border Background="{ThemeResource BoxLineBrush}" CornerRadius="6" Padding="2" Width="472" Height="472">
+                    <Border Width="480" Height="480">
                         <ItemsControl x:Name="Entries" ItemsSource="{x:Bind VM.NewGameBoard.Fields, Mode=OneWay}" ItemsPanel="{StaticResource UniformGridTemplate}" PreviewKeyDown="Entries_PreviewKeyDown">
                             <ItemsControl.Resources>
                                 <!-- The color of the field is shown through the text box. -->
@@ -20,9 +20,9 @@
                             </ItemsControl.Resources>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:FieldVM">
-                                    <Border Background="{x:Bind v:Palette.Entry(IsConflict), Mode=OneWay}" Margin="{x:Bind v:NewGameBoardUC.Gap(X, Y)}">
+                                    <Border Background="{x:Bind v:Palette.Entry(IsConflict), Mode=OneWay}" Margin="{x:Bind v:NewGameBoardUC.Gap(X, Y)}" CornerRadius="8">
                                         <!-- The number is saved when it is typed, because the text box can lose focus after the button is clicked. -->
-                                        <TextBox GotFocus="Entry_GotFocus" TextChanged="Entry_TextChanged" Text="{x:Bind Final, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Bind Position}" MaxLength="1" InputScope="Number" MinWidth="0" MinHeight="0" Padding="0,6,0,0" BorderThickness="0,0,0,2" BorderBrush="Transparent" CornerRadius="0" FontSize="26" FontWeight="SemiBold" TextAlignment="Center" VerticalAlignment="Stretch"/>
+                                        <TextBox GotFocus="Entry_GotFocus" TextChanged="Entry_TextChanged" Text="{x:Bind Final, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Bind Position}" MaxLength="1" InputScope="Number" MinWidth="0" MinHeight="0" Padding="0,6,0,0" BorderThickness="0,0,0,2" BorderBrush="Transparent" CornerRadius="8" FontFamily="{StaticResource NumberFont}" FontSize="26" FontWeight="SemiBold" TextAlignment="Center" VerticalAlignment="Stretch"/>
                                     </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>

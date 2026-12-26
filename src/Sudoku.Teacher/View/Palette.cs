@@ -7,17 +7,17 @@ namespace Sudoku.Teacher.View;
 /// </summary>
 public static class Palette
 {
-    private static readonly SolidColorBrush Transparent = new(Colors.Transparent), White = new(Colors.White);
+    private static readonly SolidColorBrush Transparent = new(Colors.Transparent);
     private static readonly Dictionary<string, Brush> brushes = [];
 
     private static Brush Get(string key) => brushes.TryGetValue(key, out var brush) ? brush : brushes[key] = (Brush)Application.Current.Resources[key];
 
-    public static Brush Field(int color) => Get($"Field{color}Brush");
+    public static Brush Field(int color, bool isGiven) => Get(color == 0 && isGiven ? "GivenFieldBrush" : $"Field{color}Brush");
     public static Brush Number(bool isGiven) => Get(isGiven ? "GivenBrush" : "FoundBrush");
-    public static Brush Entry(bool isConflict) => Get(isConflict ? "ConflictBrush" : "Field0Brush");
+    public static Brush Entry(bool isConflict) => Get(isConflict ? "ConflictBrush" : "GivenFieldBrush");
 
     public static Brush Candidate(int role) => role == 0 ? Transparent : Get($"Candidate{role}Brush");
-    public static Brush CandidateText(int role) => role == 0 ? Get("CandidateBrush") : White;
+    public static Brush CandidateText(int role) => role == 0 ? Get("CandidateBrush") : Get($"Candidate{role}TextBrush");
     // So the colors are not the only way to see it.
     public static TextDecorations CandidateDecoration(int role) => role == (int)Role.Removed ? TextDecorations.Strikethrough : TextDecorations.None;
 
