@@ -299,6 +299,39 @@ public class AppTest
     private string FocusedId() => automation.FocusedElement() is { } element ? Id(element) : "";
 
     /**
+     * Tests that a Sudoku can be typed without selecting the fields, and that a tactic with many colors is shown.
+     */
+    [TestMethod]
+    public void TypeSudoku()
+    {
+        const string sudoku = "4  327  8" + "5 29486  " + " 3 651 42" + "7    9  4" + "2  8 4  6" + "1 4  6  9" + " 2 16548 " + "645783291" + "   492 65";
+
+        Click("New");
+        WaitFor(() => All(ControlType.Edit).Length == 81, "the fields to enter");
+        Click(All(ControlType.Edit)[0]);
+        foreach (char c in sudoku)
+        {
+            if (c == ' ') Keyboard.Type(VirtualKeyShort.SPACE); else Keyboard.Type($"{c}");
+            Wait.UntilInputIsProcessed();
+        }
+        Screenshot("typed");
+        Click("SaveNew");
+        WaitFor(() => Message() == "New Sudoku", "the message");
+        foreach (var (field, i) in sudoku.Select((c, i) => (c, i)).Where(f => f.c != ' '))
+        {
+            string position = $"{i % 9 + 1}{(char)('A' + i / 9)}";
+            if (i % 9 == i / 9 || i > 72) Assert.AreEqual($"{position}: {field}", Field(position).Name);
+        }
+
+        foreach (string message in new[] { "Cleanup applied", "Line claims box found", "Line claims box applied", "Single coloring found" })
+        {
+            Click("Apply");
+            WaitFor(() => Message() == message, message);
+            if (message.EndsWith("found")) Screenshot(message);
+        }
+    }
+
+    /**
      * Tests that a Sudoku can be entered, and that it is not accepted if it breaks the rules.
      */
     [TestMethod]
@@ -422,12 +455,12 @@ public class AppTest
     {
         Click(First(c => c.ByControlType(ControlType.Text).And(c.ByName(name))));
         WaitFor(() => Descriptions().Length == 1, "the description");
-        Rectangle image = All(ControlType.Image).MaxBy(i => i.BoundingRectangle.Height)!.BoundingRectangle;
-        Assert.IsTrue(image.Width > 50 && image.Height > 50, $"The image is not shown {image}.");
+        Rectangle example = First(c => c.ByAutomationId("Example")).BoundingRectangle;
+        Assert.IsTrue(example.Width > 300 && example.Height > 300, $"The example is not shown {example}.");
         AssertIsReachable(Button("CloseDescription"));
         Screenshot("dialog");
 
-        // Only the tactics that are about coloring have two rules, with a picture each.
+        // Only the tactics that are about coloring have two rules, with an example each.
         if (name == "Multi coloring")
         {
             Click("OtherRule");

@@ -16,8 +16,8 @@ public sealed partial class NewGameBoardUC : UserControl
     {
         return new(Before(x), Before(y), After(x), After(y));
 
-        static double Before(int i) => i % 3 == 0 ? 2 : 0.5;
-        static double After(int i) => i % 3 == 2 ? 2 : 0.5;
+        static int Before(int i) => i % 3 == 0 ? 2 : 0;
+        static int After(int i) => i % 3 == 2 ? 2 : 1;
     }
 
     // The text is selected, so the number is replaced when a new is typed.

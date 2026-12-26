@@ -43,27 +43,14 @@
                     <TextBlock Grid.Column="1" AutomationProperties.AutomationId="Message" AutomationProperties.LiveSetting="Polite" Text="{x:Bind VM.Message.Title, Mode=OneWay}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
                 </Grid>
                 <TextBlock Grid.Row="1" AutomationProperties.AutomationId="MessageDetail" Text="{x:Bind VM.Message.Detail, Mode=OneWay}" FontSize="15" LineHeight="21" TextWrapping="Wrap"/>
-                <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="14">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <Border Background="{StaticResource Candidate1Brush}" CornerRadius="3" Width="12" Height="12"/>
-                        <TextBlock Text="Solution" Style="{StaticResource Secondary}" FontSize="12"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <Border Background="{StaticResource Candidate2Brush}" CornerRadius="3" Width="12" Height="12"/>
-                        <TextBlock Text="Removed" Style="{StaticResource Secondary}" FontSize="12"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <Border Background="{StaticResource Candidate3Brush}" CornerRadius="3" Width="12" Height="12"/>
-                        <TextBlock Text="Reason" Style="{StaticResource Secondary}" FontSize="12"/>
-                    </StackPanel>
-                </StackPanel>
+                <v:LegendUC Grid.Row="2" Visibility="{x:Bind VM.HasColors, Mode=OneWay}"/>
             </Grid>
         </Border>
 
         <Border Grid.Row="3" Style="{StaticResource Card}" Padding="16,8,4,4">
             <Grid RowDefinitions="auto, *">
                 <TextBlock Text="History" Style="{StaticResource Heading}" VerticalAlignment="Center"/>
-                <HyperlinkButton AutomationProperties.AutomationId="ClearHistory" Content="Clear" Click="{x:Bind VM.ClearHistory}" HorizontalAlignment="Right" Padding="8,4" Margin="0,0,8,0"/>
+                <Button AutomationProperties.AutomationId="ClearHistory" Content="Clear" Style="{StaticResource TextBlockButtonStyle}" Click="{x:Bind VM.ClearHistory}" HorizontalAlignment="Right" Padding="8,4" Margin="0,0,8,0"/>
                 <ListView Grid.Row="1" AutomationProperties.AutomationId="History" AutomationProperties.Name="History" ItemsSource="{x:Bind VM.History}" SelectionMode="None" Margin="-16,0,0,0">
                     <ListView.ItemsPanel>
                         <ItemsPanelTemplate>

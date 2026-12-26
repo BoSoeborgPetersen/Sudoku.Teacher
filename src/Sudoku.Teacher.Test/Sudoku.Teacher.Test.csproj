@@ -33,7 +33,7 @@
 	<ItemGroup>
 	  <Compile Include="..\Sudoku.Teacher.Core.Test\TestMethods.cs" Link="TestMethods.cs" />
 	  <None Include="..\Sudoku.Teacher.Core.Test\Data\*.sud" LinkBase="Data" CopyToOutputDirectory="PreserveNewest" />
-	  <None Include="..\Sudoku.Teacher\Media\*.txt" LinkBase="Media" CopyToOutputDirectory="PreserveNewest" />
+	  <None Include="..\Sudoku.Teacher\Media\*" LinkBase="Media" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 
 </Project>

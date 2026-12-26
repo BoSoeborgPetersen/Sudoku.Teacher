@@ -5,8 +5,8 @@ public class GameBoardVM
     public GameBoard GameBoard { get; } = new();
     public List<FieldVM> Fields { get; }
     public List<BoxVM> Boxes { get; }
-    public List<StringVM> ColumnNames { get; } = [.. "123456789".Select(c => new StringVM($"{c}"))];
-    public List<StringVM> RowNames { get; } = [.. "ABCDEFGHI".Select(c => new StringVM($"{c}"))];
+    public static List<StringVM> ColumnNames { get; } = [.. "123456789".Select(c => new StringVM($"{c}"))];
+    public static List<StringVM> RowNames { get; } = [.. "ABCDEFGHI".Select(c => new StringVM($"{c}"))];
 
     public GameBoardVM()
     {

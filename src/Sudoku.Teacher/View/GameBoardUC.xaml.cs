@@ -6,7 +6,12 @@ namespace Sudoku.Teacher.View;
 
 public sealed partial class GameBoardUC : UserControl
 {
-    public MainVM VM { get; set; } = null!; // Set by the MainWindow.
+    public static readonly DependencyProperty BoardProperty = DependencyProperty.Register(nameof(Board), typeof(GameBoardVM), typeof(GameBoardUC), new(null));
+
+    public GameBoardVM? Board { get => (GameBoardVM?)GetValue(BoardProperty); set => SetValue(BoardProperty, value); }
+
+    /// <summary>The arrow keys are about to move the focus to another field.</summary>
+    public event RoutedEventHandler? Moving;
 
     public GameBoardUC()
     {
@@ -35,7 +40,7 @@ public sealed partial class GameBoardUC : UserControl
         if (step is not var (stepX, stepY) || e.OriginalSource is not FieldUC { VM: { } field }) return;
 
         e.Handled = true;
-        VM.ZoomField.FieldDeselected(); // It could cover the field that is moved to.
+        Moving?.Invoke(this, e);
         (int x, int y) = (field.X + stepX, field.Y + stepY);
         if (x is >= 0 and < 9 && y is >= 0 and < 9) FieldAt(x, y).Focus(FocusState.Keyboard);
     }

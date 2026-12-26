@@ -810,6 +810,37 @@ public class MainViewModelTest : TestMethods
         Assert.AreEqual(1, description.Rule);
     }
 
+    /**
+     * Tests that the examples in the descriptions are right: They have one solution, which is not removed, and each of them shows what the tactic is based on.
+     */
+    [TestMethod]
+    public void TacticExamples()
+    {
+        foreach (var (number, rule) in Enumerable.Range(2, 18).Select(n => (n, 1)).Append((15, 2)).Append((16, 2)))
+        {
+            GameBoard example = TacticDescriptionVM.ReadExample(number, rule).GameBoard;
+            Assert.AreEqual(1, new ValidateEngine().CountSolutions(example, max: 2), $"{number}");
+            int[,] solution = new ConstraintGraphSearchEngine(example.Fields, maxSolutions: 1).Solution;
+
+            foreach (Field field in example.Fields)
+            {
+                int solved = solution[field.X, field.Y];
+                foreach (int candidate in field.Candidates)
+                {
+                    int role = field.Solved ? 0 : field.CandidateColor(candidate);
+                    if (role == (int)Role.Removed) Assert.AreNotEqual(solved, candidate, $"{number}: {field.NumberX}{field.LetterY}");
+                    if (role == (int)Role.Solution) Assert.AreEqual(solved, candidate, $"{number}: {field.NumberX}{field.LetterY}");
+                }
+            }
+            Assert.IsTrue(example.Fields.Exists(f => f.CandidateColors.Exists(r => r is (int)Role.Removed or (int)Role.Solution)), $"{number}");
+        }
+
+        // The cleanup is shown for a single number.
+        GameBoard cleanup = TacticDescriptionVM.ReadExample(1).GameBoard;
+        Assert.AreEqual(2, cleanup.Field(4, 1).Final);
+        Assert.HasCount(20, cleanup.Fields.Where(f => f.CandidateColor(2) == (int)Role.Removed));
+    }
+
     private void Load(string path)
     {
         using Stream stream = File.OpenRead(path);

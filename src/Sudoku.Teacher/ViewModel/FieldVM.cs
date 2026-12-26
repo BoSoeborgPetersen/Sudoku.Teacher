@@ -9,7 +9,8 @@ public partial class FieldVM(Field field) : ObservableObject
     public int Y => Field.Y;
     public string Position => $"{Field.NumberX}{Field.LetterY}";
     public string Description => $"{Position}: {(Field.Solved ? Field.Final : string.Join(", ", Field.Candidates))}";
-    public int Color => Field.Color;
+    /// <summary>The color from the tactic, or 5 if the tactic only uses some of the candidates.</summary>
+    public int Color => Field.Color == 0 && Candidates.Exists(c => c.Role != 0) ? 5 : Field.Color;
     /// <summary>It was solved from the start, and not by a tactic or the user.</summary>
     public bool IsGiven { get; set; }
     /// <summary>It has the same number as another field in its row, column or box. Only updated while a new Sudoku is entered.</summary>

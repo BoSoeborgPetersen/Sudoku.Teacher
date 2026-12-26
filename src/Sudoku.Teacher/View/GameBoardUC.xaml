@@ -7,14 +7,14 @@
     <!-- It is made as large as there is room for, and stays square. -->
     <Viewbox>
         <Grid RowDefinitions="28, 670" ColumnDefinitions="28, 670" Margin="0,0,14,0">
-            <ItemsControl Grid.Column="1" ItemsSource="{x:Bind VM.GameBoardVM.ColumnNames}" ItemsPanel="{StaticResource UniformGridSingleRowTemplate}">
+            <ItemsControl Grid.Column="1" ItemsSource="{x:Bind vm:GameBoardVM.ColumnNames}" ItemsPanel="{StaticResource UniformGridSingleRowTemplate}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:StringVM">
                         <TextBlock Text="{x:Bind Text}" Style="{StaticResource BoardLabel}"/>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <ItemsControl Grid.Row="1" ItemsSource="{x:Bind VM.GameBoardVM.RowNames}" ItemsPanel="{StaticResource UniformGridSingleColumnTemplate}">
+            <ItemsControl Grid.Row="1" ItemsSource="{x:Bind vm:GameBoardVM.RowNames}" ItemsPanel="{StaticResource UniformGridSingleColumnTemplate}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:StringVM">
                         <TextBlock Text="{x:Bind Text}" Style="{StaticResource BoardLabel}"/>
@@ -23,7 +23,7 @@
             </ItemsControl>
             <Border Grid.Column="1" Grid.Row="1" Background="{ThemeResource BoxLineBrush}" CornerRadius="6" Padding="4">
                 <!-- The arrow keys move between the fields, and the tab key moves on to the buttons. -->
-                <ItemsControl x:Name="Boxes" ItemsSource="{x:Bind VM.GameBoardVM.Boxes, Mode=OneWay}" KeyDown="Boxes_KeyDown">
+                <ItemsControl x:Name="Boxes" ItemsSource="{x:Bind Board.Boxes, Mode=OneWay}" KeyDown="Boxes_KeyDown">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:BoxVM">
                             <v:BoxUC VM="{x:Bind}"/>

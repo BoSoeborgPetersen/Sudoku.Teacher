@@ -1,0 +1,19 @@
+<UserControl x:Class="Sudoku.Teacher.View.LegendUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- What the colors of the candidates mean. -->
+    <StackPanel Orientation="Horizontal" Spacing="14">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+            <Border Background="{StaticResource Candidate1Brush}" CornerRadius="3" Width="12" Height="12"/>
+            <TextBlock Text="Solution" Style="{StaticResource Secondary}" FontSize="12"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+            <Border Background="{StaticResource Candidate2Brush}" CornerRadius="3" Width="12" Height="12"/>
+            <TextBlock Text="Removed" Style="{StaticResource Secondary}" FontSize="12"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+            <Border Background="{StaticResource Candidate3Brush}" CornerRadius="3" Width="12" Height="12"/>
+            <TextBlock Text="Reason" Style="{StaticResource Secondary}" FontSize="12"/>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

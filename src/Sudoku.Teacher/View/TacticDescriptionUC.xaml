@@ -8,10 +8,10 @@
                 <ScrollViewer x:Name="DescriptionView" MaxWidth="440">
                     <TextBlock AutomationProperties.AutomationId="Description" Text="{x:Bind VM.Description, Mode=OneWay}" Margin="0,0,16,0" FontSize="15" LineHeight="22" TextWrapping="Wrap"/>
                 </ScrollViewer>
-                <!-- The background is the one of the pictures. -->
-                <Border Grid.Column="1" Background="#EEEEEE" CornerRadius="8" Padding="4" VerticalAlignment="Top">
-                    <Image Source="{x:Bind VM.Image, Mode=OneWay}" MaxWidth="482"/>
-                </Border>
+                <StackPanel Grid.Column="1" Spacing="12">
+                    <v:GameBoardUC AutomationProperties.AutomationId="Example" Board="{x:Bind VM.Example, Mode=OneWay}" Width="{x:Bind BoardWidth(ActualWidth), Mode=OneWay}" IsHitTestVisible="False" IsEnabled="False"/>
+                    <v:LegendUC HorizontalAlignment="Center"/>
+                </StackPanel>
             </Grid>
         </v:DialogUC.Body>
         <v:DialogUC.Actions>

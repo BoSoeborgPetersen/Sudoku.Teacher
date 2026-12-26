@@ -11,7 +11,8 @@
                 <ColumnDefinition Width="1.4*" MinWidth="270" MaxWidth="400"/>
             </Grid.ColumnDefinitions>
             <v:TacticsUC VM="{x:Bind VM}" TabIndex="2"/>
-            <v:GameBoardUC VM="{x:Bind VM}" Grid.Column="1" TabIndex="0"/>
+            <!-- The enlarged field could cover the field that is moved to. -->
+            <v:GameBoardUC Board="{x:Bind VM.GameBoardVM, Mode=OneWay}" Moving="{x:Bind VM.ZoomField.FieldDeselected}" Grid.Column="1" TabIndex="0"/>
             <v:StepUC VM="{x:Bind VM}" Grid.Column="2" TabIndex="1"/>
             <v:ZoomFieldUC VM="{x:Bind VM.ZoomField}" Grid.Column="1"/>
         </Grid>

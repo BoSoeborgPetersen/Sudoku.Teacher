@@ -53,6 +53,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     public bool CanRevertTactic => TacticEngine.HasLastGameBoard();
     // A tactic is applied in two steps, where the first shows what it is based on.
     public string ApplyText => TacticEngine.DidLastTacticColor ? "Apply tactic" : "Find next tactic";
+    public bool HasColors => TacticEngine.DidLastTacticColor;
     public string ApplyGlyph => TacticEngine.DidLastTacticColor ? "\uE73E" : "\uE82F";
     public int SolvedCount => GameBoardVM.GameBoard.Fields.Count(f => f.Solved);
     public string ProgressText => $"{SolvedCount} of 81 fields solved";
@@ -101,6 +102,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         OnPropertyChanged(nameof(CanRevertTactic));
         OnPropertyChanged(nameof(ApplyText));
         OnPropertyChanged(nameof(ApplyGlyph));
+        OnPropertyChanged(nameof(HasColors));
         OnPropertyChanged(nameof(SolvedCount));
         OnPropertyChanged(nameof(ProgressText));
     }
