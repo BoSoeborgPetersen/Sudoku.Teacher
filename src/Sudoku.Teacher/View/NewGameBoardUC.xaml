@@ -22,7 +22,7 @@
                                 <DataTemplate x:DataType="vm:FieldVM">
                                     <Border Background="{x:Bind v:Palette.Entry(IsConflict), Mode=OneWay}" Margin="{x:Bind v:NewGameBoardUC.Gap(X, Y)}" CornerRadius="8">
                                         <!-- The number is saved when it is typed, because the text box can lose focus after the button is clicked. -->
-                                        <TextBox GotFocus="Entry_GotFocus" TextChanged="Entry_TextChanged" Text="{x:Bind Final, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Bind Position}" MaxLength="1" InputScope="Number" MinWidth="0" MinHeight="0" Padding="0,6,0,0" BorderThickness="0,0,0,2" BorderBrush="Transparent" CornerRadius="8" FontFamily="{StaticResource NumberFont}" FontSize="26" FontWeight="SemiBold" TextAlignment="Center" VerticalAlignment="Stretch"/>
+                                        <TextBox GotFocus="Entry_GotFocus" TextChanged="Entry_TextChanged" Text="{x:Bind Final, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Bind Position}" MaxLength="1" InputScope="Number" MinWidth="0" MinHeight="0" Padding="0,10,0,0" BorderThickness="0,0,0,2" BorderBrush="Transparent" CornerRadius="8" FontFamily="{StaticResource NumberFont}" FontSize="26" FontWeight="SemiBold" TextAlignment="Center" VerticalAlignment="Stretch"/>
                                     </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>

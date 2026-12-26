@@ -9,12 +9,12 @@
     CharacterReceived="Field_CharacterReceived">
     <Grid Background="{x:Bind v:Palette.Field(VM.Color, VM.IsGiven), Mode=OneWay}" CornerRadius="10" PointerReleased="Field_PointerReleased" PointerEntered="Field_PointerEntered" PointerExited="Field_PointerExited">
         <Border x:Name="Hover" Background="{ThemeResource HoverBrush}" Opacity="0"/>
-        <TextBlock Text="{x:Bind VM.Final, Mode=OneWay}" Foreground="{x:Bind v:Palette.Number(VM.IsGiven), Mode=OneWay}" FontFamily="{StaticResource NumberFont}" FontSize="40" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <TextBlock Text="{x:Bind VM.Final, Mode=OneWay}" Foreground="{x:Bind v:Palette.Number(VM.IsGiven), Mode=OneWay}" FontFamily="{StaticResource NumberFont}" TextLineBounds="Tight" FontSize="40" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         <ItemsControl ItemsSource="{x:Bind VM.Candidates}" Visibility="{x:Bind VM.Unsolved, Mode=OneWay}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:CandidateVM">
                     <Border Background="{x:Bind v:Palette.Candidate(Role), Mode=OneWay}" CornerRadius="6">
-                        <TextBlock Text="{x:Bind Value, Mode=OneWay}" Foreground="{x:Bind v:Palette.CandidateText(Role), Mode=OneWay}" TextDecorations="{x:Bind v:Palette.CandidateDecoration(Role), Mode=OneWay}" FontFamily="{StaticResource NumberFont}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <TextBlock Text="{x:Bind Value, Mode=OneWay}" Foreground="{x:Bind v:Palette.CandidateText(Role), Mode=OneWay}" TextDecorations="{x:Bind v:Palette.CandidateDecoration(Role), Mode=OneWay}" FontFamily="{StaticResource NumberFont}" TextLineBounds="Tight" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>

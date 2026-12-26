@@ -79,6 +79,7 @@
     <Style x:Key="BoardLabel" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
         <Setter Property="FontFamily" Value="{StaticResource NumberFont}"/>
+        <Setter Property="TextLineBounds" Value="Tight"/>
         <Setter Property="FontSize" Value="17"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>

@@ -9,7 +9,9 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:CandidateVM">
                         <!-- The focus stays on the field. -->
-                        <Button AutomationProperties.AutomationId="Candidate" Content="{x:Bind Value}" Click="{x:Bind Select}" IsEnabled="{x:Bind IsPossible}" IsTabStop="False" AllowFocusOnInteraction="False" Padding="0" CornerRadius="100" Style="{StaticResource AccentButtonStyle}" FontFamily="{StaticResource NumberFont}" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                        <Button AutomationProperties.AutomationId="Candidate" AutomationProperties.Name="{x:Bind Value}" Click="{x:Bind Select}" IsEnabled="{x:Bind IsPossible}" IsTabStop="False" AllowFocusOnInteraction="False" Padding="0" CornerRadius="100" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                            <TextBlock Text="{x:Bind Value}" FontFamily="{StaticResource NumberFont}" TextLineBounds="Tight" FontSize="24" FontWeight="SemiBold"/>
+                        </Button>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
                 <ItemsControl.ItemsPanel>
