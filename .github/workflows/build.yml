@@ -13,8 +13,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
       - name: Build
@@ -35,8 +35,8 @@ jobs:
     env:
       SUDOKU_TEACHER_SCREENSHOTS: ${{ github.workspace }}/screenshots
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
       - name: Build the app
@@ -54,7 +54,7 @@ jobs:
       - name: Test the user interface
         run: dotnet test src/Sudoku.Teacher.UITest -c Release --logger "console;verbosity=normal"
         timeout-minutes: 8
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: screenshots (${{ matrix.app }})
