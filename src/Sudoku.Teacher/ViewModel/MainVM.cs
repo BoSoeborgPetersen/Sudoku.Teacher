@@ -76,7 +76,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     private void Refresh()
     {
         ZoomField.FieldDeselected();
-        OnPropertyChanged(nameof(GameBoardVM));
+        GameBoardVM.Refresh();
         OnPropertyChanged(nameof(Tactics));
         OnPropertyChanged(nameof(TacticsCount));
         OnPropertyChanged(nameof(TacticCount));
@@ -123,7 +123,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
 
         if (TacticEngine.LastGameBoard() is not { } gameBoard) return false;
 
-        GameBoardVM.GameBoard = gameBoard;
+        GameBoardVM.GameBoard.Overwrite(gameBoard);
         Refresh();
 
         Log(isManualChange ? "The change was reverted" : $"Tactic {tacticName}was {(didColor ? "uncolored" : "reverted")}");
