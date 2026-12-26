@@ -1,3 +1,5 @@
-﻿Hvis der er 2 linjer af samme type (rækker eller søjler), som højst har 2 felter med en bestemt kandidat and felterne ligger i samme 2 linjer af den modsatte type, så kaldes de fire kandidaten en X-vinge.
-Når en X-vinge er fundet kan tallet fjernes fra felterne i de modsatte linjer og ikke i de originale linjer.
-I eksemplet indholder rækkerne A og I sammen med søjlerne 6 og 9 kandidaten 6, som de eneste steder i rækkerne, og derfor udgører de en X-vinge. Derfor kan kandidaten 6 fjernes fra felterne i søjlerne 6 og 9 bortset fra de 4 der er del af taktikken, altså kandidaten 6 i felterne 9D, 9G og 6G.
+﻿If there are two lines of the same kind (rows or columns) that each have at most two fields with a specific number as a candidate, and those fields are in the same two lines of the opposite kind, then they are called an X-wing.
+
+When an X-wing is found, the number can be removed as a candidate from the fields of the opposite lines, except for the fields that are also in the original lines.
+
+In the example, the rows A and I and the opposite columns 6 and 9 contain an X-wing, because the number 6 is only present in the rows in the fields where they cross the columns. Therefore 6 can be removed as a candidate from the other fields of the columns 6 and 9, in this case from the fields 9D, 6G and 9G.

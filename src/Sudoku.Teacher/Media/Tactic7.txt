@@ -1,3 +1,5 @@
-﻿Hvis 3 kandidater kun er tilstede i 3 felter i en blok (række, søjle, boks), så kaldes de en skjult tripling. Kandidaterne behøver ikke være tilstede i alle 3 felter.
-For de felter der indeholder nogen af de tre kandidater, kan alle andre kandidater fjernes, fordi de 3 kandidater må være løsningen til de 3 felter.
-I eksemplet indeholder felterne 2E, 2H, og 2I en skjult tripling med tallene 3, 5, og 7. Da kandidaterne 3, 5, og 7 må være løsningen til de 3 felter, kan alle andre kandidater fjernes fra felterne i søjle 2.
+﻿If three candidates are only present in three fields in a block (row, column or box), then those candidates are called a hidden triple. Each candidate might not be present in each field.
+
+For the three fields containing the hidden triple, all other candidates can be removed, because the candidates in the triple can only be placed in these three fields.
+
+In the example, the fields 2E, 2H and 2I contain the hidden triple 3, 5 and 7. Because 3, 5 and 7 must be the solutions to these fields (in some order), all other candidates can be removed from them.

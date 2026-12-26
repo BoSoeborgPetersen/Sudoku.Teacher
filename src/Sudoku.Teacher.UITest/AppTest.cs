@@ -38,7 +38,9 @@ public class AppTest
 
         // An installed app is started with its id, which is on the form 'PackageFamilyName!App'.
         app = path.Contains('!') ? Application.LaunchStoreApp(path) : Application.Launch(path);
-        window = app.GetMainWindow(automation, TimeSpan.FromSeconds(60)) ?? throw new InvalidOperationException("The app has no window.");
+        // It can fail while the app is still starting.
+        window = Retry.WhileNull(() => app.GetMainWindow(automation, Timeout), TimeSpan.FromSeconds(60), TimeSpan.FromMilliseconds(200), ignoreException: true).Result
+            ?? throw new InvalidOperationException("The app has no window.");
         window.Patterns.Window.Pattern.SetWindowVisualState(WindowVisualState.Maximized);
         WaitFor(() => Fields().Length == 81, "81 fields");
     }
@@ -53,7 +55,7 @@ public class AppTest
 
         Screenshot("end");
 
-        if (TestContext.CurrentTestOutcome != UnitTestOutcome.Passed) TestContext.WriteLine(Describe(window));
+        if (TestContext.CurrentTestOutcome != UnitTestOutcome.Passed && window is not null) TestContext.WriteLine(Describe(window));
 
         if (!app.HasExited) app.Kill();
         app.Dispose();
@@ -155,7 +157,7 @@ public class AppTest
     public void Start()
     {
         AssertIsReachable(Fields());
-        foreach (string name in (string[])["Apply tactic", "Revert tactic", "Reset", "Solve", "New", "Load", "Save", "Clear"]) AssertIsReachable(Button(name));
+        foreach (string name in (string[])["Apply tactic", "Revert tactic", "Reset", "Solve", "Validate", "Rate", "New", "Load", "Save", "Clear"]) AssertIsReachable(Button(name));
 
         Assert.AreEqual("1A: 4", Field("1A").Name);
         Assert.AreEqual("2A: 1, 2, 3, 4, 5, 6, 7, 8, 9", Field("2A").Name);
@@ -169,7 +171,7 @@ public class AppTest
     public void ApplyAndRevert()
     {
         Click("Apply tactic");
-        WaitFor(() => ConsoleTexts().FirstOrDefault() == "Tactic Oprydning was applied", "the console");
+        WaitFor(() => ConsoleTexts().FirstOrDefault() == "Tactic Cleanup was applied", "the console");
         Assert.AreNotEqual("2A: 1, 2, 3, 4, 5, 6, 7, 8, 9", Field("2A").Name);
 
         Click("Apply tactic");
@@ -179,7 +181,7 @@ public class AppTest
         Click("Revert tactic");
         WaitFor(() => ConsoleTexts().FirstOrDefault()?.EndsWith("was uncolored") == true, "the console");
         Click("Revert tactic");
-        WaitFor(() => ConsoleTexts().FirstOrDefault() == "Tactic Oprydning was reverted", "the console");
+        WaitFor(() => ConsoleTexts().FirstOrDefault() == "Tactic Cleanup was reverted", "the console");
         Assert.AreEqual("2A: 1, 2, 3, 4, 5, 6, 7, 8, 9", Field("2A").Name);
         WaitFor(() => !Button("Revert tactic").IsEnabled, "the button to be disabled");
 
@@ -355,27 +357,83 @@ public class AppTest
         Keyboard.Type(path);
         Keyboard.Press(VirtualKeyShort.RETURN);
         WaitFor(() => FileDialog() is null, "the file dialog to be closed");
+    }
 
-        AutomationElement? FileDialog() => window.FindFirstDescendant(c => c.ByClassName("#32770"));
+    private AutomationElement? FileDialog() => window.FindFirstDescendant(c => c.ByClassName("#32770"));
+
+    /**
+     * Tests that the shortcuts do the same as the buttons.
+     */
+    [TestMethod]
+    public void Shortcuts()
+    {
+        Keyboard.TypeSimultaneously(VirtualKeyShort.CONTROL, VirtualKeyShort.KEY_N);
+        WaitFor(() => All(ControlType.Edit).Length == 81, "the fields to enter");
+        Click("CloseNew");
+        WaitFor(() => All(ControlType.Edit).Length == 0, "the dialog to be closed");
+
+        foreach (var key in (VirtualKeyShort[])[VirtualKeyShort.KEY_L, VirtualKeyShort.KEY_S])
+        {
+            Keyboard.TypeSimultaneously(VirtualKeyShort.CONTROL, key);
+            WaitFor(() => FileDialog() is not null, "the file dialog");
+            Thread.Sleep(1000);
+            Keyboard.Type(VirtualKeyShort.ESCAPE);
+            WaitFor(() => FileDialog() is null, "the file dialog to be closed");
+        }
+    }
+
+    /**
+     * Tests that the difficulty is shown with all the tactics.
+     */
+    [TestMethod]
+    public void Rate()
+    {
+        Click("Rate");
+        WaitFor(() => ById("Difficulty") is [var summary] && Name(summary).StartsWith("Difficulty: "), "the difficulty");
+        AssertIsReachable(Button("CloseDifficulty"));
+        Screenshot("dialog");
+
+        Click("CloseDifficulty");
+        WaitFor(() => ById("Difficulty").Length == 0, "the difficulty to be closed");
+    }
+
+    [TestMethod]
+    public void Validate()
+    {
+        Click("Validate");
+        WaitFor(() => ConsoleTexts().FirstOrDefault() == "The Sudoku is valid, because it has exactly one solution", "the console");
+        Click("Reset");
+        Click("Validate");
+        WaitFor(() => ConsoleTexts().FirstOrDefault() == "The Sudoku follows the rules, but it has more than one solution", "the console");
     }
 
     /**
      * Tests that the description of a tactic can be opened by clicking its name.
      */
     [TestMethod]
-    [DataRow("Oprydning")]
-    [DataRow("Multi farvning")]
-    [DataRow("WXYZ-vinge")]
+    [DataRow("Cleanup")]
+    [DataRow("Multi coloring")]
+    [DataRow("WXYZ-wing")]
     public void TacticDescription(string name)
     {
         Click(First(c => c.ByControlType(ControlType.Text).And(c.ByName(name))));
-        WaitFor(() => HasText($"Beskrivelse af taktik {name}"), "the description");
+        WaitFor(() => HasText($"Description of the tactic {name}"), "the description");
         Rectangle image = All(ControlType.Image).Single().BoundingRectangle;
         Assert.IsTrue(image.Width > 50 && image.Height > 50, $"The image is not shown {image}.");
         AssertIsReachable(Button("CloseDescription"));
         Screenshot("dialog");
 
+        // Only the tactics that are about coloring have two rules, with a picture each.
+        if (name == "Multi coloring")
+        {
+            Click("OtherRule");
+            WaitFor(() => Button("OtherRule").Name == "Show rule 1", "the other rule");
+            WaitFor(() => All(ControlType.Text).Any(t => Name(t).Contains("Rule 2")), "the description of the other rule");
+            Screenshot("other rule");
+        }
+        else Assert.IsEmpty(ById("OtherRule"));
+
         Click("CloseDescription");
-        WaitFor(() => !HasText($"Beskrivelse af taktik {name}"), "the description to be closed");
+        WaitFor(() => !HasText($"Description of the tactic {name}"), "the description to be closed");
     }
 }

@@ -13,7 +13,7 @@ public static class HiddenTactics
         foreach (Block block in gb.Blocks)
             foreach (int c in Range(1, 9))
                 if (block.Fields.WithCandidate(c).Take(2).ToArray() is [var field])
-                    return new SolveField(field, c, new FieldColoring(block.Fields, 1), new CandidateColoring([field], [c], Role.Solution));
+                    return new SolveField(field, c, block, new FieldColoring(block.Fields, 1), new CandidateColoring([field], [c], Role.Solution));
         return null;
     }
 

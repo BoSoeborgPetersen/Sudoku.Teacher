@@ -1,0 +1,9 @@
+﻿If two fields are the only ones in a block (row, column or box) with a specific candidate, then they have a strong link. Fields that are connected by strong links for the same candidate make up a chain.
+
+When a chain is found, it can be colored, which might help to remove some candidates. The first field in the chain is given the first color, and then the coloring moves through the chain from field to field along the strong links, changing between the two colors each time.
+
+Rule 2
+
+If a field that is not in the chain has the candidate, and shares a block with a field of each color in the chain, then the candidate can be removed from that field. That is because the candidate must be the solution either to all the fields with the first color or to all the fields with the second color. Either way, the field shares a block with a field where the candidate is the solution.
+
+In the example there is a chain for the candidate 1 consisting of the fields 9E, 9A, 7C, 6A, 5B, 2B, 3C, 2G, 5F, 6I and 4I. The field 3F is not in the chain. It shares column 3 with the field 3C, and row F with the field 5F, which has the other color. Therefore the candidate 1 can be removed from the field 3F.

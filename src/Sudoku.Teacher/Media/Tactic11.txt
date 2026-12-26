@@ -1,3 +1,7 @@
-﻿Hvis en kandidat for en boks befinder sig i en sektion (3 felter i samme linje) og ikke er løsningen til et felt i boksen, så tager boksen linjen, der indeholder sektionen.
-For hver boks der tager en linje, kan kandidaten fjernes fra felterne i linjen, der ikke er del af boksen.
-I eksemplet tager den øverste midterste boks rækken B med kandidaten 3, da kandidaten kun er tilstede i boksen i felter 4B - 6B der er del af rækken. Kandidaten 3 kan derfor fjernes fra felterne i rækken der ikke er i boksen, altså 8B og 9B.
+﻿A box contains three sections in each direction, where a section is the three fields it has in common with a line (row or column).
+
+If two of the parallel sections in a box do not have a specific number as a candidate or solution, then the number must be in the third section. Then the box claims the line containing the third section for that number.
+
+When a box claims a line for a number, the number can be removed as a candidate from all fields in the line, except for the fields that are also in the box.
+
+In the example, the upper middle box claims row B for the number 3, because the number is not present in the other sections of the box, 4A-6A and 4C-6C. The number 3 can be removed as a candidate from the fields in the row but not in the box, in this case the fields 8B and 9B.

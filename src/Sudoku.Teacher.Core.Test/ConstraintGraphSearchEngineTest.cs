@@ -92,9 +92,9 @@ public class ConstraintGraphSearchEngineTest
     {
         ConstraintGraphSearchEngine t;
         sudoku[0, 0].Final = 0;
-        sudoku[3, 6].Final = 0;//sudokuen har nu 19 løsninger!
+        sudoku[3, 6].Final = 0;//the sudoku now has 19 solutions!
         t = new ConstraintGraphSearchEngine(sudoku.Cast<Field>(), 10, MAXSTEPS);
-        //find 10 løsninger.
+        //find 10 solutions.
         Assert.AreEqual(10, t.SolutionsCount);
     }
 

@@ -1,3 +1,5 @@
-﻿Hvis en kandidat kun findes i et felt for en blok (række, søjle, boks), så kaldes den en skjult enkel.
-For hver felt på brættet med en skjult enkel kandidat, må kandidaten være løsningen til feltet, da alle tallene skal være i hver boks og kandidaten kan ikke være andre steder i blokken.
-I eksemplet indeholder feltet 5G kandidaten 3, som det eneste felt i rækken G, og derfor er kandidaten løsningen til feltet.
+﻿If a candidate is only present in one field in a block (row, column or box), then that candidate is called a hidden single.
+
+For each field on the board with a hidden single, that candidate must be the solution to the field, because all the numbers have to be in each block, and the candidate cannot be placed anywhere else in that block.
+
+In the example, the field 5G contains the hidden single 3. The solution to the field must therefore be 3, as 3 cannot be placed anywhere else in row G.

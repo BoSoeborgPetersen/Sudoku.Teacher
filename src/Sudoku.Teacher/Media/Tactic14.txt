@@ -1,3 +1,5 @@
-﻿Hvis der er 4 linjer af en bestemt type (rækker eller søjler), der kun har et bestemt tal i felterne der er del af 4 linjer af den modsatte type, så kaldes kandidaterne en vandmand.
-Når en vandmand er fundet, kan tallet fjernes som kandidat fra felterne i linjerne af den modsatte type, men ikke de originale linjer.
-I eksemplet udgører kandidaten 9 i rækkerne A, D, F og G og i søjlerne 2, 3, 7, og 8 en vandmand og derfor kan kandidaten 9 fjernes fra rækkerne men ikke fra søjlerne, altså felterne 2B, 3C, 7C, 8H, 7I og 8I.
+﻿If there are four lines of the same kind (rows or columns) that each have at most four fields with a specific number as a candidate, and those fields are in the same four lines of the opposite kind, then they are called a Jellyfish.
+
+When a Jellyfish is found, the number can be removed as a candidate from the fields of the opposite lines, except for the fields that are also in the original lines.
+
+In the example, the rows A, D, F and G and the opposite columns 2, 3, 7 and 8 contain a Jellyfish, because the number 9 is only present in the rows in the fields where they cross the columns. Therefore 9 can be removed as a candidate from the other fields of the columns, in this case from the fields 2B, 3C, 7C, 8H, 7I and 8I.

@@ -119,13 +119,20 @@ public class TacticEngine(ValidateEngine validateEngine)
     {
         return opportunity switch
         {
-            SolveField o => $"The candidate {o.Final} is the solution to the field {Name(o.Field)}",
+            SolveField o => $"The candidate {o.Final} is the solution to the field {Name(o.Field)}, because {Reason(o.OnlyFieldIn)}",
             KeepCandidates o => $"Only the {Candidates(o.Candidates)} are possible in the {Fields(o.Fields)}, so the others can be removed",
             RemoveCandidates o => $"The {Candidates(o.Candidates)} can be removed from the {Fields(o.Fields)}",
             CleanFields => "The numbers of the solved fields were removed as candidates from their rows, columns and boxes",
             _ => ""
         };
 
+        static string Reason(Block? onlyFieldIn) => onlyFieldIn switch
+        {
+            null => "the field has no other candidates",
+            Row row => $"it is not possible in any other field of row {row.Fields[0].LetterY}",
+            Column column => $"it is not possible in any other field of column {column.Fields[0].NumberX}",
+            _ => "it is not possible in any other field of the box"
+        };
         static string Candidates(int[] candidates) => List("candidate", candidates.Order().Select(c => $"{c}"));
         static string Fields(Field[] fields) => List("field", fields.OrderBy(f => f.ArrayPosition).Select(Name));
         static string List(string noun, IEnumerable<string> items) => $"{noun}{(items.Skip(1).Any() ? "s" : "")} {string.Join(", ", items)}";

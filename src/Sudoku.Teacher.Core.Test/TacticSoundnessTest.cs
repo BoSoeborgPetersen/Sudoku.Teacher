@@ -140,7 +140,25 @@ public class TacticSoundnessTest : TestMethods
 
         Opportunity? opportunity = gameBoard.NakedSingles();
         Assert.IsNotNull(opportunity);
-        Assert.AreEqual("The candidate 7 is the solution to the field 3B", TacticEngine.Describe(opportunity));
+        Assert.AreEqual("The candidate 7 is the solution to the field 3B, because the field has no other candidates", TacticEngine.Describe(opportunity));
+    }
+
+    /**
+     * Tests that the explanation of a hidden single tells where the candidate is not possible in any other field.
+     */
+    [TestMethod]
+    [DataRow(6, "row G")]
+    [DataRow(9 + 4, "column 5")]
+    [DataRow(18 + 7, "the box")]
+    public void Description_HiddenSingle(int block, string expected)
+    {
+        GameBoard gameBoard = new();
+        Field field = gameBoard.Field(4, 6);
+        foreach (Field f in gameBoard.Blocks[block].Fields.Where(f => f != field)) f.RemoveCandidate(3);
+
+        Opportunity? opportunity = gameBoard.HiddenSingles();
+        Assert.IsNotNull(opportunity);
+        Assert.AreEqual($"The candidate 3 is the solution to the field 5G, because it is not possible in any other field of {expected}", TacticEngine.Describe(opportunity));
     }
 
     /**

@@ -1,10 +1,9 @@
-﻿Hvis der er mindst 2 felter der deler en kandidat, og har et stærkt bånd (det vil sige at de er de eneste 2 felter i en blok, med kandidaten), så udgører de felter en kæde.
-Når en kæde er fundet, kan den farves med simpel farvning og kan måske hjælpe med at fjerne nogle kandidater. 
-Farvningen foregår ved at bevæge sig igennem kæden, fra felt til felt med stærkt bånd, og felterne bliver så farvet med 2 farver skiftevis.
-Når farvningen er foretager er der 2 tilfælde hvor kandidater kan fjernes.
-Tilfælde 1
-Hvis der er 2 felter i kæden med samme farve, kan kandidaten fjernes fra alle felter med den farve. Dette skyldes at enten skal alle kandidaterne med den ene farve indsættes ellers alle med den anden, da 2 felter med et stærk bånd udelukker hinanden, og med 2 felter der har et stærkt bånd og samme farve, må alle med farven udelukkes.
-I eksemplet er der en kæde med kandidaten 1 bestående af felterne 5D, 2D, 2I, 1H, 5H (med denne rækkefølge har hvert felt et stærkt bånd til sine naboer), og felterne 5D og 5H har samme farve, og deler en blok, søjle 5, derfor kan kandidaten fjernes fra felterne 5D, 2I og 5H.
-Tilfælde 2
-Hvis der er et felt som har kandidaten, og er i blok med 2 felter fra kæden, som har forskellige farver, så kan kandidaten fjernes fra dette felt. Det er fordi at felterne i kæden med en af farverne skal have kandidaten som løsning. Uanset hvilken farve som kæden løses (alle felter med den ene farve får kandidaten som løsning) med, så deler feltet blok med et felt med kandidaten som løsning, og derfor kan kandidaten fjernes fra feltet.
-I eksemplet er der en kæde med kandidaten 1, på felterne 9E, 9A, 7C, 6A, 5B, 2B, 3C, 2G, 5F, 6I OG 4I. Der ud over så er feltet 3F ikke del af kæden, det deler søjle 3 med feltet 3C i kæden og det deler rækken F med feltet 5F som også er del af kæden, derfor kan kandidaten 1 fjernes fra feltet 3F.
+﻿If two fields are the only ones in a block (row, column or box) with a specific candidate, then they have a strong link. Fields that are connected by strong links for the same candidate make up a chain.
+
+When a chain is found, it can be colored, which might help to remove some candidates. The first field in the chain is given the first color, and then the coloring moves through the chain from field to field along the strong links, changing between the two colors each time.
+
+Rule 1
+
+If two fields in the chain with the same color share a block, then the candidate can be removed from all the fields in the chain with that color. That is because the candidate must be the solution either to all the fields with the first color or to all the fields with the second color. If it was the color of the two fields, then the number would be in the same block twice, which breaks the rules of Sudoku.
+
+In the example there is a chain for the candidate 1 consisting of the fields 5D, 2D, 2I, 1H and 5H, listed so each field has a strong link to the next. Because the fields 5D and 5H have the same color and are in the same block, column 5, the candidate can be removed from the fields with their color: 5D, 2I and 5H.

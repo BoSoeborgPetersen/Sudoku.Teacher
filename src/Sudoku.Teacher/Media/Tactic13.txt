@@ -1,3 +1,5 @@
-﻿Hvis der er 3 linjer af samme type (rækker eller søjler), som har alle kandidater med et bestemt tal i de samme 3 linjer af den modsatte type, så udgører de optil 9 kandidater en Sværdfisk.
-Når en Sværdfisk er fundet, så kan tallet fjernes fra felterne i de modsatte linjer, og ikke i de originale linjer.
-I eksemplet udgører kandidaterne med tallet 5 i søjlerne 2, 4 og 6 og i rækkerne B, C og G en Sværdfisk, fordi tallet i søjlerne kun er til stede i de felter der er del af rækkerne. Derfor kan tallet 5 fjernes fra felterne der er del af rækkerne men ikke søjlerne, altså 3B, 5B, 5C, 1G, og 5G.
+﻿If there are three lines of the same kind (rows or columns) that each have at most three fields with a specific number as a candidate, and those fields are in the same three lines of the opposite kind, then they are called a Swordfish.
+
+When a Swordfish is found, the number can be removed as a candidate from the fields of the opposite lines, except for the fields that are also in the original lines.
+
+In the example, the columns 2, 4 and 8 and the opposite rows B, C and G contain a Swordfish, because the number 5 is only present in the columns in the fields where they cross the rows. Therefore 5 can be removed as a candidate from the other fields of the rows, in this case from the fields 3B, 5B, 5C, 1G and 5G.

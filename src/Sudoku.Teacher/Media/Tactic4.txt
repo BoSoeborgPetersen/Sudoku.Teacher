@@ -1,3 +1,5 @@
-﻿Hvis der er 2 felter i en blok (række, søjle, boks), som kun har de samme 2 kandidater, så kaldes de kandidater for et blottet par.
-For hver blok, med et blottet par, kan de to kandidater fjernes fra alle de andre felter, fordi de 2 kandidater skal være i de 2 felter.
-I eksemplet udgører kandidaterne 5 og 9 et blottet par i felterne 5A og 9A. Da 5, og 9 skal placeres i felt 5A og 9A kan de fjernes som kandidater fra alle andre felter i række A, altså feltet 1A.
+﻿If there are two fields in a block (row, column or box) that only have the same two candidates, then these two candidates in those two fields are called a naked pair.
+
+The two candidates of the naked pair can be removed from all the other fields in that block, because each of the candidates must be in one of the two fields containing the naked pair, and can therefore not be present in other fields.
+
+In the example, the fields 5A and 9A contain the naked pair consisting of the candidates 5 and 9. As these two candidates must be placed in the two fields, they can be removed from the other fields in the block, in this case from the field 1A.
