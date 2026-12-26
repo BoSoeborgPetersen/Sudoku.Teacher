@@ -34,8 +34,8 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     public ObservableCollection<StringVM> ConsoleTexts { get; } = [];
     public ZoomFieldVM ZoomField { get; } = new();
 
-    public List<TacticVM> Tactics => Enumerable.Range(1, TacticEngine.NumberOfTactics)
-        .Select(n => new TacticVM { Number = n, Name = TacticEngine.TacticName(n), Count = TacticsCount[n - 1], Selected = n == TacticEngine.LastTacticNumber }).ToList();
+    public List<TacticVM> Tactics => [.. Enumerable.Range(1, TacticEngine.NumberOfTactics)
+        .Select(n => new TacticVM { Number = n, Name = TacticEngine.TacticName(n), Count = TacticsCount[n - 1], Selected = n == TacticEngine.LastTacticNumber })];
     public List<int> TacticsCount => TacticEngine.TacticsCount;
     public int TacticCount => TacticEngine.LastTacticNumber;
     public string CurrentTacticName => TacticEngine.CurrentTacticName;
@@ -48,9 +48,9 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
 
     public MainVM()
     {
-        NewGameBoard = new(this);
+        NewGameBoard = new();
 
-        GameBoardVM gameBoard = new(this);
+        GameBoardVM gameBoard = new();
         for (int i = 0; i < StartSudoku.Length; i++) if (StartSudoku[i] != 0) gameBoard.GameBoard.Fields[i].SetSolved(StartSudoku[i]);
         Start(gameBoard);
 
@@ -64,15 +64,15 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     {
         TacticEngine = new(ValidateEngine);
         GameBoardVM = gameBoard;
-        ZoomField.FieldDeselected();
-        NPC_GameBoard();
+        Refresh();
     }
 
     /// <summary>
     /// Has to be called when the GameBoard or the state of the TacticEngine has changed, because they do not notify about it themselves.
     /// </summary>
-    private void NPC_GameBoard()
+    private void Refresh()
     {
+        ZoomField.FieldDeselected();
         OnPropertyChanged(nameof(GameBoardVM));
         OnPropertyChanged(nameof(Tactics));
         OnPropertyChanged(nameof(TacticsCount));
@@ -98,8 +98,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         if (!TacticEngine.HasApplicableTactic) return false;
 
         var success = TacticEngine.ApplyTactic(GameBoardVM.GameBoard);
-        ZoomField.FieldDeselected();
-        NPC_GameBoard();
+        Refresh();
 
         Log("----------------------------------");
         if (success)
@@ -119,12 +118,10 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         bool didColor = TacticEngine.DidLastTacticColor;
         bool isManualChange = TacticEngine.LastTacticNumber == 0;
 
-        GameBoard gameBoard = TacticEngine.LastGameBoard();
-        if (gameBoard == null) return false;
+        if (TacticEngine.LastGameBoard() is not { } gameBoard) return false;
 
         GameBoardVM.GameBoard = gameBoard;
-        ZoomField.FieldDeselected();
-        NPC_GameBoard();
+        Refresh();
 
         Log(isManualChange ? "The change was reverted" : $"Tactic {tacticName}was {(didColor ? "uncolored" : "reverted")}");
         return true;
@@ -132,15 +129,14 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
 
     public void Reset()
     {
-        Start(new(this));
+        Start(new());
         Log("The Sudoku was reset");
     }
 
     public bool Solve()
     {
         while (TacticEngine.HasApplicableTactic) TacticEngine.ApplyTactic(GameBoardVM.GameBoard);
-        ZoomField.FieldDeselected();
-        NPC_GameBoard();
+        Refresh();
         LogResult();
 
         return IsGameBoardFinished();
@@ -181,7 +177,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         if (fields is null || fields.Count != 81 || !fields.All(IsValid) || fields.DistinctBy(f => f.ArrayPosition).Count() != 81)
             throw new InvalidDataException("The file does not contain a Sudoku.");
 
-        GameBoardVM gameBoard = new(this);
+        GameBoardVM gameBoard = new();
         fields.ForEach(f => gameBoard.GameBoard.Field(f.X, f.Y).Overwrite(f));
         Start(gameBoard);
 
@@ -231,12 +227,10 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     public void Receive(CandidateSelected message)
     {
         (Field field, int candidate) = message.Value;
-        ZoomField.FieldDeselected();
-
         Field change = new(null, field.X, field.Y);
         change.SetSolved(candidate);
         bool success = RequestChange(change);
-        NPC_GameBoard();
+        Refresh();
 
         Log($"The field {field.NumberX}{field.LetterY} {(success ? "was solved with" : "can not be")} {candidate}");
     }
@@ -251,7 +245,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
 
         foreach (Field f in NewGameBoard.GameBoard.Fields.Where(x => x.Solved)) f.SetSolved(f.Final);
         Start(NewGameBoard);
-        NewGameBoard = new GameBoardVM(this);
+        NewGameBoard = new();
         ShowEnterNewGameBoard = false;
     }
 
@@ -265,17 +259,14 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         if (field.Solved) changeField.SetSolved(field.Final);
     }
 
-    private bool ValidateChange(GameBoard gameBoard, Field changedField)
-    {
-        GameBoard copyGameBoard = gameBoard.Copy;
-        ApplyChange(copyGameBoard, changedField);
-
-        return ValidateEngine.ValidateGameBoardWithChange(copyGameBoard);
-    }
-
+    /// <summary>
+    /// Changes a field, if the Sudoku still has a solution.
+    /// </summary>
     public bool RequestChange(Field field)
     {
-        if (!ValidateChange(GameBoardVM.GameBoard, field)) return false;
+        GameBoard copy = GameBoardVM.GameBoard.Copy;
+        ApplyChange(copy, field);
+        if (!ValidateEngine.ValidateGameBoardWithChange(copy)) return false;
 
         TacticEngine.PrepareManualChange(GameBoardVM.GameBoard);
         ApplyChange(GameBoardVM.GameBoard, field);

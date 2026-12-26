@@ -1,43 +1,30 @@
-﻿using Sudoku.Teacher.Engine.Helpers;
-using Sudoku.Teacher.Model.Explain;
-using Sudoku.Teacher.Model.Result;
-using static Sudoku.Teacher.Engine.Helpers.AreaHelpers;
 using static System.Linq.Enumerable;
 
 namespace Sudoku.Teacher.Engine.Tactics;
 
 public static class ClaimTactics
 {
-    /// <summary>
-    /// 10. Line Claims Box. This tactic goes trough each line with two sections that does not have the candidate and one that does.
-    /// For the box containing the third section of the line, the candidate is remove from the fields not also part of the line.
-    /// </summary>
-    public static Opportunity? LineClaimsBox(this GameBoard gb)
-    {
-        foreach (Line l1 in gb.Lines.Unsolved())
-            foreach (int c1 in Range(1, 9).Where(c => !l1.HasFinal(c)))
-                foreach (Section s1 in l1.Sections.WithCandidate(c1).Where(s => l1.Sections.Except(s).All(s2 => !s2.HasCandidate(c1))))
-                    if (s1.Neighbors.Cast<Section>().ToArray() is Section[] neightbors && neightbors.Any(n => n.HasCandidate(c1)))
-                        return new RemoveSectionsCandidate(neightbors, c1,
-                            new AreaColoring(l1, 2), new AreasColoring(neightbors, 1),
-                            new AreaCandidateColoring(s1, c1, 3), new AreasCandidateColoring(neightbors, c1, 2));
-        return null;
-    }
+    /// <summary>10. Line Claims Box.</summary>
+    public static Opportunity? LineClaimsBox(this GameBoard gb) => Claim(gb.Lines, s => s.OthersInLine, s => s.OthersInBox);
+
+    /// <summary>11. Box Claims Line.</summary>
+    public static Opportunity? BoxClaimsLine(this GameBoard gb) => Claim(gb.Boxes, s => s.OthersInBox, s => s.OthersInLine);
 
     /// <summary>
-    /// 11. Box Claims Line. This tactic goes trough each box with two sections that does not have the candidate and one that does.
-    /// For the line containing the third section of the box, the candidate is remove from the fields not also part of the box.
-    /// The sections in have to be the same kind, either all have to be horizontal sections or vertical sections.
+    /// A section belongs to both a line and a box. When a candidate is only possible in one section of the one, the number has to be there,
+    /// so the candidate can be removed from the other sections of the other.
     /// </summary>
-    public static Opportunity? BoxClaimsLine(this GameBoard gb)
+    private static Opportunity? Claim(IEnumerable<Block> blocks, Func<Section, IEnumerable<Section>> inside, Func<Section, IEnumerable<Section>> outside)
     {
-        foreach (Box b1 in gb.Boxes.Unsolved())
-            foreach (int c1 in Range(1, 9).Where(c => !b1.HasFinal(c)))
-                foreach (Section s1 in b1.Sections.WithCandidate(c1).Where(s => Areas(s.Before, s.After).All(s2 => !s2.HasCandidate(c1))))
-                    if (s1.Line.Sections.Except(s1) is IEnumerable<Section> sections && sections.Any(s2 => s2.HasCandidate(c1)))
-                        return new RemoveSectionsCandidate(sections.ToArray(), c1,
-                            new AreaColoring(b1, 2), new AreasColoring(sections.Cast<Area>().ToArray(), 1),
-                            new AreaCandidateColoring(b1, c1, 3), new AreasCandidateColoring(sections.Cast<Area>().ToArray(), c1, 2));
+        foreach (Block block in blocks)
+            foreach (int c in Range(1, 9).Where(c => !block.HasFinal(c)))
+                foreach (Section section in block.Sections.Where(s => s.HasCandidate(c) && !inside(s).Any(i => i.HasCandidate(c))))
+                    if (outside(section).Fields.WithCandidate(c).ToArray() is { Length: > 0 } fields)
+                        return new RemoveCandidates(fields, [c],
+                            new FieldColoring(block.Fields, 2),
+                            new FieldColoring(outside(section).Fields, 1),
+                            new CandidateColoring(section.Fields.WithCandidate(c), [c], Role.Reason),
+                            new CandidateColoring(fields, [c], Role.Removed));
         return null;
     }
 }

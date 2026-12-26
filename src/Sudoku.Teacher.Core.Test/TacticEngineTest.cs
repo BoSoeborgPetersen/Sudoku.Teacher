@@ -78,26 +78,6 @@ public class TacticEngineTest : TestMethods
     }
 
     /**
-	 * Tests the method for reseting the count of the number of times each tactic is used,
-	 * by comparing the count to an empty count after a GameBoard is first solved,
-	 * and the method is then executed.
-	 */
-    [TestMethod]
-    public void ResetTacticsCount()
-    {
-        var compareCount = new List<int>() { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-
-        GameBoard gameBoard = LoadSudoku("Data/Test18.2.before.sud");
-        while (tacticEngine.ApplyTactic(gameBoard)) ;
-
-        tacticEngine.ResetTacticsCount();
-
-        var testCount = tacticEngine.TacticsCount;
-
-        CollectionAssert.AreEqual(compareCount, testCount);
-    }
-
-    /**
 	 * Tests the methods for returning the name and number of the current tactic,
 	 * in each step of the solving of a Sudoku, by comparing the tactics used,
 	 * to a manually written list.

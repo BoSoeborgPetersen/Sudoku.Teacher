@@ -175,7 +175,7 @@ public class FieldTest
 
         List<int> candidates = [5, 6, 7];
 
-        field.SetReversedCandidatesColor(candidates, 2);
+        field.SetCandidatesColor(Enumerable.Range(1, 9).Except(candidates), 2);
 
         CollectionAssert.AreEqual(Enumerable.Range(1, 9).Select(c => candidates.Contains(c) ? 0 : 2).ToList(), field.CandidateColors);
     }
@@ -232,57 +232,5 @@ public class FieldTest
         field.RemoveCandidates([2, 6, 8]);
 
         Assert.IsTrue(field.HasCandidateCount(candidates, 0));
-    }
-
-    /**
-	 * Tests that the methods for checking, that the field at least has the given amount of the possible values (candidates),
-	 * from the given list, works correctly.
-	 */
-    [TestMethod]
-    public void HasAtLeastCandidateCount()
-    {
-        List<int> candidates = [2, 5, 6, 8];
-
-        Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 4));
-
-        field.RemoveCandidates([1, 3, 4, 7, 9]);
-
-        Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 4));
-
-        field.RemoveCandidate(5);
-
-        Assert.IsFalse(field.HasAtLeastCandidateCount(candidates, 4));
-        Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 3));
-        Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 0));
-
-        field.RemoveCandidates([2, 6, 8]);
-
-        Assert.IsTrue(field.HasAtLeastCandidateCount(candidates, 0));
-    }
-
-    /**
-	 * Tests that the methods for checking, that the field at least has the given amount of the possible values (candidates),
-	 * not in the given list, works correctly.
-	 */
-    [TestMethod]
-    public void HasAtLeastReversedCandidateCount()
-    {
-        List<int> candidates = [2, 5, 6, 8];
-
-        Assert.IsTrue(field.HasAtLeastReversedCandidateCount(candidates, 5));
-
-        field.RemoveCandidates(candidates);
-
-        Assert.IsTrue(field.HasAtLeastReversedCandidateCount(candidates, 5));
-
-        field.RemoveCandidate(4);
-
-        Assert.IsFalse(field.HasAtLeastReversedCandidateCount(candidates, 5));
-        Assert.IsTrue(field.HasAtLeastReversedCandidateCount(candidates, 4));
-        Assert.IsTrue(field.HasAtLeastReversedCandidateCount(candidates, 0));
-
-        field.RemoveCandidates([1, 3, 7, 9]);
-
-        Assert.IsTrue(field.HasAtLeastReversedCandidateCount(candidates, 0));
     }
 }

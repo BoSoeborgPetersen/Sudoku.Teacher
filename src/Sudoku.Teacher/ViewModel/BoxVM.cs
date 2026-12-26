@@ -1,8 +1,6 @@
 ﻿namespace Sudoku.Teacher.ViewModel;
 
-public class BoxVM(MainVM mainVM, Box box)
+public class BoxVM(Box box)
 {
-    public MainVM MainVM { get; set; } = mainVM;
-    public Box Box { get; set; } = box;
-    public List<FieldVM> Fields => Box.Fields.ConvertAll(f => new FieldVM(MainVM, f));
+    public List<FieldVM> Fields => box.Fields.ConvertAll(f => new FieldVM(f));
 }

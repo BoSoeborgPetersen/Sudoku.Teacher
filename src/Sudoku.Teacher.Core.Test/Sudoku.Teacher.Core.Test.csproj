@@ -12,8 +12,6 @@
 		<Using Include="Sudoku.Teacher.Engine" />
 		<Using Include="Sudoku.Teacher.Engine.Tactics" />
 		<Using Include="Sudoku.Teacher.Model" />
-		<Using Include="Sudoku.Teacher.Model.Helpers" />
-		<Using Include="System.Diagnostics.CodeAnalysis" />
 		<Using Include="System.Text.Json" />
 		<Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
 	</ItemGroup>

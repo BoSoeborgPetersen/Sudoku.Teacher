@@ -2,9 +2,8 @@ using Windows.Foundation;
 
 namespace Sudoku.Teacher.ViewModel;
 
-public class FieldVM(MainVM mainVM, Field field) : ObservableObject
+public class FieldVM(Field field) : ObservableObject
 {
-    public MainVM MainVM { get; } = mainVM;
     public Field Field { get; } = field;
     public int X => Field.X;
     public int Y => Field.Y;
@@ -30,7 +29,7 @@ public class FieldVM(MainVM mainVM, Field field) : ObservableObject
         }
     }
     public bool Unsolved => !Field.Solved;
-    public List<CandidateVM> Candidates => Enumerable.Range(1, 9).Select(n => new CandidateVM(Field, n)).ToList();
+    public List<CandidateVM> Candidates => [.. Enumerable.Range(1, 9).Select(n => new CandidateVM(Field, n))];
 
     public void Select(Rect bounds) => WeakReferenceMessenger.Default.Send(new FieldSelected(this, bounds));
 }

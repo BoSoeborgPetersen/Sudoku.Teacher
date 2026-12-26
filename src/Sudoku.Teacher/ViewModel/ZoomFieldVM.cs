@@ -17,10 +17,7 @@ public partial class ZoomFieldVM : ObservableRecipient, IRecipient<FieldSelected
     [ObservableProperty]
     public partial double CurrentFieldHeight { get; set; }
 
-    public ZoomFieldVM()
-    {
-        IsActive = true;
-    }
+    public ZoomFieldVM() => IsActive = true;
 
     /// <summary>
     /// Shows a field in three times its size on top of the field, and moved so it stays inside the GameBoard.
