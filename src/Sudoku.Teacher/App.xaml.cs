@@ -7,6 +7,8 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        // Keeps the theme (light or dark) from when the application was started, because the colors of the board do not follow it.
+        RequestedTheme = RequestedTheme;
     }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)

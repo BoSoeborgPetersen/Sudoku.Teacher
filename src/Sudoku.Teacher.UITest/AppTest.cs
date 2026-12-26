@@ -93,10 +93,9 @@ public class AppTest
     private AutomationElement Field(string position) => First(c => c.ByAutomationId($"Field{position}"));
     private AutomationElement Button(string name) => First(c => c.ByControlType(ControlType.Button).And(c.ByName(name).Or(c.ByAutomationId(name))));
     private AutomationElement First(Func<ConditionFactory, ConditionBase> condition) => window.FindFirstDescendant(condition) ?? throw new InvalidOperationException("The element was not found.");
-    private bool HasText(string text) => window.FindFirstDescendant(c => c.ByControlType(ControlType.Text).And(c.ByName(text))) is not null;
 
-    /** The texts of the console, where the newest is the first. */
-    private string[] ConsoleTexts() => First(c => c.ByAutomationId("Console")).FindAllDescendants(c => c.ByControlType(ControlType.Text)).Select(Name).ToArray();
+    /** The title of the newest message. */
+    private string Message() => Name(First(c => c.ByAutomationId("Message")));
 
     // Not all elements have a name and an id.
     private static string Name(AutomationElement element) => element.Properties.Name.ValueOrDefault ?? "";
@@ -157,11 +156,11 @@ public class AppTest
     public void Start()
     {
         AssertIsReachable(Fields());
-        foreach (string name in (string[])["Apply tactic", "Revert tactic", "Reset", "Solve", "Validate", "Rate", "New", "Load", "Save", "Clear"]) AssertIsReachable(Button(name));
+        foreach (string name in (string[])["Apply", "StepBack", "Solve", "New", "Load", "Save", "Validate", "Rate", "Start over", "Empty board", "ClearHistory"]) AssertIsReachable(Button(name));
 
         Assert.AreEqual("1A: 4", Field("1A").Name);
         Assert.AreEqual("2A: 1, 2, 3, 4, 5, 6, 7, 8, 9", Field("2A").Name);
-        Assert.IsFalse(Button("Revert tactic").IsEnabled);
+        Assert.IsFalse(Button("StepBack").IsEnabled);
     }
 
     /**
@@ -170,30 +169,34 @@ public class AppTest
     [TestMethod]
     public void ApplyAndRevert()
     {
-        Click("Apply tactic");
-        WaitFor(() => ConsoleTexts().FirstOrDefault() == "Tactic Cleanup was applied", "the console");
+        Click("Apply");
+        WaitFor(() => Message() == "Cleanup applied", "the message");
         Assert.AreNotEqual("2A: 1, 2, 3, 4, 5, 6, 7, 8, 9", Field("2A").Name);
 
-        Click("Apply tactic");
-        WaitFor(() => ConsoleTexts().FirstOrDefault()?.EndsWith("was colored") == true, "the console");
+        Click("Apply");
+        WaitFor(() => Message().EndsWith(" found"), "the message");
         Screenshot("colored");
+        Assert.AreEqual("Apply tactic", Button("Apply").Name);
 
-        Click("Revert tactic");
-        WaitFor(() => ConsoleTexts().FirstOrDefault()?.EndsWith("was uncolored") == true, "the console");
-        Click("Revert tactic");
-        WaitFor(() => ConsoleTexts().FirstOrDefault() == "Tactic Cleanup was reverted", "the console");
+        Click("StepBack");
+        WaitFor(() => Message().EndsWith(" undone") && Message() != "Cleanup undone", "the message");
+        Click("StepBack");
+        WaitFor(() => Message() == "Cleanup undone", "the message");
         Assert.AreEqual("2A: 1, 2, 3, 4, 5, 6, 7, 8, 9", Field("2A").Name);
-        WaitFor(() => !Button("Revert tactic").IsEnabled, "the button to be disabled");
+        WaitFor(() => !Button("StepBack").IsEnabled, "the button to be disabled");
 
-        Click("Clear");
-        WaitFor(() => ConsoleTexts().Length == 0, "the console to be empty");
+        Assert.HasCount(3, HistoryItems());
+        Click("ClearHistory");
+        WaitFor(() => HistoryItems().Length == 0, "the history to be empty");
+
+        AutomationElement[] HistoryItems() => First(c => c.ByAutomationId("History")).FindAllDescendants(c => c.ByControlType(ControlType.ListItem));
     }
 
     [TestMethod]
     public void Solve()
     {
         Click("Solve");
-        WaitFor(() => ConsoleTexts().FirstOrDefault() == "The Sudoku was solved", "the console");
+        WaitFor(() => Message() == "The Sudoku is solved", "the message");
         Assert.IsTrue(Fields().All(f => Name(f).Length == "1A: 4".Length));
     }
 
@@ -217,7 +220,7 @@ public class AppTest
 
         string wrong = (int.Parse(solution) % 9 + 1).ToString();
         Click(ById("Candidate").Single(e => e.Name == wrong));
-        WaitFor(() => ConsoleTexts().FirstOrDefault() == $"The field {position} can not be {wrong}", "the console");
+        WaitFor(() => Message() == $"{position} cannot be {wrong}", "the message");
         WaitFor(() => ById("Candidate").Length == 0, "the candidates to be hidden");
 
         Click(Field(position));
@@ -230,7 +233,7 @@ public class AppTest
         {
             Click(Field(position == "5D" ? "5F" : "5D"));
             WaitFor(() => ById("Candidate").Length == 9, "the candidates");
-            MoveTo(Button("Solve"), steps);
+            MoveTo(Button("Apply"), steps);
             WaitFor(() => ById("Candidate").Length == 0, "the candidates to be hidden");
         }
     }
@@ -253,7 +256,7 @@ public class AppTest
         Press(VirtualKeyShort.LEFT, "2A");
 
         Keyboard.Type("9");
-        WaitFor(() => ConsoleTexts().FirstOrDefault() == "The field 2A can not be 9", "the console");
+        WaitFor(() => Message() == "2A cannot be 9", "the message");
         Keyboard.Type("8");
         WaitFor(() => Field("2A").Name == "2A: 8", "the field to be solved");
         WaitForFocus("2A");
@@ -275,7 +278,7 @@ public class AppTest
         WaitFor(() => !FocusedId().StartsWith("Field"), "the focus to leave the fields backwards");
 
         // Everything can be done with the keyboard.
-        Button("Revert tactic").Focus();
+        Button("StepBack").Focus();
         Keyboard.Type(VirtualKeyShort.SPACE);
         WaitFor(() => Field("2A").Name == "2A: 1, 2, 3, 4, 5, 6, 7, 8, 9", "the change to be reverted");
     }
@@ -294,6 +297,46 @@ public class AppTest
     }
 
     private string FocusedId() => automation.FocusedElement() is { } element ? Id(element) : "";
+
+    /**
+     * Tests that a Sudoku can be typed without selecting the fields, and that a tactic with many colors is shown.
+     */
+    [TestMethod]
+    public void TypeSudoku()
+    {
+        const string sudoku = "4  327  8" + "5 29486  " + " 3 651 42" + "7    9  4" + "2  8 4  6" + "1 4  6  9" + " 2 16548 " + "645783291" + "   492 65";
+
+        Click("New");
+        WaitFor(() => All(ControlType.Edit).Length == 81, "the fields to enter");
+        Click(All(ControlType.Edit)[0]);
+        foreach (char c in sudoku)
+        {
+            if (c == ' ') Keyboard.Type(VirtualKeyShort.SPACE); else Keyboard.Type($"{c}");
+            Wait.UntilInputIsProcessed();
+        }
+        Screenshot("typed");
+        Click("SaveNew");
+        WaitFor(() => Message() == "New Sudoku", "the message");
+        foreach (var (field, i) in sudoku.Select((c, i) => (c, i)).Where(f => f.c != ' '))
+        {
+            string position = $"{i % 9 + 1}{(char)('A' + i / 9)}";
+            if (i % 9 == i / 9 || i > 72) Assert.AreEqual($"{position}: {field}", Field(position).Name);
+        }
+
+        foreach (string message in new[] { "Cleanup applied", "Line claims box found", "Line claims box applied", "Single coloring found" })
+        {
+            Click("Apply");
+            WaitFor(() => Message() == message, message);
+            if (message.EndsWith("found")) Screenshot(message);
+        }
+
+        Click("Explain");
+        WaitFor(() => ById("Description").Length == 1, "the description");
+        Screenshot("explained");
+        Keyboard.Type(VirtualKeyShort.ESCAPE);
+        WaitFor(() => ById("Description").Length == 0, "the description to be closed");
+        Assert.AreEqual("Single coloring found", Message());
+    }
 
     /**
      * Tests that a Sudoku can be entered, and that it is not accepted if it breaks the rules.
@@ -317,7 +360,8 @@ public class AppTest
         Click(All(ControlType.Edit)[1]);
         Keyboard.Type("5");
         Click("SaveNew");
-        WaitFor(() => ConsoleTexts().FirstOrDefault()?.StartsWith("The new Sudoku breaks the rules") == true, "the console");
+        WaitFor(() => ById("NewError") is [var error] && Name(error).StartsWith("A number is used more than once"), "the error");
+        Screenshot("error");
 
         Click(All(ControlType.Edit)[1]);
         Keyboard.Type("7");
@@ -337,15 +381,15 @@ public class AppTest
 
         Click("Save");
         EnterPath(path);
-        WaitFor(() => ConsoleTexts().FirstOrDefault() == "The Sudoku file was saved", "the console");
+        WaitFor(() => Message() == "Sudoku saved", "the message");
         Assert.IsTrue(File.Exists(path));
 
-        Click("Reset");
+        Click("Empty board");
         WaitFor(() => Field("1A").Name == "1A: 1, 2, 3, 4, 5, 6, 7, 8, 9", "the Sudoku to be reset");
 
         Click("Load");
         EnterPath(path);
-        WaitFor(() => ConsoleTexts().FirstOrDefault() == "The Sudoku file was opened", "the console");
+        WaitFor(() => Message() == "Sudoku opened", "the message");
         Assert.AreEqual("1A: 4", Field("1A").Name);
         File.Delete(path);
     }
@@ -389,7 +433,7 @@ public class AppTest
     public void Rate()
     {
         Click("Rate");
-        WaitFor(() => ById("Difficulty") is [var summary] && Name(summary).StartsWith("Difficulty: "), "the difficulty");
+        WaitFor(() => ById("Difficulty") is [var summary] && Name(summary) != "", "the difficulty");
         AssertIsReachable(Button("CloseDifficulty"));
         Screenshot("dialog");
 
@@ -401,10 +445,10 @@ public class AppTest
     public void Validate()
     {
         Click("Validate");
-        WaitFor(() => ConsoleTexts().FirstOrDefault() == "The Sudoku is valid, because it has exactly one solution", "the console");
-        Click("Reset");
+        WaitFor(() => Message() == "The Sudoku is valid", "the message");
+        Click("Empty board");
         Click("Validate");
-        WaitFor(() => ConsoleTexts().FirstOrDefault() == "The Sudoku follows the rules, but it has more than one solution", "the console");
+        WaitFor(() => Message() == "The Sudoku has several solutions", "the message");
     }
 
     /**
@@ -417,23 +461,25 @@ public class AppTest
     public void TacticDescription(string name)
     {
         Click(First(c => c.ByControlType(ControlType.Text).And(c.ByName(name))));
-        WaitFor(() => HasText($"Description of the tactic {name}"), "the description");
-        Rectangle image = All(ControlType.Image).Single().BoundingRectangle;
-        Assert.IsTrue(image.Width > 50 && image.Height > 50, $"The image is not shown {image}.");
+        WaitFor(() => Descriptions().Length == 1, "the description");
+        Rectangle example = First(c => c.ByAutomationId("Example")).BoundingRectangle;
+        Assert.IsTrue(example.Width > 300 && example.Height > 300, $"The example is not shown {example}.");
         AssertIsReachable(Button("CloseDescription"));
         Screenshot("dialog");
 
-        // Only the tactics that are about coloring have two rules, with a picture each.
+        // Only the tactics that are about coloring have two rules, with an example each.
         if (name == "Multi coloring")
         {
             Click("OtherRule");
             WaitFor(() => Button("OtherRule").Name == "Show rule 1", "the other rule");
-            WaitFor(() => All(ControlType.Text).Any(t => Name(t).Contains("Rule 2")), "the description of the other rule");
+            WaitFor(() => All(ControlType.Text).Any(t => Name(t) == "Rule 2"), "the description of the other rule");
             Screenshot("other rule");
         }
         else Assert.IsEmpty(ById("OtherRule"));
 
         Click("CloseDescription");
-        WaitFor(() => !HasText($"Description of the tactic {name}"), "the description to be closed");
+        WaitFor(() => Descriptions().Length == 0, "the description to be closed");
+
+        AutomationElement[] Descriptions() => ById("Description");
     }
 }

@@ -1,24 +1,22 @@
-﻿<UserControl x:Class="Sudoku.Teacher.View.ZoomFieldUC"
+<UserControl x:Class="Sudoku.Teacher.View.ZoomFieldUC"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:c="using:CommunityToolkit.WinUI.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:CommunityToolkit.WinUI.Controls"
     xmlns:vm="using:Sudoku.Teacher.ViewModel">
     <Popup IsOpen="{x:Bind VM.ShowCurrentField, Mode=OneWay}" HorizontalOffset="{x:Bind ToLocalX(VM.CurrentFieldX), Mode=OneWay}" VerticalOffset="{x:Bind ToLocalY(VM.CurrentFieldY), Mode=OneWay}" HorizontalAlignment="Left" VerticalAlignment="Top">
-        <Grid x:Name="ZoomField" Background="Teal" PointerExited="ZoomField_PointerExited" Width="{x:Bind VM.CurrentFieldWidth, Mode=OneWay}" Height="{x:Bind VM.CurrentFieldHeight, Mode=OneWay}">
-            <Grid Margin="4" Background="White" PointerReleased="{x:Bind VM.FieldDeselected}">
-                <TextBlock Text="{x:Bind VM.CurrentField.Final, Mode=OneWay}" FontSize="60" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
-            </Grid>
-            <ItemsControl ItemsSource="{x:Bind VM.CurrentField.Candidates, Mode=OneWay}" Visibility="{x:Bind VM.CurrentField.Unsolved, Mode=OneWay}" Margin="4">
+        <Grid x:Name="ZoomField" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="20" PointerExited="ZoomField_PointerExited" Width="{x:Bind VM.CurrentFieldWidth, Mode=OneWay}" Height="{x:Bind VM.CurrentFieldHeight, Mode=OneWay}">
+            <ItemsControl ItemsSource="{x:Bind VM.CurrentField.Candidates, Mode=OneWay}" Margin="8">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:CandidateVM">
-                        <Border Background="White" Margin="1" PointerReleased="{x:Bind Select}">
-                            <TextBlock AutomationProperties.AutomationId="Candidate" Text="{x:Bind Value}" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" TextAlignment="Center"/>
-                        </Border>
+                        <!-- The focus stays on the field. -->
+                        <Button AutomationProperties.AutomationId="Candidate" AutomationProperties.Name="{x:Bind Value}" Click="{x:Bind Select}" IsEnabled="{x:Bind IsPossible}" IsTabStop="False" AllowFocusOnInteraction="False" Padding="0" CornerRadius="100" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                            <TextBlock Text="{x:Bind Value}" FontFamily="{StaticResource NumberFont}" TextLineBounds="Tight" FontSize="24" FontWeight="SemiBold"/>
+                        </Button>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <c:UniformGrid Margin="4" Background="Teal"/>
+                        <c:UniformGrid RowSpacing="6" ColumnSpacing="6"/>
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
             </ItemsControl>

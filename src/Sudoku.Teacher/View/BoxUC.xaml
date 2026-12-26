@@ -4,16 +4,18 @@
     xmlns:c="using:CommunityToolkit.WinUI.Controls"
     xmlns:v="using:Sudoku.Teacher.View"
     xmlns:vm="using:Sudoku.Teacher.ViewModel">
-    <ItemsControl x:Name="Fields" x:FieldModifier="internal" ItemsSource="{x:Bind VM.Fields}" Margin="4">
-        <ItemsControl.ItemTemplate>
-            <DataTemplate x:DataType="vm:FieldVM">
-                <v:FieldUC VM="{x:Bind}"/>
-            </DataTemplate>
-        </ItemsControl.ItemTemplate>
-        <ItemsControl.ItemsPanel>
-            <ItemsPanelTemplate>
-                <c:UniformGrid Background="LightGray"/>
-            </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-    </ItemsControl>
+    <Border Background="{ThemeResource BoxBrush}" CornerRadius="14" Padding="6">
+        <ItemsControl x:Name="Fields" x:FieldModifier="internal" ItemsSource="{x:Bind VM.Fields}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:FieldVM">
+                    <v:FieldUC VM="{x:Bind}"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <c:UniformGrid RowSpacing="4" ColumnSpacing="4"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+    </Border>
 </UserControl>

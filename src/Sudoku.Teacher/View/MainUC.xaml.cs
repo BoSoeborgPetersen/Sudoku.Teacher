@@ -1,10 +1,10 @@
-﻿namespace Sudoku.Teacher.View;
+namespace Sudoku.Teacher.View;
 
-public sealed partial class ConsoleUC : UserControl
+public sealed partial class MainUC : UserControl
 {
     public MainVM VM { get; set; } = null!; // Set by the MainWindow.
 
-    public ConsoleUC()
+    public MainUC()
     {
         InitializeComponent();
     }

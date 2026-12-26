@@ -1,4 +1,6 @@
-﻿namespace Sudoku.Teacher.View;
+using Windows.System;
+
+namespace Sudoku.Teacher.View;
 
 public sealed partial class NewGameBoardUC : UserControl
 {
@@ -9,12 +11,47 @@ public sealed partial class NewGameBoardUC : UserControl
         InitializeComponent();
     }
 
-    // The text is selected, so the number is replaced when a new is typed.
-    private void Field_GotFocus(object sender, RoutedEventArgs e) => ((TextBox)sender).SelectAll();
-
-    private void UserControl_SizeChanged(object sender, SizeChangedEventArgs e)
+    /// <summary>The space around a field, which is wider between the boxes.</summary>
+    public static Thickness Gap(int x, int y)
     {
-        DialogView.MaxWidth = e.NewSize.Width;
-        DialogView.MaxHeight = e.NewSize.Height;
+        return new(Before(x), Before(y), After(x), After(y));
+
+        static int Before(int i) => i % 3 == 0 ? 5 : 2;
+        static int After(int i) => i % 3 == 2 ? 5 : 2;
+    }
+
+    // The text is selected, so the number is replaced when a new is typed.
+    private void Entry_GotFocus(object sender, RoutedEventArgs e) => ((TextBox)sender).SelectAll();
+
+    // Moves on to the next field when a number is typed.
+    private void Entry_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (sender is TextBox { FocusState: not FocusState.Unfocused, Text: [>= '1' and <= '9'], DataContext: FieldVM field }) FocusEntry(field.X + field.Y * 9 + 1);
+    }
+
+    private void Entries_PreviewKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.OriginalSource is not TextBox { DataContext: FieldVM field }) return;
+
+        int step = e.Key switch
+        {
+            VirtualKey.Left => -1,
+            VirtualKey.Right or VirtualKey.Space => 1,
+            VirtualKey.Up => -9,
+            VirtualKey.Down => 9,
+            _ => 0
+        };
+        if (step == 0) return;
+
+        e.Handled = true;
+        FocusEntry(field.X + field.Y * 9 + step);
+    }
+
+    private void FocusEntry(int index)
+    {
+        if (index is < 0 or >= 81) return;
+
+        DependencyObject border = VisualTreeHelper.GetChild(Entries.ContainerFromIndex(index), 0);
+        ((TextBox)VisualTreeHelper.GetChild(border, 0)).Focus(FocusState.Keyboard);
     }
 }

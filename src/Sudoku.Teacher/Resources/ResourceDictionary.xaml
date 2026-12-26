@@ -2,6 +2,50 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:c="using:CommunityToolkit.WinUI.Controls">
+    <ResourceDictionary.ThemeDictionaries>
+        <!-- The numbers are the colors of the fields in the engine, and 5 is for the other fields with a used candidate. -->
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="BoxBrush" Color="#DFE1F3"/>
+            <SolidColorBrush x:Key="Field0Brush" Color="#FAFAFF"/>
+            <SolidColorBrush x:Key="Field1Brush" Color="#B9E9F5"/>
+            <SolidColorBrush x:Key="Field2Brush" Color="#FBCFE3"/>
+            <SolidColorBrush x:Key="Field3Brush" Color="#D3EDA3"/>
+            <SolidColorBrush x:Key="Field4Brush" Color="#D9CCFB"/>
+            <SolidColorBrush x:Key="Field5Brush" Color="#FFF1CC"/>
+            <SolidColorBrush x:Key="GivenFieldBrush" Color="#C9CDEB"/>
+            <SolidColorBrush x:Key="GivenBrush" Color="#1E1B4B"/>
+            <SolidColorBrush x:Key="FoundBrush" Color="#4F46E5"/>
+            <SolidColorBrush x:Key="CandidateBrush" Color="#5B5F7A"/>
+            <SolidColorBrush x:Key="ConflictBrush" Color="#FFC9B0"/>
+            <SolidColorBrush x:Key="HoverBrush" Color="#1A4F46E5"/>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="BoxBrush" Color="#1D1F2E"/>
+            <SolidColorBrush x:Key="Field0Brush" Color="#2B2E40"/>
+            <SolidColorBrush x:Key="Field1Brush" Color="#17596A"/>
+            <SolidColorBrush x:Key="Field2Brush" Color="#7A2C55"/>
+            <SolidColorBrush x:Key="Field3Brush" Color="#4A6120"/>
+            <SolidColorBrush x:Key="Field4Brush" Color="#523FA0"/>
+            <SolidColorBrush x:Key="Field5Brush" Color="#4A4229"/>
+            <SolidColorBrush x:Key="GivenFieldBrush" Color="#41465F"/>
+            <SolidColorBrush x:Key="GivenBrush" Color="#F4F4FF"/>
+            <SolidColorBrush x:Key="FoundBrush" Color="#A5B4FC"/>
+            <SolidColorBrush x:Key="CandidateBrush" Color="#B8BCD6"/>
+            <SolidColorBrush x:Key="ConflictBrush" Color="#7A3414"/>
+            <SolidColorBrush x:Key="HoverBrush" Color="#26FFFFFF"/>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <!-- The numbers are the roles of the candidates in the engine: Solution, removed and reason. -->
+    <SolidColorBrush x:Key="Candidate1Brush" Color="#15803D"/>
+    <SolidColorBrush x:Key="Candidate1TextBrush" Color="White"/>
+    <SolidColorBrush x:Key="Candidate2Brush" Color="#C2410C"/>
+    <SolidColorBrush x:Key="Candidate2TextBrush" Color="White"/>
+    <SolidColorBrush x:Key="Candidate3Brush" Color="#FFC53D"/>
+    <SolidColorBrush x:Key="Candidate3TextBrush" Color="#1E1B4B"/>
+
+    <!-- The font of the numbers on the board. -->
+    <FontFamily x:Key="NumberFont">Bahnschrift, Segoe UI</FontFamily>
+
     <ItemsPanelTemplate x:Key="UniformGridSingleRowTemplate">
         <c:UniformGrid Rows="1"/>
     </ItemsPanelTemplate>
@@ -11,13 +55,34 @@
     <ItemsPanelTemplate x:Key="UniformGridTemplate">
         <c:UniformGrid/>
     </ItemsPanelTemplate>
+
     <!-- The content of a list can have the keyboard focus, but not the list itself, where it would not be visible. -->
     <Style TargetType="ItemsControl">
-        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="IsTabStop" Value="False"/>
     </Style>
-    <Style TargetType="Button">
-        <Setter Property="Background" Value="White" />
-        <Setter Property="Foreground" Value="Black" />
-        <Setter Property="Margin" Value="8" />
+    <Style x:Key="Card" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}"/>
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="16"/>
+    </Style>
+    <Style x:Key="Heading" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="Secondary" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="BoardLabel" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource NumberFont}"/>
+        <Setter Property="TextLineBounds" Value="Tight"/>
+        <Setter Property="FontSize" Value="17"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
 </ResourceDictionary>

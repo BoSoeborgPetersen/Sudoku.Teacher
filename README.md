@@ -2,17 +2,20 @@
 
 A Windows app that solves Sudokus step by step, and explains the tactic used in each step.
 
+![The app has found the tactic Single coloring, and shows what it is based on](docs/screenshot.jpg)
+
 ## Features
 
 - Applies 19 tactics, from the simplest to the most advanced, and first highlights what a tactic is based on before applying it.
-- Goes back step by step.
+- Goes back step by step, or all the way to the start.
 - Opens and saves Sudokus as `.sud` files (see `src/Sudoku.Teacher/Data` for examples), or lets you enter your own.
 - Click a field to enlarge it, and click a candidate to solve the field with it.
 - Or use the keyboard: The arrow keys move between the fields, a number solves the field, and Tab moves on to the buttons.
-- Click the name of a tactic to read about it.
+- Click the name of a tactic to read about it, with an example.
 - Shows how difficult a Sudoku is, and which tactics make it so.
 - Checks whether a Sudoku has exactly one solution.
-- Ctrl+N enters a new Sudoku, Ctrl+L opens one, and Ctrl+S saves it.
+- Ctrl+Enter finds and applies the next tactic, and Ctrl+Z goes a step back. Ctrl+N enters a new Sudoku, Ctrl+L opens one, and Ctrl+S saves it.
+- Follows the light or dark theme of Windows.
 
 ## Technology
 

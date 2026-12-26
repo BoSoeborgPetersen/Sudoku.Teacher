@@ -51,6 +51,10 @@ jobs:
       - name: Use a large screen
         if: matrix.app == 'installed'
         run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
+      # The other one is tested with the light theme that the computer has by default.
+      - name: Use the dark theme
+        if: matrix.app == 'not installed'
+        run: Set-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize AppsUseLightTheme 0 -Type DWord
       - name: Test the user interface
         run: dotnet test src/Sudoku.Teacher.UITest -c Release --logger "console;verbosity=normal"
         timeout-minutes: 8

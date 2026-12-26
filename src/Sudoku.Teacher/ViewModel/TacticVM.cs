@@ -1,9 +1,16 @@
-﻿namespace Sudoku.Teacher.ViewModel;
+namespace Sudoku.Teacher.ViewModel;
 
-public class TacticVM(int number, string name, int count, bool selected)
+public partial class TacticVM(int number, string name) : ObservableObject
 {
+    public int Number => number;
     public string Name => name;
-    public int Count => count;
-    public bool Selected => selected;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsUsed))]
+    public partial int Count { get; set; }
+    [ObservableProperty]
+    public partial bool Selected { get; set; }
+    public bool IsUsed => Count > 0;
+
     public void ShowTacticDescription() => WeakReferenceMessenger.Default.Send(new ShowTacticDescription(number));
 }
