@@ -56,9 +56,7 @@ public class SectionTest
     /**
 	 * Creates the horizontal and vertical sections with the correct fields.
 	 */
-    [TestInitialize]
-
-    public void SetUp()
+    public SectionTest()
     {
         sectionH_Fields.Add(sectionH_Field1);
         sectionH_Fields.Add(sectionH_Field2);

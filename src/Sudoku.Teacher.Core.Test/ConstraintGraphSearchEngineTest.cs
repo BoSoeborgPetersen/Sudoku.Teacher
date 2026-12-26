@@ -14,8 +14,7 @@ public class ConstraintGraphSearchEngineTest
      *
      * Called before every test case method.
      */
-    [TestInitialize]
-    public void SetUp()
+    public ConstraintGraphSearchEngineTest()
     {
         sudoku = new Field[9, 9];
         for (int x = 0; x < 9; x++)

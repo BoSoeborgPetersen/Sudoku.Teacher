@@ -9,27 +9,7 @@ public class TacticEngineTest : TestMethods
     //Variable for holding the TacticEngine to be tested.
     readonly TacticEngine tacticEngine = new(new ValidateEngine());
     //Variable for holding the GameBoard to be used in the tests.
-    GameBoard gameBoard;
-
-    /**
-	 * Creates a new instance of the GameBoard class and sets the variable to it,
-	 * before each test is run.
-	 */
-    [TestInitialize]
-    public void SetUp()
-    {
-        gameBoard = new GameBoard();
-    }
-
-    /**
-	 * Sets the variable for holding the GameBoard to null, after each class,
-	 * to make sure the same GameBoard is not used in two tests.
-	 */
-    [TestCleanup]
-    public void TearDown()
-    {
-        gameBoard = null;
-    }
+    GameBoard gameBoard = new();
 
     /**
 	 * Tests that the number of tactics returned by the TacticEngine is positive.
@@ -115,9 +95,9 @@ public class TacticEngineTest : TestMethods
         int tacticsUsed = CountSolution(LoadSudoku("Data/Test13.2.before.sud")).Sum();
 
         GameBoard gameBoard = LoadSudoku("Data/Test13.2.before.sud");
-        GameBoard lastGameBoard = null;
+        GameBoard? lastGameBoard = null;
         int lastTacticCount = 0;
-        List<int> lastTacticsCount = null;
+        List<int>? lastTacticsCount = null;
         for (int i = 0; i <= (tacticsUsed / 2); i++)
         {
             if (i == (tacticsUsed / 2)) { lastGameBoard = gameBoard.Copy; }
@@ -126,19 +106,14 @@ public class TacticEngineTest : TestMethods
             tacticEngine.ApplyTactic(gameBoard);
         }
 
-        GameBoardsAreEqual(lastGameBoard, tacticEngine.LastGameBoard());
+        GameBoard? revertedGameBoard = tacticEngine.LastGameBoard();
+        Assert.IsNotNull(lastGameBoard);
+        Assert.IsNotNull(revertedGameBoard);
+        GameBoardsAreEqual(lastGameBoard, revertedGameBoard);
         Assert.AreEqual(lastTacticCount, tacticEngine.TacticCount);
         CollectionAssert.AreEqual(tacticEngine.TacticsCount, lastTacticsCount);
 
-        GameBoard tempGameBoard = tacticEngine.LastGameBoard();
-        while (tempGameBoard != null)
-        {
-            tempGameBoard = tacticEngine.LastGameBoard();
-            if (tempGameBoard != null)
-            {
-                gameBoard = tempGameBoard;
-            }
-        }
+        while (tacticEngine.LastGameBoard() is { } previousGameBoard) gameBoard = previousGameBoard;
 
         GameBoardsAreEqual(gameBoard, LoadSudoku("Data/Test13.2.before.sud"));
         Assert.AreEqual(0, tacticEngine.TacticCount);
@@ -657,7 +632,9 @@ public class TacticEngineTest : TestMethods
 
         Assert.IsFalse(tacticEngine.Execute(tacticEngine.Calc(gameBoard, 1)) is not null);
 
-        Assert.IsTrue(tacticEngine.Color(tacticEngine.Calc(gameBoard, tacticNumber)) is not null);
+        Opportunity? opportunity = tacticEngine.Calc(gameBoard, tacticNumber);
+        Assert.IsNotNull(opportunity);
+        tacticEngine.Color(opportunity);
 
         GameBoardsAreEqual(LoadSudoku($"{testNumber}.after.sud"), gameBoard);
     }

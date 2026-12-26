@@ -1,0 +1,11 @@
+<Project>
+
+	<!-- The settings that all the projects have in common. -->
+	<PropertyGroup>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<!-- A value that can be null, but is used as if it can not, is an error, and not just a warning. -->
+		<WarningsAsErrors>nullable</WarningsAsErrors>
+	</PropertyGroup>
+
+</Project>

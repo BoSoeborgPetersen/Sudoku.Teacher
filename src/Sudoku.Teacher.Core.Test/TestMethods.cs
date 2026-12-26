@@ -12,6 +12,7 @@ public class TestMethods
     {
         using Stream stream = File.OpenRead(path);
         var fields = JsonSerializer.Deserialize<List<Field>>(stream);
+        Assert.IsNotNull(fields);
 
         var GameBoard = new GameBoard();
         fields.ForEach(f => GameBoard.Field(f.X, f.Y).Overwrite(f));
@@ -19,7 +20,7 @@ public class TestMethods
     }
 
     // The tactics in the order they have to be tried. It is not taken from the engine, so the order there is tested too.
-    private static readonly Func<GameBoard, Opportunity>[] tactics =
+    private static readonly Func<GameBoard, Opportunity?>[] tactics =
     [
         CleanTactics.CleanUnits, NakedTactics.NakedSingles, HiddenTactics.HiddenSingles, NakedTactics.NakedPairs, HiddenTactics.HiddenPairs,
         NakedTactics.NakedTriples, HiddenTactics.HiddenTriples, NakedTactics.NakedQuads, HiddenTactics.HiddenQuads, ClaimTactics.LineClaimsBox,

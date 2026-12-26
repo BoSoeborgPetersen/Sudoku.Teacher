@@ -11,8 +11,6 @@
 		<EnableMsixTooling>true</EnableMsixTooling>
 		<!-- Only needed for e.g. push notifications, and it fails when the application is not installed, like when it is tested. -->
 		<WindowsAppSdkDeploymentManagerInitialize>false</WindowsAppSdkDeploymentManagerInitialize>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>enable</Nullable>
 	</PropertyGroup>
 	
 	<ItemGroup>
