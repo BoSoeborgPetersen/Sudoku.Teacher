@@ -1,3 +1,5 @@
-﻿Hvis 4 kandidater kun er tilstede i nogle af 4 felter i en blok (række, søjle, boks), så kaldes de en skjult firling. Hver kandidate behøver ikke være i alle 4 felter.
-For de 4 felter kan alle andre kandidater fjernes da de 4 kandidater må være løsningen til 4 fire felter.
-I eksemplet udgører kandidaterne 3, 5, 6, og 7 i felterne 8B, 8D, 8E, og 8F en skjult firling. Da de fire kandidater er løsningen til de 4 felter, kan alle andre kandidater fjernes fra felterne, der ligger i søjle 8.
+﻿If four candidates are only present in four fields in a block (row, column or box), then those candidates are called a hidden quad. Each candidate might not be present in each field.
+
+For the four fields containing the hidden quad, all other candidates can be removed, because the candidates in the quad can only be placed in these four fields.
+
+In the example, the fields 8B, 8D, 8E and 8F contain the hidden quad 3, 5, 6 and 7. Because 3, 5, 6 and 7 must be the solutions to these fields (in some order), all other candidates can be removed from them, in this case the candidate 4 from the field 8B.

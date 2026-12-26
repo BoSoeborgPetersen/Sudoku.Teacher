@@ -628,6 +628,113 @@ public class MainViewModelTest : TestMethods
         Assert.AreEqual(90, zoomField.CurrentFieldHeight);
     }
 
+    /**
+     * Tests that the user is told if the Sudoku has no solution, exactly one or more than one.
+     */
+    [TestMethod]
+    public void Validate()
+    {
+        Validate("The Sudoku is valid, because it has exactly one solution");
+
+        mainVM.Reset();
+        Validate("The Sudoku follows the rules, but it has more than one solution");
+
+        // The first field can only be 9, but it is already used in its column.
+        for (int x = 1; x < 9; x++) mainVM.Field(x, 0).SetSolved(x);
+        mainVM.Field(0, 1).SetSolved(9);
+        Validate("The Sudoku follows the rules, but it has no solution");
+
+        mainVM.Field(0, 0).SetSolved(8);
+        Validate("The Sudoku breaks the rules, because a number is used more than once in a row, column or box");
+
+        void Validate(string expected)
+        {
+            mainVM.Validate();
+            Assert.AreEqual(expected, mainVM.ConsoleTexts[0].Text);
+        }
+    }
+
+    /**
+     * Tests that the difficulty is shown with the tactics it comes from, and that the Sudoku is not changed by it.
+     */
+    [TestMethod]
+    public void Rate()
+    {
+        mainVM.Rate();
+        DifficultyVM difficulty = mainVM.DifficultyVM;
+        int rating = mainVM.DifficultyRating();
+
+        Assert.IsTrue(difficulty.Show);
+        Assert.StartsWith($"Difficulty: {rating * 6 / 100}% (", difficulty.Summary);
+        Assert.HasCount(19, difficulty.Tactics);
+        Assert.AreEqual(rating, difficulty.Tactics.Sum(t => t.Points));
+        CollectionAssert.AreEqual(mainVM.SolvedTacticsCount(), difficulty.Tactics.Select(t => t.Count).ToList());
+        Assert.AreEqual(0, mainVM.TacticCount);
+        Assert.IsFalse(mainVM.CanRevertTactic);
+
+        difficulty.Close();
+        Assert.IsFalse(difficulty.Show);
+    }
+
+    [TestMethod]
+    [DataRow("Data/IsFinishedTest1.sud", "The Sudoku is already solved")]
+    [DataRow("Data/ValidateFinishedTest2.sud", "The Sudoku can not be solved, because it breaks the rules")]
+    [DataRow("Data/Test20.1.before.sud", "The Sudoku could not be solved with the known tactics")]
+    public void Rate_NoDifficulty(string path, string expected)
+    {
+        Load(path);
+        mainVM.Rate();
+
+        Assert.AreEqual(expected, mainVM.DifficultyVM.Summary);
+    }
+
+    /**
+     * Tests that the difficulty and the description of a tactic are not shown on top of each other.
+     */
+    [TestMethod]
+    public void OnlyOneDialog()
+    {
+        mainVM.Rate();
+        mainVM.Receive(new ShowTacticDescription(3));
+        Assert.IsFalse(mainVM.DifficultyVM.Show);
+        Assert.IsTrue(mainVM.TacticDescriptionVM.Show);
+        Assert.AreEqual("Description of the tactic Hidden single", mainVM.TacticDescriptionVM.Name);
+
+        mainVM.Rate();
+        Assert.IsTrue(mainVM.DifficultyVM.Show);
+        Assert.IsFalse(mainVM.TacticDescriptionVM.Show);
+    }
+
+    /**
+     * Tests that all tactics have a description, and that both rules can be shown for the tactics with two.
+     */
+    [TestMethod]
+    public void TacticDescriptions()
+    {
+        TacticDescriptionVM description = new();
+        foreach (int number in Enumerable.Range(1, 19))
+        {
+            description.Open(number, "");
+            string first = description.Description;
+            Assert.Contains("In the example", first);
+            Assert.AreEqual(number is 15 or 16, description.HasOtherRule);
+            if (!description.HasOtherRule) continue;
+
+            Assert.Contains("Rule 1", first);
+            Assert.AreEqual("Show rule 2", description.OtherRuleText);
+            description.ShowOtherRule();
+            Assert.Contains("Rule 2", description.Description);
+            Assert.AreEqual("Show rule 1", description.OtherRuleText);
+            description.ShowOtherRule();
+            Assert.AreEqual(first, description.Description);
+
+            // The next description starts with the first rule.
+            description.ShowOtherRule();
+        }
+        description.Open(15, "");
+        Assert.AreEqual(1, description.Rule);
+    }
+
     private void Load(string path)
     {
         using Stream stream = File.OpenRead(path);

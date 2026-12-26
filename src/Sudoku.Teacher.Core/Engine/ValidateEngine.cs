@@ -10,5 +10,9 @@ public class ValidateEngine
 
     /// <summary>It follows the rules, and has at least one solution.</summary>
     public bool ValidateGameBoardWithChange(GameBoard gameBoard) =>
-        ValidateGameBoard(gameBoard) && new ConstraintGraphSearchEngine(gameBoard.Fields, maxSolutions: 1).SolutionsCount == 1;
+        CountSolutions(gameBoard, max: 1) == 1;
+
+    /// <summary>The number of solutions that follow the rules, where the search stops when the maximum is found.</summary>
+    public int CountSolutions(GameBoard gameBoard, int max) =>
+        ValidateGameBoard(gameBoard) ? new ConstraintGraphSearchEngine(gameBoard.Fields, max).SolutionsCount : 0;
 }

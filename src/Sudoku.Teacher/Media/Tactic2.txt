@@ -1,3 +1,5 @@
-﻿Hvis et felt kun har en kandidat, kaldes kandidaten en blottet enkel.
-For hvert felt på brættet med en blottet enkel kandidat, må kandidaten være løsningen til feltet.
-I eksemplet, er den blottede enkle kandidat 4 løsningen til feltet 6G.
+﻿If a field only has one candidate, then that candidate is called a naked single.
+
+For each field on the board with a naked single, the candidate must be the solution to the field.
+
+In the example, the field 6G contains the naked single 4. The solution to the field must therefore be 4.

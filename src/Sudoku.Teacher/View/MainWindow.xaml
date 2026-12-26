@@ -13,6 +13,7 @@
                 <v:ZoomFieldUC VM="{x:Bind VM.ZoomField}"/>
             </Grid>
             <v:TacticDescriptionUC VM="{x:Bind VM.TacticDescriptionVM}"/>
+            <v:DifficultyUC VM="{x:Bind VM.DifficultyVM}"/>
         </Grid>
         <v:ButtonAppBarUC VM="{x:Bind VM}" Grid.Row="2" />
     </Grid>

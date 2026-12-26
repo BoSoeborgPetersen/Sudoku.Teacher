@@ -4,7 +4,8 @@ namespace Sudoku.Teacher.Model;
 /// What a tactic can do to the GameBoard, and the colorings that show why.
 /// </summary>
 public abstract record Opportunity(Coloring[] Colorings);
-public record SolveField(Field Field, int Final, params Coloring[] Colorings) : Opportunity(Colorings);
+/// <param name="OnlyFieldIn">The block where no other field can be the number, or null if the field can not be any other number.</param>
+public record SolveField(Field Field, int Final, Block? OnlyFieldIn, params Coloring[] Colorings) : Opportunity(Colorings);
 public record KeepCandidates(Field[] Fields, int[] Candidates, params Coloring[] Colorings) : Opportunity(Colorings);
 public record RemoveCandidates(Field[] Fields, int[] Candidates, params Coloring[] Colorings) : Opportunity(Colorings);
 /// <summary>Removes the numbers of the solved fields.</summary>

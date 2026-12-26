@@ -1,0 +1,32 @@
+<UserControl x:Class="Sudoku.Teacher.View.DifficultyUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Sudoku.Teacher.ViewModel"
+    SizeChanged="UserControl_SizeChanged">
+    <Popup IsOpen="{x:Bind VM.Show, Mode=OneWay}">
+        <Grid x:Name="DialogView" RowDefinitions="auto, auto, *, auto" BorderBrush="Brown" Padding="4" BorderThickness="20" Background="Navy">
+            <TextBlock AutomationProperties.AutomationId="Difficulty" Text="{x:Bind VM.Summary, Mode=OneWay}" FontSize="20" HorizontalAlignment="Center" Margin="4"/>
+            <Grid Grid.Row="1" ColumnDefinitions="160, 90, 90, 90" Margin="12,4,28,4">
+                <TextBlock Text="Tactic" FontWeight="Bold"/>
+                <TextBlock Grid.Column="1" Text="Times used" TextAlignment="Right" FontWeight="Bold"/>
+                <TextBlock Grid.Column="2" Text="Difficulty" TextAlignment="Right" FontWeight="Bold"/>
+                <TextBlock Grid.Column="3" Text="Points" TextAlignment="Right" FontWeight="Bold"/>
+            </Grid>
+            <ScrollViewer Grid.Row="2" Margin="12,0">
+                <ItemsControl ItemsSource="{x:Bind VM.Tactics, Mode=OneWay}" Margin="0,0,16,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:TacticRatingVM">
+                            <Grid ColumnDefinitions="160, 90, 90, 90">
+                                <TextBlock Text="{x:Bind Name}"/>
+                                <TextBlock Grid.Column="1" Text="{x:Bind Count}" TextAlignment="Right"/>
+                                <TextBlock Grid.Column="2" Text="{x:Bind Difficulty}" TextAlignment="Right"/>
+                                <TextBlock Grid.Column="3" Text="{x:Bind Points}" TextAlignment="Right"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+            <Button Grid.Row="3" AutomationProperties.AutomationId="CloseDifficulty" Click="{x:Bind VM.Close}" Background="Crimson" Foreground="White" Content="Close" HorizontalAlignment="Center" Margin="4"/>
+        </Grid>
+    </Popup>
+</UserControl>

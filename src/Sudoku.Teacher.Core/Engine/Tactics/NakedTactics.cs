@@ -8,7 +8,7 @@ public static class NakedTactics
     /// </summary>
     public static Opportunity? NakedSingles(this GameBoard gb) =>
         gb.UnsolvedFields.FirstOrDefault(f => f.CandidateCount == 1) is { } field
-            ? new SolveField(field, field.Candidates[0], new CandidateColoring([field], field.Candidates, Role.Solution)) : null;
+            ? new SolveField(field, field.Candidates[0], null, new CandidateColoring([field], field.Candidates, Role.Solution)) : null;
 
     /// <summary>4. Naked Pairs.</summary>
     public static Opportunity? NakedPairs(this GameBoard gb) => gb.NakedX(2);

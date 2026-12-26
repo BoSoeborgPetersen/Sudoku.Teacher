@@ -1,3 +1,5 @@
-﻿Hvis der er 4 felter der kun har nogle af de samme 4 kandidater, så udgører de en blottet firling.
-For hvert felt i blokken, der ikke indeholder den blottede firling, kan de 4 kandidater fjernes, da de skal være i de 4 felter.
-I eksemplet gør den blottede firling i felterne 1A, 1D, 1E og 1F med kandidaterne 2, 6, 7, og 9 at de kan fjernes fra alle andre felter i søjle 1, altså felterne 1B, 1H, og 1I.
+﻿If there are four fields in a block (row, column or box) that only have some of the same four candidates, then these four candidates in those four fields are called a naked quad. Each candidate might not be present in each field.
+
+The four candidates of the naked quad can be removed from all the other fields in that block, because each of the candidates must be in one of the four fields containing the naked quad, and can therefore not be present in other fields.
+
+In the example, the fields 1A, 1D, 1E and 1F contain the naked quad consisting of the candidates 2, 6, 7 and 9. As these four candidates must be placed in the four fields, they can be removed from the other fields in the block, in this case from the fields 1B, 1H and 1I.

@@ -1,3 +1,5 @@
-﻿Hvis 2 kandidater kun er tilstede i 2 felter i en blok (række, søjle, boks), kaldes de et skjult par.
-For de 2 felter med det skjulte par, kan alle andre kandidater fjernes, da de 2 kandidater skal være i de 2 felter.
-I eksemplet indeholder felterne 5A og 6A, det skjulte par 2, og 3. Da 2 og 3 må være løsningen til disse to felter, kan alle andre kandidater fjernes.
+﻿If two candidates are only present in two fields in a block (row, column or box), then those candidates are called a hidden pair.
+
+For the two fields containing the hidden pair, all other candidates can be removed, because the candidates in the pair can only be placed in these two fields.
+
+In the example, the fields 5A and 6A contain the hidden pair 2 and 3. Because 2 and 3 must be the solutions to these fields, all other candidates can be removed from them.

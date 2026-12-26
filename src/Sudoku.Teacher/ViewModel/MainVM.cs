@@ -20,6 +20,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
 
     public TacticDescriptionVM TacticDescriptionVM { get; } = new();
+    public DifficultyVM DifficultyVM { get; } = new();
 
     [ObservableProperty]
     public partial GameBoardVM GameBoardVM { get; set; }
@@ -150,6 +151,36 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         ValidateSudoku() ? "The Sudoku could not be solved with the known tactics" :
         "The Sudoku can not be solved, because it breaks the rules");
 
+    /// <summary>
+    /// Tells if the Sudoku can be solved, also when the known tactics can not do it.
+    /// </summary>
+    public void Validate() => Log(
+        !ValidateSudoku() ? "The Sudoku breaks the rules, because a number is used more than once in a row, column or box" :
+        ValidateEngine.CountSolutions(GameBoardVM.GameBoard, max: 2) switch
+        {
+            0 => "The Sudoku follows the rules, but it has no solution",
+            1 => "The Sudoku is valid, because it has exactly one solution",
+            _ => "The Sudoku follows the rules, but it has more than one solution"
+        });
+
+    /// <summary>
+    /// Shows how difficult it is to solve the rest of the Sudoku.
+    /// </summary>
+    public void Rate()
+    {
+        (GameBoard result, List<int> counts) = SolveCopy();
+        int rating = RateDifficultyEngine.DifficultyRating(counts);
+        int percent = RateDifficultyEngine.DifficultyPercent(rating);
+
+        TacticDescriptionVM.Close();
+        DifficultyVM.Open(
+            [.. Tactic.All.Select((t, i) => new TacticRatingVM(t.Name, counts[i], t.Difficulty))],
+            IsGameBoardFinished() ? "The Sudoku is already solved" :
+            !ValidateSudoku() ? "The Sudoku can not be solved, because it breaks the rules" :
+            ValidateEngine.ValidateFinishedGameBoard(result) ? $"Difficulty: {percent}% ({RateDifficultyEngine.DifficultyLevel(percent)})" :
+            "The Sudoku could not be solved with the known tactics");
+    }
+
     public void New() => ShowEnterNewGameBoard = true;
 
     [RelayCommand]
@@ -222,7 +253,11 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
 
     public void ClearConsole() => ConsoleTexts.Clear();
 
-    public void Receive(ShowTacticDescription message) => TacticDescriptionVM.Open(message.Value, TacticEngine.TacticName(message.Value));
+    public void Receive(ShowTacticDescription message)
+    {
+        DifficultyVM.Close();
+        TacticDescriptionVM.Open(message.Value, TacticEngine.TacticName(message.Value));
+    }
 
     /// <summary>
     /// Solves a field with the candidate selected by the user, if the Sudoku still has a solution.
@@ -280,12 +315,14 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
 
     public List<int> TacticsDifficulty() => RateDifficultyEngine.TacticsDifficulty;
 
-    public List<int> SolvedTacticsCount()
+    public List<int> SolvedTacticsCount() => SolveCopy().TacticsCount;
+
+    private (GameBoard Result, List<int> TacticsCount) SolveCopy()
     {
         GameBoard gameBoard = GameBoardVM.GameBoard.Copy;
         TacticEngine tacticEngine = new(ValidateEngine);
         while (tacticEngine.HasApplicableTactic) tacticEngine.ApplyTactic(gameBoard);
-        return tacticEngine.TacticsCount;
+        return (gameBoard, tacticEngine.TacticsCount);
     }
 
     public string TacticName(int number) => TacticEngine.TacticName(number);

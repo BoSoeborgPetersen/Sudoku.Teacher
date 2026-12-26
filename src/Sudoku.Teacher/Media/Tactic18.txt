@@ -1,7 +1,15 @@
-﻿Hvis der er et felt med 3 kandidater X, Y og Z, der deler blok med et felt F2 med kandidaterne X og Y, og deler blok med et felt F3 med kandidaterne X og Z, så udgører de 3 kandidater en XYZ-vinge.
-Når en XYZ-vinge er fundet, kan kandidaten X fjernes fra felter der deler blok med felterne F1, F2 og F3, fordi kandidaten X findes i et af felterne F1, F2 eller F3.
-Mulighederne er som følgende:
-• F1 indeholder X.
-• F1 indeholder Y, og F2 må indeholde X.
-• F1 indeholder Z, og F3 må indeholde X.
-I eksemplet har feltet F1(9I) kandidaterne X(6), Y(5) og Z(9), feltet F2(8H) har kandidaterne X(6) og Y(5) og feltet F3(9D) har kandidaterne X(6) og Z(9). Feltet 9G deler søjle 9 med F1, deler nederste højre boks med F2 og søjle 9 med F3, derfor kan kandidaten 6 fjernes fra feltet 9G.
+﻿If there are three fields F1, F2 and F3, and three candidates X, Y and Z, such that:
+
+• F1 has exactly the candidates X, Y and Z.
+• F2 has exactly the candidates X and Y, and shares a block with F1.
+• F3 has exactly the candidates X and Z, and shares another block with F1.
+
+Then these three fields make up an XYZ-wing.
+
+When an XYZ-wing is found, X can be removed as a candidate from the fields that share a block with each of F1, F2 and F3. That is because X must be the solution to one of them:
+
+• F1 is X.
+• F1 is Y, so F2 must be X.
+• F1 is Z, so F3 must be X.
+
+In the example, the field F1 is 9I with the candidates X (6), Y (5) and Z (9), the field F2 is 8H with the candidates X (6) and Y (5), and the field F3 is 9D with the candidates X (6) and Z (9). The candidate 6 can be removed from the field 9G, because it shares the lower right box with F1 and F2, and column 9 with F3.

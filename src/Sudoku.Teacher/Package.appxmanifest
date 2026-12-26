@@ -10,7 +10,7 @@
   <Identity
     Name="e5113cbc-2c5c-4110-96cc-de26f89e2470"
     Publisher="CN=bopet"
-    Version="1.1.0.0" />
+    Version="1.2.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="e5113cbc-2c5c-4110-96cc-de26f89e2470" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 

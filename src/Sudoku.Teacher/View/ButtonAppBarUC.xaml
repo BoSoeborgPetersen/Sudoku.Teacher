@@ -6,9 +6,23 @@
         <Button Click="{x:Bind VM.RevertTactic}" IsEnabled="{x:Bind VM.CanRevertTactic, Mode=OneWay}" Content="Revert tactic"/>
         <Button Click="{x:Bind VM.Reset}" Content="Reset"/>
         <Button Click="{x:Bind VM.Solve}" Content="Solve"/>
-        <Button Click="{x:Bind VM.New}" Content="New"/>
-        <Button Command="{x:Bind VM.LoadCommand}" Content="Load"/>
-        <Button Command="{x:Bind VM.SaveCommand}" Content="Save"/>
+        <Button Click="{x:Bind VM.Validate}" Content="Validate"/>
+        <Button Click="{x:Bind VM.Rate}" Content="Rate"/>
+        <Button Click="{x:Bind VM.New}" Content="New">
+            <Button.KeyboardAccelerators>
+                <KeyboardAccelerator Key="N" Modifiers="Control"/>
+            </Button.KeyboardAccelerators>
+        </Button>
+        <Button Command="{x:Bind VM.LoadCommand}" Content="Load">
+            <Button.KeyboardAccelerators>
+                <KeyboardAccelerator Key="L" Modifiers="Control"/>
+            </Button.KeyboardAccelerators>
+        </Button>
+        <Button Command="{x:Bind VM.SaveCommand}" Content="Save">
+            <Button.KeyboardAccelerators>
+                <KeyboardAccelerator Key="S" Modifiers="Control"/>
+            </Button.KeyboardAccelerators>
+        </Button>
         <TextBlock Text="{x:Bind VM.CurrentTacticName, Mode=OneWay}" VerticalAlignment="Center"/>
     </StackPanel>
 </UserControl>

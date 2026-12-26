@@ -1,3 +1,11 @@
-﻿Hvis der er et felt F1 med præcist 2 kandidater X og Y, der deler en blok med et andet felt F2 med præcist to kandidater, hvor den ene er X og den anden kaldes A. Samtidig deler F1 en block med et tredge felt F3, med præcis 2 kandidter, hvor den ene er Y og den anden er A, så udgør disse felter en XY-vinge
-Når en XY-vinge er fundet, kan A fjernes fra felter der deler blok med F2 og F3, fordi enten løses F1 med X og så løses F2 med A og ellers løses F1 med Y og F3 med A, unanset kan felter der deler blok med F2 og F3 få A fjernet da det enten er i F2 eller F3.
-I eksemplet har F1(1A) kandidaterne X(2) og Y(8), feltet F2(3C) har kandidaterne Y(8) og A(9), og feltet F3(1I) har kandidaterne X(2) og A(9). Felterne der deler blok med F2(øverste venstre boks, og søjle 1) og F3(nederste venstre boks og søjle 3) kan få kandidaten A(9) fjernet.
+﻿If there are three fields F1, F2 and F3, and three candidates X, Y and A, such that:
+
+• F1 has exactly the candidates X and Y.
+• F2 has exactly the candidates X and A, and shares a block with F1.
+• F3 has exactly the candidates Y and A, and shares another block with F1.
+
+Then these three fields make up an XY-wing.
+
+When an XY-wing is found, A can be removed as a candidate from the fields that share a block with both F2 and F3. That is because if F1 is X then F2 must be A, and if F1 is Y then F3 must be A. Either way A is the solution to one of them.
+
+In the example, the field F1 is 1A with the candidates X (8) and Y (2), the field F2 is 3C with the candidates X (8) and A (9), and the field F3 is 1I with the candidates Y (2) and A (9). F1 shares the upper left box with F2, and column 1 with F3. The candidate 9 can be removed from the field 1B, which shares the upper left box with F2 and column 1 with F3, and from the field 3G, which shares column 3 with F2 and the lower left box with F3.

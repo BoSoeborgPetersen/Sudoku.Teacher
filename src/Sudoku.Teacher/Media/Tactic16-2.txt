@@ -1,0 +1,9 @@
+﻿If two fields are the only ones in a block (row, column or box) with a specific candidate, then they have a strong link. Fields that are connected by strong links for the same candidate make up a chain, which can be colored with two colors, that change from field to field along the strong links. The candidate must be the solution either to all the fields with one of the colors or to all the fields with the other.
+
+This tactic uses two chains for the same candidate, which are colored with two colors each.
+
+Rule 2
+
+If a field in the first chain shares a block with a field in the second chain, then the candidate cannot be the solution to both of their colors. So it must be the solution to the other color in at least one of the chains. Therefore the candidate can be removed from all fields outside the chains that share a block both with a field of the other color in the first chain and with a field of the other color in the second chain.
+
+In the example there is a chain for the candidate 2 consisting of the fields 5F, 6E, 7F and 6H, and another chain for the candidate 2 consisting of the fields 8E, 8G and 7I. The field 7F in the first chain shares column 7 with the field 7I in the second chain. The field 5G is not in the chains. It shares column 5 with the field 5F, which has the other color in the first chain, and row G with the field 8G, which has the other color in the second chain. Therefore the candidate 2 can be removed from the field 5G.

@@ -1,3 +1,7 @@
-﻿Hvis en kandidat for en linje befinder sig i 1 sektion (3 felter fra en linje i samme boks) og ikke er en løsning i linjen, så tager linjen boksen.
-For hver linje, der tager en boks, kan kandidaten fjernes fra de felter der er del af boksen, men ikke del af linjen.
-I eksemplet tager række A boksen i øverste venstre hjørne med kandidaten 8, da kandidaten kun er tilstede for rækken i sektionen 1A - 3A. Kandidaten kan fjerns fra felterne i boksen, men ikke i linjen, altså 1B og 2B.
+﻿A line (row or column) goes through three boxes, and the three fields it has in common with a box are called a section.
+
+If two of the sections in a line do not have a specific number as a candidate or solution, then the number must be in the third section. Then the line claims the box containing the third section for that number.
+
+When a line claims a box for a number, the number can be removed as a candidate from all fields in the box, except for the fields that are also in the line.
+
+In the example, row A claims the upper left box for the number 8, because the number is not present in the other sections of the row, 4A-6A and 7A-9A. The number 8 can be removed as a candidate from the fields in the box but not in the row, in this case the fields 1B and 2B.

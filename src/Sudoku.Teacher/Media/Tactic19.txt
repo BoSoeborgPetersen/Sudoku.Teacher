@@ -1,15 +1,17 @@
-﻿Hvis der er 4 felter(F1, F2, F3, F4), og 4 kandidater(W, X, Y, Z) således at:
-F1 har X, W, Y, Z.
-F2 har X, W og deler blok med F1.
-F3 har X, Y og deler blok med F1.
-F4 har X, Z og deler blok med F1.
-Så udgører de en WXYZ-vinge.
+﻿If there are four fields F1, F2, F3 and F4, and four candidates W, X, Y and Z, such that:
 
-Når en WXYZ-vinge er fundet kan X fjernes fra felter der deler blok med alle fire felter F1-F4.
-Dette skyldes at der er 4 muligheder for løsninger til de 4 felter.
-• F1 løses med X.
-• F1 løses med W, F2 må så løses med X.
-• F1 løses med Y, F3 må så løses med X.
-• F1 løses med Z, F4 må så løses med X.
+• F1 has exactly the candidates W, X, Y and Z.
+• F2 has exactly the candidates X and W, and shares a block with F1.
+• F3 has exactly the candidates X and Y, and shares a block with F1.
+• F4 has exactly the candidates X and Z, and shares a block with F1.
 
-I eksemplet er felterne F1(3A), F2(2B), F3(8A), F4(1B), kandidaterne er W(1), X(8), Y(2), Z(7), og blokkene der bliver delt med F1 er F2(øverste venstre boks), F3(række A), F4(øverste venstre boks). X kan fjernes fra feltet 1A, da det deler den øverste venstre boks med F1, F2 og F4 og række A med F3.
+Then these four fields make up a WXYZ-wing.
+
+When a WXYZ-wing is found, X can be removed as a candidate from the fields that share a block with each of F1, F2, F3 and F4. That is because X must be the solution to one of them:
+
+• F1 is X.
+• F1 is W, so F2 must be X.
+• F1 is Y, so F3 must be X.
+• F1 is Z, so F4 must be X.
+
+In the example, the field F1 is 3A with the candidates W (1), X (8), Y (2) and Z (7), the field F2 is 2B with the candidates X (8) and W (1), the field F3 is 8A with the candidates X (8) and Y (2), and the field F4 is 1B with the candidates X (8) and Z (7). The candidate 8 can be removed from the field 1A, because it shares the upper left box with F1, F2 and F4, and row A with F3.

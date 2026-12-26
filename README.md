@@ -10,6 +10,9 @@ A Windows app that solves Sudokus step by step, and explains the tactic used in 
 - Click a field to enlarge it, and click a candidate to solve the field with it.
 - Or use the keyboard: The arrow keys move between the fields, a number solves the field, and Tab moves on to the buttons.
 - Click the name of a tactic to read about it.
+- Shows how difficult a Sudoku is, and which tactics make it so.
+- Checks whether a Sudoku has exactly one solution.
+- Ctrl+N enters a new Sudoku, Ctrl+L opens one, and Ctrl+S saves it.
 
 ## Technology
 
