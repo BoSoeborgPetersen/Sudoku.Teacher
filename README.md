@@ -2,6 +2,8 @@
 
 A Windows app that solves Sudokus step by step, and explains the tactic used in each step.
 
+![The app has found the tactic Single coloring, and shows what it is based on](docs/screenshot.jpg)
+
 ## Features
 
 - Applies 19 tactics, from the simplest to the most advanced, and first highlights what a tactic is based on before applying it.

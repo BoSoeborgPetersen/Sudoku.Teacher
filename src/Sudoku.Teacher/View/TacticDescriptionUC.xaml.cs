@@ -12,7 +12,7 @@ public sealed partial class TacticDescriptionUC : UserControl
     private void Dialog_Opened(object sender, RoutedEventArgs e) => ScrollToTop();
 
     // The text needs the rest of the window.
-    private double BoardWidth(double windowWidth) => Math.Clamp(windowWidth / 2, 380, 560);
+    private void UserControl_SizeChanged(object sender, SizeChangedEventArgs e) => Example.Width = Math.Clamp(e.NewSize.Width * 0.45, 380, 620);
 
     private void OtherRule_Click(object sender, RoutedEventArgs e)
     {

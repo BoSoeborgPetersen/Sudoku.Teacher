@@ -1,7 +1,8 @@
 <UserControl x:Class="Sudoku.Teacher.View.TacticDescriptionUC"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:v="using:Sudoku.Teacher.View">
+    xmlns:v="using:Sudoku.Teacher.View"
+    SizeChanged="UserControl_SizeChanged">
     <v:DialogUC IsOpen="{x:Bind VM.Show, Mode=OneWay}" Title="{x:Bind VM.TacticName, Mode=OneWay}" CloseId="CloseDescription" CloseClick="{x:Bind VM.Close}" Opened="Dialog_Opened">
         <v:DialogUC.Body>
             <Grid ColumnDefinitions="*, auto" ColumnSpacing="24">
@@ -9,7 +10,7 @@
                     <TextBlock AutomationProperties.AutomationId="Description" Text="{x:Bind VM.Description, Mode=OneWay}" Margin="0,0,16,0" FontSize="15" LineHeight="22" TextWrapping="Wrap"/>
                 </ScrollViewer>
                 <StackPanel Grid.Column="1" Spacing="12">
-                    <v:GameBoardUC AutomationProperties.AutomationId="Example" AutomationProperties.Name="Example" Board="{x:Bind VM.Example, Mode=OneWay}" Width="{x:Bind BoardWidth(ActualWidth), Mode=OneWay}" IsHitTestVisible="False" IsEnabled="False"/>
+                    <v:GameBoardUC x:Name="Example" AutomationProperties.AutomationId="Example" AutomationProperties.Name="Example" Board="{x:Bind VM.Example, Mode=OneWay}" IsHitTestVisible="False" IsEnabled="False"/>
                     <v:LegendUC HorizontalAlignment="Center"/>
                 </StackPanel>
             </Grid>
