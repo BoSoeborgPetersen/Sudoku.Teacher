@@ -8,6 +8,7 @@ A Windows app that solves Sudokus step by step, and explains the tactic used in 
 - Goes back step by step.
 - Opens and saves Sudokus as `.sud` files (see `src/Sudoku.Teacher/Data` for examples), or lets you enter your own.
 - Click a field to enlarge it, and click a candidate to solve the field with it.
+- Or use the keyboard: The arrow keys move between the fields, a number solves the field, and Tab moves on to the buttons.
 - Click the name of a tactic to read about it.
 
 ## Technology

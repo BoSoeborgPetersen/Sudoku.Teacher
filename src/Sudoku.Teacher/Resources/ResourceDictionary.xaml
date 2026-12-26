@@ -11,6 +11,10 @@
     <ItemsPanelTemplate x:Key="UniformGridTemplate">
         <c:UniformGrid/>
     </ItemsPanelTemplate>
+    <!-- The content of a list can have the keyboard focus, but not the list itself, where it would not be visible. -->
+    <Style TargetType="ItemsControl">
+        <Setter Property="IsTabStop" Value="False" />
+    </Style>
     <Style TargetType="Button">
         <Setter Property="Background" Value="White" />
         <Setter Property="Foreground" Value="Black" />

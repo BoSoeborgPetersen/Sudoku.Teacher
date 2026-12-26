@@ -15,7 +15,6 @@ public sealed partial class FieldUC : UserControl
             field = value;
             Bindings.Update();
             AutomationProperties.SetAutomationId(this, $"Field{value?.Position}");
-            AutomationProperties.SetName(this, value?.Description ?? "");
         }
     }
 
@@ -27,6 +26,12 @@ public sealed partial class FieldUC : UserControl
     // Makes the field known to e.g. screen readers.
     protected override AutomationPeer OnCreateAutomationPeer() => new FrameworkElementAutomationPeer(this);
 
-    private void Field_PointerReleased(object sender, PointerRoutedEventArgs e) =>
+    private void Field_PointerReleased(object sender, PointerRoutedEventArgs e)
+    {
+        Focus(FocusState.Pointer);
+        e.Handled = true; // Otherwise the focus is moved away from the field again.
         VM?.Select(TransformToVisual(null).TransformBounds(new Rect(0, 0, ActualWidth, ActualHeight)));
+    }
+
+    private void Field_CharacterReceived(UIElement sender, CharacterReceivedRoutedEventArgs e) => VM?.Enter(e.Character);
 }

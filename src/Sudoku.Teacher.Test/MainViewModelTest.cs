@@ -561,6 +561,55 @@ public class MainViewModelTest : TestMethods
     }
 
     /**
+     * Tests that a number typed in a field solves it, that everything else is ignored, and that a field that is already solved is not changed.
+     */
+    [TestMethod]
+    [DoNotParallelize] // The messages are received by the view models of all the tests that are running.
+    public void EnterNumber()
+    {
+        FieldVM field = mainVM.GameBoardVM.Fields[1];
+        foreach (char c in "0x \r") field.Enter(c);
+        Assert.IsEmpty(mainVM.ConsoleTexts);
+
+        field.Enter('9');
+        Assert.AreEqual("The field 2A can not be 9", mainVM.ConsoleTexts[0].Text);
+        Assert.IsTrue(field.Unsolved);
+
+        field.Enter('8');
+        Assert.AreEqual("The field 2A was solved with 8", mainVM.ConsoleTexts[0].Text);
+        Assert.AreEqual("8", field.Final);
+
+        field.Enter('9');
+        Assert.HasCount(2, mainVM.ConsoleTexts);
+        Assert.AreEqual("8", field.Final);
+    }
+
+    /**
+     * Tests that the fields are kept and tell that they have changed, because the one with the keyboard focus would lose it if they were replaced.
+     */
+    [TestMethod]
+    [DoNotParallelize] // The messages are received by the view models of all the tests that are running.
+    public void FieldsAreKept()
+    {
+        List<FieldVM> fields = mainVM.GameBoardVM.Fields;
+        List<FieldVM> boxFields = [.. mainVM.GameBoardVM.Boxes.SelectMany(b => b.Fields)];
+        CollectionAssert.AreEquivalent(fields, boxFields);
+        int changes = 0;
+        fields[1].PropertyChanged += (_, _) => changes++;
+
+        fields[1].Enter('8');
+        Assert.AreEqual(1, changes);
+        Assert.AreEqual("2A: 8", fields[1].Description);
+
+        Assert.IsTrue(mainVM.RevertTactic());
+        Assert.AreEqual(2, changes);
+        Assert.AreEqual("2A: 1, 2, 3, 4, 5, 6, 7, 8, 9", fields[1].Description);
+
+        Assert.AreSame(fields, mainVM.GameBoardVM.Fields);
+        CollectionAssert.AreEqual(boxFields, mainVM.GameBoardVM.Boxes.SelectMany(b => b.Fields).ToList());
+    }
+
+    /**
      * Tests that the enlarged field stays inside the GameBoard.
      */
     [TestMethod]

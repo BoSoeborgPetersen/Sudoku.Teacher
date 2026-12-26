@@ -18,7 +18,8 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <ItemsControl Grid.Column="1" Grid.Row="1" Margin="4" ItemsSource="{x:Bind VM.GameBoardVM.Boxes, Mode=OneWay}" ItemsPanel="{StaticResource UniformGridTemplate}">
+        <!-- The arrow keys move between the fields, and the tab key moves on to the buttons. -->
+        <ItemsControl x:Name="Boxes" Grid.Column="1" Grid.Row="1" Margin="4" ItemsSource="{x:Bind VM.GameBoardVM.Boxes, Mode=OneWay}" ItemsPanel="{StaticResource UniformGridTemplate}" KeyDown="Boxes_KeyDown">
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:BoxVM">
                     <v:BoxUC VM="{x:Bind}"/>

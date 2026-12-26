@@ -2,7 +2,10 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:c="using:CommunityToolkit.WinUI.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:vm="using:Sudoku.Teacher.ViewModel">
+    xmlns:vm="using:Sudoku.Teacher.ViewModel"
+    AutomationProperties.Name="{x:Bind VM.Description, Mode=OneWay}"
+    IsTabStop="True" UseSystemFocusVisuals="True" FocusVisualPrimaryBrush="Teal" FocusVisualPrimaryThickness="4"
+    CharacterReceived="Field_CharacterReceived">
     <Grid BorderBrush="White" BorderThickness="2" PointerReleased="Field_PointerReleased">
         <Border Background="{x:Bind VM.Color, Mode=OneWay}">
             <TextBlock Text="{x:Bind VM.Final, Mode=OneWay}" Foreground="Black" FontSize="40" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center"/>

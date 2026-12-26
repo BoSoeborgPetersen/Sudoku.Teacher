@@ -234,6 +234,66 @@ public class AppTest
     }
 
     /**
+     * Tests that the fields can be reached and solved with the keyboard, and that the field keeps the focus when it is solved.
+     */
+    [TestMethod]
+    public void UseKeyboard()
+    {
+        Press(VirtualKeyShort.TAB, "1A");
+        Press(VirtualKeyShort.RIGHT, "2A");
+
+        // The enlarged field is hidden when the focus moves away from it, although the mouse is still there.
+        Click(Field("4A"));
+        WaitForFocus("4A");
+        WaitFor(() => ById("Candidate").Length == 9, "the candidates");
+        Press(VirtualKeyShort.LEFT, "3A");
+        WaitFor(() => ById("Candidate").Length == 0, "the candidates to be hidden");
+        Press(VirtualKeyShort.LEFT, "2A");
+
+        Keyboard.Type("9");
+        WaitFor(() => ConsoleTexts().FirstOrDefault() == "The field 2A can not be 9", "the console");
+        Keyboard.Type("8");
+        WaitFor(() => Field("2A").Name == "2A: 8", "the field to be solved");
+        WaitForFocus("2A");
+        Screenshot("focus");
+
+        // Also between the boxes, and not further than to the edges.
+        Press(VirtualKeyShort.UP, "2A");
+        foreach (string position in (string[])["2B", "2C", "2D"]) Press(VirtualKeyShort.DOWN, position);
+        foreach (string position in (string[])["1D", "1D"]) Press(VirtualKeyShort.LEFT, position);
+        foreach (string position in (string[])["1C", "1B", "1A", "1A"]) Press(VirtualKeyShort.UP, position);
+        foreach (string position in (string[])["2A", "3A", "4A", "5A", "6A", "7A", "8A", "9A", "9A"]) Press(VirtualKeyShort.RIGHT, position);
+
+        // The tab key leaves the fields, instead of going through all of them.
+        Keyboard.Type(VirtualKeyShort.TAB);
+        WaitFor(() => !FocusedId().StartsWith("Field"), "the focus to leave the fields");
+        Keyboard.TypeSimultaneously(VirtualKeyShort.SHIFT, VirtualKeyShort.TAB);
+        WaitForFocus("9I");
+        Keyboard.TypeSimultaneously(VirtualKeyShort.SHIFT, VirtualKeyShort.TAB);
+        WaitFor(() => !FocusedId().StartsWith("Field"), "the focus to leave the fields backwards");
+
+        // Everything can be done with the keyboard.
+        Button("Revert tactic").Focus();
+        Keyboard.Type(VirtualKeyShort.SPACE);
+        WaitFor(() => Field("2A").Name == "2A: 1, 2, 3, 4, 5, 6, 7, 8, 9", "the change to be reverted");
+    }
+
+    private void Press(VirtualKeyShort key, string expectedPosition)
+    {
+        Keyboard.Type(key);
+        Wait.UntilInputIsProcessed();
+        WaitForFocus(expectedPosition);
+    }
+
+    private void WaitForFocus(string position)
+    {
+        bool success = Retry.WhileFalse(() => FocusedId() == $"Field{position}", Timeout, TimeSpan.FromMilliseconds(200), ignoreException: true).Result;
+        Assert.IsTrue(success, $"The focus is on '{FocusedId()}' and not on the field {position}.");
+    }
+
+    private string FocusedId() => automation.FocusedElement() is { } element ? Id(element) : "";
+
+    /**
      * Tests that a Sudoku can be entered, and that it is not accepted if it breaks the rules.
      */
     [TestMethod]

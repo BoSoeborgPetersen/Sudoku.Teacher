@@ -32,4 +32,17 @@ public class FieldVM(Field field) : ObservableObject
     public List<CandidateVM> Candidates => [.. Enumerable.Range(1, 9).Select(n => new CandidateVM(Field, n))];
 
     public void Select(Rect bounds) => WeakReferenceMessenger.Default.Send(new FieldSelected(this, bounds));
+
+    /// <summary>
+    /// Solves the field with a number typed by the user.
+    /// </summary>
+    public void Enter(char character)
+    {
+        if (Unsolved && character is >= '1' and <= '9') WeakReferenceMessenger.Default.Send(new CandidateSelected(Field, character - '0'));
+    }
+
+    /// <summary>
+    /// Has to be called when the Field has changed, because it does not notify about it itself.
+    /// </summary>
+    public void Refresh() => OnPropertyChanged(""); // Everything can be different.
 }

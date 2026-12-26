@@ -2,9 +2,20 @@ namespace Sudoku.Teacher.ViewModel;
 
 public class GameBoardVM
 {
-    public GameBoard GameBoard { get; set; } = new();
-    public List<BoxVM> Boxes => GameBoard.Boxes.ConvertAll(b => new BoxVM(b));
-    public List<FieldVM> Fields => GameBoard.Fields.ConvertAll(f => new FieldVM(f));
+    public GameBoard GameBoard { get; } = new();
+    public List<FieldVM> Fields { get; }
+    public List<BoxVM> Boxes { get; }
     public List<StringVM> ColumnNames { get; } = [.. "123456789".Select(c => new StringVM($"{c}"))];
     public List<StringVM> RowNames { get; } = [.. "ABCDEFGHI".Select(c => new StringVM($"{c}"))];
+
+    public GameBoardVM()
+    {
+        Fields = GameBoard.Fields.ConvertAll(f => new FieldVM(f));
+        Boxes = GameBoard.Boxes.ConvertAll(b => new BoxVM(b.Fields.ConvertAll(f => Fields[f.ArrayPosition])));
+    }
+
+    /// <summary>
+    /// Has to be called when the GameBoard has changed. The fields are kept, so the one with the keyboard focus does not lose it.
+    /// </summary>
+    public void Refresh() => Fields.ForEach(f => f.Refresh());
 }
