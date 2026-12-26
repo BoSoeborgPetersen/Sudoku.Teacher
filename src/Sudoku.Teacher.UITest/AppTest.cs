@@ -329,6 +329,13 @@ public class AppTest
             WaitFor(() => Message() == message, message);
             if (message.EndsWith("found")) Screenshot(message);
         }
+
+        Click("Explain");
+        WaitFor(() => ById("Description").Length == 1, "the description");
+        Screenshot("explained");
+        Keyboard.Type(VirtualKeyShort.ESCAPE);
+        WaitFor(() => ById("Description").Length == 0, "the description to be closed");
+        Assert.AreEqual("Single coloring found", Message());
     }
 
     /**

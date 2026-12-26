@@ -703,6 +703,7 @@ public class MainViewModelTest : TestMethods
      * Tests that a tactic is first found and then applied, that it is told about, and that the user can see what the button does next.
      */
     [TestMethod]
+    [DoNotParallelize] // The messages are received by the view models of all the tests that are running.
     public void Messages()
     {
         Assert.AreEqual("Find next tactic", mainVM.ApplyText);
@@ -718,6 +719,9 @@ public class MainViewModelTest : TestMethods
         TacticVM selected = mainVM.Tactics.Single(t => t.Selected);
         Assert.AreEqual(found, $"{selected.Name} found");
         Assert.IsFalse(selected.IsUsed);
+        mainVM.ExplainTactic();
+        Assert.AreEqual(selected.Name, mainVM.TacticDescriptionVM.TacticName);
+        mainVM.TacticDescriptionVM.Close();
 
         mainVM.ApplyTactic();
         Assert.AreEqual("Find next tactic", mainVM.ApplyText);

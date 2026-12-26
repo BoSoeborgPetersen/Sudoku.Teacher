@@ -43,7 +43,10 @@
                     <TextBlock Grid.Column="1" AutomationProperties.AutomationId="Message" AutomationProperties.LiveSetting="Polite" Text="{x:Bind VM.Message.Title, Mode=OneWay}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
                 </Grid>
                 <TextBlock Grid.Row="1" AutomationProperties.AutomationId="MessageDetail" Text="{x:Bind VM.Message.Detail, Mode=OneWay}" FontSize="15" LineHeight="21" TextWrapping="Wrap"/>
-                <v:LegendUC Grid.Row="2" Visibility="{x:Bind VM.HasColors, Mode=OneWay}"/>
+                <StackPanel Grid.Row="2" Spacing="12" Visibility="{x:Bind VM.HasColors, Mode=OneWay}">
+                    <Button AutomationProperties.AutomationId="Explain" Click="{x:Bind VM.ExplainTactic}" Content="How does it work?" Style="{StaticResource TextBlockButtonStyle}" Padding="0,4"/>
+                    <v:LegendUC/>
+                </StackPanel>
             </Grid>
         </Border>
 

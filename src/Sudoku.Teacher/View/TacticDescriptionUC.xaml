@@ -9,7 +9,7 @@
                     <TextBlock AutomationProperties.AutomationId="Description" Text="{x:Bind VM.Description, Mode=OneWay}" Margin="0,0,16,0" FontSize="15" LineHeight="22" TextWrapping="Wrap"/>
                 </ScrollViewer>
                 <StackPanel Grid.Column="1" Spacing="12">
-                    <v:GameBoardUC AutomationProperties.AutomationId="Example" Board="{x:Bind VM.Example, Mode=OneWay}" Width="{x:Bind BoardWidth(ActualWidth), Mode=OneWay}" IsHitTestVisible="False" IsEnabled="False"/>
+                    <v:GameBoardUC AutomationProperties.AutomationId="Example" AutomationProperties.Name="Example" Board="{x:Bind VM.Example, Mode=OneWay}" Width="{x:Bind BoardWidth(ActualWidth), Mode=OneWay}" IsHitTestVisible="False" IsEnabled="False"/>
                     <v:LegendUC HorizontalAlignment="Center"/>
                 </StackPanel>
             </Grid>

@@ -292,6 +292,8 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         Message = Welcome;
     }
 
+    public void ExplainTactic() => Tactics[TacticCount - 1].ShowTacticDescription();
+
     public void Receive(ShowTacticDescription message) => TacticDescriptionVM.Open(message.Value, TacticEngine.TacticName(message.Value));
 
     /// <summary>
