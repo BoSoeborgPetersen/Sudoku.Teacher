@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace Sudoku.Teacher.ViewModel;
 
 public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescription>, IRecipient<CandidateSelected>
@@ -35,7 +37,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     public ZoomFieldVM ZoomField { get; } = new();
 
     public List<TacticVM> Tactics => [.. Enumerable.Range(1, TacticEngine.NumberOfTactics)
-        .Select(n => new TacticVM { Number = n, Name = TacticEngine.TacticName(n), Count = TacticsCount[n - 1], Selected = n == TacticEngine.LastTacticNumber })];
+        .Select(n => new TacticVM(n, TacticEngine.TacticName(n), TacticsCount[n - 1], selected: n == TacticEngine.LastTacticNumber))];
     public List<int> TacticsCount => TacticEngine.TacticsCount;
     public int TacticCount => TacticEngine.LastTacticNumber;
     public string CurrentTacticName => TacticEngine.CurrentTacticName;
@@ -60,6 +62,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     /// <summary>
     /// Shows a GameBoard, and starts over with solving it.
     /// </summary>
+    [MemberNotNull(nameof(TacticEngine), nameof(GameBoardVM))]
     private void Start(GameBoardVM gameBoard)
     {
         TacticEngine = new(ValidateEngine);

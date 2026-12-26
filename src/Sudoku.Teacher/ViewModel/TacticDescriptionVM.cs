@@ -11,12 +11,12 @@ public partial class TacticDescriptionVM : ObservableObject
     public partial int TacticNumber { get; set; }
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Name))]
-    public partial string TacticName { get; set; }
+    public partial string TacticName { get; set; } = "";
     [ObservableProperty]
-    public partial string Description { get; set; }
+    public partial string Description { get; set; } = "";
 
     public string Name => $"Beskrivelse af taktik {TacticName}";
-    public ImageSource Image => TacticNumber == 0 ? null : new BitmapImage(new Uri($"ms-appx:///Media/Tactic{TacticNumber}.png"));
+    public ImageSource? Image => TacticNumber == 0 ? null : new BitmapImage(new Uri($"ms-appx:///Media/Tactic{TacticNumber}.png"));
 
     public void Open(int tacticNumber, string tacticName)
     {

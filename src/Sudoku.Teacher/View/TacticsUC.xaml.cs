@@ -2,7 +2,7 @@
 
 public sealed partial class TacticsUC : UserControl
 {
-    public MainVM VM { get; set; }
+    public MainVM VM { get; set; } = null!; // Set by the MainWindow.
 
     public TacticsUC()
     {

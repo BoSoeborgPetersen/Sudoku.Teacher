@@ -11,16 +11,15 @@
 		<EnableMsixTooling>true</EnableMsixTooling>
 		<!-- Only needed for e.g. push notifications, and it fails when the application is not installed, like when it is tested. -->
 		<WindowsAppSdkDeploymentManagerInitialize>false</WindowsAppSdkDeploymentManagerInitialize>
-		<ImplicitUsings>true</ImplicitUsings>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
 	</PropertyGroup>
 	
 	<ItemGroup>
 		<Using Include="CommunityToolkit.Mvvm.ComponentModel" />
-		<Using Include="CommunityToolkit.Mvvm.DependencyInjection" />
 		<Using Include="CommunityToolkit.Mvvm.Input" />
 		<Using Include="CommunityToolkit.Mvvm.Messaging" />
 		<Using Include="CommunityToolkit.Mvvm.Messaging.Messages" />
-		<Using Include="Microsoft.Extensions.DependencyInjection" />
 		<Using Include="Microsoft.UI" />
 		<Using Include="Microsoft.UI.Xaml" />
 		<Using Include="Microsoft.UI.Xaml.Controls" />
@@ -49,7 +48,6 @@
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.3.261208" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
 		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
 		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
 		<Manifest Include="$(ApplicationManifest)" />

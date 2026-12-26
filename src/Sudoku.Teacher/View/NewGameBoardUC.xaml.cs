@@ -2,7 +2,7 @@
 
 public sealed partial class NewGameBoardUC : UserControl
 {
-    public MainVM VM { get; set; }
+    public MainVM VM { get; set; } = null!; // Set by the MainWindow.
 
     public NewGameBoardUC()
     {
