@@ -3,18 +3,21 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:v="using:Sudoku.Teacher.View"
     Title="Sudoku Teacher">
-    <Grid RowDefinitions="120, *, 60" Background="DarkGreen">
-        <v:TacticsUC VM="{x:Bind VM}"/>
-        <Grid Grid.Row="1">
-            <Grid ColumnDefinitions="*, auto">
-                <v:GameBoardUC VM="{x:Bind VM}"/>
-                <v:ConsoleUC VM="{x:Bind VM}" Grid.Column="1" Width="400"/>
-                <v:NewGameBoardUC VM="{x:Bind VM}"/>
-                <v:ZoomFieldUC VM="{x:Bind VM.ZoomField}"/>
-            </Grid>
-            <v:TacticDescriptionUC VM="{x:Bind VM.TacticDescriptionVM}"/>
-            <v:DifficultyUC VM="{x:Bind VM.DifficultyVM}"/>
-        </Grid>
-        <v:ButtonAppBarUC VM="{x:Bind VM}" Grid.Row="2" />
+    <Window.SystemBackdrop>
+        <MicaBackdrop/>
+    </Window.SystemBackdrop>
+    <Grid RowDefinitions="auto, *">
+        <TitleBar x:Name="AppTitleBar" Title="Sudoku Teacher">
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="ms-appx:///Assets/StoreLogo.png"/>
+            </TitleBar.IconSource>
+        </TitleBar>
+        <!-- It is disabled behind a dialog, so its buttons and shortcuts can not be used. -->
+        <v:MainUC x:Name="Main" Grid.Row="1" VM="{x:Bind VM}" IsEnabled="{x:Bind None(VM.ShowEnterNewGameBoard, VM.TacticDescriptionVM.Show, VM.DifficultyVM.Show), Mode=OneWay}"
+            Loaded="Main_Loaded" GotFocus="Main_GotFocus" IsEnabledChanged="Main_IsEnabledChanged"/>
+
+        <v:NewGameBoardUC VM="{x:Bind VM}" Grid.RowSpan="2"/>
+        <v:TacticDescriptionUC VM="{x:Bind VM.TacticDescriptionVM}" Grid.RowSpan="2"/>
+        <v:DifficultyUC VM="{x:Bind VM.DifficultyVM}" Grid.RowSpan="2"/>
     </Grid>
 </Window>

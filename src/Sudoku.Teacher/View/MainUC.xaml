@@ -1,0 +1,19 @@
+<UserControl x:Class="Sudoku.Teacher.View.MainUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:v="using:Sudoku.Teacher.View">
+    <Grid RowDefinitions="auto, *">
+        <v:CommandsUC VM="{x:Bind VM}" TabIndex="3"/>
+        <Grid Grid.Row="1" ColumnSpacing="16" Padding="16,4,16,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="184" MaxWidth="270"/>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="1.4*" MinWidth="270" MaxWidth="400"/>
+            </Grid.ColumnDefinitions>
+            <v:TacticsUC VM="{x:Bind VM}" TabIndex="2"/>
+            <v:GameBoardUC VM="{x:Bind VM}" Grid.Column="1" TabIndex="0"/>
+            <v:StepUC VM="{x:Bind VM}" Grid.Column="2" TabIndex="1"/>
+            <v:ZoomFieldUC VM="{x:Bind VM.ZoomField}" Grid.Column="1"/>
+        </Grid>
+    </Grid>
+</UserControl>

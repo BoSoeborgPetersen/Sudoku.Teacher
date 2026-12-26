@@ -33,5 +33,8 @@ public sealed partial class FieldUC : UserControl
         VM?.Select(TransformToVisual(null).TransformBounds(new Rect(0, 0, ActualWidth, ActualHeight)));
     }
 
+    private void Field_PointerEntered(object sender, PointerRoutedEventArgs e) => Hover.Opacity = 1;
+    private void Field_PointerExited(object sender, PointerRoutedEventArgs e) => Hover.Opacity = 0;
+
     private void Field_CharacterReceived(UIElement sender, CharacterReceivedRoutedEventArgs e) => VM?.Enter(e.Character);
 }

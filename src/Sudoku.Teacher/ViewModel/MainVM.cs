@@ -19,6 +19,9 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     ];
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
 
+    private static readonly MessageVM Welcome = new(MessageKind.Info, "Learn to solve a Sudoku",
+        "Find the next tactic to see what it is based on, and apply it to go on. You can also click a field, or type a number in it, to solve it yourself.");
+
     public TacticDescriptionVM TacticDescriptionVM { get; } = new();
     public DifficultyVM DifficultyVM { get; } = new();
 
@@ -31,23 +34,33 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     [ObservableProperty]
     public partial bool ShowEnterNewGameBoard { get; set; }
 
+    /// <summary>Why the new Sudoku can not be used.</summary>
     [ObservableProperty]
-    public partial int ConsoleIndex { get; set; }
+    public partial string NewError { get; set; } = "";
 
-    public ObservableCollection<StringVM> ConsoleTexts { get; } = [];
+    /// <summary>The newest message, which is not in the history yet.</summary>
+    [ObservableProperty]
+    public partial MessageVM Message { get; set; } = Welcome;
+    /// <summary>The older messages, with the newest first.</summary>
+    public ObservableCollection<MessageVM> History { get; } = [];
     public ZoomFieldVM ZoomField { get; } = new();
 
-    public List<TacticVM> Tactics => [.. Enumerable.Range(1, TacticEngine.NumberOfTactics)
-        .Select(n => new TacticVM(n, TacticEngine.TacticName(n), TacticsCount[n - 1], selected: n == TacticEngine.LastTacticNumber))];
+    public List<TacticVM> Tactics { get; } = [.. Tactic.All.Select((t, i) => new TacticVM(i + 1, t.Name))];
     public List<int> TacticsCount => TacticEngine.TacticsCount;
     public int TacticCount => TacticEngine.LastTacticNumber;
     public string CurrentTacticName => TacticEngine.CurrentTacticName;
-    public bool CanApplyTactic => TacticEngine.HasApplicableTactic;
+    public bool CanApplyTactic => TacticEngine.HasApplicableTactic && !IsGameBoardFinished();
     public bool CanRevertTactic => TacticEngine.HasLastGameBoard();
+    // A tactic is applied in two steps, where the first shows what it is based on.
+    public string ApplyText => TacticEngine.DidLastTacticColor ? "Apply tactic" : "Find next tactic";
+    public string ApplyGlyph => TacticEngine.DidLastTacticColor ? "\uE73E" : "\uE82F";
+    public int SolvedCount => GameBoardVM.GameBoard.Fields.Count(f => f.Solved);
+    public string ProgressText => $"{SolvedCount} of 81 fields solved";
 
     private readonly ValidateEngine ValidateEngine = new();
     private readonly RateDifficultyEngine RateDifficultyEngine = new();
     private TacticEngine TacticEngine;
+    private GameBoard start;
 
     public MainVM()
     {
@@ -63,11 +76,13 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     /// <summary>
     /// Shows a GameBoard, and starts over with solving it.
     /// </summary>
-    [MemberNotNull(nameof(TacticEngine), nameof(GameBoardVM))]
+    [MemberNotNull(nameof(TacticEngine), nameof(GameBoardVM), nameof(start))]
     private void Start(GameBoardVM gameBoard)
     {
         TacticEngine = new(ValidateEngine);
         GameBoardVM = gameBoard;
+        start = gameBoard.GameBoard.Copy;
+        foreach (FieldVM f in gameBoard.Fields) f.IsGiven = !f.Unsolved;
         Refresh();
     }
 
@@ -78,23 +93,22 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     {
         ZoomField.FieldDeselected();
         GameBoardVM.Refresh();
-        OnPropertyChanged(nameof(Tactics));
+        foreach (TacticVM t in Tactics) (t.Count, t.Selected) = (TacticsCount[t.Number - 1], t.Number == TacticCount);
         OnPropertyChanged(nameof(TacticsCount));
         OnPropertyChanged(nameof(TacticCount));
         OnPropertyChanged(nameof(CurrentTacticName));
         OnPropertyChanged(nameof(CanApplyTactic));
         OnPropertyChanged(nameof(CanRevertTactic));
+        OnPropertyChanged(nameof(ApplyText));
+        OnPropertyChanged(nameof(ApplyGlyph));
+        OnPropertyChanged(nameof(SolvedCount));
+        OnPropertyChanged(nameof(ProgressText));
     }
 
-    /// <summary>
-    /// Writes to the console, where the newest text is at the top.
-    /// </summary>
-    private void Log(string text)
+    private void Tell(MessageKind kind, string title, string detail)
     {
-        ConsoleTexts.Insert(0, new(text));
-        ConsoleIndex = 0;
-        // The selection of the list has moved with the text that was at the top before.
-        OnPropertyChanged(nameof(ConsoleIndex));
+        if (Message != Welcome) History.Insert(0, Message);
+        Message = new(kind, title, detail);
     }
 
     public bool ApplyTactic()
@@ -104,67 +118,80 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         var success = TacticEngine.ApplyTactic(GameBoardVM.GameBoard);
         Refresh();
 
-        Log("----------------------------------");
         if (success)
         {
-            if (!string.IsNullOrWhiteSpace(TacticEngine.LastTacticDescription)) Log(TacticEngine.LastTacticDescription);
-            Log($"Tactic {TacticEngine.CurrentTacticName} was {(TacticEngine.DidLastTacticColor ? "colored" : "applied")}");
+            (MessageKind kind, string done) = TacticEngine.DidLastTacticColor ? (MessageKind.Found, "found") : (MessageKind.Applied, "applied");
+            Tell(kind, $"{CurrentTacticName} {done}", $"{TacticEngine.LastTacticDescription}.");
         }
-        else LogResult();
+        if (!success || IsGameBoardFinished()) TellResult();
 
         return success;
     }
 
     public bool RevertTactic()
     {
-        // The name is not the name of a tactic, if no more tactics could be applied.
-        string tacticName = TacticEngine.LastTacticNumber > TacticEngine.NumberOfTactics ? "" : $"{TacticEngine.CurrentTacticName} ";
-        bool didColor = TacticEngine.DidLastTacticColor;
-        bool isManualChange = TacticEngine.LastTacticNumber == 0;
+        // It is not the number of a tactic, if no more tactics could be applied, or if the user solved a field.
+        string undone = TacticCount >= 1 && TacticCount <= TacticEngine.NumberOfTactics ? CurrentTacticName : "Change";
 
         if (TacticEngine.LastGameBoard() is not { } gameBoard) return false;
 
         GameBoardVM.GameBoard.Overwrite(gameBoard);
         Refresh();
 
-        Log(isManualChange ? "The change was reverted" : $"Tactic {tacticName}was {(didColor ? "uncolored" : "reverted")}");
+        Tell(MessageKind.Undone, $"{undone} undone", "The Sudoku is back to how it was before.");
         return true;
     }
 
     public void Reset()
     {
         Start(new());
-        Log("The Sudoku was reset");
+        Tell(MessageKind.Info, "Empty board", "All fields can be any number. Click a field, or type a number in it, to solve it.");
+    }
+
+    /// <summary>
+    /// Goes back to the Sudoku as it was before anything was solved.
+    /// </summary>
+    public void StartOver()
+    {
+        GameBoardVM.GameBoard.Overwrite(start);
+        Start(GameBoardVM);
+        Tell(MessageKind.Info, "Started over", "The Sudoku is back to how it was at the start.");
     }
 
     public bool Solve()
     {
         while (TacticEngine.HasApplicableTactic) TacticEngine.ApplyTactic(GameBoardVM.GameBoard);
         Refresh();
-        LogResult();
+        TellResult();
 
         return IsGameBoardFinished();
     }
 
-    private void LogResult() => Log(
-        IsGameBoardFinished() ? "The Sudoku was solved" :
-        ValidateSudoku() ? "The Sudoku could not be solved with the known tactics" :
-        "The Sudoku can not be solved, because it breaks the rules");
+    private const string BrokenRule = "A number is used more than once in a row, column or box.";
+
+    private void TellResult()
+    {
+        if (IsGameBoardFinished()) Tell(MessageKind.Success, "The Sudoku is solved", $"It took {TacticsCount.Sum()} steps with {TacticsCount.Count(c => c > 0)} different tactics.");
+        else if (ValidateSudoku()) Tell(MessageKind.Problem, "Stuck", "The Sudoku could not be solved with the known tactics.");
+        else Tell(MessageKind.Problem, "The Sudoku breaks the rules", BrokenRule);
+    }
 
     /// <summary>
     /// Tells if the Sudoku can be solved, also when the known tactics can not do it.
     /// </summary>
-    public void Validate() => Log(
-        !ValidateSudoku() ? "The Sudoku breaks the rules, because a number is used more than once in a row, column or box" :
-        ValidateEngine.CountSolutions(GameBoardVM.GameBoard, max: 2) switch
+    public void Validate()
+    {
+        if (!ValidateSudoku()) Tell(MessageKind.Problem, "The Sudoku breaks the rules", BrokenRule);
+        else switch (ValidateEngine.CountSolutions(GameBoardVM.GameBoard, max: 2))
         {
-            0 => "The Sudoku follows the rules, but it has no solution",
-            1 => "The Sudoku is valid, because it has exactly one solution",
-            _ => "The Sudoku follows the rules, but it has more than one solution"
-        });
+            case 0: Tell(MessageKind.Problem, "The Sudoku has no solution", "It follows the rules, but the empty fields cannot be filled."); break;
+            case 1: Tell(MessageKind.Success, "The Sudoku is valid", "It has exactly one solution."); break;
+            default: Tell(MessageKind.Problem, "The Sudoku has several solutions", "It follows the rules, but a real Sudoku only has one solution."); break;
+        }
+    }
 
     /// <summary>
-    /// Shows how difficult it is to solve the rest of the Sudoku.
+    /// Shows how difficult it is to solve the Sudoku from the start.
     /// </summary>
     public void Rate()
     {
@@ -172,16 +199,22 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         int rating = RateDifficultyEngine.DifficultyRating(counts);
         int percent = RateDifficultyEngine.DifficultyPercent(rating);
 
-        TacticDescriptionVM.Close();
-        DifficultyVM.Open(
-            [.. Tactic.All.Select((t, i) => new TacticRatingVM(t.Name, counts[i], t.Difficulty))],
-            IsGameBoardFinished() ? "The Sudoku is already solved" :
-            !ValidateSudoku() ? "The Sudoku can not be solved, because it breaks the rules" :
-            ValidateEngine.ValidateFinishedGameBoard(result) ? $"Difficulty: {percent}% ({RateDifficultyEngine.DifficultyLevel(percent)})" :
-            "The Sudoku could not be solved with the known tactics");
+        if (start.Solved && ValidateEngine.ValidateGameBoard(start)) DifficultyVM.Open("Already solved", "There was nothing to solve from the start.");
+        else if (!ValidateEngine.ValidateGameBoard(start)) DifficultyVM.Open("Breaks the rules", BrokenRule);
+        else if (!result.Solved) DifficultyVM.Open("Too hard to rate", "The Sudoku could not be solved with the known tactics.");
+        else
+        {
+            List<TacticRatingVM> tactics = [.. Tactic.All.Select((t, i) => new TacticRatingVM(t.Name, counts[i], counts[i] * t.Difficulty, rating)).Where(t => t.Count > 0)];
+            string level = RateDifficultyEngine.DifficultyLevel(percent);
+            DifficultyVM.Open($"{char.ToUpper(level[0])}{level[1..]}", $"It takes {counts.Sum()} steps with {tactics.Count} different tactics to solve the Sudoku from the start.", percent, tactics);
+        }
     }
 
-    public void New() => ShowEnterNewGameBoard = true;
+    public void New()
+    {
+        NewError = "";
+        ShowEnterNewGameBoard = true;
+    }
 
     [RelayCommand]
     private async Task Load()
@@ -200,7 +233,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
         {
-            Log($"The Sudoku file could not be opened: {e.Message}");
+            Tell(MessageKind.Problem, "The file could not be opened", e.Message);
         }
     }
 
@@ -215,7 +248,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         fields.ForEach(f => gameBoard.GameBoard.Field(f.X, f.Y).Overwrite(f));
         Start(gameBoard);
 
-        Log("The Sudoku file was opened");
+        Tell(MessageKind.Info, "Sudoku opened", ProgressText + " from the start.");
 
         static bool IsValid(Field f) => f is { X: >= 0 and < 9, Y: >= 0 and < 9, Final: >= 0 and <= 9, CandidateColors.Count: 9, Candidates: not null } && f.Candidates.All(c => c is >= 0 and <= 9);
     }
@@ -238,7 +271,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            Log($"The Sudoku file could not be saved: {e.Message}");
+            Tell(MessageKind.Problem, "The file could not be saved", e.Message);
         }
     }
 
@@ -248,16 +281,16 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         if (stream.CanSeek) stream.SetLength(0);
         JsonSerializer.Serialize(stream, GameBoardVM.GameBoard.Fields, JsonOptions);
 
-        Log("The Sudoku file was saved");
+        Tell(MessageKind.Info, "Sudoku saved", "It can be opened again with Load.");
     }
 
-    public void ClearConsole() => ConsoleTexts.Clear();
-
-    public void Receive(ShowTacticDescription message)
+    public void ClearHistory()
     {
-        DifficultyVM.Close();
-        TacticDescriptionVM.Open(message.Value, TacticEngine.TacticName(message.Value));
+        History.Clear();
+        Message = Welcome;
     }
+
+    public void Receive(ShowTacticDescription message) => TacticDescriptionVM.Open(message.Value, TacticEngine.TacticName(message.Value));
 
     /// <summary>
     /// Solves a field with the candidate selected by the user, if the Sudoku still has a solution.
@@ -270,14 +303,17 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         bool success = RequestChange(change);
         Refresh();
 
-        Log($"The field {field.NumberX}{field.LetterY} {(success ? "was solved with" : "can not be")} {candidate}");
+        string position = $"{field.NumberX}{field.LetterY}";
+        if (!success) Tell(MessageKind.Problem, $"{position} cannot be {candidate}", "The Sudoku would have no solution with that number.");
+        else Tell(MessageKind.Applied, $"{position} is {candidate}", "You solved the field yourself.");
+        if (success && IsGameBoardFinished()) Tell(MessageKind.Success, "The Sudoku is solved", "Well done!");
     }
 
     public void SaveNew()
     {
         if (!ValidateEngine.ValidateGameBoard(NewGameBoard.GameBoard))
         {
-            Log("The new Sudoku breaks the rules, because a number is used more than once in a row, column or box");
+            NewError = BrokenRule;
             return;
         }
 
@@ -285,6 +321,13 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         Start(NewGameBoard);
         NewGameBoard = new();
         ShowEnterNewGameBoard = false;
+        Tell(MessageKind.Info, "New Sudoku", ProgressText + " from the start.");
+    }
+
+    public void ClearNew()
+    {
+        NewGameBoard = new();
+        NewError = "";
     }
 
     public void CloseNew() => ShowEnterNewGameBoard = false;
@@ -319,7 +362,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
 
     private (GameBoard Result, List<int> TacticsCount) SolveCopy()
     {
-        GameBoard gameBoard = GameBoardVM.GameBoard.Copy;
+        GameBoard gameBoard = start.Copy;
         TacticEngine tacticEngine = new(ValidateEngine);
         while (tacticEngine.HasApplicableTactic) tacticEngine.ApplyTactic(gameBoard);
         return (gameBoard, tacticEngine.TacticsCount);

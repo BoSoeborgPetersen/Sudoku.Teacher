@@ -4,7 +4,7 @@
     xmlns:c="using:CommunityToolkit.WinUI.Controls"
     xmlns:v="using:Sudoku.Teacher.View"
     xmlns:vm="using:Sudoku.Teacher.ViewModel">
-    <ItemsControl x:Name="Fields" x:FieldModifier="internal" ItemsSource="{x:Bind VM.Fields}" Margin="4">
+    <ItemsControl x:Name="Fields" x:FieldModifier="internal" ItemsSource="{x:Bind VM.Fields}">
         <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:FieldVM">
                 <v:FieldUC VM="{x:Bind}"/>
@@ -12,7 +12,7 @@
         </ItemsControl.ItemTemplate>
         <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
-                <c:UniformGrid Background="LightGray"/>
+                <c:UniformGrid RowSpacing="1" ColumnSpacing="1" Background="{ThemeResource LineBrush}"/>
             </ItemsPanelTemplate>
         </ItemsControl.ItemsPanel>
     </ItemsControl>

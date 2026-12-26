@@ -431,7 +431,7 @@ public class MainViewModelTest : TestMethods
 
         File.Delete(path);
         Assert.AreSame(gameBoard, mainVM.GameBoardVM.GameBoard);
-        Assert.StartsWith("The Sudoku file could not be opened", mainVM.ConsoleTexts[0].Text);
+        Assert.AreEqual("The file could not be opened", mainVM.Message.Title);
     }
 
     /**
@@ -451,7 +451,7 @@ public class MainViewModelTest : TestMethods
         GameBoardsAreEqual(gameBoard, mainVM.GameBoardVM.GameBoard);
 
         mainVM.SaveFile(Path.Combine(path, "missing folder", "file.sud"));
-        Assert.StartsWith("The Sudoku file could not be saved", mainVM.ConsoleTexts[0].Text);
+        Assert.AreEqual("The file could not be saved", mainVM.Message.Title);
     }
 
     /**
@@ -511,6 +511,8 @@ public class MainViewModelTest : TestMethods
         mainVM.SaveNew();
 
         Assert.IsTrue(mainVM.ShowEnterNewGameBoard);
+        Assert.AreNotEqual("", mainVM.NewError);
+        CollectionAssert.AreEqual(new[] { 0, 1 }, mainVM.NewGameBoard.Fields.Where(f => f.IsConflict).Select(f => f.X).ToArray());
         Assert.AreSame(gameBoard, mainVM.GameBoardVM.GameBoard);
     }
 
@@ -568,19 +570,21 @@ public class MainViewModelTest : TestMethods
     public void EnterNumber()
     {
         FieldVM field = mainVM.GameBoardVM.Fields[1];
+        MessageVM welcome = mainVM.Message;
         foreach (char c in "0x \r") field.Enter(c);
-        Assert.IsEmpty(mainVM.ConsoleTexts);
+        Assert.AreSame(welcome, mainVM.Message);
 
         field.Enter('9');
-        Assert.AreEqual("The field 2A can not be 9", mainVM.ConsoleTexts[0].Text);
+        Assert.AreEqual("2A cannot be 9", mainVM.Message.Title);
+        Assert.IsEmpty(mainVM.History);
         Assert.IsTrue(field.Unsolved);
 
         field.Enter('8');
-        Assert.AreEqual("The field 2A was solved with 8", mainVM.ConsoleTexts[0].Text);
+        Assert.AreEqual("2A is 8", mainVM.Message.Title);
         Assert.AreEqual("8", field.Final);
 
         field.Enter('9');
-        Assert.HasCount(2, mainVM.ConsoleTexts);
+        Assert.HasCount(1, mainVM.History);
         Assert.AreEqual("8", field.Final);
     }
 
@@ -634,23 +638,23 @@ public class MainViewModelTest : TestMethods
     [TestMethod]
     public void Validate()
     {
-        Validate("The Sudoku is valid, because it has exactly one solution");
+        Validate("The Sudoku is valid");
 
         mainVM.Reset();
-        Validate("The Sudoku follows the rules, but it has more than one solution");
+        Validate("The Sudoku has several solutions");
 
         // The first field can only be 9, but it is already used in its column.
         for (int x = 1; x < 9; x++) mainVM.Field(x, 0).SetSolved(x);
         mainVM.Field(0, 1).SetSolved(9);
-        Validate("The Sudoku follows the rules, but it has no solution");
+        Validate("The Sudoku has no solution");
 
         mainVM.Field(0, 0).SetSolved(8);
-        Validate("The Sudoku breaks the rules, because a number is used more than once in a row, column or box");
+        Validate("The Sudoku breaks the rules");
 
         void Validate(string expected)
         {
             mainVM.Validate();
-            Assert.AreEqual(expected, mainVM.ConsoleTexts[0].Text);
+            Assert.AreEqual(expected, mainVM.Message.Title);
         }
     }
 
@@ -665,44 +669,115 @@ public class MainViewModelTest : TestMethods
         int rating = mainVM.DifficultyRating();
 
         Assert.IsTrue(difficulty.Show);
-        Assert.StartsWith($"Difficulty: {rating * 6 / 100}% (", difficulty.Summary);
-        Assert.HasCount(19, difficulty.Tactics);
+        Assert.AreEqual(rating * 6 / 100, difficulty.Percent);
+        Assert.IsTrue(difficulty.HasRating);
         Assert.AreEqual(rating, difficulty.Tactics.Sum(t => t.Points));
-        CollectionAssert.AreEqual(mainVM.SolvedTacticsCount(), difficulty.Tactics.Select(t => t.Count).ToList());
+        CollectionAssert.AreEqual(mainVM.SolvedTacticsCount().Where(c => c > 0).ToList(), difficulty.Tactics.Select(t => t.Count).ToList());
+        Assert.AreEqual(100, difficulty.Tactics.Sum(t => t.Share), 0.001);
         Assert.AreEqual(0, mainVM.TacticCount);
         Assert.IsFalse(mainVM.CanRevertTactic);
 
         difficulty.Close();
         Assert.IsFalse(difficulty.Show);
+
+        // It is also the difficulty from the start, when some of it is solved.
+        Assert.IsTrue(mainVM.Solve());
+        mainVM.Rate();
+        Assert.AreEqual(rating, difficulty.Tactics.Sum(t => t.Points));
     }
 
     [TestMethod]
-    [DataRow("Data/IsFinishedTest1.sud", "The Sudoku is already solved")]
-    [DataRow("Data/ValidateFinishedTest2.sud", "The Sudoku can not be solved, because it breaks the rules")]
-    [DataRow("Data/Test20.1.before.sud", "The Sudoku could not be solved with the known tactics")]
+    [DataRow("Data/IsFinishedTest1.sud", "Already solved")]
+    [DataRow("Data/ValidateFinishedTest2.sud", "Breaks the rules")]
+    [DataRow("Data/Test20.1.before.sud", "Too hard to rate")]
     public void Rate_NoDifficulty(string path, string expected)
     {
         Load(path);
         mainVM.Rate();
 
-        Assert.AreEqual(expected, mainVM.DifficultyVM.Summary);
+        Assert.AreEqual(expected, mainVM.DifficultyVM.Level);
+        Assert.IsFalse(mainVM.DifficultyVM.HasRating);
     }
 
     /**
-     * Tests that the difficulty and the description of a tactic are not shown on top of each other.
+     * Tests that a tactic is first found and then applied, that it is told about, and that the user can see what the button does next.
      */
     [TestMethod]
-    public void OnlyOneDialog()
+    public void Messages()
     {
-        mainVM.Rate();
-        mainVM.Receive(new ShowTacticDescription(3));
-        Assert.IsFalse(mainVM.DifficultyVM.Show);
-        Assert.IsTrue(mainVM.TacticDescriptionVM.Show);
-        Assert.AreEqual("Description of the tactic Hidden single", mainVM.TacticDescriptionVM.Name);
+        Assert.AreEqual("Find next tactic", mainVM.ApplyText);
+        mainVM.ApplyTactic();
+        Assert.AreEqual("Cleanup applied", mainVM.Message.Title);
+        Assert.IsEmpty(mainVM.History);
 
-        mainVM.Rate();
-        Assert.IsTrue(mainVM.DifficultyVM.Show);
-        Assert.IsFalse(mainVM.TacticDescriptionVM.Show);
+        mainVM.ApplyTactic();
+        string found = mainVM.Message.Title;
+        Assert.EndsWith(" found", found);
+        Assert.AreEqual("Apply tactic", mainVM.ApplyText);
+        Assert.AreEqual("Cleanup applied", mainVM.History[0].Title);
+        TacticVM selected = mainVM.Tactics.Single(t => t.Selected);
+        Assert.AreEqual(found, $"{selected.Name} found");
+        Assert.IsFalse(selected.IsUsed);
+
+        mainVM.ApplyTactic();
+        Assert.AreEqual("Find next tactic", mainVM.ApplyText);
+        Assert.AreEqual(1, selected.Count);
+
+        mainVM.RevertTactic();
+        Assert.AreEqual($"{selected.Name} undone", mainVM.Message.Title);
+
+        mainVM.ClearHistory();
+        Assert.IsEmpty(mainVM.History);
+    }
+
+    /**
+     * Tests that the user is told when the last field is solved, and that there is nothing more to apply.
+     */
+    [TestMethod]
+    public void Solved()
+    {
+        while (mainVM.CanApplyTactic) Assert.IsTrue(mainVM.ApplyTactic());
+
+        Assert.IsTrue(mainVM.IsGameBoardFinished());
+        Assert.AreEqual("The Sudoku is solved", mainVM.Message.Title);
+        Assert.AreEqual("81 of 81 fields solved", mainVM.ProgressText);
+    }
+
+    /**
+     * Tests that the Sudoku can be started over, and that the numbers it had from the start are known.
+     */
+    [TestMethod]
+    public void StartOver()
+    {
+        GameBoard start = mainVM.GameBoardVM.GameBoard.Copy;
+        List<FieldVM> given = mainVM.GameBoardVM.Fields.FindAll(f => f.IsGiven);
+        Assert.HasCount(mainVM.SolvedCount, given);
+
+        Assert.IsTrue(mainVM.Solve());
+        CollectionAssert.AreEqual(given, mainVM.GameBoardVM.Fields.FindAll(f => f.IsGiven));
+
+        mainVM.StartOver();
+        GameBoardsAreEqual(start, mainVM.GameBoardVM.GameBoard);
+        CollectionAssert.AreEqual(given, mainVM.GameBoardVM.Fields.FindAll(f => f.IsGiven));
+        Assert.IsTrue(mainVM.CanApplyTactic);
+        Assert.IsFalse(mainVM.CanRevertTactic);
+        Assert.IsTrue(mainVM.Tactics.TrueForAll(t => !t.IsUsed));
+    }
+
+    /**
+     * Tests that the candidates tell the view when they are changed, and only then.
+     */
+    [TestMethod]
+    public void Candidates()
+    {
+        int changes = 0;
+        foreach (CandidateVM c in mainVM.GameBoardVM.Fields.SelectMany(f => f.Candidates)) c.PropertyChanged += (_, _) => changes++;
+
+        int before = mainVM.GameBoardVM.GameBoard.Fields.Sum(f => f.CandidateCount);
+        mainVM.ApplyTactic();
+        Assert.AreEqual(before - mainVM.GameBoardVM.GameBoard.Fields.Sum(f => f.CandidateCount), changes);
+        Assert.AreEqual("", mainVM.GameBoardVM.Fields[1].Candidates[3].Value);
+        Assert.AreEqual("8", mainVM.GameBoardVM.Fields[1].Candidates[7].Value);
     }
 
     /**

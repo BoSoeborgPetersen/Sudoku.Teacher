@@ -1,0 +1,23 @@
+<UserControl x:Class="Sudoku.Teacher.View.DialogUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    SizeChanged="UserControl_SizeChanged">
+    <Popup IsOpen="{x:Bind IsOpen, Mode=OneWay}" Opened="Popup_Opened">
+        <Grid x:Name="Smoke" Background="{ThemeResource SmokeFillColorDefaultBrush}" TabFocusNavigation="Cycle" Tapped="Smoke_Tapped">
+            <Border Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
+                <Grid RowDefinitions="auto, *, auto" RowSpacing="16" Padding="24">
+                    <TextBlock Text="{x:Bind Title, Mode=OneWay}" FontSize="22" FontWeight="SemiBold"/>
+                    <ContentPresenter Grid.Row="1" Content="{x:Bind Body}"/>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                        <ContentPresenter Content="{x:Bind Actions}"/>
+                        <Button AutomationProperties.AutomationId="{x:Bind CloseId}" Click="Close_Click" Content="Close" MinWidth="110">
+                            <Button.KeyboardAccelerators>
+                                <KeyboardAccelerator Key="Escape"/>
+                            </Button.KeyboardAccelerators>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Popup>
+</UserControl>

@@ -14,12 +14,10 @@ public partial class TacticDescriptionVM : ObservableObject
     [NotifyPropertyChangedFor(nameof(Image), nameof(OtherRuleText))]
     public partial int Rule { get; set; } = 1;
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Name))]
     public partial string TacticName { get; set; } = "";
     [ObservableProperty]
     public partial string Description { get; set; } = "";
 
-    public string Name => $"Description of the tactic {TacticName}";
     public ImageSource? Image => TacticNumber == 0 ? null : new BitmapImage(new Uri($"ms-appx:///Media/{FileName(TacticNumber, Rule)}.png"));
     public bool HasOtherRule => ReadDescription(TacticNumber, 2) != "";
     public string OtherRuleText => $"Show rule {OtherRule}";
