@@ -38,7 +38,9 @@ public class AppTest
 
         // An installed app is started with its id, which is on the form 'PackageFamilyName!App'.
         app = path.Contains('!') ? Application.LaunchStoreApp(path) : Application.Launch(path);
-        window = app.GetMainWindow(automation, TimeSpan.FromSeconds(60)) ?? throw new InvalidOperationException("The app has no window.");
+        // It can fail while the app is still starting.
+        window = Retry.WhileNull(() => app.GetMainWindow(automation, Timeout), TimeSpan.FromSeconds(60), TimeSpan.FromMilliseconds(200), ignoreException: true).Result
+            ?? throw new InvalidOperationException("The app has no window.");
         window.Patterns.Window.Pattern.SetWindowVisualState(WindowVisualState.Maximized);
         WaitFor(() => Fields().Length == 81, "81 fields");
     }
@@ -53,7 +55,7 @@ public class AppTest
 
         Screenshot("end");
 
-        if (TestContext.CurrentTestOutcome != UnitTestOutcome.Passed) TestContext.WriteLine(Describe(window));
+        if (TestContext.CurrentTestOutcome != UnitTestOutcome.Passed && window is not null) TestContext.WriteLine(Describe(window));
 
         if (!app.HasExited) app.Kill();
         app.Dispose();
