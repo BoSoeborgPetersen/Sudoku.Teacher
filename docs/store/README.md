@@ -21,7 +21,9 @@ The name **Sudoku Teacher** is reserved in [Partner Center](https://partner.micr
 | Age rating | Answer *No* to all questions about violence, gambling, purchases, communication and sharing |
 | Copyright | Copyright © 2023-2026 Bo Søborg Petersen |
 | License | <https://github.com/BoSoeborgPetersen/Sudoku.Teacher/blob/master/LICENSE> |
-| Logo | [logo-1080.png](logo-1080.png) |
+| App tile icon (300 x 300) | [icon-300.png](icon-300.png) |
+| Box art (1080 x 1080) | [logo-1080.png](logo-1080.png) |
+| Poster art (1440 x 2160) | [poster-1440.png](poster-1440.png) |
 | Screenshots | The pictures named `screenshot` in this folder |
 
 **Why is `runFullTrust` needed?**
