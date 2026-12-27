@@ -80,23 +80,3 @@ jobs:
           name: screenshots (${{ matrix.app }})
           path: screenshots
           if-no-files-found: ignore
-
-      - name: TEMPORARY type many times
-        if: always()
-        timeout-minutes: 8
-        run: |
-          $env:SUDOKU_TEACHER_SCREENSHOTS = "$env:RUNNER_TEMP"
-          1..8 | ForEach-Object { dotnet test src/Sudoku.Teacher.UITest -c Release --no-build --filter "Name=TypeSudoku" | Select-String 'Passed!|Failed!|Expected|Actual|expected|actual' | ForEach-Object { "RUN $_" } }
-
-      - name: TEMPORARY print the screenshots
-        if: always() && matrix.app == 'installed'
-        run: |
-          Add-Type -AssemblyName System.Drawing
-          Get-ChildItem screenshots | Where-Object { ($_.BaseName -replace '[^A-Za-z0-9]+', '_') -match '^(TypeSudoku_Single_coloring_found|TypeSudoku_typed|Generate_dialog|Generate_rated|TacticDescription_WXYZ_wing_dialog)$' } | ForEach-Object {
-            $image = New-Object System.Drawing.Bitmap $_.FullName
-            $part = $image.Clone((New-Object System.Drawing.Rectangle 0, 0, 1920, 1032), [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
-            $stream = New-Object System.IO.MemoryStream
-            $part.Save($stream, [System.Drawing.Imaging.ImageFormat]::Png)
-            $text = [Convert]::ToBase64String($stream.ToArray()); $name = $_.BaseName -replace '[^A-Za-z0-9]+', '_'
-            for ($i = 0; $i -lt $text.Length; $i += 8000) { "IMG|$name|$($text.Substring($i, [Math]::Min(8000, $text.Length - $i)))" }
-          }
