@@ -2,4 +2,4 @@
 
 For the three fields containing the hidden triple, all other candidates can be removed, because the candidates in the triple can only be placed in these three fields.
 
-In the example, the fields 2E, 2H and 2I contain the hidden triple 3, 5 and 7. Because 3, 5 and 7 must be the solutions to these fields (in some order), all other candidates can be removed from them.
+In the example, the fields 5D, 5E and 5F contain the hidden triple 4, 5 and 8, because these candidates are not present in any other field of column 5. As they must be the solutions to these fields (in some order), all other candidates can be removed from them.

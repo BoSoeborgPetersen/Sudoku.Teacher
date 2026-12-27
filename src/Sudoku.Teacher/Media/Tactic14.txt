@@ -2,4 +2,4 @@
 
 When a Jellyfish is found, the number can be removed as a candidate from the fields of the opposite lines, except for the fields that are also in the original lines.
 
-In the example, the rows A, D, F and G and the opposite columns 2, 3, 7 and 8 contain a Jellyfish, because the number 9 is only present in the rows in the fields where they cross the columns. Therefore 9 can be removed as a candidate from the other fields of the columns, in this case from the fields 2B, 3C, 7C, 8H, 7I and 8I.
+In the example, the rows A, E, H and I and the opposite columns 1, 2, 3 and 7 contain a Jellyfish, because the number 6 is only present in the rows in the fields where they cross the columns. Therefore 6 can be removed as a candidate from the other fields of the columns, in this case from the field 2F.

@@ -29,6 +29,8 @@ public partial class DifficultyVM : ObservableObject
     }
 
     public void Close() => Show = false;
+
+    public static string LevelTitle(int level) => RateDifficultyEngine.LevelName(level) is var name ? $"{char.ToUpper(name[0])}{name[1..]}" : "";
 }
 
 public class TacticRatingVM(string name, int count, int points, int total)

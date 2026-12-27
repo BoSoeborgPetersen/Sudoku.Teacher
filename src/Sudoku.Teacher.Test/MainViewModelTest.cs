@@ -483,7 +483,7 @@ public class MainViewModelTest : TestMethods
     {
         Assert.IsTrue(mainVM.Solve());
 
-        mainVM.New();
+        mainVM.TypeNew();
         Assert.IsTrue(mainVM.ShowEnterNewGameBoard);
         mainVM.NewGameBoard.Fields[0].Final = "5";
         mainVM.SaveNew();
@@ -498,6 +498,80 @@ public class MainViewModelTest : TestMethods
     }
 
     /**
+     * Tests that a new Sudoku can be made with a chosen difficulty, and that it replaces the current.
+     */
+    [TestMethod]
+    [DataRow(0, "Very easy")]
+    [DataRow(3, "Newspaper hard")]
+    public async Task Generate(int level, string title)
+    {
+        Assert.IsTrue(mainVM.Solve());
+        GenerateVM generate = mainVM.GenerateVM;
+        generate.Open();
+        Assert.IsTrue(generate.Show);
+        generate.Level = level;
+        Assert.AreEqual(title, generate.LevelTitle);
+
+        await generate.GenerateCommand.ExecuteAsync(null);
+
+        Assert.IsFalse(generate.Show);
+        Assert.AreEqual("New Sudoku", mainVM.Message.Title);
+        Assert.StartsWith(title, mainVM.Message.Detail);
+        Assert.HasCount(mainVM.SolvedCount, mainVM.GameBoardVM.Fields.Where(f => f.IsGiven));
+        Assert.IsFalse(mainVM.CanRevertTactic);
+        mainVM.Rate();
+        Assert.AreEqual(title, mainVM.DifficultyVM.Level);
+        Assert.IsTrue(mainVM.Solve());
+    }
+
+    /**
+     * Tests that the current Sudoku is kept, if the dialog is closed before the new one is made.
+     */
+    [TestMethod]
+    public async Task Generate_Canceled()
+    {
+        GameBoardVM gameBoard = mainVM.GameBoardVM;
+        GenerateVM generate = mainVM.GenerateVM;
+        generate.Open();
+        generate.Level = GenerateVM.HardestLevel;
+
+        Task task = generate.GenerateCommand.ExecuteAsync(null);
+        generate.Close();
+        await task;
+
+        Assert.IsFalse(generate.Show);
+        Assert.IsFalse(generate.GenerateCommand.IsRunning);
+        Assert.AreSame(gameBoard, mainVM.GameBoardVM);
+    }
+
+    /**
+     * Tests that every level has its own explanation.
+     */
+    [TestMethod]
+    public void GenerateLevels()
+    {
+        GenerateVM generate = mainVM.GenerateVM;
+        List<string> details = [];
+        for (int level = 0; level <= GenerateVM.HardestLevel; level++)
+        {
+            generate.Level = level;
+            details.Add(generate.Detail);
+        }
+        Assert.HasCount(RateDifficultyEngine.LevelCount, details.Distinct());
+    }
+
+    /**
+     * Tests that the version is the one in the manifest, and that the licenses are distributed with the application.
+     */
+    [TestMethod]
+    public void About()
+    {
+        Assert.MatchesRegex(@"^Version [1-9]\d*\.\d+\.\d+$", AboutVM.Version);
+        Assert.AreNotEqual("Version 1.0.0", AboutVM.Version);
+        Assert.Contains("MIT", File.ReadAllText(AboutVM.LicensesPath));
+    }
+
+    /**
      * Tests that a Sudoku that breaks the rules is not accepted, and that the user can correct it.
      */
     [TestMethod]
@@ -505,7 +579,7 @@ public class MainViewModelTest : TestMethods
     {
         GameBoard gameBoard = mainVM.GameBoardVM.GameBoard;
 
-        mainVM.New();
+        mainVM.TypeNew();
         mainVM.NewGameBoard.Fields[0].Final = "5";
         mainVM.NewGameBoard.Fields[1].Final = "5";
         mainVM.SaveNew();

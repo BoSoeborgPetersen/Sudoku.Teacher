@@ -1,0 +1,36 @@
+<UserControl x:Class="Sudoku.Teacher.View.AboutUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:v="using:Sudoku.Teacher.View"
+    xmlns:vm="using:Sudoku.Teacher.ViewModel">
+    <v:DialogUC IsOpen="{x:Bind VM.Show, Mode=OneWay}" Title="About" CloseId="CloseAbout" CloseClick="{x:Bind VM.Close}">
+        <v:DialogUC.Body>
+            <ScrollViewer Width="480">
+                <StackPanel Spacing="8" Margin="0,0,16,0">
+                    <Grid ColumnDefinitions="auto, *" ColumnSpacing="16" Margin="0,0,0,8">
+                        <!-- There is a border in the picture, which is not wanted here. -->
+                        <Image Source="ms-appx:///Assets/Logo.png" Width="96" Height="96" Margin="-16"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Sudoku Teacher" FontSize="20" FontWeight="SemiBold"/>
+                            <TextBlock AutomationProperties.AutomationId="Version" Text="{x:Bind vm:AboutVM.Version}" Style="{StaticResource Secondary}"/>
+                            <TextBlock Text="Copyright © 2023-2026 Bo Søborg Petersen" Style="{StaticResource Secondary}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="License" Style="{StaticResource Heading}"/>
+                    <TextBlock Text="It is free, and its source code can be used by everyone under the MIT license." TextWrapping="Wrap"/>
+                    <HyperlinkButton Content="See the source code" NavigateUri="https://github.com/BoSoeborgPetersen/Sudoku.Teacher" Padding="0,4"/>
+
+                    <TextBlock Text="Privacy" Style="{StaticResource Heading}"/>
+                    <TextBlock Text="No information about you is collected or sent anywhere. Your Sudokus are only saved where you choose to save them." TextWrapping="Wrap"/>
+
+                    <TextBlock Text="Credits" Style="{StaticResource Heading}" Margin="0,8,0,0"/>
+                    <TextBlock Text="The modern Sudoku is believed to be made by Howard Garns in 1979, under the name Number Place. The Japanese publisher Nikoli gave it the name Sudoku." TextWrapping="Wrap"/>
+                    <TextBlock Text="The tactics, and names like X-wing and Swordfish, come from Sudoku players all over the world." TextWrapping="Wrap"/>
+                    <TextBlock Text="It is made with .NET, the Windows App SDK, WebView2 and the .NET and Windows Community Toolkits." TextWrapping="Wrap"/>
+                    <HyperlinkButton AutomationProperties.AutomationId="ShowLicenses" Content="See their licenses" Command="{x:Bind VM.ShowLicensesCommand}" Padding="0,4"/>
+                </StackPanel>
+            </ScrollViewer>
+        </v:DialogUC.Body>
+    </v:DialogUC>
+</UserControl>

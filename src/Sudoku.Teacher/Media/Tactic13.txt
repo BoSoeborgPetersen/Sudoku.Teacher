@@ -2,4 +2,4 @@
 
 When a Swordfish is found, the number can be removed as a candidate from the fields of the opposite lines, except for the fields that are also in the original lines.
 
-In the example, the columns 2, 4 and 8 and the opposite rows B, C and G contain a Swordfish, because the number 5 is only present in the columns in the fields where they cross the rows. Therefore 5 can be removed as a candidate from the other fields of the rows, in this case from the fields 3B, 5B, 5C, 1G and 5G.
+In the example, the rows A, C and G and the opposite columns 4, 5 and 7 contain a Swordfish, because the number 4 is only present in the rows in the fields where they cross the columns. Therefore 4 can be removed as a candidate from the other fields of the columns, in this case from the field 5H.

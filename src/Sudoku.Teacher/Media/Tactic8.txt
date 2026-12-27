@@ -2,4 +2,4 @@
 
 The four candidates of the naked quad can be removed from all the other fields in that block, because each of the candidates must be in one of the four fields containing the naked quad, and can therefore not be present in other fields.
 
-In the example, the fields 1A, 1D, 1E and 1F contain the naked quad consisting of the candidates 2, 6, 7 and 9. As these four candidates must be placed in the four fields, they can be removed from the other fields in the block, in this case from the fields 1B, 1H and 1I.
+In the example, the fields 8C, 8D, 8E and 8H contain the naked quad consisting of the candidates 1, 3, 4 and 7. As these four candidates must be placed in the four fields, they can be removed from the other fields in column 8, in this case from the field 8A.

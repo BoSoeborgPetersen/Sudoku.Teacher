@@ -1,0 +1,34 @@
+<UserControl x:Class="Sudoku.Teacher.View.GenerateUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:v="using:Sudoku.Teacher.View"
+    xmlns:vm="using:Sudoku.Teacher.ViewModel">
+    <v:DialogUC IsOpen="{x:Bind VM.Show, Mode=OneWay}" Title="New Sudoku" CloseId="CloseGenerate" CloseClick="{x:Bind VM.Close}">
+        <v:DialogUC.Body>
+            <StackPanel Width="440" Spacing="12">
+                <TextBlock Text="Choose how difficult it should be, and a new Sudoku is made for you." Style="{StaticResource Secondary}"/>
+                <Border Background="{ThemeResource BoxBrush}" CornerRadius="12" Padding="20,16">
+                    <StackPanel Spacing="4">
+                        <TextBlock AutomationProperties.AutomationId="Level" AutomationProperties.LiveSetting="Polite" Text="{x:Bind VM.LevelTitle, Mode=OneWay}" FontSize="28" FontWeight="Bold" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                        <!-- There is always room for two lines, so the slider does not move. -->
+                        <TextBlock Text="{x:Bind VM.Detail, Mode=OneWay}" LineHeight="21" MinHeight="42" TextWrapping="Wrap"/>
+                        <Slider AutomationProperties.AutomationId="LevelSlider" AutomationProperties.Name="Difficulty" Value="{x:Bind VM.Level, Mode=TwoWay}" Maximum="{x:Bind vm:GenerateVM.HardestLevel}" StepFrequency="1" SmallChange="1" LargeChange="1" TickFrequency="1" TickPlacement="Outside" IsThumbToolTipEnabled="False" IsEnabled="{x:Bind Not(VM.GenerateCommand.IsRunning), Mode=OneWay}"/>
+                        <Grid>
+                            <TextBlock Text="Easier" Style="{StaticResource Secondary}"/>
+                            <TextBlock Text="Harder" Style="{StaticResource Secondary}" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Grid Height="20">
+                    <StackPanel Orientation="Horizontal" Spacing="10" Visibility="{x:Bind VM.GenerateCommand.IsRunning, Mode=OneWay}">
+                        <ProgressRing IsActive="{x:Bind VM.GenerateCommand.IsRunning, Mode=OneWay}" Width="18" Height="18" MinWidth="18" MinHeight="18"/>
+                        <TextBlock Text="Making a Sudoku..." Style="{StaticResource Secondary}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </v:DialogUC.Body>
+        <v:DialogUC.Actions>
+            <Button AutomationProperties.AutomationId="Generate" Command="{x:Bind VM.GenerateCommand}" Content="Make Sudoku" Style="{StaticResource AccentButtonStyle}" MinWidth="110"/>
+        </v:DialogUC.Actions>
+    </v:DialogUC>
+</UserControl>

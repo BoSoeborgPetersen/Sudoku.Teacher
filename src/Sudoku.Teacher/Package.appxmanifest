@@ -10,7 +10,7 @@
   <Identity
     Name="e5113cbc-2c5c-4110-96cc-de26f89e2470"
     Publisher="CN=bopet"
-    Version="1.3.0.0" />
+    Version="1.4.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="e5113cbc-2c5c-4110-96cc-de26f89e2470" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
@@ -21,7 +21,6 @@
   </Properties>
 
   <Dependencies>
-    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
     <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
   </Dependencies>
 
@@ -35,10 +34,10 @@
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
         DisplayName="Sudoku Teacher"
-        Description="Solves Sudokus step by step, and explains the tactic used in each step."
-        BackgroundColor="transparent" Square44x44Logo="Assets/Logo.png" Square150x150Logo="Assets/Logo.png">
+        Description="Learn to solve Sudokus step by step, with an explanation of the tactic used in each step."
+        BackgroundColor="transparent" Square44x44Logo="Assets\Square44x44Logo.png" Square150x150Logo="Assets\Logo.png">
         <uap:SplashScreen Image="Assets\SplashScreen.png" />
-        <uap:DefaultTile Square71x71Logo="Assets/SmallLogo.png" Wide310x150Logo="Assets/WideLogo.png">
+        <uap:DefaultTile Square71x71Logo="Assets\SmallLogo.png" Wide310x150Logo="Assets\WideLogo.png">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo"/>
             <uap:ShowOn Tile="wide310x150Logo"/>

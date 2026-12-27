@@ -8,4 +8,4 @@ Then these three fields make up an XY-wing.
 
 When an XY-wing is found, A can be removed as a candidate from the fields that share a block with both F2 and F3. That is because if F1 is X then F2 must be A, and if F1 is Y then F3 must be A. Either way A is the solution to one of them.
 
-In the example, the field F1 is 1A with the candidates X (8) and Y (2), the field F2 is 3C with the candidates X (8) and A (9), and the field F3 is 1I with the candidates Y (2) and A (9). F1 shares the upper left box with F2, and column 1 with F3. The candidate 9 can be removed from the field 1B, which shares the upper left box with F2 and column 1 with F3, and from the field 3G, which shares column 3 with F2 and the lower left box with F3.
+In the example, the field F1 is 1E with the candidates X (5) and Y (8), the field F2 is 3D with the candidates X (5) and A (1), and the field F3 is 1G with the candidates Y (8) and A (1). F1 shares the middle left box with F2, and column 1 with F3. The candidate 1 can be removed from the field 3G, which shares column 3 with F2 and row G with F3.

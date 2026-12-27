@@ -2,4 +2,4 @@
 
 The two candidates of the naked pair can be removed from all the other fields in that block, because each of the candidates must be in one of the two fields containing the naked pair, and can therefore not be present in other fields.
 
-In the example, the fields 5A and 9A contain the naked pair consisting of the candidates 5 and 9. As these two candidates must be placed in the two fields, they can be removed from the other fields in the block, in this case from the field 1A.
+In the example, the fields 1A and 8A contain the naked pair consisting of the candidates 4 and 8. As these two candidates must be placed in the two fields, they can be removed from the other fields in row A, in this case from the field 9A.

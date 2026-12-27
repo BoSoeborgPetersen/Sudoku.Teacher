@@ -4,4 +4,4 @@ If two of the sections in a line do not have a specific number as a candidate or
 
 When a line claims a box for a number, the number can be removed as a candidate from all fields in the box, except for the fields that are also in the line.
 
-In the example, row A claims the upper left box for the number 8, because the number is not present in the other sections of the row, 4A-6A and 7A-9A. The number 8 can be removed as a candidate from the fields in the box but not in the row, in this case the fields 1B and 2B.
+In the example, row A claims the upper left box for the number 6, because the number is not present in the other sections of the row, 4A-6A and 7A-9A. The number 6 can be removed as a candidate from the fields in the box but not in the row, in this case the field 2C.

@@ -14,4 +14,4 @@ When a WXYZ-wing is found, X can be removed as a candidate from the fields that 
 • F1 is Y, so F3 must be X.
 • F1 is Z, so F4 must be X.
 
-In the example, the field F1 is 3A with the candidates W (1), X (8), Y (2) and Z (7), the field F2 is 2B with the candidates X (8) and W (1), the field F3 is 8A with the candidates X (8) and Y (2), and the field F4 is 1B with the candidates X (8) and Z (7). The candidate 8 can be removed from the field 1A, because it shares the upper left box with F1, F2 and F4, and row A with F3.
+In the example, the field F1 is 5F with the candidates W (1), X (5), Y (2) and Z (8), the field F2 is 1F with the candidates X (5) and W (1), the field F3 is 9F with the candidates X (5) and Y (2), and the field F4 is 5E with the candidates X (5) and Z (8). The candidate 5 can be removed from the field 4F, because it shares row F with F1, F2 and F3, and the middle box with F4.

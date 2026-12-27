@@ -2,4 +2,4 @@
 
 For each field on the board with a hidden single, that candidate must be the solution to the field, because all the numbers have to be in each block, and the candidate cannot be placed anywhere else in that block.
 
-In the example, the field 5G contains the hidden single 3. The solution to the field must therefore be 3, as 3 cannot be placed anywhere else in row G.
+In the example, the field 6D contains the hidden single 2. The solution to the field must therefore be 2, as 2 cannot be placed anywhere else in row D.

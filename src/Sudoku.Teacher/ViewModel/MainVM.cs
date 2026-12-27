@@ -7,15 +7,15 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     // The Sudoku shown when the application starts.
     private static readonly int[] StartSudoku =
     [
-        4, 0, 6, 0, 2, 0, 1, 0, 5,
-        0, 0, 7, 3, 0, 6, 9, 0, 0,
-        0, 0, 0, 1, 0, 8, 0, 0, 0,
-        5, 0, 0, 0, 0, 0, 0, 0, 8,
-        0, 9, 0, 5, 3, 1, 0, 4, 0,
-        6, 0, 0, 0, 0, 0, 0, 0, 1,
-        0, 0, 0, 4, 0, 2, 0, 0, 0,
-        0, 0, 4, 6, 0, 3, 8, 0, 0,
-        8, 0, 3, 0, 7, 0, 6, 0, 4
+        4, 0, 2, 0, 5, 0, 0, 0, 6,
+        0, 0, 7, 0, 0, 2, 1, 0, 5,
+        0, 0, 0, 0, 0, 0, 8, 3, 0,
+        0, 3, 0, 0, 0, 8, 2, 6, 4,
+        7, 2, 1, 6, 0, 4, 5, 9, 8,
+        6, 4, 8, 5, 0, 0, 0, 1, 0,
+        0, 7, 4, 0, 0, 0, 0, 0, 0,
+        8, 0, 6, 4, 0, 0, 3, 0, 0,
+        2, 0, 0, 0, 6, 0, 4, 0, 7
     ];
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
 
@@ -24,6 +24,8 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
 
     public TacticDescriptionVM TacticDescriptionVM { get; } = new();
     public DifficultyVM DifficultyVM { get; } = new();
+    public GenerateVM GenerateVM { get; }
+    public AboutVM AboutVM { get; } = new();
 
     [ObservableProperty]
     public partial GameBoardVM GameBoardVM { get; set; }
@@ -66,6 +68,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     public MainVM()
     {
         NewGameBoard = new();
+        GenerateVM = new(StartGenerated);
 
         GameBoardVM gameBoard = new();
         for (int i = 0; i < StartSudoku.Length; i++) if (StartSudoku[i] != 0) gameBoard.GameBoard.Fields[i].SetSolved(StartSudoku[i]);
@@ -197,7 +200,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
     /// </summary>
     public void Rate()
     {
-        (GameBoard result, List<int> counts) = SolveCopy();
+        (GameBoard result, List<int> counts) = TacticEngine.SolveCopy(start);
         int rating = RateDifficultyEngine.DifficultyRating(counts);
         int percent = RateDifficultyEngine.DifficultyPercent(rating);
 
@@ -207,12 +210,19 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
         else
         {
             List<TacticRatingVM> tactics = [.. Tactic.All.Select((t, i) => new TacticRatingVM(t.Name, counts[i], counts[i] * t.Difficulty, rating)).Where(t => t.Count > 0)];
-            string level = RateDifficultyEngine.DifficultyLevel(percent);
-            DifficultyVM.Open($"{char.ToUpper(level[0])}{level[1..]}", $"It takes {counts.Sum()} steps with {tactics.Count} different tactics to solve the Sudoku from the start.", percent, tactics);
+            DifficultyVM.Open(DifficultyVM.LevelTitle(RateDifficultyEngine.Level(percent)), $"It takes {counts.Sum()} steps with {tactics.Count} different tactics to solve the Sudoku from the start.", percent, tactics);
         }
     }
 
-    public void New()
+    private void StartGenerated(GameBoard generated, string level)
+    {
+        GameBoardVM gameBoard = new();
+        gameBoard.GameBoard.Overwrite(generated);
+        Start(gameBoard);
+        Tell(MessageKind.Info, "New Sudoku", $"{level}, with {ProgressText} from the start.");
+    }
+
+    public void TypeNew()
     {
         NewError = "";
         ShowEnterNewGameBoard = true;
@@ -362,15 +372,7 @@ public partial class MainVM : ObservableRecipient, IRecipient<ShowTacticDescript
 
     public List<int> TacticsDifficulty() => RateDifficultyEngine.TacticsDifficulty;
 
-    public List<int> SolvedTacticsCount() => SolveCopy().TacticsCount;
-
-    private (GameBoard Result, List<int> TacticsCount) SolveCopy()
-    {
-        GameBoard gameBoard = start.Copy;
-        TacticEngine tacticEngine = new(ValidateEngine);
-        while (tacticEngine.HasApplicableTactic) tacticEngine.ApplyTactic(gameBoard);
-        return (gameBoard, tacticEngine.TacticsCount);
-    }
+    public List<int> SolvedTacticsCount() => TacticEngine.SolveCopy(start).TacticsCount;
 
     public string TacticName(int number) => TacticEngine.TacticName(number);
 

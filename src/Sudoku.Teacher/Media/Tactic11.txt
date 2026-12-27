@@ -4,4 +4,4 @@ If two of the parallel sections in a box do not have a specific number as a cand
 
 When a box claims a line for a number, the number can be removed as a candidate from all fields in the line, except for the fields that are also in the box.
 
-In the example, the upper middle box claims row B for the number 3, because the number is not present in the other sections of the box, 4A-6A and 4C-6C. The number 3 can be removed as a candidate from the fields in the row but not in the box, in this case the fields 8B and 9B.
+In the example, the upper right box claims column 8 for the number 7, because the number is not present in the other sections of the box, 7A-7C and 9A-9C. The number 7 can be removed as a candidate from the fields in the column but not in the box, in this case the field 8E.

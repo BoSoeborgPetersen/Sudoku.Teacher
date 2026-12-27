@@ -27,7 +27,7 @@ public sealed partial class MainWindow : Window
         presenter.PreferredMinimumHeight = (int)(600 * scale);
     }
 
-    private bool None(bool first, bool second, bool third) => !(first || second || third);
+    private bool None(bool typing, bool description, bool difficulty, bool generate, bool about) => !(typing || description || difficulty || generate || about);
 
     // The focus goes back to where it was, when a dialog is closed.
     private void Main_GotFocus(object sender, RoutedEventArgs e) => lastFocused = e.OriginalSource as Control;

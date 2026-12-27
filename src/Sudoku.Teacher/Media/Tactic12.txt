@@ -2,4 +2,4 @@
 
 When an X-wing is found, the number can be removed as a candidate from the fields of the opposite lines, except for the fields that are also in the original lines.
 
-In the example, the rows A and I and the opposite columns 6 and 9 contain an X-wing, because the number 6 is only present in the rows in the fields where they cross the columns. Therefore 6 can be removed as a candidate from the other fields of the columns 6 and 9, in this case from the fields 9D, 6G and 9G.
+In the example, the rows F and H and the opposite columns 8 and 9 contain an X-wing, because the number 7 is only present in the rows in the fields where they cross the columns. Therefore 7 can be removed as a candidate from the other fields of the columns, in this case from the field 8G.
