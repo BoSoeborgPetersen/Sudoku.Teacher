@@ -35,14 +35,6 @@ jobs:
           dotnet-version: 10.0.x
       - name: Build the package
         run: .github/package-app.ps1
-      - name: TEMPORARY show the manifests
-        run: |
-          Add-Type -AssemblyName System.IO.Compression.FileSystem
-          foreach ($f in Get-ChildItem package -Recurse -Include *.msixbundle, Sudoku.Teacher_x64.msix, Sudoku.Teacher_arm64.msix) {
-            "MAN == $($f.Name)"; $zip = [IO.Compression.ZipFile]::OpenRead($f.FullName)
-            $e = $zip.Entries | Where-Object { $_.FullName -in 'AppxManifest.xml', 'AppxMetadata/AppxBundleManifest.xml' }
-            $r = New-Object IO.StreamReader $e.Open(); $r.ReadToEnd() -split "`n" | ForEach-Object { "MAN $_" }; $r.Dispose(); $zip.Dispose()
-          }
       - uses: actions/upload-artifact@v7
         with:
           name: package for the Microsoft Store
@@ -88,17 +80,3 @@ jobs:
           name: screenshots (${{ matrix.app }})
           path: screenshots
           if-no-files-found: ignore
-
-      - name: TEMPORARY certify the package
-        if: always() && matrix.app == 'installed'
-        continue-on-error: true
-        timeout-minutes: 10
-        run: |
-          $kit = 'C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe'
-          Test-Path $kit
-          $msix = Get-ChildItem package -Recurse -Include *.msix | Where-Object { $_.FullName -notmatch 'Dependencies' } | Select-Object -First 1
-          & $kit reset | Out-Null
-          & $kit test -appxpackagepath $msix.FullName -reportoutputpath "$PWD\wack.xml"
-          [xml]$r = Get-Content wack.xml
-          "WACK overall $($r.REPORT.OVERALL_RESULT)"
-          foreach ($t in $r.SelectNodes('//TEST')) { "WACK $($t.RESULT.InnerText) | $($t.NAME) | $($t.OPTIONAL)"; if ($t.RESULT.InnerText -notmatch 'PASS') { foreach ($m in $t.SelectNodes('.//MESSAGE')) { "WACK    $($m.TEXT)" } } }
