@@ -1,20 +1,10 @@
 # Publish in the Microsoft Store
 
-## The first time
+The name **Sudoku Teacher** is reserved in [Partner Center](https://partner.microsoft.com/dashboard) by the publisher *Bo Søborg Petersen Apps*. `Name`, `Publisher` and `PublisherDisplayName` in `src/Sudoku.Teacher/Package.appxmanifest` have to be the same as in *Product identity* there. They are not secret.
 
-1. Create a developer account as an individual at <https://developer.microsoft.com/microsoft-store/register>, with a personal Microsoft account.
-2. In [Partner Center](https://partner.microsoft.com/dashboard), choose *Apps and games* and *New product*, choose *MSIX or PWA app*, and reserve the name **Sudoku Teacher**.
-3. Open *Product identity*, and copy the three values to `src/Sudoku.Teacher/Package.appxmanifest`. They are not secret.
+## Publish a version
 
-   | Partner Center | Manifest |
-   | --- | --- |
-   | Package/Identity/Name | `Name` in `Identity` |
-   | Package/Identity/Publisher | `Publisher` in `Identity` |
-   | Package/Properties/PublisherDisplayName | `PublisherDisplayName` |
-
-## Every time
-
-1. Raise the version in `src/Sudoku.Teacher/Package.appxmanifest`. The last number has to be 0.
+1. Raise the version in `src/Sudoku.Teacher/Package.appxmanifest`, unless it has not been published before. The last number has to be 0.
 2. Push it, and download *package for the Microsoft Store* from the run of GitHub Actions.
 3. Start a submission in Partner Center, upload the `.msixbundle` file, and fill in the rest with the values below.
 

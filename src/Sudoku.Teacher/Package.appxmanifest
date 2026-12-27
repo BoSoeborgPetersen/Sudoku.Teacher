@@ -2,21 +2,18 @@
 
 <Package
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
-  xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap rescap">
 
   <Identity
-    Name="e5113cbc-2c5c-4110-96cc-de26f89e2470"
-    Publisher="CN=bopet"
+    Name="BoSborgPetersenApps.SudokuTeacher"
+    Publisher="CN=3C53EE05-4DB4-4B86-BE20-3987476DBA8B"
     Version="1.4.0.0" />
-
-  <mp:PhoneIdentity PhoneProductId="e5113cbc-2c5c-4110-96cc-de26f89e2470" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
     <DisplayName>Sudoku Teacher</DisplayName>
-    <PublisherDisplayName>bopet</PublisherDisplayName>
+    <PublisherDisplayName>Bo Søborg Petersen Apps</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
