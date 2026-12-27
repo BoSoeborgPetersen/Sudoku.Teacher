@@ -12,6 +12,10 @@
 		<EnableMsixTooling>true</EnableMsixTooling>
 		<!-- Only needed for e.g. push notifications, and it fails when the application is not installed, like when it is tested. -->
 		<WindowsAppSdkDeploymentManagerInitialize>false</WindowsAppSdkDeploymentManagerInitialize>
+		<!-- The version is only written in the manifest. -->
+		<Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/Package.appxmanifest')), '(?&lt;=\sVersion=")[0-9.]+'))</Version>
+		<Authors>Bo Søborg Petersen</Authors>
+		<Copyright>Copyright © 2023-2026 Bo Søborg Petersen</Copyright>
 	</PropertyGroup>
 	
 	<ItemGroup>
@@ -38,6 +42,7 @@
 	<ItemGroup>
 		<Content Include="Assets\*" />
 		<Content Include="Media\*" />
+		<Content Include="Licenses\*" />
 	</ItemGroup>
 
 	<ItemGroup>

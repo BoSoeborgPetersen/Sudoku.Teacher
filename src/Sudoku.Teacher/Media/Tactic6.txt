@@ -2,4 +2,4 @@
 
 The three candidates of the naked triple can be removed from all the other fields in that block, because each of the candidates must be in one of the three fields containing the naked triple, and can therefore not be present in other fields.
 
-In the example, the fields 1H, 2H and 3H contain the naked triple consisting of the candidates 3, 6 and 9. As these three candidates must be placed in the three fields, they can be removed from the other fields in the block, in this case from the fields 7H and 8H.
+In the example, the fields 5B, 5C and 5G contain the naked triple consisting of the candidates 3, 4 and 6. As these three candidates must be placed in the three fields, they can be removed from the other fields in column 5, in this case from the field 5H.

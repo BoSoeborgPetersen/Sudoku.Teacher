@@ -13,11 +13,13 @@
             </TitleBar.IconSource>
         </TitleBar>
         <!-- It is disabled behind a dialog, so its buttons and shortcuts can not be used. -->
-        <v:MainUC x:Name="Main" Grid.Row="1" VM="{x:Bind VM}" IsEnabled="{x:Bind None(VM.ShowEnterNewGameBoard, VM.TacticDescriptionVM.Show, VM.DifficultyVM.Show), Mode=OneWay}"
+        <v:MainUC x:Name="Main" Grid.Row="1" VM="{x:Bind VM}" IsEnabled="{x:Bind None(VM.ShowEnterNewGameBoard, VM.TacticDescriptionVM.Show, VM.DifficultyVM.Show, VM.GenerateVM.Show, VM.AboutVM.Show), Mode=OneWay}"
             Loaded="Main_Loaded" GotFocus="Main_GotFocus" IsEnabledChanged="Main_IsEnabledChanged"/>
 
         <v:NewGameBoardUC VM="{x:Bind VM}" Grid.RowSpan="2"/>
         <v:TacticDescriptionUC VM="{x:Bind VM.TacticDescriptionVM}" Grid.RowSpan="2"/>
         <v:DifficultyUC VM="{x:Bind VM.DifficultyVM}" Grid.RowSpan="2"/>
+        <v:GenerateUC VM="{x:Bind VM.GenerateVM}" Grid.RowSpan="2"/>
+        <v:AboutUC VM="{x:Bind VM.AboutVM}" Grid.RowSpan="2"/>
     </Grid>
 </Window>

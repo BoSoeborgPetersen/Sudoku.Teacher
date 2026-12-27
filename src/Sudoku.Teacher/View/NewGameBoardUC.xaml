@@ -4,7 +4,7 @@
     xmlns:v="using:Sudoku.Teacher.View"
     xmlns:vm="using:Sudoku.Teacher.ViewModel"
     xmlns:c="using:CommunityToolkit.WinUI.Controls">
-    <v:DialogUC IsOpen="{x:Bind VM.ShowEnterNewGameBoard, Mode=OneWay}" Title="New Sudoku" CloseId="CloseNew" CloseClick="{x:Bind VM.CloseNew}">
+    <v:DialogUC IsOpen="{x:Bind VM.ShowEnterNewGameBoard, Mode=OneWay}" Title="Type your own Sudoku" CloseId="CloseNew" CloseClick="{x:Bind VM.CloseNew}">
         <v:DialogUC.Body>
             <Grid RowDefinitions="auto, *, auto" RowSpacing="12" Width="480">
                 <TextBlock Text="Type the numbers, and leave the empty fields blank. The next field is selected by itself, and the arrow keys move around." Style="{StaticResource Secondary}"/>

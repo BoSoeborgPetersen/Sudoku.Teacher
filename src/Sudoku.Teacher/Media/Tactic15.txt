@@ -6,4 +6,4 @@ Rule 1
 
 If two fields in the chain with the same color share a block, then the candidate can be removed from all the fields in the chain with that color. That is because the candidate must be the solution either to all the fields with the first color or to all the fields with the second color. If it was the color of the two fields, then the number would be in the same block twice, which breaks the rules of Sudoku.
 
-In the example there is a chain for the candidate 1 consisting of the fields 5D, 2D, 2I, 1H and 5H, listed so each field has a strong link to the next. Because the fields 5D and 5H have the same color and are in the same block, column 5, the candidate can be removed from the fields with their color: 5D, 2I and 5H.
+In the example there is a chain for the candidate 7, where the fields 3D, 9F and 8H have the first color, and the fields 9D and 8F have the second. Because the fields 9D and 8F have the same color and are in the same block, the middle right box, the candidate can be removed from all the fields with their color: 9D and 8F.

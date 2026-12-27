@@ -2,12 +2,20 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <CommandBar DefaultLabelPosition="Right" Background="Transparent" HorizontalAlignment="Left" Margin="8,0">
-        <AppBarButton Label="New" Click="{x:Bind VM.New}">
+        <AppBarButton Label="New" Click="{x:Bind VM.GenerateVM.Open}">
             <AppBarButton.Icon>
                 <FontIcon Glyph="&#xE710;"/>
             </AppBarButton.Icon>
             <AppBarButton.KeyboardAccelerators>
                 <KeyboardAccelerator Key="N" Modifiers="Control"/>
+            </AppBarButton.KeyboardAccelerators>
+        </AppBarButton>
+        <AppBarButton Label="Type your own" Click="{x:Bind VM.TypeNew}">
+            <AppBarButton.Icon>
+                <FontIcon Glyph="&#xE70F;"/>
+            </AppBarButton.Icon>
+            <AppBarButton.KeyboardAccelerators>
+                <KeyboardAccelerator Key="T" Modifiers="Control"/>
             </AppBarButton.KeyboardAccelerators>
         </AppBarButton>
         <AppBarButton Label="Load" Command="{x:Bind VM.LoadCommand}">
@@ -46,6 +54,12 @@
         <AppBarButton Label="Empty board" Click="{x:Bind VM.Reset}">
             <AppBarButton.Icon>
                 <FontIcon Glyph="&#xE74D;"/>
+            </AppBarButton.Icon>
+        </AppBarButton>
+        <AppBarSeparator/>
+        <AppBarButton Label="About" Click="{x:Bind VM.AboutVM.Open}">
+            <AppBarButton.Icon>
+                <FontIcon Glyph="&#xE946;"/>
             </AppBarButton.Icon>
         </AppBarButton>
     </CommandBar>

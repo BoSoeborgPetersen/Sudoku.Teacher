@@ -12,4 +12,4 @@ When an XYZ-wing is found, X can be removed as a candidate from the fields that 
 • F1 is Y, so F2 must be X.
 • F1 is Z, so F3 must be X.
 
-In the example, the field F1 is 9I with the candidates X (6), Y (5) and Z (9), the field F2 is 8H with the candidates X (6) and Y (5), and the field F3 is 9D with the candidates X (6) and Z (9). The candidate 6 can be removed from the field 9G, because it shares the lower right box with F1 and F2, and column 9 with F3.
+In the example, the field F1 is 7B with the candidates X (1), Y (4) and Z (9), the field F2 is 9B with the candidates X (1) and Y (4), and the field F3 is 7D with the candidates X (1) and Z (9). The candidate 1 can be removed from the field 7C, because it shares column 7 with F1 and F3, and the upper right box with F2.

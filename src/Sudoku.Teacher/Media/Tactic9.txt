@@ -2,4 +2,4 @@
 
 For the four fields containing the hidden quad, all other candidates can be removed, because the candidates in the quad can only be placed in these four fields.
 
-In the example, the fields 8B, 8D, 8E and 8F contain the hidden quad 3, 5, 6 and 7. Because 3, 5, 6 and 7 must be the solutions to these fields (in some order), all other candidates can be removed from them, in this case the candidate 4 from the field 8B.
+In the example, the fields 4E, 4G, 4H and 4I contain the hidden quad 1, 3, 5 and 9, because these candidates are not present in any other field of column 4. As they must be the solutions to these fields (in some order), all other candidates can be removed from them.

@@ -2,4 +2,4 @@
 
 For the two fields containing the hidden pair, all other candidates can be removed, because the candidates in the pair can only be placed in these two fields.
 
-In the example, the fields 5A and 6A contain the hidden pair 2 and 3. Because 2 and 3 must be the solutions to these fields, all other candidates can be removed from them.
+In the example, the fields 1G and 3G contain the hidden pair 1 and 4, because these candidates are not present in any other field of row G. As they must be the solutions to these fields, all other candidates can be removed from them.

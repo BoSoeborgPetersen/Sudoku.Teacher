@@ -87,6 +87,17 @@ public class TacticEngine(ValidateEngine validateEngine)
         return false;
     }
 
+    /// <summary>
+    /// Applies tactics to a copy of the GameBoard, until it is solved or there are no more to apply.
+    /// </summary>
+    public static (GameBoard Result, List<int> TacticsCount) SolveCopy(GameBoard gameBoard)
+    {
+        GameBoard copy = gameBoard.Copy;
+        TacticEngine tacticEngine = new(new());
+        while (tacticEngine.HasApplicableTactic) tacticEngine.ApplyTactic(copy);
+        return (copy, tacticEngine.TacticsCount);
+    }
+
     public Opportunity? Calc(GameBoard gameBoard, int tacticNumber) =>
         tacticNumber >= 1 && tacticNumber <= NumberOfTactics ? Tactic.All[tacticNumber - 1].Find(gameBoard) : null;
 

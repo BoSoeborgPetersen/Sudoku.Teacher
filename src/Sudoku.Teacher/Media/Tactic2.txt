@@ -2,4 +2,4 @@
 
 For each field on the board with a naked single, the candidate must be the solution to the field.
 
-In the example, the field 6G contains the naked single 4. The solution to the field must therefore be 4.
+In the example, the field 2B contains the naked single 5. The solution to the field must therefore be 5.

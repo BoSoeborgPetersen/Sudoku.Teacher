@@ -156,7 +156,7 @@ public class AppTest
     public void Start()
     {
         AssertIsReachable(Fields());
-        foreach (string name in (string[])["Apply", "StepBack", "Solve", "New", "Load", "Save", "Validate", "Rate", "Start over", "Empty board", "ClearHistory"]) AssertIsReachable(Button(name));
+        foreach (string name in (string[])["Apply", "StepBack", "Solve", "New", "Type your own", "Load", "Save", "Validate", "Rate", "Start over", "Empty board", "About", "ClearHistory"]) AssertIsReachable(Button(name));
 
         Assert.AreEqual("1A: 4", Field("1A").Name);
         Assert.AreEqual("2A: 1, 2, 3, 4, 5, 6, 7, 8, 9", Field("2A").Name);
@@ -205,10 +205,10 @@ public class AppTest
      */
     [TestMethod]
     [DataRow("2A", "8")]
-    [DataRow("1C", "3")]
-    [DataRow("9G", "3")]
-    [DataRow("8I", "2")]
-    [DataRow("5D", "6")]
+    [DataRow("1C", "1")]
+    [DataRow("9G", "1")]
+    [DataRow("8I", "8")]
+    [DataRow("5D", "7")]
     public void SelectCandidate(string position, string solution)
     {
         Rectangle field = Field(position).BoundingRectangle;
@@ -304,9 +304,9 @@ public class AppTest
     [TestMethod]
     public void TypeSudoku()
     {
-        const string sudoku = "4  327  8" + "5 29486  " + " 3 651 42" + "7    9  4" + "2  8 4  6" + "1 4  6  9" + " 2 16548 " + "645783291" + "   492 65";
+        const string sudoku = " 7 546 8 " + "4  12367 " + "6    94  " + " 5   2391" + "  2  185 " + "1  9 524 " + "5  294768" + " 67358  4" + "   61753 ";
 
-        Click("New");
+        Click("Type your own");
         WaitFor(() => All(ControlType.Edit).Length == 81, "the fields to enter");
         Click(All(ControlType.Edit)[0]);
         foreach (char c in sudoku)
@@ -323,7 +323,7 @@ public class AppTest
             if (i % 9 == i / 9 || i > 72) Assert.AreEqual($"{position}: {field}", Field(position).Name);
         }
 
-        foreach (string message in new[] { "Cleanup applied", "Line claims box found", "Line claims box applied", "Single coloring found" })
+        foreach (string message in new[] { "Cleanup applied", "Naked pair found", "Naked pair applied", "Single coloring found" })
         {
             Click("Apply");
             WaitFor(() => Message() == message, message);
@@ -339,12 +339,66 @@ public class AppTest
     }
 
     /**
+     * Tests that a new Sudoku is made with the difficulty that the slider is moved to, with the keyboard.
+     */
+    [TestMethod]
+    public void Generate()
+    {
+        string[] before = [.. Fields().Select(Name)];
+        Click("New");
+        WaitFor(() => ById("LevelSlider").Length == 1, "the difficulty to choose");
+        AssertIsReachable(Button("Generate"), Button("CloseGenerate"));
+
+        First(c => c.ByAutomationId("LevelSlider")).Focus();
+        Keyboard.Type(VirtualKeyShort.HOME);
+        WaitFor(() => Level() == "Very easy", "the easiest level");
+        foreach (string level in (string[])["Newspaper easy", "Newspaper medium", "Newspaper hard", "Very hard"])
+        {
+            Keyboard.Type(VirtualKeyShort.RIGHT);
+            WaitFor(() => Level() == level, level);
+        }
+        Screenshot("dialog");
+
+        Click("Generate");
+        // It takes longer on a slow computer.
+        Assert.IsTrue(Retry.WhileFalse(() => Message() == "New Sudoku", TimeSpan.FromSeconds(60), TimeSpan.FromMilliseconds(200), ignoreException: true).Result, "No Sudoku was made.");
+        WaitFor(() => ById("LevelSlider").Length == 0, "the dialog to be closed");
+        CollectionAssert.AreNotEqual(before, Fields().Select(Name).ToArray());
+
+        Click("Rate");
+        WaitFor(() => ById("Difficulty") is [var summary] && Name(summary) == "Very hard", "the difficulty");
+        Screenshot("rated");
+
+        string Level() => Name(First(c => c.ByAutomationId("Level")));
+    }
+
+    /**
+     * Tests that the licenses can be read, which are opened in another app.
+     */
+    [TestMethod]
+    public void About()
+    {
+        Click("About");
+        WaitFor(() => ById("Version") is [var version] && Name(version).StartsWith("Version "), "the version");
+        AssertIsReachable(Button("CloseAbout"));
+        Screenshot("dialog");
+
+        First(c => c.ByAutomationId("ShowLicenses")).Focus();
+        Keyboard.Type(VirtualKeyShort.SPACE);
+        WaitFor(() => Licenses() is not null, "the licenses");
+        Screenshot("licenses");
+        Licenses()!.AsWindow().Close();
+
+        AutomationElement? Licenses() => automation.GetDesktop().FindFirstChild(c => c.ByName("ThirdPartyNotices", PropertyConditionFlags.MatchSubstring));
+    }
+
+    /**
      * Tests that a Sudoku can be entered, and that it is not accepted if it breaks the rules.
      */
     [TestMethod]
-    public void New()
+    public void TypeInvalidSudoku()
     {
-        Click("New");
+        Click("Type your own");
         WaitFor(() => All(ControlType.Edit).Length == 81, "the fields to enter");
         AssertIsReachable(All(ControlType.Edit));
         AssertIsReachable(Button("SaveNew"), Button("CloseNew"));
@@ -352,7 +406,7 @@ public class AppTest
 
         Click("CloseNew");
         WaitFor(() => All(ControlType.Edit).Length == 0, "the dialog to be closed");
-        Click("New");
+        Click("Type your own");
         WaitFor(() => All(ControlType.Edit).Length == 81, "the fields to enter");
 
         Click(All(ControlType.Edit)[0]);
@@ -412,6 +466,11 @@ public class AppTest
     public void Shortcuts()
     {
         Keyboard.TypeSimultaneously(VirtualKeyShort.CONTROL, VirtualKeyShort.KEY_N);
+        WaitFor(() => ById("LevelSlider").Length == 1, "the difficulty to choose");
+        Click("CloseGenerate");
+        WaitFor(() => ById("LevelSlider").Length == 0, "the dialog to be closed");
+
+        Keyboard.TypeSimultaneously(VirtualKeyShort.CONTROL, VirtualKeyShort.KEY_T);
         WaitFor(() => All(ControlType.Edit).Length == 81, "the fields to enter");
         Click("CloseNew");
         WaitFor(() => All(ControlType.Edit).Length == 0, "the dialog to be closed");
