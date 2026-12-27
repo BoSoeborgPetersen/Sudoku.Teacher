@@ -309,12 +309,12 @@ public class AppTest
         Click("Type your own");
         WaitFor(() => All(ControlType.Edit).Length == 81, "the fields to enter");
         Click(All(ControlType.Edit)[0]);
-        foreach (char c in sudoku)
-        {
-            if (c == ' ') Keyboard.Type(VirtualKeyShort.SPACE); else Keyboard.Type($"{c}");
-            Wait.UntilInputIsProcessed();
-        }
+        // Without waiting between the keys, because none of them may be lost when it is typed fast.
+        Keyboard.Type(sudoku);
+        Wait.UntilInputIsProcessed();
+        Retry.WhileFalse(() => Typed() == sudoku, Timeout, TimeSpan.FromMilliseconds(200), ignoreException: true);
         Screenshot("typed");
+        Assert.AreEqual(sudoku, Typed());
         Click("SaveNew");
         WaitFor(() => Message() == "New Sudoku", "the message");
         foreach (var (field, i) in sudoku.Select((c, i) => (c, i)).Where(f => f.c != ' '))
@@ -336,6 +336,8 @@ public class AppTest
         Keyboard.Type(VirtualKeyShort.ESCAPE);
         WaitFor(() => ById("Description").Length == 0, "the description to be closed");
         Assert.AreEqual("Single coloring found", Message());
+
+        string Typed() => string.Concat(All(ControlType.Edit).Select(e => e.AsTextBox().Text is { Length: 1 } text ? text : " "));
     }
 
     /**

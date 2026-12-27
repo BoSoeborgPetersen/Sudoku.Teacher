@@ -23,10 +23,10 @@ public sealed partial class NewGameBoardUC : UserControl
     // The text is selected, so the number is replaced when a new is typed.
     private void Entry_GotFocus(object sender, RoutedEventArgs e) => ((TextBox)sender).SelectAll();
 
-    // Moves on to the next field when a number is typed.
-    private void Entry_TextChanged(object sender, TextChangedEventArgs e)
+    // Moves on to the next field when a number is typed. TextChanged is too late, because the next key can be pressed before it.
+    private void Entry_TextChanging(TextBox sender, TextBoxTextChangingEventArgs e)
     {
-        if (sender is TextBox { FocusState: not FocusState.Unfocused, Text: [>= '1' and <= '9'], DataContext: FieldVM field }) FocusEntry(field.X + field.Y * 9 + 1);
+        if (sender is { FocusState: not FocusState.Unfocused, Text: [>= '1' and <= '9'], DataContext: FieldVM field }) FocusEntry(field.X + field.Y * 9 + 1);
     }
 
     private void Entries_PreviewKeyDown(object sender, KeyRoutedEventArgs e)
@@ -52,6 +52,8 @@ public sealed partial class NewGameBoardUC : UserControl
         if (index is < 0 or >= 81) return;
 
         DependencyObject border = VisualTreeHelper.GetChild(Entries.ContainerFromIndex(index), 0);
-        ((TextBox)VisualTreeHelper.GetChild(border, 0)).Focus(FocusState.Keyboard);
+        TextBox entry = (TextBox)VisualTreeHelper.GetChild(border, 0);
+        entry.Focus(FocusState.Keyboard);
+        entry.SelectAll(); // GotFocus is also too late.
     }
 }

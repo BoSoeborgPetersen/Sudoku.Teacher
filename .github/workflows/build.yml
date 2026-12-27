@@ -81,6 +81,13 @@ jobs:
           path: screenshots
           if-no-files-found: ignore
 
+      - name: TEMPORARY type many times
+        if: always()
+        timeout-minutes: 8
+        run: |
+          $env:SUDOKU_TEACHER_SCREENSHOTS = "$env:RUNNER_TEMP"
+          1..8 | ForEach-Object { dotnet test src/Sudoku.Teacher.UITest -c Release --no-build --filter "Name=TypeSudoku" | Select-String 'Passed!|Failed!|Expected|Actual|expected|actual' | ForEach-Object { "RUN $_" } }
+
       - name: TEMPORARY print the screenshots
         if: always() && matrix.app == 'installed'
         run: |
