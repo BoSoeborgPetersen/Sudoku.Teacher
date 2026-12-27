@@ -81,30 +81,15 @@ jobs:
           path: screenshots
           if-no-files-found: ignore
 
-      - name: TEMPORARY certify the package
-        if: always() && matrix.app == 'installed'
-        continue-on-error: true
-        timeout-minutes: 10
-        run: |
-          $kit = 'C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe'
-          Test-Path $kit
-          $msix = Get-ChildItem package -Recurse -Include *.msix | Where-Object { $_.FullName -notmatch 'Dependencies' } | Select-Object -First 1
-          & $kit reset | Out-Null
-          & $kit test -appxpackagepath $msix.FullName -reportoutputpath "$PWD\wack.xml"
-          [xml]$r = Get-Content wack.xml
-          "WACK overall $($r.REPORT.OVERALL_RESULT)"
-          foreach ($t in $r.SelectNodes('//TEST')) { "WACK $($t.RESULT.InnerText) | $($t.NAME) | $($t.OPTIONAL)"; if ($t.RESULT.InnerText -notmatch 'PASS') { foreach ($m in $t.SelectNodes('.//MESSAGE')) { "WACK    $($m.TEXT)" } } }
-
       - name: TEMPORARY print the screenshots
-        if: always()
+        if: always() && matrix.app == 'installed'
         run: |
           Add-Type -AssemblyName System.Drawing
-          $codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
-          $quality = New-Object System.Drawing.Imaging.EncoderParameters 1
-          $quality.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 72L
-          Get-ChildItem screenshots | Where-Object { $_.Name -notmatch 'SelectCandidate.*(end|1C|9G|8I|5D)|UseKeyboard - end|Tactic.*end|Cleanup_|\("Cleanup|Validate|Solve|SaveAndLoad|Shortcuts|Start' } | ForEach-Object {
-            $image = [System.Drawing.Image]::FromFile($_.FullName); $stream = New-Object System.IO.MemoryStream
-            $image.Save($stream, $codec, $quality)
+          Get-ChildItem screenshots | Where-Object { ($_.BaseName -replace '[^A-Za-z0-9]+', '_') -match '^(TypeSudoku_Single_coloring_found|TypeSudoku_typed|Generate_dialog|Generate_rated|TacticDescription_WXYZ_wing_dialog)$' } | ForEach-Object {
+            $image = New-Object System.Drawing.Bitmap $_.FullName
+            $part = $image.Clone((New-Object System.Drawing.Rectangle 0, 0, 1920, 1032), [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
+            $stream = New-Object System.IO.MemoryStream
+            $part.Save($stream, [System.Drawing.Imaging.ImageFormat]::Png)
             $text = [Convert]::ToBase64String($stream.ToArray()); $name = $_.BaseName -replace '[^A-Za-z0-9]+', '_'
             for ($i = 0; $i -lt $text.Length; $i += 8000) { "IMG|$name|$($text.Substring($i, [Math]::Min(8000, $text.Length - $i)))" }
           }
